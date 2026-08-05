@@ -4,12 +4,12 @@ This page catalogues every plugin in MoleditPy's official collection — [`moled
 
 Six of the larger plugins have their own dedicated walkthrough page, linked from their entry below:
 
-- [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro)
-- [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer)
-- [PySCF Calculator](./Plugin-PySCF-Calculator)
-- [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro)
-- [CIF Viewer](./Plugin-CIF-Viewer)
-- [PMEFF](./Plugin-PMEFF)
+- [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — [JP](./Plugin-ORCA-Input-Generator-Pro-JP)
+- [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — [JP](./Plugin-ORCA-Result-Analyzer-JP)
+- [PySCF Calculator](./Plugin-PySCF-Calculator) — [JP](./Plugin-PySCF-Calculator-JP)
+- [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) — [JP](./Plugin-Gaussian-Input-Generator-Pro-JP)
+- [CIF Viewer](./Plugin-CIF-Viewer) — [JP](./Plugin-CIF-Viewer-JP)
+- [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)
 
 Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and WSL, and Python `>=3.9, <3.15`, and is authored by HiroYokoyama.
 
@@ -378,3 +378,4 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 - [Plugin: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro)
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer)
 - [Plugin: PMEFF](./Plugin-PMEFF)
+- [Official Plugins (JP)](./Official-Plugins-JP)
