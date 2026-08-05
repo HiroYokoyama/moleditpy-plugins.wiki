@@ -25,8 +25,16 @@ in the main application wiki. This wiki covers what the individual plugins do.
 
 ## Writing your own plugin
 
-Plugin authors should start from the API manual in the main repository:
+Start from the [plugin template repository](https://github.com/HiroYokoyama/moleditpy-plugin-template)
+(press *Use this template* on GitHub): an example plugin with the metadata the
+registry reads, headless tests, a check that validates every host API call
+against the application source, and a release workflow driven by a `v*.*.*` tag.
+
+For the API itself, see the manual in the main repository:
 [PLUGIN_DEVELOPMENT_MANUAL_V4.md](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/docs/PLUGIN_DEVELOPMENT_MANUAL_V4.md).
+
+Getting a released plugin listed here is a separate, manual step — see
+[CONTRIBUTING.md](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/CONTRIBUTING.md).
 
 ## See also
 
