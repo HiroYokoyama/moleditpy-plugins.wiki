@@ -1,6 +1,6 @@
 # Official Plugins
 
-This page catalogues every plugin in MoleditPy's official collection — [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins), whose `REGISTRY/plugins.json` is the authoritative index read by both the in-browser [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) and the **Plugin Installer** plugin. See [Using Plugins](./Using-Plugins) for how to install any of these.
+This page catalogues every plugin in MoleditPy's official collection — [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins), whose `REGISTRY/plugins.json` is the authoritative index read by both the in-browser [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) and the **Plugin Installer** plugin. See [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) for how to install any of these.
 
 Six of the larger plugins have their own dedicated walkthrough page, linked from their entry below:
 
@@ -269,7 +269,7 @@ Adds a dummy-atom (`*`) placement mode to the 2D editor via a toolbar toggle, ra
 
 ### Plugin Installer
 
-Checks for updates against the official registry, installs new plugins, and allows manual reinstallation — all from inside MoleditPy. `Plugin ▸ Plugin Installer...`. See [Using Plugins §7](./Using-Plugins#7-the-official-plugin-collection) for how it fits into the overall install flow. Dependency: PyQt6.
+Checks for updates against the official registry, installs new plugins, and allows manual reinstallation — all from inside MoleditPy. `Plugin ▸ Plugin Installer...`. See [Using Plugins §7](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins#7-the-official-plugin-collection) for how it fits into the overall install flow. Dependency: PyQt6.
 
 ### Python Console
 
@@ -371,7 +371,7 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 
 ## See also
 
-- [Using Plugins](./Using-Plugins) — installing, managing, and trusting plugins
+- [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) — installing, managing, and trusting plugins
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro)
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer)
 - [Plugin: PySCF Calculator](./Plugin-PySCF-Calculator)

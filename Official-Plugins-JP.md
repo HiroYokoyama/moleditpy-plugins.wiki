@@ -1,6 +1,6 @@
 # 公式プラグイン
 
-このページは、MoleditPy の公式プラグインコレクション — [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins)（`REGISTRY/plugins.json` が、ブラウザ版 [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) と **Plugin Installer** プラグインの両方が参照する権威あるインデックスです）に含まれるすべてのプラグインをカタログ化したものです。インストール方法は [Using Plugins](./Using-Plugins-JP) を参照してください。
+このページは、MoleditPy の公式プラグインコレクション — [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins)（`REGISTRY/plugins.json` が、ブラウザ版 [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) と **Plugin Installer** プラグインの両方が参照する権威あるインデックスです）に含まれるすべてのプラグインをカタログ化したものです。インストール方法は [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) を参照してください。
 
 大型プラグインのうち6つには、それぞれ専用の解説ページがあり、以下のエントリからリンクされています。
 
@@ -269,7 +269,7 @@ ORCA Input Generator Pro の、よりシンプルで古い兄弟分です：テ�
 
 ### Plugin Installer
 
-公式レジストリに対する更新確認、新規プラグインのインストール、手動での再インストールを、すべて MoleditPy の中から行えます。`Plugin ▸ Plugin Installer...`。全体のインストールフローの中での位置づけは [Using Plugins §7](./Using-Plugins-JP#7-公式プラグインコレクション) を参照してください。依存関係：PyQt6。
+公式レジストリに対する更新確認、新規プラグインのインストール、手動での再インストールを、すべて MoleditPy の中から行えます。`Plugin ▸ Plugin Installer...`。全体のインストールフローの中での位置づけは [Using Plugins §7](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP#7-公式プラグインコレクション) を参照してください。依存関係：PyQt6。
 
 ### Python Console
 
@@ -371,7 +371,7 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 
 ## 関連ページ
 
-- [Using Plugins](./Using-Plugins-JP) — プラグインのインストール、管理、信頼性について
+- [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) — プラグインのインストール、管理、信頼性について
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP)
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP)
 - [Plugin: PySCF Calculator](./Plugin-PySCF-Calculator-JP)

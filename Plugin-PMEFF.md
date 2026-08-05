@@ -12,7 +12,7 @@
 | Menu location | selectable optimization method **PMEFF (v1.4.0)** + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
 | Extra dependencies | NumPy, RDKit |
 
-See [Official Plugins](./Official-Plugins) for the full catalogue, and [Tips for force-field selection in 3D optimization](./Tips-for-force-field-selection-in-3D-optimization) for how MoleditPy's built-in optimization methods compare.
+See [Official Plugins](./Official-Plugins) for the full catalogue, and [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization) for how MoleditPy's built-in optimization methods compare.
 
 -----
 
@@ -87,4 +87,4 @@ The optimizer runs a FIRE 2.0 minimizer far from the minimum, handing off to an 
 ## 7. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
-- [Tips for force-field selection in 3D optimization](./Tips-for-force-field-selection-in-3D-optimization)
+- [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization)

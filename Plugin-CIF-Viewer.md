@@ -92,4 +92,4 @@ If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selec
 ## 8. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
-- [File Formats and Import/Export](./File-Formats-and-Import-Export)
+- [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)

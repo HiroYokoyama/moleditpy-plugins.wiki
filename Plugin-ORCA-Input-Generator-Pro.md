@@ -12,7 +12,7 @@
 | Menu location | `Export ▸ ORCA Input...` (registered with `add_export_action`) |
 | Extra dependencies | PyQt6, RDKit, NumPy |
 
-See [Official Plugins](./Official-Plugins) for the full catalogue and [Using Plugins](./Using-Plugins) for how to install it.
+See [Official Plugins](./Official-Plugins) for the full catalogue and [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) for how to install it.
 
 -----
 
@@ -118,4 +118,4 @@ To revisit a previous job, use **Open...** to load an existing `.inp` — includ
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — for analyzing the `.out` file this input produces
-- [File Formats and Import/Export](./File-Formats-and-Import-Export)
+- [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)

@@ -12,7 +12,7 @@
 | メニュー位置 | `Export ▸ ORCA Input...`（`add_export_action` で登録） |
 | 追加の依存関係 | PyQt6, RDKit, NumPy |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) と [Using Plugins](./Using-Plugins-JP) を参照してください。
+インストール方法については [Official Plugins](./Official-Plugins-JP) と [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) を参照してください。
 
 -----
 

@@ -83,4 +83,4 @@ A separate window (enabled after Frequency-type jobs) showing a table of thermoc
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — a similar analysis workflow for ORCA output
-- [Tips for force-field selection in 3D optimization](./Tips-for-force-field-selection-in-3D-optimization) — for cleaning up a geometry before running an expensive PySCF job
+- [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization) — for cleaning up a geometry before running an expensive PySCF job

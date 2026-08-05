@@ -89,4 +89,4 @@ A table of ModRedundant freeze/scan rows built by clicking 2, 3, or 4 atoms in t
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — the equivalent generator for ORCA
-- [File Formats and Import/Export](./File-Formats-and-Import-Export)
+- [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)

@@ -95,4 +95,4 @@ A separate panel for reference/correlation (MP2, CCSD) / triples (CCSD(T)) energ
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — for generating the `.inp` this `.out` file came from
-- [File Formats and Import/Export](./File-Formats-and-Import-Export)
+- [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)
