@@ -2,10 +2,15 @@
 
 **PySCF Calculator** runs real quantum-chemistry calculations directly inside MoleditPy, using [PySCF](https://pyscf.org/) as the backend: single-point energies, geometry optimization, transition-state search, frequency analysis, TD-DFT, and rigid/relaxed potential-energy surface scans — plus an interactive 3D viewer for the resulting molecular orbitals, density, and electrostatic potential.
 
-- **Repository:** [`moleditpy_pyscf-calculator`](https://github.com/HiroYokoyama/moleditpy_pyscf-calculator)
-- **Current version:** 3.3.2
-- **Requirements:** PySCF, GeomeTRIC, NumPy, Matplotlib, PyQt6. **macOS, Linux, and WSL only** — PySCF has no native Windows build, so this is one of the few official plugins with a restricted `supported_os`. Python `>=3.9, <3.15`.
-- **Menu location:** `Extensions ▸ PySCF Calculator...`
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_pyscf-calculator`](https://github.com/HiroYokoyama/moleditpy_pyscf-calculator) |
+| Version | 3.3.2 |
+| Author | HiroYokoyama |
+| Supported OS | macOS, Linux, WSL only (PySCF has no native Windows build) |
+| Supported Python | `>=3.9, <3.15` |
+| Menu location | `Extensions ▸ PySCF Calculator...` |
+| Extra dependencies | PySCF, GeomeTRIC, NumPy, Matplotlib, PyQt6 |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 

@@ -2,15 +2,15 @@
 
 **PMEFF** ("Python Molecular Editor Force Field") is a self-contained, dependency-light universal force field covering the entire periodic table (Z=1–118). It's positioned explicitly as a **pre-DFT geometry-cleanup tool** — every parameter derives from the Pyykkö covalent radius, so no element is ever left unparameterized, but it is not a substitute for a real thermochemistry engine.
 
-- **Repository:** [`moleditpy_pmeff-plugin`](https://github.com/HiroYokoyama/moleditpy_pmeff-plugin)
-- **Current version:** 1.4.0
-- **Requirements:** NumPy, RDKit only. Windows/macOS/Linux/WSL, Python `>=3.9, <3.15`.
-- **Menu locations:**
-  - Selectable **optimization method** ("PMEFF (v1.4.0)") in the main app's Optimize 3D workflow
-  - `Analysis ▸ PMEFF Single-Point Energy`
-  - `Analysis ▸ PMEFF Minimum Check (Vibrational)`
-  - `Settings ▸ PMEFF Settings...`
-  - `3D Edit ▸ PMEFF Metal Geometry Override...`
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_pmeff-plugin`](https://github.com/HiroYokoyama/moleditpy_pmeff-plugin) |
+| Version | 1.4.0 |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Menu location | selectable optimization method **PMEFF (v1.4.0)** + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
+| Extra dependencies | NumPy, RDKit |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue, and [Tips for force-field selection in 3D optimization](./Tips-for-force-field-selection-in-3D-optimization) for how MoleditPy's built-in optimization methods compare.
 
@@ -47,8 +47,9 @@ Electronic effects (QEq + shielded Coulomb) also assign square-planar targets to
 | Morse bond stretching | On |
 | Hydrogen bond correction | On |
 | Dispersion correction | Off |
+| Polar bond contraction (shortens polar bond rest lengths, e.g. Si-O, P=O, B-O, C-F) | On |
 
-A **Metal Geometry Override...** button at the bottom opens the same table described below.
+A **Metal Geometry Override…** button at the bottom opens the same table described below.
 
 -----
 

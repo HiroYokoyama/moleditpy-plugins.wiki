@@ -2,10 +2,15 @@
 
 **ORCA Result Analyzer** is a comprehensive analyzer for ORCA output files (`.out`): a single hub window with one button per analysis category — SCF convergence, molecular orbitals, geometry optimization/scan trajectories, forces, atomic charges, dipole moment, vibrational frequencies, thermochemistry, TD-DFT, NMR, bond analysis, and post-HF energies — each opening its own modeless window so you can compare several at once.
 
-- **Repository:** [`moleditpy_orca_result_analyzer_plugin`](https://github.com/HiroYokoyama/moleditpy_orca_result_analyzer_plugin)
-- **Current version:** 3.13.3
-- **Requirements:** RDKit, PyQt6, matplotlib, Pillow, scipy; `nmrsim` optional (needed for J-coupling multiplet simulation in the NMR tool). Windows/macOS/Linux/WSL, Python `>=3.9, <3.15`.
-- **Menu location:** registers `.out` as a file opener (drag-and-drop or `File ▸ Import`), plus `Extensions ▸ ORCA Result Analyzer` to open the hub standalone without a file already selected.
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_orca_result_analyzer_plugin`](https://github.com/HiroYokoyama/moleditpy_orca_result_analyzer_plugin) |
+| Version | 3.13.3 |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Menu location | `.out` file opener (drag-and-drop or `File ▸ Import`) + `Extensions ▸ ORCA Result Analyzer` |
+| Extra dependencies | RDKit, PyQt6, matplotlib, Pillow, scipy; `nmrsim` optional (J-coupling multiplet simulation in the NMR tool) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 

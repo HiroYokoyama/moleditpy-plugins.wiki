@@ -2,10 +2,15 @@
 
 **ORCA Input Generator Pro** is the full-featured successor to the bundled "ORCA Input Generator" plugins — a single dialog that builds a complete ORCA `.inp` file (route line, resources, coordinates, blocks, constraints/scans, and even a second `$new_job`) with a live preview, and can round-trip an existing `.inp` back into the dialog for editing.
 
-- **Repository:** [`moleditpy_orca_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_orca_input_generator_pro)
-- **Current version:** 3.4.4
-- **Requirements:** PyQt6, RDKit, NumPy. Works on Windows, macOS, Linux, and WSL, Python `>=3.9, <3.15`.
-- **Menu location:** `Export ▸ ORCA Input...` (registered with `add_export_action`, so it lives in the **Export** menu, not Plugins).
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_orca_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_orca_input_generator_pro) |
+| Version | 3.4.4 |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Menu location | `Export ▸ ORCA Input...` (registered with `add_export_action`) |
+| Extra dependencies | PyQt6, RDKit, NumPy |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue and [Using Plugins](./Using-Plugins) for how to install it.
 
@@ -43,12 +48,36 @@ Clicking **Builder...** on the Simple Input Line opens a tabbed sub-dialog that 
 
 ### 3.1 Job Type
 
-A dropdown covering `SP` (default), `Opt`, `Freq`, `Opt Freq`, `EnGrad`, `NumGrad`, `NumHess`, `OptTS`, `IRC`, `NMR`, `ESD(ABS)`, `ESD(FLUOR)`, `Gradient`, `Hessian`, and `Scan (Relaxed Surface)`. Depending on the choice, extra group boxes appear: **Optimization Options** (for the Opt family), **Freq Options** (for the Freq family), and an **NEB Variant** selector for nudged-elastic-band jobs.
+A **Job Task** dropdown, with `Single Point Energy (SP)` as the default:
+
+| Job task | ORCA keyword |
+| :--- | :--- |
+| Optimization + Freq | `Opt Freq` |
+| Optimization Only | `Opt` |
+| Optimize H Only | `OptH` |
+| Frequency Only | `Freq` |
+| Single Point Energy | `SP` |
+| NMR | `NMR` |
+| Scan (Relaxed Surface) | `Scan` |
+| Transition State Opt | `OptTS` |
+| Gradient | `Gradient` |
+| Hessian | `Hessian` |
+| GOAT (Global Search) | `GOAT` |
+| NEB | `NEB` (Nudged Elastic Band) |
+| MD | `MD` (Molecular Dynamics) |
+| IRC | `IRC` (Intrinsic Reaction Coordinate) |
+| EnGrad | `EnGrad` (single point + gradient) |
+| NumGrad | `NumGrad` (numerical gradient) |
+| NumHess | `NumHess` (numerical Hessian only) |
+| ESD(ABS) | vibronic absorption |
+| ESD(FLUOR) | vibronic fluorescence |
+
+Depending on the choice, extra group boxes appear: **Optimization Options** (for the Opt family), **Freq Options** (for the Freq family), and an **NEB Variant** selector (`NEB`, `NEB-CI`, `NEB-TS`, `FAST-NEB-TS`, `LOOSE-NEB-TS`, `TIGHT-NEB-TS`, `ZOOM-NEB`, `ZOOM-NEB-CI`, `ZOOM-NEB-TS`, `NEB-IDPP`) for nudged-elastic-band jobs.
 
 ### 3.2 Method/Basis
 
 - **Method** dropdown spanning GGA, hybrid, meta-GGA, meta-hybrid, and double-hybrid functionals; the `3c` composite methods; HF; MP2/RI-MP2; CCSD and CCSD(T) (including DLPNO variants); and multireference methods (CASSCF, NEVPT2, MRCI, MR-MP2).
-- **Basis set** dropdown: def2-SV(P) through def2-QZVPP, cc-pVxZ / aug-cc-pVxZ families, explicitly-correlated F12 basis sets with their CABS auxiliary basis, and Pople-style sets.
+- **Basis set** dropdown (default `def2-SVP`, editable with autocomplete), grouped as: Karlsruhe (`def2-SV(P)` through `def2-QZVPP`, plus the diffuse `def2-*PD` and minimally-augmented `ma-def2-*` variants), Dunning (`cc-pVDZ`–`cc-pV5Z` and `aug-cc-pVDZ`–`aug-cc-pV5Z`), Pople (`6-31G` through `6-311++G**`), Jensen (`pc-0`–`pc-3`, `aug-pc-1`, `aug-pc-2`), and NMR-specific `EPR-II`, `EPR-III`, `IGLO-II`, `IGLO-III`. Explicitly-correlated F12 methods get a separate CABS auxiliary-basis dropdown (e.g. `cc-pVDZ-F12-CABS`).
 - **Auxiliary basis** selector (Def2/J, Def2/JK, F12-CABS), a **relativistic method** selector (ZORA, IORA, DKH2, X2C, via `%rel`), and a **PNO-control** dropdown (LoosePNO / NormalPNO / TightPNO) for DLPNO methods.
 - **SCF Convergence** group: SCF threshold (SloppySCF → ExtremeSCF), damping (SlowConv / VerySlowConv), initial-guess selector (Default / PModel / Hueckel / HCore / PAtom / MOREAD), RI/RIJCOSX/COSX toggles, and broken-symmetry UKS `%scf BrokenSym n,m` fields.
 

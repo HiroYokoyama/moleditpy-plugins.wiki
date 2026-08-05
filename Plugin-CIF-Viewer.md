@@ -2,10 +2,15 @@
 
 **CIF Viewer** is a visualization-only crystal-structure viewer for `.cif` files: unit-cell and supercell rendering, thermal-ellipsoid display, and disorder-aware bonding, built on [pymatgen](https://pymatgen.org/) for parsing (falling back to a built-in parser if pymatgen is unavailable).
 
-- **Repository:** [`moleditpy_cif_viewer`](https://github.com/HiroYokoyama/moleditpy_cif_viewer)
-- **Current version:** 1.3.0
-- **Requirements:** pymatgen, RDKit, PyQt6, PyVista, NumPy. Windows/macOS/Linux/WSL, Python `>=3.9, <3.15`.
-- **Menu location:** `View ▸ CIF Viewer Panel` (a dock panel), plus a registered `.cif` file opener and a "Thermal Ellipsoids" 3D rendering style.
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_cif_viewer`](https://github.com/HiroYokoyama/moleditpy_cif_viewer) |
+| Version | 1.3.0 |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Menu location | `View ▸ CIF Viewer Panel` (dock panel) + `.cif` file opener + **Thermal Ellipsoids** 3D style |
+| Extra dependencies | pymatgen, RDKit, PyQt6, PyVista, NumPy |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -13,7 +18,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Overview
 
-Opening or dragging in a `.cif` file docks a control panel with four tabs: **Structure**, **Supercell**, **Ellipsoids**, and **Cell/Axes**. The plugin registers its own 3D style ("Thermal Ellipsoids") so you can switch between standard ball-and-stick and ellipsoid rendering from the main app's style selector.
+Opening or dragging in a `.cif` file docks a control panel with five tabs: **Structure**, **Info**, **Supercell**, **Ellipsoids**, and **Cell / Axes**. The plugin registers its own 3D style ("Thermal Ellipsoids") so you can switch between standard ball-and-stick and ellipsoid rendering from the main app's style selector.
 
 -----
 
@@ -26,7 +31,21 @@ Opening or dragging in a `.cif` file docks a control panel with four tabs: **Str
 
 -----
 
-## 3. Supercell tab
+## 3. Info tab
+
+Read-only, selectable crystallographic metadata parsed from the CIF file, grouped into three boxes:
+
+| Group | Fields |
+| :--- | :--- |
+| Crystal & Unit Cell | space group (name and number), crystal system, cell a/b/c/α/β/γ, volume, Z, Z', density, μ, F(000) |
+| Data Collection | temperature, wavelength, crystal size, θ range, hkl ranges, reflections collected/unique, R(int), completeness |
+| Refinement | refinement method, number of reflections/parameters/restraints, GOOF, R1, wR2, R1 (all data), wR2 (all data), max shift, Flack parameter, difference peak/hole |
+
+Any field the CIF does not provide reads `N/A`. A **Simulate Powder Pattern (XRD)...** button (enabled once a structure is loaded) opens a separate dialog that computes and plots a simulated powder X-ray diffraction pattern from the current structure — if a disorder variant is selected on the Structure tab, the simulation uses that variant.
+
+-----
+
+## 4. Supercell tab
 
 - Three spinboxes for a/b/c repetitions (range 0.1–8, default 1), each with independent `+1`/`-1`/`+0.1`/`-0.1` step buttons. A **decimal** repetition produces a geometric slab clipped flush at both faces — this is intentional, not a rendering bug: a molecule straddling a cut face is cut along with it.
 - **Keep Molecules Connected** — auto-completes molecules that would otherwise be split across a cell boundary.
@@ -37,7 +56,7 @@ Bond detection uses an uncapped cutoff (base covalent-radius sum + a tolerance, 
 
 -----
 
-## 4. Ellipsoids tab
+## 5. Ellipsoids tab
 
 Controls for the **Thermal Ellipsoids** rendering style:
 
@@ -50,7 +69,7 @@ If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selec
 
 -----
 
-## 5. Cell/Axes tab
+## 6. Cell / Axes tab
 
 - **Show Unit Cell** toggle, and an opt-in **Scale Cell Box to Supercell** checkbox (by default the drawn box always represents a single 1×1×1 cell, even when the supercell is larger).
 - Individual a/b/c **Axes** toggle, with axis width (1–12, default 5), a font dropdown (arial/courier/times), and font size (8–48, default 20).
@@ -59,17 +78,18 @@ If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selec
 
 -----
 
-## 6. Typical workflow
+## 7. Typical workflow
 
 1. Open a `.cif` file (`File ▸ Import` or drag-and-drop — the `.cif` opener is registered automatically) — the CIF Viewer panel docks itself.
-2. On the Supercell tab, set the a/b/c repetitions you need, toggle Keep Molecules Connected if working with a polymeric or extended structure, and adjust bonds/hydrogen visibility.
-3. Switch to the Thermal Ellipsoids style from the Ellipsoids tab if you want displacement-ellipsoid rendering, and tune the probability level and hydrogen scale.
-4. Use Cell/Axes to show the unit cell box and align the camera along a crystallographic axis for a publication view.
-5. Export CIF if you want to save the currently rendered supercell as a new file.
+2. Check the Info tab for the parsed space group, cell parameters, and refinement statistics.
+3. On the Supercell tab, set the a/b/c repetitions you need, toggle Keep Molecules Connected if working with a polymeric or extended structure, and adjust bonds/hydrogen visibility.
+4. Switch to the Thermal Ellipsoids style from the Ellipsoids tab if you want displacement-ellipsoid rendering, and tune the probability level and hydrogen scale.
+5. Use Cell / Axes to show the unit cell box and align the camera along a crystallographic axis for a publication view.
+6. Export CIF if you want to save the currently rendered supercell as a new file, or Simulate Powder Pattern (XRD) from the Info tab for a diffraction comparison.
 
 -----
 
-## 7. See also
+## 8. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [File Formats and Import/Export](./File-Formats-and-Import-Export)

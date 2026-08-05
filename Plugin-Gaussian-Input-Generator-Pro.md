@@ -2,10 +2,15 @@
 
 **Gaussian Input Generator Pro** builds Gaussian 16 `.gjf`/`.com` input files in a single dialog — Link 0 commands, route section, coordinates, tail input, and an optional chained `--Link1--` job — with a live, directly-editable preview and full round-trip parsing of an existing route line back into the dialog's controls.
 
-- **Repository:** [`moleditpy_gaussian_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_gaussian_input_generator_pro)
-- **Current version:** 1.1.2
-- **Requirements:** PyQt6, RDKit (both provided by the host app); no OS restriction, runs on Windows/macOS/Linux/WSL, Python `>=3.9, <3.15`.
-- **Menu location:** `Export ▸ Gaussian Input...`
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_gaussian_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_gaussian_input_generator_pro) |
+| Version | 1.1.2 |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Menu location | `Export ▸ Gaussian Input...` |
+| Extra dependencies | PyQt6, RDKit (both already provided by the host app) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -45,9 +50,9 @@ SP, Opt, Freq, Opt+Freq, TS, Scan, IRC, Stability — each with its own option g
 
 ### 3.2 Method/Basis
 
-- **DFT:** B3LYP, PBE1PBE (PBE0), PBEPBE, BLYP, BP86, CAM-B3LYP, ωB97XD, ωB97X, M062X, M06, M06L, APFD, B97D3, TPSSTPSS, MN15, MN15L, BHandHLYP, HSEH1PBE, LC-ωPBE, O3LYP, X3LYP
+- **DFT:** B3LYP, B3PW91, PBE1PBE (PBE0), PBEPBE, BLYP, BP86, CAM-B3LYP, ωB97XD, ωB97X, ωB97, M062X, M06, M06L, M06HF, APFD, B97D3, TPSSTPSS, MN15, MN15L, BHandHLYP, HSEH1PBE, LC-ωPBE, O3LYP, X3LYP
 - **Double Hybrid:** B2PLYP, mPW2PLYP, B2PLYPD3
-- **Wavefunction:** MP2/3/4, CCSD, CCSD(T), QCISD, QCISD(T), CISD, CID
+- **Wavefunction:** MP2, MP3, MP4, MP4(SDQ), MP4(SDTQ), CCSD, CCSD(T), QCISD, QCISD(T), CISD, CID
 - **HF:** HF, ROHF, UHF
 - **Semi-empirical:** AM1, PM3, PM6, PM7, ZINDO
 - **Basis sets:** Pople 6-31G(d) family, Dunning cc-pVxZ/aug-cc-pVxZ, Karlsruhe def2 family, and ECP/Gen options (LanL2DZ, LanL2MB, SDD, SDDAll, Gen, GenECP)
