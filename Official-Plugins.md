@@ -77,7 +77,6 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | 2026.07.31 | Plugins menu (legacy) | local OpenAI-compatible server |
 | [MCP Server](#mcp-server) | AI | 1.5.2 | background service | Model Context Protocol |
 | [NICS Placer](#nics-placer) | Analysis, DFT | 2.2.0 | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
-| [ORCA NICS Analyzer](#orca-nics-analyzer-hidden-entry) | Analysis, Visualization | 0.2.0 | `Analysis ▸ ORCA NICS Analyzer...` | hidden registry entry — see note |
 | [Molibrary Browser](#molibrary-browser) | File | 1.1.0 | — | intranet chem database client |
 | [Rotation Giffer](#rotation-giffer) | File | 1.3.2 | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | 1.0.0 | `View ▸ Auto Rotator...` | live camera spin |
@@ -321,12 +320,6 @@ Exposes MoleditPy over the [Model Context Protocol](https://modelcontextprotocol
 ### NICS Placer
 
 Detects rings in the current 3D structure (aromatic and non-aromatic) and places `Bq` ghost atoms at NICS(0)/NICS(1)± probe positions — NICS(1)± uses an SVD best-fit ring plane, with an adjustable probe height for variants like NICS(0.5)/NICS(2). Compatible with ORCA Input Generator Pro via the `custom_symbol` property, so probes carry through into the generated `.inp`. A companion **Grid** mode places a rectangular plane/box of probes for 2D/3D scans. `3D Edit ▸ NICS Placer...` and `3D Edit ▸ NICS Grid (2D, 3D)...`. Dependencies: RDKit, PyQt6.
-
-### ORCA NICS Analyzer (hidden entry)
-
-Reads the ORCA `.out` NMR output produced from NICS Placer's probes: a probe table (NICS(0)/NICS(1), NICS_zz, ring-plane distance, aromatic/antiaromatic classification), a 1D height scan, a 2D contour map, and a 3D ICSS isosurface view, with CSV/PNG/PDF/SVG/Cube export. `Analysis ▸ ORCA NICS Analyzer...`. Required dependencies: PyQt6, NumPy; matplotlib and PyVista are optional (the corresponding tabs degrade gracefully without them).
-
-> **Note:** this registry entry currently has `"visible": false` — unlike the plugins in `plugins/_old/` this is *not* a retired plugin (its `downloadUrl` still points at a live GitHub release, and the repo is actively ahead of the registered version). It simply isn't surfaced in the Plugin Explorer/Installer yet. Its `supported_os` and `supported_python_version` registry fields are also unset (`null`) rather than defaulting to universal support — treat compatibility as unconfirmed until the entry is published.
 
 -----
 

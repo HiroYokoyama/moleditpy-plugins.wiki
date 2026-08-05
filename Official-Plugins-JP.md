@@ -77,7 +77,6 @@
 | [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | 2026.07.31 | Plugins メニュー（レガシー） | ローカルの OpenAI 互換サーバー |
 | [MCP Server](#mcp-server) | AI | 1.5.2 | バックグラウンドサービス | Model Context Protocol |
 | [NICS Placer](#nics-placer) | Analysis, DFT | 2.2.0 | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
-| [ORCA NICS Analyzer](#orca-nics-analyzer-hidden-entry) | Analysis, Visualization | 0.2.0 | `Analysis ▸ ORCA NICS Analyzer...` | 非表示のレジストリエントリ — 注記参照 |
 | [Molibrary Browser](#molibrary-browser) | File | 1.1.0 | — | 社内ネットワーク化学データベースクライアント |
 | [Rotation Giffer](#rotation-giffer) | File | 1.3.2 | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | 1.0.0 | `View ▸ Auto Rotator...` | カメラのライブ回転 |
@@ -321,12 +320,6 @@ MoleditPy を [Model Context Protocol](https://modelcontextprotocol.io/) 経由�
 ### NICS Placer
 
 現在の3D構造中の環（芳香族・非芳香族の両方）を検出し、NICS(0)/NICS(1)± のプローブ位置に `Bq` ゴースト原子を配置します — NICS(1)± は SVD による最良適合環平面を使用し、NICS(0.5)/NICS(2) のようなバリアント用にプローブの高さを調整可能です。`custom_symbol` プロパティを通じて ORCA Input Generator Pro と互換性があり、プローブが生成される `.inp` にそのまま引き継がれます。付随する **Grid** モードでは、2D/3D スキャン用に矩形の平面/ボックス状のプローブを配置できます。`3D Edit ▸ NICS Placer...` と `3D Edit ▸ NICS Grid (2D, 3D)...`。依存関係：RDKit、PyQt6。
-
-### ORCA NICS Analyzer（非表示エントリ）
-
-NICS Placer のプローブから生成された ORCA の `.out` NMR 出力を読み込みます：プローブテーブル（NICS(0)/NICS(1)、NICS_zz、環平面からの距離、芳香族/反芳香族の分類）、1D 高さスキャン、2D 等高線マップ、3D ICSS 等値面表示に加え、CSV/PNG/PDF/SVG/Cube エクスポートに対応します。`Analysis ▸ ORCA NICS Analyzer...`。必須の依存関係：PyQt6、NumPy。matplotlib と PyVista はオプションです（対応するタブは、これらがなくても機能を落として動作します）。
-
-> **注記：** このレジストリエントリは現在 `"visible": false` になっていますが、`plugins/_old/` にあるプラグイン群とは異なり、これは廃止されたプラグインでは **ありません**（その `downloadUrl` は現在も有効な GitHub リリースを指しており、リポジトリ自体は登録済みバージョンより実際には進んでいます）。単に、まだ Plugin Explorer/Installer に表示されていないだけです。`supported_os` と `supported_python_version` のレジストリフィールドも、汎用対応を意味するデフォルト値ではなく未設定（`null`）のままです — このエントリが公開されるまでは互換性は未確認として扱ってください。
 
 -----
 
