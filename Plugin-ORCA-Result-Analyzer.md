@@ -5,7 +5,6 @@
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_orca_result_analyzer_plugin`](https://github.com/HiroYokoyama/moleditpy_orca_result_analyzer_plugin) |
-| Version | 3.13.3 |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
@@ -96,3 +95,7 @@ A separate panel for reference/correlation (MP2, CCSD) / triples (CCSD(T)) energ
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — for generating the `.inp` this `.out` file came from
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)
+
+-----
+
+*This page documents **ORCA Result Analyzer v3.13.3**, and was written on 2026-08-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

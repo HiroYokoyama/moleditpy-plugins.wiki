@@ -5,7 +5,6 @@
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_orca_result_analyzer_plugin`](https://github.com/HiroYokoyama/moleditpy_orca_result_analyzer_plugin) |
-| バージョン | 3.13.3 |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
@@ -96,3 +95,7 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) — この `.out` ファイルの元になった `.inp` の生成
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export-JP)
+
+-----
+
+*このページは **ORCA Result Analyzer v3.13.3** を対象に、2026-08-05 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

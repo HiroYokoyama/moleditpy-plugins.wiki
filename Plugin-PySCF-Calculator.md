@@ -5,7 +5,6 @@
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_pyscf-calculator`](https://github.com/HiroYokoyama/moleditpy_pyscf-calculator) |
-| Version | 3.3.2 |
 | Author | HiroYokoyama |
 | Supported OS | macOS, Linux, WSL only (PySCF has no native Windows build) |
 | Supported Python | `>=3.9, <3.15` |
@@ -84,3 +83,7 @@ A separate window (enabled after Frequency-type jobs) showing a table of thermoc
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — a similar analysis workflow for ORCA output
 - [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization) — for cleaning up a geometry before running an expensive PySCF job
+
+-----
+
+*This page documents **PySCF Calculator v3.3.2**, and was written on 2026-08-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -5,7 +5,6 @@
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_orca_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_orca_input_generator_pro) |
-| Version | 3.4.4 |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
@@ -119,3 +118,7 @@ To revisit a previous job, use **Open...** to load an existing `.inp` — includ
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — for analyzing the `.out` file this input produces
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)
+
+-----
+
+*This page documents **ORCA Input Generator Pro v3.4.4**, and was written on 2026-08-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

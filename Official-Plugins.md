@@ -17,75 +17,75 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 ## Summary table
 
-| Plugin | Category | Version | Menu location | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| [Paste XYZ](#paste-xyz) | File | 2026.07.31 | `File ▸ Paste XYZ...` | |
-| [Paste from ChemDraw](#paste-from-chemdraw) | File | 2026.07.31 | `Edit ▸ Paste from ChemDraw` | Ctrl+Shift+V |
-| [OpenBabel Conversion Tool](#openbabel-conversion-tool) | File | 2026.07.31 | fallback file importer + `Export ▸ Export via OpenBabel...` | |
-| [Cube File Viewer](#cube-file-viewer) | File | 2026.07.31 | `.cube`/`.cub` file opener | |
-| [Cube File Viewer Advanced](#cube-file-viewer-advanced) | File | 2026.07.31 | `.cube`/`.cub` file opener | PBR/SSAO rendering |
-| [Mapped Cube Viewer](#mapped-cube-viewer) | File, Analysis | 2026.07.31 | Plugins menu (legacy) | maps one cube onto another's isosurface |
-| [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | 2026.07.31 | Plugins menu (legacy) | up to 4 cubes at once |
-| [Encrypted Project](#encrypted-project) | File | 2026.07.30 | `.pmeenc` opener + `Export ▸ Export Encrypted (.pmeenc)...` | AES-128 |
-| [Gaussian FCHK Loader](#gaussian-fchk-loader) | File, DFT | 2026.06.26 | `.fchk`/`.fck`/`.fch` opener (dispatcher) | no menu entry |
-| [Gaussian Freq Analyzer](#gaussian-freq-analyzer) | Analysis, DFT, File | 2026.07.31 | `.fchk` opener (via FCHK Loader) | IR + normal modes |
-| [Gaussian MO Analyzer](#gaussian-mo-analyzer) | Analysis, DFT, File, Visualization | 2026.08.01 | `.fchk` opener | ships as a zip package |
-| [ORCA Freq Analyzer](#orca-freq-analyzer) | Analysis, DFT, File | 2026.08.01 | `.out`/`.log` opener | IR + normal modes |
-| [Blender Export](#blender-export) | File, Visualization | 2026.07.31 | `Export ▸ Export to Blender Script...` | plain bpy script |
-| [POV-Ray Export](#pov-ray-export) | File, Visualization | 2026.07.31 | `Export ▸ Export to POV-Ray Scene...` | |
-| [xTB Optimizer](#xtb-optimizer) | Optimization | 2026.07.31 | `3D Edit ▸ xTB Optimizer…` | GFN2/GFN1-xTB via tblite |
-| [All-Trans Optimizer](#all-trans-optimizer) | Optimization | 2026.07.30 | `3D Edit ▸ All-Trans Optimizer` | |
-| [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | 2026.07.31 | Plugins menu (legacy) | Monte Carlo declash |
-| [Conformational Search](#conformational-search) | Optimization | 2026.07.29 | `3D Edit ▸ Conformational Search...` | ETKDG sampling |
-| [Step Optimizer](#step-optimizer) | Optimization | 2026.07.30 | `3D Edit ▸ Step Optimizer...` | live per-step animation |
-| [PMEFF](./Plugin-PMEFF) | Optimization | 1.4.0 | selectable Optimize 3D method + `Analysis`/`Settings`/`3D Edit` | full periodic table FF — **[full page](./Plugin-PMEFF)** |
-| [Symmetry Analyzer](#symmetry-analyzer) | Analysis | 2026.07.31 | `3D Edit ▸ Symmetrize...` | point group + symmetrization |
-| [Compound Info Report](#compound-info-report) | Analysis | 2026.07.31 | `Analysis ▸ Compound Info Report...` | |
-| [MS Spectrum Simulation Neo](#ms-spectrum-simulation-neo) | Analysis | 2026.07.31 | Analysis menu (`add_analysis_tool`) | |
-| [Molecule Comparator](#molecule-comparator) | Analysis, Visualization | 2026.07.31 | Plugins menu (legacy) | multi-molecule RMSD/align |
-| [Atom Colorizer](#atom-colorizer) | Utility, Visualization | 2026.07.31 | Plugins menu (legacy) | |
-| [Bond Colorizer](#bond-colorizer) | Utility, Visualization | 2026.07.31 | Plugins menu (legacy) | |
-| [VDW Radii Overlay](#vdw-radii-overlay) | Visualization | 2026.07.31 | 3D style selector | merged VDW surface |
-| [Vector Viewer](#vector-viewer) | Utility, Visualization | 2026.07.31 | Plugins menu (legacy) | e.g. dipole moment |
-| [Advanced Rendering](#advanced-rendering) | Visualization | 2026.07.31 | `Settings ▸ Advanced Graphics Settings` + 3D styles | lighting/SSAO/EDL/PBR |
-| [High Resolution Imager](#high-resolution-imager) | Utility, Visualization | 2026.06.27 | `Export ▸ High Resolution Screenshot...` | |
-| [Dark Mode Theme](#dark-mode-theme) | Visualization | 2026.06.26 | none — applies automatically | `autorun()` |
-| [MOPAC Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | 2026.07.31 | Plugins menu (legacy) | |
-| [GAMESS Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | 2026.07.31 | Plugins menu (legacy) | |
-| [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | 2026.07.31 | Plugins menu (legacy) | |
-| [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | 2026.07.31 | Plugins menu (legacy) | |
-| [NWChem Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | 2026.07.31 | Plugins menu (legacy) | |
-| [ORCA xyz2inp GUI](#orca-xyz2inp-gui) | DFT, File, Generator | 2026.04.11 | Plugins menu (legacy) | XYZ + templates |
-| [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) | DFT, Generator | 3.4.4 | `Export ▸ ORCA Input...` | **[full page](./Plugin-ORCA-Input-Generator-Pro)** |
-| [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) | Analysis, DFT, File | 3.13.3 | `.out` opener + `Extensions ▸ ORCA Result Analyzer` | **[full page](./Plugin-ORCA-Result-Analyzer)** |
-| [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) | File, Generator | 1.1.2 | `Export ▸ Gaussian Input...` | **[full page](./Plugin-Gaussian-Input-Generator-Pro)** |
-| [PySCF Calculator](./Plugin-PySCF-Calculator) | DFT, Optimization, Visualization | 3.3.2 | `Extensions ▸ PySCF Calculator...` | macOS/Linux/WSL only — **[full page](./Plugin-PySCF-Calculator)** |
-| [CIF Viewer](./Plugin-CIF-Viewer) | File | 1.3.0 | `View ▸ CIF Viewer Panel` + `.cif` opener | **[full page](./Plugin-CIF-Viewer)** |
-| [Metadata Saver](#metadata-saver) | Utility | 2026.07.31 | `Settings ▸ Metadata Saver...` | debug/trace metadata |
-| [Settings Saver](#settings-saver) | Utility | 2026.07.31 | `Settings ▸ Presets...` | |
-| [Structural Updater](#structural-updater) | Utility | 2026.07.31 | `Settings ▸ Structural Updater...` | |
-| [Dummy Atom Mode](#dummy-atom-mode) | Utility | 2026.07.30 | 2D editor toolbar toggle | `*` placeholder atoms |
-| [Plugin Installer](#plugin-installer) | Utility | 2026.07.31 | `Plugin ▸ Plugin Installer...` | |
-| [Python Console](#python-console) | Utility | 2026.06.27 | Plugins menu (legacy) | `mw`/`mol` bound |
-| [XYZ Editor](#xyz-editor) | Utility, Visualization | 2026.07.31 | `3D Edit ▸ XYZ Editor...` | |
-| [Bond Editor](#bond-editor) | Utility | 2026.07.31 | `3D Edit ▸ Bond Editor...` | |
-| [Charge Editor](#charge-editor) | Utility | 2026.07.31 | `3D Edit ▸ Charge Editor...` | |
-| [PubChem Name Resolver](#pubchem-name-resolver) | Utility | 2026.07.11 | Plugins menu (legacy) | |
-| [PubChem Structure Identifier](#pubchem-structure-identifier) | Utility | 2026.07.31 | Plugins menu (legacy) | |
-| [Chat with Molecule Neo (Gemini)](#chat-with-molecule-neo-family) | AI | 2026.07.31 | Plugins menu (legacy) | |
-| [Chat with Molecule Neo (ChatGPT)](#chat-with-molecule-neo-family) | AI | 2026.07.31 | Plugins menu (legacy) | |
-| [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | 2026.07.31 | Plugins menu (legacy) | local OpenAI-compatible server |
-| [MCP Server](#mcp-server) | AI | 1.5.2 | background service | Model Context Protocol |
-| [NICS Placer](#nics-placer) | Analysis, DFT | 2.2.0 | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
-| [Molibrary Browser](#molibrary-browser) | File | 1.1.0 | — | intranet chem database client |
-| [Rotation Giffer](#rotation-giffer) | File | 1.3.2 | `Export ▸ Generate Rotation GIF...` | |
-| [Auto Rotator](#auto-rotator) | Visualization | 1.0.0 | `View ▸ Auto Rotator...` | live camera spin |
-| [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | 3.1.4 | `Settings ▸ 3D Molecule on 2D...` | depth cues on the 2D canvas |
-| [Reaction Sketcher](#reaction-sketcher) | File, Utility, Visualization | 3.3.8 | 2D-canvas toolbar | reaction drawing tools |
-| [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | 1.0.1 | `File ▸ Import from Image (DECIMER)...` | |
-| [Blender Export Pro](#blender-export-pro) | Visualization | 1.0.2 | `Extensions ▸ Blender Export Pro...` | 36 stylized presets |
-| [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | 2.4.0 | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | requires a JRE |
-| [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | 0.7.0 | Analysis menu (`add_analysis_tool`) | |
+| Plugin | Category | Menu location | Notes |
+| :--- | :--- | :--- | :--- |
+| [Paste XYZ](#paste-xyz) | File | `File ▸ Paste XYZ...` | |
+| [Paste from ChemDraw](#paste-from-chemdraw) | File | `Edit ▸ Paste from ChemDraw` | Ctrl+Shift+V |
+| [OpenBabel Conversion Tool](#openbabel-conversion-tool) | File | fallback file importer + `Export ▸ Export via OpenBabel...` | |
+| [Cube File Viewer](#cube-file-viewer) | File | `.cube`/`.cub` file opener | |
+| [Cube File Viewer Advanced](#cube-file-viewer-advanced) | File | `.cube`/`.cub` file opener | PBR/SSAO rendering |
+| [Mapped Cube Viewer](#mapped-cube-viewer) | File, Analysis | Plugins menu (legacy) | maps one cube onto another's isosurface |
+| [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | Plugins menu (legacy) | up to 4 cubes at once |
+| [Encrypted Project](#encrypted-project) | File | `.pmeenc` opener + `Export ▸ Export Encrypted (.pmeenc)...` | AES-128 |
+| [Gaussian FCHK Loader](#gaussian-fchk-loader) | File, DFT | `.fchk`/`.fck`/`.fch` opener (dispatcher) | no menu entry |
+| [Gaussian Freq Analyzer](#gaussian-freq-analyzer) | Analysis, DFT, File | `.fchk` opener (via FCHK Loader) | IR + normal modes |
+| [Gaussian MO Analyzer](#gaussian-mo-analyzer) | Analysis, DFT, File, Visualization | `.fchk` opener | ships as a zip package |
+| [ORCA Freq Analyzer](#orca-freq-analyzer) | Analysis, DFT, File | `.out`/`.log` opener | IR + normal modes |
+| [Blender Export](#blender-export) | File, Visualization | `Export ▸ Export to Blender Script...` | plain bpy script |
+| [POV-Ray Export](#pov-ray-export) | File, Visualization | `Export ▸ Export to POV-Ray Scene...` | |
+| [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | GFN2/GFN1-xTB via tblite |
+| [All-Trans Optimizer](#all-trans-optimizer) | Optimization | `3D Edit ▸ All-Trans Optimizer` | |
+| [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugins menu (legacy) | Monte Carlo declash |
+| [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG sampling |
+| [Step Optimizer](#step-optimizer) | Optimization | `3D Edit ▸ Step Optimizer...` | live per-step animation |
+| [PMEFF](./Plugin-PMEFF) | Optimization | selectable Optimize 3D method + `Analysis`/`Settings`/`3D Edit` | full periodic table FF — **[full page](./Plugin-PMEFF)** |
+| [Symmetry Analyzer](#symmetry-analyzer) | Analysis | `3D Edit ▸ Symmetrize...` | point group + symmetrization |
+| [Compound Info Report](#compound-info-report) | Analysis | `Analysis ▸ Compound Info Report...` | |
+| [MS Spectrum Simulation Neo](#ms-spectrum-simulation-neo) | Analysis | Analysis menu (`add_analysis_tool`) | |
+| [Molecule Comparator](#molecule-comparator) | Analysis, Visualization | Plugins menu (legacy) | multi-molecule RMSD/align |
+| [Atom Colorizer](#atom-colorizer) | Utility, Visualization | Plugins menu (legacy) | |
+| [Bond Colorizer](#bond-colorizer) | Utility, Visualization | Plugins menu (legacy) | |
+| [VDW Radii Overlay](#vdw-radii-overlay) | Visualization | 3D style selector | merged VDW surface |
+| [Vector Viewer](#vector-viewer) | Utility, Visualization | Plugins menu (legacy) | e.g. dipole moment |
+| [Advanced Rendering](#advanced-rendering) | Visualization | `Settings ▸ Advanced Graphics Settings` + 3D styles | lighting/SSAO/EDL/PBR |
+| [High Resolution Imager](#high-resolution-imager) | Utility, Visualization | `Export ▸ High Resolution Screenshot...` | |
+| [Dark Mode Theme](#dark-mode-theme) | Visualization | none — applies automatically | `autorun()` |
+| [MOPAC Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
+| [GAMESS Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
+| [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | Plugins menu (legacy) | |
+| [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
+| [NWChem Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
+| [ORCA xyz2inp GUI](#orca-xyz2inp-gui) | DFT, File, Generator | Plugins menu (legacy) | XYZ + templates |
+| [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) | DFT, Generator | `Export ▸ ORCA Input...` | **[full page](./Plugin-ORCA-Input-Generator-Pro)** |
+| [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) | Analysis, DFT, File | `.out` opener + `Extensions ▸ ORCA Result Analyzer` | **[full page](./Plugin-ORCA-Result-Analyzer)** |
+| [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) | File, Generator | `Export ▸ Gaussian Input...` | **[full page](./Plugin-Gaussian-Input-Generator-Pro)** |
+| [PySCF Calculator](./Plugin-PySCF-Calculator) | DFT, Optimization, Visualization | `Extensions ▸ PySCF Calculator...` | macOS/Linux/WSL only — **[full page](./Plugin-PySCF-Calculator)** |
+| [CIF Viewer](./Plugin-CIF-Viewer) | File | `View ▸ CIF Viewer Panel` + `.cif` opener | **[full page](./Plugin-CIF-Viewer)** |
+| [Metadata Saver](#metadata-saver) | Utility | `Settings ▸ Metadata Saver...` | debug/trace metadata |
+| [Settings Saver](#settings-saver) | Utility | `Settings ▸ Presets...` | |
+| [Structural Updater](#structural-updater) | Utility | `Settings ▸ Structural Updater...` | |
+| [Dummy Atom Mode](#dummy-atom-mode) | Utility | 2D editor toolbar toggle | `*` placeholder atoms |
+| [Plugin Installer](#plugin-installer) | Utility | `Plugin ▸ Plugin Installer...` | |
+| [Python Console](#python-console) | Utility | Plugins menu (legacy) | `mw`/`mol` bound |
+| [XYZ Editor](#xyz-editor) | Utility, Visualization | `3D Edit ▸ XYZ Editor...` | |
+| [Bond Editor](#bond-editor) | Utility | `3D Edit ▸ Bond Editor...` | |
+| [Charge Editor](#charge-editor) | Utility | `3D Edit ▸ Charge Editor...` | |
+| [PubChem Name Resolver](#pubchem-name-resolver) | Utility | Plugins menu (legacy) | |
+| [PubChem Structure Identifier](#pubchem-structure-identifier) | Utility | Plugins menu (legacy) | |
+| [Chat with Molecule Neo (Gemini)](#chat-with-molecule-neo-family) | AI | Plugins menu (legacy) | |
+| [Chat with Molecule Neo (ChatGPT)](#chat-with-molecule-neo-family) | AI | Plugins menu (legacy) | |
+| [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | Plugins menu (legacy) | local OpenAI-compatible server |
+| [MCP Server](#mcp-server) | AI | background service | Model Context Protocol |
+| [NICS Placer](#nics-placer) | Analysis, DFT | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
+| [Molibrary Browser](#molibrary-browser) | File | — | intranet chem database client |
+| [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
+| [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | live camera spin |
+| [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | depth cues on the 2D canvas |
+| [Reaction Sketcher](#reaction-sketcher) | File, Utility, Visualization | 2D-canvas toolbar | reaction drawing tools |
+| [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
+| [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36 stylized presets |
+| [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | requires a JRE |
+| [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis menu (`add_analysis_tool`) | |
 
 -----
 
@@ -379,3 +379,7 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer)
 - [Plugin: PMEFF](./Plugin-PMEFF)
 - [Official Plugins (JP)](./Official-Plugins-JP)
+
+-----
+
+*This catalogue was written on 2026-08-05. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*

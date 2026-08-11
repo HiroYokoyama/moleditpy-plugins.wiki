@@ -5,7 +5,6 @@
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_pmeff-plugin`](https://github.com/HiroYokoyama/moleditpy_pmeff-plugin) |
-| バージョン | 1.4.0 |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
@@ -88,3 +87,7 @@ PMEFF は独自の最適化ダイアログを開くのではなく、メイン�
 
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization-JP)
+
+-----
+
+*このページは **PMEFF v1.4.0** を対象に、2026-08-05 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

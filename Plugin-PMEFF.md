@@ -5,7 +5,6 @@
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_pmeff-plugin`](https://github.com/HiroYokoyama/moleditpy_pmeff-plugin) |
-| Version | 1.4.0 |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
@@ -88,3 +87,7 @@ The optimizer runs a FIRE 2.0 minimizer far from the minimum, handing off to an 
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization)
+
+-----
+
+*This page documents **PMEFF v1.4.0**, and was written on 2026-08-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -5,7 +5,6 @@
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_cif_viewer`](https://github.com/HiroYokoyama/moleditpy_cif_viewer) |
-| バージョン | 1.3.0 |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
@@ -93,3 +92,7 @@ Thermal Ellipsoids スタイルが選択されている状態で CIF 以外の�
 
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export-JP)
+
+-----
+
+*このページは **CIF Viewer v1.3.0** を対象に、2026-08-05 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -17,75 +17,75 @@
 
 ## 一覧表
 
-| プラグイン | カテゴリ | バージョン | メニューの場所 | 備考 |
-| :--- | :--- | :--- | :--- | :--- |
-| [Paste XYZ](#paste-xyz) | File | 2026.07.31 | `File ▸ Paste XYZ...` | |
-| [Paste from ChemDraw](#paste-from-chemdraw) | File | 2026.07.31 | `Edit ▸ Paste from ChemDraw` | Ctrl+Shift+V |
-| [OpenBabel Conversion Tool](#openbabel-conversion-tool) | File | 2026.07.31 | フォールバックのファイルインポーター + `Export ▸ Export via OpenBabel...` | |
-| [Cube File Viewer](#cube-file-viewer) | File | 2026.07.31 | `.cube`/`.cub` ファイルオープナー | |
-| [Cube File Viewer Advanced](#cube-file-viewer-advanced) | File | 2026.07.31 | `.cube`/`.cub` ファイルオープナー | PBR/SSAO レンダリング |
-| [Mapped Cube Viewer](#mapped-cube-viewer) | File, Analysis | 2026.07.31 | Plugins メニュー（レガシー） | 1つの cube をもう1つの等値面にマッピング |
-| [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | 2026.07.31 | Plugins メニュー（レガシー） | cube を最大4つまで同時表示 |
-| [Encrypted Project](#encrypted-project) | File | 2026.07.30 | `.pmeenc` オープナー + `Export ▸ Export Encrypted (.pmeenc)...` | AES-128 |
-| [Gaussian FCHK Loader](#gaussian-fchk-loader) | File, DFT | 2026.06.26 | `.fchk`/`.fck`/`.fch` オープナー（ディスパッチャー） | メニュー項目なし |
-| [Gaussian Freq Analyzer](#gaussian-freq-analyzer) | Analysis, DFT, File | 2026.07.31 | `.fchk` オープナー（FCHK Loader経由） | IR + 基準振動 |
-| [Gaussian MO Analyzer](#gaussian-mo-analyzer) | Analysis, DFT, File, Visualization | 2026.08.01 | `.fchk` オープナー | zip パッケージとして配布 |
-| [ORCA Freq Analyzer](#orca-freq-analyzer) | Analysis, DFT, File | 2026.08.01 | `.out`/`.log` オープナー | IR + 基準振動 |
-| [Blender Export](#blender-export) | File, Visualization | 2026.07.31 | `Export ▸ Export to Blender Script...` | 素の bpy スクリプト |
-| [POV-Ray Export](#pov-ray-export) | File, Visualization | 2026.07.31 | `Export ▸ Export to POV-Ray Scene...` | |
-| [xTB Optimizer](#xtb-optimizer) | Optimization | 2026.07.31 | `3D Edit ▸ xTB Optimizer…` | tblite 経由の GFN2/GFN1-xTB |
-| [All-Trans Optimizer](#all-trans-optimizer) | Optimization | 2026.07.30 | `3D Edit ▸ All-Trans Optimizer` | |
-| [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | 2026.07.31 | Plugins メニュー（レガシー） | モンテカルロ法による立体障害解消 |
-| [Conformational Search](#conformational-search) | Optimization | 2026.07.29 | `3D Edit ▸ Conformational Search...` | ETKDG サンプリング |
-| [Step Optimizer](#step-optimizer) | Optimization | 2026.07.30 | `3D Edit ▸ Step Optimizer...` | 1ステップごとのライブアニメーション |
-| [PMEFF](./Plugin-PMEFF-JP) | Optimization | 1.4.0 | Optimize 3D の選択可能な手法 + `Analysis`/`Settings`/`3D Edit` | 全周期表対応のフォースフィールド — **[詳細ページ](./Plugin-PMEFF-JP)** |
-| [Symmetry Analyzer](#symmetry-analyzer) | Analysis | 2026.07.31 | `3D Edit ▸ Symmetrize...` | 点群 + 対称化 |
-| [Compound Info Report](#compound-info-report) | Analysis | 2026.07.31 | `Analysis ▸ Compound Info Report...` | |
-| [MS Spectrum Simulation Neo](#ms-spectrum-simulation-neo) | Analysis | 2026.07.31 | Analysis メニュー（`add_analysis_tool`） | |
-| [Molecule Comparator](#molecule-comparator) | Analysis, Visualization | 2026.07.31 | Plugins メニュー（レガシー） | 複数分子の RMSD/アラインメント |
-| [Atom Colorizer](#atom-colorizer) | Utility, Visualization | 2026.07.31 | Plugins メニュー（レガシー） | |
-| [Bond Colorizer](#bond-colorizer) | Utility, Visualization | 2026.07.31 | Plugins メニュー（レガシー） | |
-| [VDW Radii Overlay](#vdw-radii-overlay) | Visualization | 2026.07.31 | 3D スタイルセレクター | 結合された VDW サーフェス |
-| [Vector Viewer](#vector-viewer) | Utility, Visualization | 2026.07.31 | Plugins メニュー（レガシー） | 例：双極子モーメント |
-| [Advanced Rendering](#advanced-rendering) | Visualization | 2026.07.31 | `Settings ▸ Advanced Graphics Settings` + 3D スタイル | ライティング/SSAO/EDL/PBR |
-| [High Resolution Imager](#high-resolution-imager) | Utility, Visualization | 2026.06.27 | `Export ▸ High Resolution Screenshot...` | |
-| [Dark Mode Theme](#dark-mode-theme) | Visualization | 2026.06.26 | なし — 自動適用 | `autorun()` |
-| [MOPAC Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | 2026.07.31 | Plugins メニュー（レガシー） | |
-| [GAMESS Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | 2026.07.31 | Plugins メニュー（レガシー） | |
-| [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | 2026.07.31 | Plugins メニュー（レガシー） | |
-| [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | 2026.07.31 | Plugins メニュー（レガシー） | |
-| [NWChem Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | 2026.07.31 | Plugins メニュー（レガシー） | |
-| [ORCA xyz2inp GUI](#orca-xyz2inp-gui) | DFT, File, Generator | 2026.04.11 | Plugins メニュー（レガシー） | XYZ + テンプレート |
-| [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) | DFT, Generator | 3.4.4 | `Export ▸ ORCA Input...` | **[詳細ページ](./Plugin-ORCA-Input-Generator-Pro-JP)** |
-| [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) | Analysis, DFT, File | 3.13.3 | `.out` オープナー + `Extensions ▸ ORCA Result Analyzer` | **[詳細ページ](./Plugin-ORCA-Result-Analyzer-JP)** |
-| [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) | File, Generator | 1.1.2 | `Export ▸ Gaussian Input...` | **[詳細ページ](./Plugin-Gaussian-Input-Generator-Pro-JP)** |
-| [PySCF Calculator](./Plugin-PySCF-Calculator-JP) | DFT, Optimization, Visualization | 3.3.2 | `Extensions ▸ PySCF Calculator...` | macOS/Linux/WSL のみ — **[詳細ページ](./Plugin-PySCF-Calculator-JP)** |
-| [CIF Viewer](./Plugin-CIF-Viewer-JP) | File | 1.3.0 | `View ▸ CIF Viewer Panel` + `.cif` オープナー | **[詳細ページ](./Plugin-CIF-Viewer-JP)** |
-| [Metadata Saver](#metadata-saver) | Utility | 2026.07.31 | `Settings ▸ Metadata Saver...` | デバッグ/トレース用メタデータ |
-| [Settings Saver](#settings-saver) | Utility | 2026.07.31 | `Settings ▸ Presets...` | |
-| [Structural Updater](#structural-updater) | Utility | 2026.07.31 | `Settings ▸ Structural Updater...` | |
-| [Dummy Atom Mode](#dummy-atom-mode) | Utility | 2026.07.30 | 2D エディタのツールバートグル | `*` プレースホルダー原子 |
-| [Plugin Installer](#plugin-installer) | Utility | 2026.07.31 | `Plugin ▸ Plugin Installer...` | |
-| [Python Console](#python-console) | Utility | 2026.06.27 | Plugins メニュー（レガシー） | `mw`/`mol` がバインド済み |
-| [XYZ Editor](#xyz-editor) | Utility, Visualization | 2026.07.31 | `3D Edit ▸ XYZ Editor...` | |
-| [Bond Editor](#bond-editor) | Utility | 2026.07.31 | `3D Edit ▸ Bond Editor...` | |
-| [Charge Editor](#charge-editor) | Utility | 2026.07.31 | `3D Edit ▸ Charge Editor...` | |
-| [PubChem Name Resolver](#pubchem-name-resolver) | Utility | 2026.07.11 | Plugins メニュー（レガシー） | |
-| [PubChem Structure Identifier](#pubchem-structure-identifier) | Utility | 2026.07.31 | Plugins メニュー（レガシー） | |
-| [Chat with Molecule Neo (Gemini)](#chat-with-molecule-neo-family) | AI | 2026.07.31 | Plugins メニュー（レガシー） | |
-| [Chat with Molecule Neo (ChatGPT)](#chat-with-molecule-neo-family) | AI | 2026.07.31 | Plugins メニュー（レガシー） | |
-| [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | 2026.07.31 | Plugins メニュー（レガシー） | ローカルの OpenAI 互換サーバー |
-| [MCP Server](#mcp-server) | AI | 1.5.2 | バックグラウンドサービス | Model Context Protocol |
-| [NICS Placer](#nics-placer) | Analysis, DFT | 2.2.0 | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
-| [Molibrary Browser](#molibrary-browser) | File | 1.1.0 | — | 社内ネットワーク化学データベースクライアント |
-| [Rotation Giffer](#rotation-giffer) | File | 1.3.2 | `Export ▸ Generate Rotation GIF...` | |
-| [Auto Rotator](#auto-rotator) | Visualization | 1.0.0 | `View ▸ Auto Rotator...` | カメラのライブ回転 |
-| [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | 3.1.4 | `Settings ▸ 3D Molecule on 2D...` | 2D キャンバス上の奥行き表現 |
-| [Reaction Sketcher](#reaction-sketcher) | File, Utility, Visualization | 3.3.8 | 2D キャンバスのツールバー | 反応式描画ツール |
-| [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | 1.0.1 | `File ▸ Import from Image (DECIMER)...` | |
-| [Blender Export Pro](#blender-export-pro) | Visualization | 1.0.2 | `Extensions ▸ Blender Export Pro...` | 36種類のスタイライズプリセット |
-| [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | 2.4.0 | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | JRE が必要 |
-| [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | 0.7.0 | Analysis メニュー（`add_analysis_tool`） | |
+| プラグイン | カテゴリ | メニューの場所 | 備考 |
+| :--- | :--- | :--- | :--- |
+| [Paste XYZ](#paste-xyz) | File | `File ▸ Paste XYZ...` | |
+| [Paste from ChemDraw](#paste-from-chemdraw) | File | `Edit ▸ Paste from ChemDraw` | Ctrl+Shift+V |
+| [OpenBabel Conversion Tool](#openbabel-conversion-tool) | File | フォールバックのファイルインポーター + `Export ▸ Export via OpenBabel...` | |
+| [Cube File Viewer](#cube-file-viewer) | File | `.cube`/`.cub` ファイルオープナー | |
+| [Cube File Viewer Advanced](#cube-file-viewer-advanced) | File | `.cube`/`.cub` ファイルオープナー | PBR/SSAO レンダリング |
+| [Mapped Cube Viewer](#mapped-cube-viewer) | File, Analysis | Plugins メニュー（レガシー） | 1つの cube をもう1つの等値面にマッピング |
+| [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | Plugins メニュー（レガシー） | cube を最大4つまで同時表示 |
+| [Encrypted Project](#encrypted-project) | File | `.pmeenc` オープナー + `Export ▸ Export Encrypted (.pmeenc)...` | AES-128 |
+| [Gaussian FCHK Loader](#gaussian-fchk-loader) | File, DFT | `.fchk`/`.fck`/`.fch` オープナー（ディスパッチャー） | メニュー項目なし |
+| [Gaussian Freq Analyzer](#gaussian-freq-analyzer) | Analysis, DFT, File | `.fchk` オープナー（FCHK Loader経由） | IR + 基準振動 |
+| [Gaussian MO Analyzer](#gaussian-mo-analyzer) | Analysis, DFT, File, Visualization | `.fchk` オープナー | zip パッケージとして配布 |
+| [ORCA Freq Analyzer](#orca-freq-analyzer) | Analysis, DFT, File | `.out`/`.log` オープナー | IR + 基準振動 |
+| [Blender Export](#blender-export) | File, Visualization | `Export ▸ Export to Blender Script...` | 素の bpy スクリプト |
+| [POV-Ray Export](#pov-ray-export) | File, Visualization | `Export ▸ Export to POV-Ray Scene...` | |
+| [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | tblite 経由の GFN2/GFN1-xTB |
+| [All-Trans Optimizer](#all-trans-optimizer) | Optimization | `3D Edit ▸ All-Trans Optimizer` | |
+| [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugins メニュー（レガシー） | モンテカルロ法による立体障害解消 |
+| [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG サンプリング |
+| [Step Optimizer](#step-optimizer) | Optimization | `3D Edit ▸ Step Optimizer...` | 1ステップごとのライブアニメーション |
+| [PMEFF](./Plugin-PMEFF-JP) | Optimization | Optimize 3D の選択可能な手法 + `Analysis`/`Settings`/`3D Edit` | 全周期表対応のフォースフィールド — **[詳細ページ](./Plugin-PMEFF-JP)** |
+| [Symmetry Analyzer](#symmetry-analyzer) | Analysis | `3D Edit ▸ Symmetrize...` | 点群 + 対称化 |
+| [Compound Info Report](#compound-info-report) | Analysis | `Analysis ▸ Compound Info Report...` | |
+| [MS Spectrum Simulation Neo](#ms-spectrum-simulation-neo) | Analysis | Analysis メニュー（`add_analysis_tool`） | |
+| [Molecule Comparator](#molecule-comparator) | Analysis, Visualization | Plugins メニュー（レガシー） | 複数分子の RMSD/アラインメント |
+| [Atom Colorizer](#atom-colorizer) | Utility, Visualization | Plugins メニュー（レガシー） | |
+| [Bond Colorizer](#bond-colorizer) | Utility, Visualization | Plugins メニュー（レガシー） | |
+| [VDW Radii Overlay](#vdw-radii-overlay) | Visualization | 3D スタイルセレクター | 結合された VDW サーフェス |
+| [Vector Viewer](#vector-viewer) | Utility, Visualization | Plugins メニュー（レガシー） | 例：双極子モーメント |
+| [Advanced Rendering](#advanced-rendering) | Visualization | `Settings ▸ Advanced Graphics Settings` + 3D スタイル | ライティング/SSAO/EDL/PBR |
+| [High Resolution Imager](#high-resolution-imager) | Utility, Visualization | `Export ▸ High Resolution Screenshot...` | |
+| [Dark Mode Theme](#dark-mode-theme) | Visualization | なし — 自動適用 | `autorun()` |
+| [MOPAC Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
+| [GAMESS Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
+| [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | Plugins メニュー（レガシー） | |
+| [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
+| [NWChem Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
+| [ORCA xyz2inp GUI](#orca-xyz2inp-gui) | DFT, File, Generator | Plugins メニュー（レガシー） | XYZ + テンプレート |
+| [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) | DFT, Generator | `Export ▸ ORCA Input...` | **[詳細ページ](./Plugin-ORCA-Input-Generator-Pro-JP)** |
+| [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) | Analysis, DFT, File | `.out` オープナー + `Extensions ▸ ORCA Result Analyzer` | **[詳細ページ](./Plugin-ORCA-Result-Analyzer-JP)** |
+| [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) | File, Generator | `Export ▸ Gaussian Input...` | **[詳細ページ](./Plugin-Gaussian-Input-Generator-Pro-JP)** |
+| [PySCF Calculator](./Plugin-PySCF-Calculator-JP) | DFT, Optimization, Visualization | `Extensions ▸ PySCF Calculator...` | macOS/Linux/WSL のみ — **[詳細ページ](./Plugin-PySCF-Calculator-JP)** |
+| [CIF Viewer](./Plugin-CIF-Viewer-JP) | File | `View ▸ CIF Viewer Panel` + `.cif` オープナー | **[詳細ページ](./Plugin-CIF-Viewer-JP)** |
+| [Metadata Saver](#metadata-saver) | Utility | `Settings ▸ Metadata Saver...` | デバッグ/トレース用メタデータ |
+| [Settings Saver](#settings-saver) | Utility | `Settings ▸ Presets...` | |
+| [Structural Updater](#structural-updater) | Utility | `Settings ▸ Structural Updater...` | |
+| [Dummy Atom Mode](#dummy-atom-mode) | Utility | 2D エディタのツールバートグル | `*` プレースホルダー原子 |
+| [Plugin Installer](#plugin-installer) | Utility | `Plugin ▸ Plugin Installer...` | |
+| [Python Console](#python-console) | Utility | Plugins メニュー（レガシー） | `mw`/`mol` がバインド済み |
+| [XYZ Editor](#xyz-editor) | Utility, Visualization | `3D Edit ▸ XYZ Editor...` | |
+| [Bond Editor](#bond-editor) | Utility | `3D Edit ▸ Bond Editor...` | |
+| [Charge Editor](#charge-editor) | Utility | `3D Edit ▸ Charge Editor...` | |
+| [PubChem Name Resolver](#pubchem-name-resolver) | Utility | Plugins メニュー（レガシー） | |
+| [PubChem Structure Identifier](#pubchem-structure-identifier) | Utility | Plugins メニュー（レガシー） | |
+| [Chat with Molecule Neo (Gemini)](#chat-with-molecule-neo-family) | AI | Plugins メニュー（レガシー） | |
+| [Chat with Molecule Neo (ChatGPT)](#chat-with-molecule-neo-family) | AI | Plugins メニュー（レガシー） | |
+| [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | Plugins メニュー（レガシー） | ローカルの OpenAI 互換サーバー |
+| [MCP Server](#mcp-server) | AI | バックグラウンドサービス | Model Context Protocol |
+| [NICS Placer](#nics-placer) | Analysis, DFT | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
+| [Molibrary Browser](#molibrary-browser) | File | — | 社内ネットワーク化学データベースクライアント |
+| [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
+| [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | カメラのライブ回転 |
+| [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | 2D キャンバス上の奥行き表現 |
+| [Reaction Sketcher](#reaction-sketcher) | File, Utility, Visualization | 2D キャンバスのツールバー | 反応式描画ツール |
+| [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
+| [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36種類のスタイライズプリセット |
+| [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | JRE が必要 |
+| [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis メニュー（`add_analysis_tool`） | |
 
 -----
 
@@ -378,3 +378,7 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 - [Plugin: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP)
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer-JP)
 - [Plugin: PMEFF](./Plugin-PMEFF-JP)
+
+-----
+
+*このカタログは 2026-08-05 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*

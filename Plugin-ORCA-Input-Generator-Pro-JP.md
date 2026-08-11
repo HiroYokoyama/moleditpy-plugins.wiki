@@ -5,7 +5,6 @@
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_orca_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_orca_input_generator_pro) |
-| バージョン | 3.4.4 |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
@@ -119,3 +118,7 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) — この入力から生成される `.out` ファイルの解析
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export-JP)
+
+-----
+
+*このページは **ORCA Input Generator Pro v3.4.4** を対象に、2026-08-05 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
