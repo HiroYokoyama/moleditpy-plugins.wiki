@@ -15,7 +15,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table
+## Summary table (74 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -89,7 +89,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | periodic |
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | periodic |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | periodic |
-| [Slab Builder](#slab-builder) | Structure, Utility | `Structure ▸ Slab Builder...` | cuts (hkl) surface slabs, writes CIF |
+| [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | cuts (hkl) surface slabs, writes CIF |
 | [Job Manager](#job-manager) | Utility | `Plugins ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH cluster submission + `.pmejbs` opener |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | reads NICS out of an ORCA `.out` |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis menu (`add_analysis_tool`) | |
