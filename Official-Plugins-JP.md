@@ -78,6 +78,7 @@
 | [MCP Server](#mcp-server) | AI | バックグラウンドサービス | Model Context Protocol |
 | [NICS Placer](#nics-placer) | Analysis, DFT | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
 | [Molibrary Browser](#molibrary-browser) | File | — | 社内ネットワーク化学データベースクライアント |
+| [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins メニュー（レガシー） | マルチフレーム XYZ の再生と GIF 録画 |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | カメラのライブ回転 |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | 2D キャンバス上の奥行き表現 |
@@ -85,6 +86,12 @@
 | [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
 | [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36種類のスタイライズプリセット |
 | [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | JRE が必要 |
+| [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | 周期系 |
+| [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | 周期系 |
+| [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | 周期系 |
+| [Slab Builder](#slab-builder) | Structure, Utility | `Structure ▸ Slab Builder...` | (hkl) 面のスラブを切り出して CIF で出力 |
+| [Job Manager](#job-manager) | Utility | `Plugins ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH でのクラスタ投入 + `.pmejbs` オープナー |
+| [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | ORCA の `.out` から NICS を読み取り |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis メニュー（`add_analysis_tool`） | |
 
 -----
@@ -146,6 +153,10 @@ Gaussian Freq Analyzer の ORCA 出力版です：ORCA の `.out`/`.log` ファ�
 ### POV-Ray Export
 
 現在のシーンを、MoleditPy 外部でのプロフェッショナルなレイトレーシングレンダリング用に POV-Ray シーンファイルとしてエクスポートします。`Export ▸ Export to POV-Ray Scene...`。依存関係：RDKit、NumPy、PyQt6。
+
+### Animated XYZ Giffer
+
+マルチフレームの XYZ ファイル（軌跡、IRC 経路、構造最適化の履歴など）を 3D ビューアーでフレームごとに再生し、そのアニメーションを GIF に録画します。引退した Animated XYZ Player の後継プラグインです。レガシーの `run(mw)` プラグイン（Plugins メニュー）。依存関係：Pillow。
 
 -----
 
@@ -249,6 +260,28 @@ ORCA Input Generator Pro の、よりシンプルで古い兄弟分です：テ�
 
 -----
 
+## 周期系／固体
+
+周期系 DFT 向けに、それぞれ独立したリポジトリで配布される 4 つのプラグインがあります。入力ジェネレーター 3 つは共通の設計です：**構造の入力元は 3 種類** — MoleditPy で開いている分子（直方体の真空ボックスに入れる）、ディスク上の `.cif`（非対称単位をファイル自身の対称操作で展開）、または [CIF Viewer](./Plugin-CIF-Viewer-JP) パネルに読み込まれている構造 — に加えて、a/b/c を個別に指定するスーパーセル、スラブ用の軸ごとの真空層、逆格子空間の目標間隔から求める k 点メッシュを備えています。依存関係はいずれも NumPy、PyVista、RDKit。
+
+### VASP Input Generator
+
+POSCAR/INCAR/KPOINTS を出力します。タスクプリセット（一点計算、イオン緩和、イオン＋セル緩和、DOS、非 SCF バンド構造、NVT MD）、汎関数（PBE/PBEsol/RPBE/LDA）、ENCUT、EDIFF/EDIFFG、スメアリング、MAGMOM の初期推定を伴うスピン分極、分散力補正（D2/D3/D3-BJ/TS）、PREC/ALGO/LREAL/NELM/NCORE などの INCAR 設定、そして自由記述ブロックをサポートします。MoleditPy で選択中の原子は selective dynamics で固定できます。POTCAR は VASP のライセンスデータなので生成せず、推奨 PAW セットを POSCAR の元素順に連結する `cat` コマンドを提示します。孤立分子に密な k メッシュ、スラブの真空方向の k 点、真空層不足といった典型的なミスを警告バーが指摘します。`Export ▸ VASP Input (POSCAR/INCAR)...`。
+
+### Quantum ESPRESSO Input Generator
+
+全ランタイプ（`scf`、`nscf`、`bands`、`relax`、`vc-relax`、`md`、`vc-md`）の `pw.x` 入力を生成し、`&IONS`/`&CELL` は必要なランタイプのときだけ書き出します。`ecutwfc`（`ecutrho = 8 × ecutwfc` を自動設定）、occupations とスメアリング、タイプごとの `starting_magnetization` を伴う `nspin = 2`、`input_dft` の上書き、`vdw_corr`（D2/D3/XDM/TS）、`&ELECTRONS` の各設定に対応。`ATOMIC_SPECIES` には IUPAC 原子量と、擬ポテンシャルフォルダを走査して見つけた UPF ファイル名が入ります（見つからない元素は `{El}`/`{el}`/`{EL}` のファイル名パターンにフォールバック）。電荷と開殻状態は分子から読み取ります。`Export ▸ Quantum ESPRESSO Input (pw.x)...`。
+
+### CP2K Input Generator
+
+`ENERGY_FORCE`、`GEO_OPT`、`CELL_OPT`、`MD` 向けの Quickstep 入力を生成します。`&KIND` ごとの MOLOPT 基底関数と対応する GTH 擬ポテンシャル（擬ポテンシャルは汎関数に追従 — `GTH-PBE`、`GTH-BLYP`、`GTH-PADE`）、電荷と多重度（必要に応じて UKS を強制）、`&MGRID` カットオフ、`&QS EPS_DEFAULT`、PBE/BLYP/BP/PADE/PBE0/B3LYP と DFT-D2/D3/D3(BJ) 分散力補正に対応。SCF は 2 通りで、絶縁体や分子向けの `&OT`（`&OUTER_SCF` 付き）と、金属向けの Fermi-Dirac `&SMEAR`・`ADDED_MOS`・Broyden 混合による対角化を選べます（OT は分数占有を扱えないため）。`Export ▸ CP2K Input (Quickstep)...`。
+
+### Slab Builder
+
+バルク結晶から表面スラブを切り出し、P1 の CIF として書き戻します — 上記 3 つのジェネレーターがそのまま読み込めます。表面の基底は (hkl) ミラー指数から構成され、a/b が表面内、c が積層方向になります。六方晶のミラー・ブラベー指数 `(hkil)` も受け付け、`(hkl)` に折りたたみます。層数、両面に均等に振り分けられる真空層の厚さ、一定厚さの切り出し窓をバルクセル内でスライドさせる終端シフト（終端を走査しても原子数は変わりません）、でき上がったスラブの a/b/c スーパーセルを指定できます。バルクはディスク上の `.cif` または CIF Viewer パネルから取得します。`Structure ▸ Slab Builder...`。
+
+-----
+
 ## Utility
 
 ### Metadata Saver
@@ -321,6 +354,10 @@ MoleditPy を [Model Context Protocol](https://modelcontextprotocol.io/) 経由�
 
 現在の3D構造中の環（芳香族・非芳香族の両方）を検出し、NICS(0)/NICS(1)± のプローブ位置に `Bq` ゴースト原子を配置します — NICS(1)± は SVD による最良適合環平面を使用し、NICS(0.5)/NICS(2) のようなバリアント用にプローブの高さを調整可能です。`custom_symbol` プロパティを通じて ORCA Input Generator Pro と互換性があり、プローブが生成される `.inp` にそのまま引き継がれます。付随する **Grid** モードでは、2D/3D スキャン用に矩形の平面/ボックス状のプローブを配置できます。`3D Edit ▸ NICS Placer...` と `3D Edit ▸ NICS Grid (2D, 3D)...`。依存関係：RDKit、PyQt6。
 
+### ORCA NICS Analyzer
+
+NICS 検討の「読み側」を担うプラグインです：NICS Placer などでゴーストプローブを配置し、ORCA の NMR ジョブを実行したあと、その `.out` をここで開きます。得られるものはプローブの配置に応じて変わります — 少数のプローブなら NICS(0)/NICS(1)、NICS_zz、環平面からの距離、芳香性／反芳香性の判定を並べた **Probes** テーブル、直線状なら極値をマークした **1D Scan** プロファイル、平面状なら分子を重ね描画した **2D Map** の塗り分け等高線、箱状なら MoleditPy の 3D ビューアーに描かれる **3D ICSS** の ± 等値面です。プローブ／スキャン／グリッドの CSV、プロット画像（PNG/PDF/SVG）、Gaussian `.cube`、テキストサマリを、タブごとにも一括でもエクスポートできます。matplotlib と PyVista は実行時オプションで、無い場合はそれを使うタブが不足を説明し、他はそのまま動作します。独自のリポジトリ（[`moleditpy_orca_nics_analyzer`](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer)）から配布されます。`Extensions ▸ ORCA NICS Analyzer...`。依存関係：PyQt6、NumPy、matplotlib、PyVista。
+
 -----
 
 ## その他のスタンドアロンプラグイン
@@ -360,6 +397,10 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 ### Strain Homodesmotic Reaction Generator
 
 歪んだ、あるいは束縛された分子に典型的な結合環境（ケトン、アルデヒド、第一/第二/第三アミン、伸長したアルカン）を検出し、MILP ソルブによってホモデスモティック/等デスミック反応のバランスの草案を構築します（SciPy が利用できない場合は単純な元素バランスにフォールバック）。インタラクティブな色分けされた反応式表示、参照種を MoleditPy に直接読み込み直す機能、CSV/HTML/TXT エクスポートに対応しています。生のメニューパスではなく `add_analysis_tool` 経由で登録されるため、**Analysis** メニューに「Homodesmotic Reaction」として表示されます。依存関係：NumPy、SciPy。MoleditPy 3.0.0 まで互換性があります（他のほとんどのプラグインが要求する 4.0.0 より古いフロアです）。
+
+### Job Manager
+
+SSH 経由でリモートの HPC クラスタに計算を投入し、キューの状態を追跡し、結果を MoleditPy に回収します。ORCA、Gaussian、CP2K、GAMESS、MOPAC、NWChem、Psi4、PySCF、Quantum ESPRESSO、VASP、xTB 向けのコマンドラインがあらかじめ用意されています。SSH を使わずローカルマシンで実行することもでき、各スケジューラー固有の依存フラグでジョブを連鎖させたり、指定時刻までジョブを保留したりできます。ジョブリストは CSV または `.pmejbs` に書き出しでき、ドラッグ＆ドロップで開き直せます（`.pmejbs` はファイルオープナーとして登録されます）。このプラグインが入っていると、[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) と [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) に **Submit to Cluster...** ボタンが現れます。独自のリポジトリ（[`moleditpy_job_manager`](https://github.com/HiroYokoyama/moleditpy_job_manager)）から配布されます。`Plugins ▸ Job Manager ▸ Job Monitor` および `▸ Submit Job...`。追加の依存関係はありません。
 
 -----
 

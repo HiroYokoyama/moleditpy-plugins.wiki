@@ -78,6 +78,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [MCP Server](#mcp-server) | AI | background service | Model Context Protocol |
 | [NICS Placer](#nics-placer) | Analysis, DFT | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
 | [Molibrary Browser](#molibrary-browser) | File | — | intranet chem database client |
+| [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins menu (legacy) | multi-frame XYZ player + GIF recording |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | live camera spin |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | depth cues on the 2D canvas |
@@ -85,6 +86,12 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
 | [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36 stylized presets |
 | [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | requires a JRE |
+| [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | periodic |
+| [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | periodic |
+| [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | periodic |
+| [Slab Builder](#slab-builder) | Structure, Utility | `Structure ▸ Slab Builder...` | cuts (hkl) surface slabs, writes CIF |
+| [Job Manager](#job-manager) | Utility | `Plugins ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH cluster submission + `.pmejbs` opener |
+| [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | reads NICS out of an ORCA `.out` |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis menu (`add_analysis_tool`) | |
 
 -----
@@ -146,6 +153,10 @@ Exports the current molecule as a plain Blender Python (`bpy`) script that recre
 ### POV-Ray Export
 
 Exports the current scene as a POV-Ray scene file for professional ray-traced rendering outside MoleditPy. `Export ▸ Export to POV-Ray Scene...`. Dependencies: RDKit, NumPy, PyQt6.
+
+### Animated XYZ Giffer
+
+Plays multi-frame XYZ files (trajectories, IRC paths, optimization histories) frame by frame in the 3D viewer and records the animation to a GIF. The active successor to the retired Animated XYZ Player. Legacy `run(mw)` plugin (Plugins menu). Dependency: Pillow.
 
 -----
 
@@ -249,6 +260,28 @@ A simpler, older sibling of ORCA Input Generator Pro: generates ORCA input files
 
 -----
 
+## Periodic / solid-state
+
+Four plugins, each in its own repository, cover periodic DFT. The three input generators share the same design: **three structure sources** — the molecule currently open in MoleditPy (wrapped in an orthorhombic vacuum box), a `.cif` read from disk (asymmetric unit expanded with the file's own symmetry operations), or the structure already loaded in the [CIF Viewer](./Plugin-CIF-Viewer) panel — plus independent a/b/c supercell repeats, per-axis vacuum padding for slab setups, and a k-mesh that can be derived from a target reciprocal-space spacing. Dependencies: NumPy, PyVista, RDKit for each.
+
+### VASP Input Generator
+
+Writes POSCAR/INCAR/KPOINTS. Task presets for single point, ionic relaxation, ionic + cell relaxation, DOS, non-SCF band structure and NVT MD; INCAR control over functional (PBE/PBEsol/RPBE/LDA), ENCUT, EDIFF/EDIFFG, smearing, spin polarization with an initial MAGMOM guess, dispersion (D2/D3/D3-BJ/TS) and the usual PREC/ALGO/LREAL/NELM/NCORE knobs, plus a free-text block. Atoms selected in MoleditPy can be frozen via selective dynamics. POTCAR files are licensed VASP data and are never generated — instead you get a ready-to-run `cat` command over the recommended PAW set in POSCAR element order. A warning strip flags the classic mistakes (dense k-mesh on an isolated molecule, k-points across a slab's vacuum, too little vacuum). `Export ▸ VASP Input (POSCAR/INCAR)...`.
+
+### Quantum ESPRESSO Input Generator
+
+Writes `pw.x` inputs for every run type (`scf`, `nscf`, `bands`, `relax`, `vc-relax`, `md`, `vc-md`), with `&IONS`/`&CELL` emitted only when the run type needs them. `ecutwfc` with an automatic `ecutrho = 8 × ecutwfc`, occupations and smearing, `nspin = 2` with per-type `starting_magnetization`, `input_dft` overrides, `vdw_corr` (D2/D3/XDM/TS), and full `&ELECTRONS` control. `ATOMIC_SPECIES` carries IUPAC masses and UPF filenames resolved by scanning your pseudopotential folder, with an editable `{El}`/`{el}`/`{EL}` filename pattern as the fallback; charge and open-shell state are read from the molecule. `Export ▸ Quantum ESPRESSO Input (pw.x)...`.
+
+### CP2K Input Generator
+
+Writes Quickstep inputs for `ENERGY_FORCE`, `GEO_OPT`, `CELL_OPT` and `MD`. MOLOPT basis sets with matching GTH potentials per `&KIND` (the potential follows the functional — `GTH-PBE`, `GTH-BLYP`, `GTH-PADE`), charge and multiplicity with UKS forced when needed, `&MGRID` cutoffs, `&QS EPS_DEFAULT`, PBE/BLYP/BP/PADE/PBE0/B3LYP and DFT-D2/D3/D3(BJ) dispersion. Two SCF strategies: `&OT` with `&OUTER_SCF` for insulators and molecules, or diagonalization with Fermi-Dirac `&SMEAR`, `ADDED_MOS` and Broyden mixing for metals, since OT cannot handle fractional occupations. `Export ▸ CP2K Input (Quickstep)...`.
+
+### Slab Builder
+
+Cuts a surface slab out of a bulk crystal and writes it back as a P1 CIF, which any of the three generators above reads straight back in. The surface basis is built from the (hkl) Miller indices so a/b lie in the surface plane and c stacks it; hexagonal Miller-Bravais `(hkil)` indices are accepted and folded to `(hkl)`. Layer count, vacuum thickness split evenly across both faces, a termination shift that slides a constant-thickness cut window through the bulk cell (so the atom count never changes as you scan terminations), and a/b/c supercell repeats of the finished slab. Bulk comes from a `.cif` on disk or from the CIF Viewer panel. `Structure ▸ Slab Builder...`.
+
+-----
+
 ## Utility
 
 ### Metadata Saver
@@ -321,6 +354,10 @@ Exposes MoleditPy over the [Model Context Protocol](https://modelcontextprotocol
 
 Detects rings in the current 3D structure (aromatic and non-aromatic) and places `Bq` ghost atoms at NICS(0)/NICS(1)± probe positions — NICS(1)± uses an SVD best-fit ring plane, with an adjustable probe height for variants like NICS(0.5)/NICS(2). Compatible with ORCA Input Generator Pro via the `custom_symbol` property, so probes carry through into the generated `.inp`. A companion **Grid** mode places a rectangular plane/box of probes for 2D/3D scans. `3D Edit ▸ NICS Placer...` and `3D Edit ▸ NICS Grid (2D, 3D)...`. Dependencies: RDKit, PyQt6.
 
+### ORCA NICS Analyzer
+
+The read side of a NICS study: place ghost probes (with NICS Placer or otherwise), run the ORCA NMR job, then open the `.out` here. What you get depends on how the probes were laid out — a **Probes** table of NICS(0)/NICS(1), NICS_zz, distance from the ring plane and aromatic/antiaromatic character for one or a few probes; a **1D Scan** profile with the extremum marked for a line of probes; a **2D Map** of filled NICS contours with the molecule projected on top for a plane of probes; and **3D ICSS** ± isosurfaces drawn in MoleditPy's own 3D viewer for a box of probes. Everything exports — probe/scan/grid CSV, plot images (PNG/PDF/SVG), Gaussian `.cube` files and a text summary — per tab or all at once. matplotlib and PyVista are optional at runtime: without them the tabs that need them explain what is missing and the rest keeps working. Ships from its own repository ([`moleditpy_orca_nics_analyzer`](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer)). `Extensions ▸ ORCA NICS Analyzer...`. Dependencies: PyQt6, NumPy, matplotlib, PyVista.
+
 -----
 
 ## Other standalone plugins
@@ -360,6 +397,10 @@ Predicts 1H and 13C NMR shifts using the [nmrshiftdb2](https://nmrshiftdb.nmr.un
 ### Strain Homodesmotic Reaction Generator
 
 Detects bonding environments typical of strained or constrained molecules (ketones, aldehydes, primary/secondary/tertiary amines, extended alkanes) and builds a draft homodesmotic/isodesmic reaction balance via a MILP solve (falls back to simple elemental balancing if SciPy is unavailable), with an interactive colored reaction-equation display, the ability to load a reference species straight back into MoleditPy, and CSV/HTML/TXT export. Registered via `add_analysis_tool` rather than a raw menu path, so it appears in the **Analysis** menu as "Homodesmotic Reaction". Dependencies: NumPy, SciPy. Compatible back to MoleditPy 3.0.0 (an older floor than most other plugins here, which require 4.0.0).
+
+### Job Manager
+
+Submits calculations to remote HPC clusters over SSH, tracks their queue status, and fetches results back into MoleditPy — with ready-made command lines for ORCA, Gaussian, CP2K, GAMESS, MOPAC, NWChem, Psi4, PySCF, Quantum ESPRESSO, VASP and xTB. It also runs jobs on the local machine with no SSH at all, chains jobs using each scheduler's own dependency flag, and can hold a job until a chosen time. Job lists export to CSV or `.pmejbs` and reopen by drag and drop (`.pmejbs` is registered as a file opener). [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) and [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) grow a **Submit to Cluster...** button when this plugin is installed. Ships from its own repository ([`moleditpy_job_manager`](https://github.com/HiroYokoyama/moleditpy_job_manager)). `Plugins ▸ Job Manager ▸ Job Monitor` and `▸ Submit Job...`. No extra dependencies.
 
 -----
 
