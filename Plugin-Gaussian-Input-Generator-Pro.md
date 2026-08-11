@@ -17,7 +17,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Overview
 
-The main dialog is titled "Gaussian Input Generator Pro v1.1.2" and is organized top-to-bottom as one continuous form, with the actual `#` route line assembled interactively through a separate **Route Builder** sub-dialog.
+The main dialog is titled "Gaussian Input Generator Pro v1.2.0" and is organized top-to-bottom as one continuous form, with the actual `#` route line assembled interactively through a separate **Route Builder** sub-dialog.
 
 -----
 
@@ -35,7 +35,7 @@ The main dialog is titled "Gaussian Input Generator Pro v1.1.2" and is organized
 | **Additional Job (`--Link1--`)** | "Enable additional Link1 job" checkbox. When checked, a second Route Section and a second Tail group appear, with a choice of geometry source for the second job — read from the checkpoint (`Geom=Check Guess=Read`) or copy the current geometry — and `%chk`/`%oldchk` wiring handled automatically. |
 | **Input Preview** | Live, directly-editable preview of the full `.gjf`; a **Reset/Refresh Preview** button and a global **Auto Suffix** checkbox. |
 
-Bottom bar: **Close** and **Save Gaussian Input File...** (which rewrites `%chk=` to match the chosen filename).
+Bottom bar: **Close** and **Save Gaussian Input File...** (which rewrites `%chk=` to match the chosen filename). A third button, **Submit to Cluster...**, appears only when the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin is installed; it saves the input if needed and hands the file to Job Manager's submit wizard.
 
 -----
 
@@ -80,7 +80,7 @@ A table of ModRedundant freeze/scan rows built by clicking 2, 3, or 4 atoms in t
 2. Set Link 0 resources (or **Auto**), then **Builder...** to configure Job Type, Method/Basis, Solvation/Dispersion, TD-DFT, Properties, and any Constraints/Scan.
 3. Optionally enable **Additional Job (Link1)** for a chained calculation (e.g. Opt on job 1, then Freq reading the checkpoint on job 2).
 4. Review the Input Preview (it's directly editable if you need a last-minute tweak).
-5. **Save Gaussian Input File...** — the `%chk` name is rewritten to match.
+5. **Save Gaussian Input File...** — the `%chk` name is rewritten to match, or **Submit to Cluster...** to save and hand it straight to Job Manager.
 
 -----
 
@@ -92,4 +92,4 @@ A table of ModRedundant freeze/scan rows built by clicking 2, 3, or 4 atoms in t
 
 -----
 
-*This page documents **Gaussian Input Generator Pro v1.1.2**, and was written on 2026-08-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Input Generator Pro v1.2.0**, and was last updated on 2026-08-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

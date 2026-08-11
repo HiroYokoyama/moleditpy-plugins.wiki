@@ -37,7 +37,7 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 | **Second Job (`$new_job`)** | ORCA の複合マルチジョブ構文用の、完全に独立したミニフォーム — 独自のリソース/`%maxcore`、独自の Simple Input Line、独自の Coordinates グループ、独自の任意 `%` ブロックを持ちます。 |
 | **Input Preview** | 完全な `.inp` テキストを読み取り専用でライブ表示します。**Reset/Refresh Preview** ボタンで、表示がずれた場合に強制的に再構築できます。 |
 
-下部のボタンバーには **Close** と **Save ORCA Input File...** があります。また、既存の `.inp` ファイルをラウンドトリップする **Open...** アクションもあり、Constraints/Scan テーブルの再構築や、ファイルにスキャンブロックが含まれる場合の Job Type の "Scan (Relaxed Surface)" への再選択を含め、すべてのフィールドを再構成します。
+下部のボタンバーには **Close** と **Save ORCA Input File...** があります。さらに **Submit to Cluster...** ボタンがあり、[Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインが入っているときだけ表示され、保存した入力をその送信ウィザードに渡します。また、既存の `.inp` ファイルをラウンドトリップする **Open...** アクションもあり、Constraints/Scan テーブルの再構築や、ファイルにスキャンブロックが含まれる場合の Job Type の "Scan (Relaxed Surface)" への再選択を含め、すべてのフィールドを再構成します。
 
 -----
 
@@ -107,7 +107,7 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 5. 必要なら **Constraints/Scan** タブに切り替え、3D ビューアで原子をクリックして **Add Constraint** し、**Scan?** をチェックして Start/End/Steps を入力し緩和スキャンを設定する。
 6. ビルダーを閉じ、**Input Preview** で生成されたルートラインを確認する。
 7. 必要な `%blocks` を Advanced Blocks のドロップダウンから挿入し、必要に応じて Pre-Coord/Post-Coord に振り分ける。
-8. `Save ORCA Input File...` で保存し、`.inp` を ORCA に渡す。
+8. `Save ORCA Input File...` で保存し、`.inp` を ORCA に渡す。リモートのキューに投げる場合は、Job Manager 経由の **Submit to Cluster...** を使う。
 
 過去のジョブを再編集するには、**Open...** で既存の `.inp`（MoleditPy の外で作成されたものも含む）をダイアログに読み込みます。
 
@@ -121,4 +121,4 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 
 -----
 
-*このページは **ORCA Input Generator Pro v3.4.4** を対象に、2026-08-05 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v3.5.0** を対象に、2026-08-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

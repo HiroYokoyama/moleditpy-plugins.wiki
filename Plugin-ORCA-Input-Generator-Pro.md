@@ -37,7 +37,7 @@ Opening `Export ▸ ORCA Input...` shows a single window with these sections, to
 | **Second Job (`$new_job`)** | A full parallel mini-form — its own resources/`%maxcore`, its own Simple Input Line, its own Coordinates group, and its own optional `%` blocks — for ORCA's compound multi-job syntax. |
 | **Input Preview** | Read-only, live-updating view of the complete `.inp` text; a **Reset/Refresh Preview** button forces a rebuild if it ever falls out of sync. |
 
-The bottom bar has **Close** and **Save ORCA Input File...**. There is also an **Open...** action that round-trips an existing `.inp` file: it re-populates every field, including reconstructing the Constraints/Scan table and re-selecting "Scan (Relaxed Surface)" as the job type if the file contains a scan block.
+The bottom bar has **Close** and **Save ORCA Input File...**, plus a **Submit to Cluster...** button that appears only when the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin is installed and hands the saved input to its submit wizard. There is also an **Open...** action that round-trips an existing `.inp` file: it re-populates every field, including reconstructing the Constraints/Scan table and re-selecting "Scan (Relaxed Surface)" as the job type if the file contains a scan block.
 
 -----
 
@@ -107,7 +107,7 @@ Property and print toggles: NBO, NPA, ChElPG, Hirshfeld/CM5, UCO, UNO, SOMO, FOD
 5. Optionally switch to the **Constraints/Scan** tab, click atoms in the 3D viewer, **Add Constraint**, then check **Scan?** and fill in Start/End/Steps for a relaxed scan.
 6. Close the builder and check the resulting route line in the **Input Preview**.
 7. Insert any extra `%blocks` needed via the Advanced Blocks dropdown, splitting Pre-Coord vs. Post-Coord as required.
-8. `Save ORCA Input File...` and hand the `.inp` to ORCA.
+8. `Save ORCA Input File...` and hand the `.inp` to ORCA — or **Submit to Cluster...** to send it to a remote queue through Job Manager.
 
 To revisit a previous job, use **Open...** to load an existing `.inp` — including one built entirely outside MoleditPy — back into the dialog for editing.
 
@@ -121,4 +121,4 @@ To revisit a previous job, use **Open...** to load an existing `.inp` — includ
 
 -----
 
-*This page documents **ORCA Input Generator Pro v3.4.4**, and was written on 2026-08-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v3.5.0**, and was last updated on 2026-08-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -17,7 +17,7 @@
 
 ## 1. 概要
 
-メインダイアログのタイトルは "Gaussian Input Generator Pro v1.1.2" で、上から下まで1つの連続したフォームとして構成されています。実際の `#` ルートラインは、独立した **Route Builder** サブダイアログを通じて対話的に組み立てます。
+メインダイアログのタイトルは "Gaussian Input Generator Pro v1.2.0" で、上から下まで1つの連続したフォームとして構成されています。実際の `#` ルートラインは、独立した **Route Builder** サブダイアログを通じて対話的に組み立てます。
 
 -----
 
@@ -35,7 +35,7 @@
 | **Additional Job (`--Link1--`)** | 「Enable additional Link1 job」チェックボックス。チェックすると2つ目の Route Section と Tail グループが表示され、2つ目のジョブのジオメトリソース — チェックポイントから読む（`Geom=Check Guess=Read`）か現在のジオメトリをコピーするか — を選べます。`%chk`/`%oldchk` の配線は自動的に処理されます。 |
 | **Input Preview** | 完全な `.gjf` を直接編集可能な形でライブ表示します。**Reset/Refresh Preview** ボタンとグローバルな **Auto Suffix** チェックボックスがあります。 |
 
-下部のボタンバー：**Close** と **Save Gaussian Input File...**（選んだファイル名に合わせて `%chk=` を書き換えます）。
+下部のボタンバー：**Close** と **Save Gaussian Input File...**（選んだファイル名に合わせて `%chk=` を書き換えます）。3つ目の **Submit to Cluster...** ボタンは [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインが入っているときだけ表示され、必要なら入力を保存した上で Job Manager の送信ウィザードにファイルを渡します。
 
 -----
 
@@ -80,7 +80,7 @@ MoleditPy の3Dビューアで2、3、または4個の原子をクリックし�
 2. Link 0 のリソースを設定する（または **Auto**）。**Builder...** で Job Type、Method/Basis、Solvation/Dispersion、TD-DFT、Properties、必要な Constraints/Scan を設定する。
 3. 必要に応じて **Additional Job (Link1)** を有効にして連結計算を行う（例：ジョブ1で Opt、ジョブ2でチェックポイントを読み込んで Freq）。
 4. Input Preview を確認する（直接編集可能なので、直前の微調整もできます）。
-5. **Save Gaussian Input File...** を実行する — `%chk` の名前は保存名に合わせて書き換えられます。
+5. **Save Gaussian Input File...** を実行する — `%chk` の名前は保存名に合わせて書き換えられます。クラスタに投げる場合は **Submit to Cluster...** を使います。
 
 -----
 
@@ -92,4 +92,4 @@ MoleditPy の3Dビューアで2、3、または4個の原子をクリックし�
 
 -----
 
-*このページは **Gaussian Input Generator Pro v1.1.2** を対象に、2026-08-05 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Input Generator Pro v1.2.0** を対象に、2026-08-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
