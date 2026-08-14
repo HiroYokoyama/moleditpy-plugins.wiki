@@ -400,7 +400,7 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 
 ### Job Manager
 
-SSH 経由でリモートの HPC クラスタに計算を投入し、キューの状態を追跡し、結果を MoleditPy に回収します。ORCA、Gaussian、CP2K、GAMESS、MOPAC、NWChem、Psi4、PySCF、Quantum ESPRESSO、VASP、xTB 向けのコマンドラインがあらかじめ用意されています。SSH を使わずローカルマシンで実行することもでき、各スケジューラー固有の依存フラグでジョブを連鎖させたり、指定時刻までジョブを保留したりできます。ジョブリストは CSV または `.pmejbs` に書き出しでき、ドラッグ＆ドロップで開き直せます（`.pmejbs` はファイルオープナーとして登録されます）。このプラグインが入っていると、[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) と [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) に **Submit to Cluster...** ボタンが現れます。独自のリポジトリ（[`moleditpy_job_manager`](https://github.com/HiroYokoyama/moleditpy_job_manager)）から配布されます。`Plugins ▸ Job Manager ▸ Job Monitor` および `▸ Submit Job...`。追加の依存関係はありません。
+SSH 経由でリモートの HPC クラスタに計算を投入し、キューの状態を追跡し、結果を MoleditPy に回収します。ORCA、Gaussian、CP2K、GAMESS、MOPAC、NWChem、Psi4、PySCF、Quantum ESPRESSO、VASP、xTB 向けのコマンドラインがあらかじめ用意されています。SSH を使わずローカルマシンで実行することもでき、各スケジューラー固有の依存フラグでジョブを連鎖させたり、指定時刻までジョブを保留したりできます。すでにクラスタ上にある作業はアップロード不要です。あらかじめ用意したディレクトリとコマンドを指定すれば、そこにある入力ファイルを名前で指定しても、入力ファイルなしでも投入できます。ディレクトリは作成されるのではなく存在確認され、ラッパーがそこに書き込むファイルはすべてジョブ ID を含むため、1 つのディレクトリを複数のジョブで共有できます。ジョブリストは CSV または `.pmejbs` に書き出しでき、ドラッグ＆ドロップで開き直せます（`.pmejbs` はファイルオープナーとして登録されます）。このプラグインが入っていると、[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) と [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) に **Submit to Cluster...** ボタンが現れます。独自のリポジトリ（[`moleditpy_job_manager`](https://github.com/HiroYokoyama/moleditpy_job_manager)）から配布されます。`Plugins ▸ Job Manager ▸ Job Monitor` および `▸ Submit Job...`。追加の依存関係はありません。
 
 -----
 
