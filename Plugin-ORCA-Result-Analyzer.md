@@ -19,7 +19,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 Drop an ORCA `.out` file onto MoleditPy (or open it through the Extensions menu entry and use **Select File**) and the hub window shows a row of category buttons: **SCF Trace**, **MO Analysis**, **Optimization / Scan**, **Forces**, **Atomic Charges**, **Dipole Moment**, **Frequencies**, **Thermochemistry**, **TDDFT**, **NMR**, plus **Bond Analysis** and Post-HF energy/property panels reachable from their respective sections. Every window is modeless, so you can have the IR spectrum and the optimization trajectory open side by side.
 
-Global conveniences: drag-and-drop a `.out` file or a whole folder (a folder prompts a "Select from Directory" picker); keyboard shortcuts Ctrl+O (Open File), Shift+Ctrl+O (Select Directory), Ctrl+R (Reload), Ctrl+W (Close Window); tables support Ctrl+C to copy; presets, NMR reference standards, and saved peak merges all persist across sessions.
+Global conveniences: drag-and-drop a `.out` file or a whole folder (a folder prompts a "Select from Directory" picker); keyboard shortcuts Ctrl+O (Open File), Shift+Ctrl+O (Select Directory), Ctrl+R (Reload), Ctrl+W (Close Window); tables support Ctrl+C to copy; presets, NMR reference standards, and saved peak merges all persist across sessions. A progress dialog (with a Cancel button) tracks parsing while a large `.out` loads, and the main window's title updates to name the file that is actually open.
 
 -----
 
@@ -53,7 +53,7 @@ Mulliken, Löwdin, Hirshfeld, and NBO (if present in the file) population tables
 
 ### Frequencies
 
-IR/Raman stick and Gaussian-broadened spectra with interactive peak labels, plus animated normal-mode vibration shown as vector arrows on the 3D structure.
+IR/Raman stick and Gaussian-broadened spectra with interactive peak labels, plus animated normal-mode vibration shown as vector arrows on the 3D structure. The 3D Vector Appearance box has two tabs: **Mode Vectors** for the displacement arrows, and **Dipole Change** for each IR-active mode's transition dipole derivative — the direction the dipole moves as that mode is walked, drawn once from the molecule's centroid (its length going as the square root of the magnitude so weak modes stay visible), with its own show/scale/resolution/colour/alpha controls independent of the mode vectors.
 
 ### Thermochemistry
 
@@ -98,4 +98,4 @@ A separate panel for reference/correlation (MP2, CCSD) / triples (CCSD(T)) energ
 
 -----
 
-*This page documents **ORCA Result Analyzer v3.13.3**, and was written on 2026-08-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v3.14.2**, and was last updated on 2026-08-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

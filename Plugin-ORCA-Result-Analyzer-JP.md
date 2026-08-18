@@ -19,7 +19,7 @@
 
 ORCA の `.out` ファイルを MoleditPy にドロップする（または Extensions メニューから開いて **Select File** を使う）と、ハブウィンドウにカテゴリボタンの列が表示されます：**SCF Trace**、**MO Analysis**、**Optimization / Scan**、**Forces**、**Atomic Charges**、**Dipole Moment**、**Frequencies**、**Thermochemistry**、**TDDFT**、**NMR**、さらにそれぞれのセクションから到達できる **Bond Analysis** と post-HF のエネルギー/プロパティパネル。すべてのウィンドウはモードレスなので、IR スペクトルと最適化軌跡を並べて開いておくことができます。
 
-共通の便利機能：`.out` ファイルまたはフォルダ全体のドラッグ&ドロップ（フォルダの場合は「Select from Directory」ピッカーが表示されます）、キーボードショートカット Ctrl+O（Open File）、Shift+Ctrl+O（Select Directory）、Ctrl+R（Reload）、Ctrl+W（Close Window）、テーブルの Ctrl+C コピー対応、プリセット・NMR 参照標準・保存済みピークマージはすべてセッションをまたいで保持されます。
+共通の便利機能：`.out` ファイルまたはフォルダ全体のドラッグ&ドロップ（フォルダの場合は「Select from Directory」ピッカーが表示されます）、キーボードショートカット Ctrl+O（Open File）、Shift+Ctrl+O（Select Directory）、Ctrl+R（Reload）、Ctrl+W（Close Window）、テーブルの Ctrl+C コピー対応、プリセット・NMR 参照標準・保存済みピークマージはすべてセッションをまたいで保持されます。大きな `.out` を読み込む間は進捗ダイアログ（Cancel ボタン付き）がパース状況を表示し、メインウィンドウのタイトルは実際に開いているファイル名に更新されます。
 
 -----
 
@@ -53,7 +53,7 @@ Mulliken、Löwdin、Hirshfeld、（ファイルにあれば）NBO の電荷popu
 
 ### Frequencies
 
-対話的なピークラベル付きの IR/Raman スティックおよびガウス幅広げスペクトルに加え、3D構造上にベクトル矢印として表示されるアニメーション基準振動モード。
+対話的なピークラベル付きの IR/Raman スティックおよびガウス幅広げスペクトルに加え、3D構造上にベクトル矢印として表示されるアニメーション基準振動モード。3D Vector Appearance ボックスは2つのタブに分かれています：変位ベクトルを表示する **Mode Vectors** と、各 IR 活性モードの遷移双極子微分（そのモードを歩んだときに双極子がどちら向きに動くか）を表示する **Dipole Change** です。後者は分子の重心から一度だけ描画され（弱いモードでも見えるよう長さは大きさの平方根に比例します）、表示/スケール/解像度/色/透過度をモードベクトルとは独立に設定できます。
 
 ### Thermochemistry
 
@@ -98,4 +98,4 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 
 -----
 
-*このページは **ORCA Result Analyzer v3.13.3** を対象に、2026-08-05 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v3.14.2** を対象に、2026-08-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
