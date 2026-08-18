@@ -32,7 +32,7 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 | **Resources (`%pal`, `%maxcore`)** | プロセス数とコアあたりのメモリ（MB）を指定するフィールドで、それぞれ推奨値を自動入力する **Auto** ボタンがあります。 |
 | **Simple Input Line (`!`)** | ORCA のルートライン — 直接編集するか、**Builder...** ボタン（[§3](#3-キーワードビルダー) を参照）から対話的に組み立てます。 |
 | **Molecular Specification** | 電荷とスピン多重度のフィールド。 |
-| **Coordinate Format** | 座標ブロックの書式（例：プレーンな xyz）を選択します。 |
+| **Coordinate Format** | 座標ブロックの書式（例：プレーンな xyz）を選択します。「XYZ File (xyzfile)」を選ぶと **Use Job Manager relay tag** チェックボックスが現れ、ファイル名にリテラルな名前の代わりに編集可能なタグ（既定値 `[prevfile:.xyz]`）を入れられます — 入力を提出する際に [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインがこれを、選択したジョブの実際の座標ファイルに解決します。**Save as Default** でタグ文字列を新規ドキュメント用の既定値として保存できます。 |
 | **Advanced Blocks** | ブロックテンプレートのドロップダウンと **Insert** ボタン — 22 種類の ORCA ブロック（`%output`、`%eprnmr`、`%scf`、`%geom`、`%elprop`、`%plots`、`%tddft`、`%cis`、`%rocis`、`%mrci`、`%casscf`、`%mdci`、`%neb`、`%md`、`%compound`、`%basis`、`%cpcm`、`%rel`、`%mp2`、`%dft`、`%frag`、`%freq`、`%loc`、`%esd`）のうち1つについて、注釈付きの `%block ... end` スタブを挿入します。一部のブロックは座標ブロックより前に、それ以外は後に置く必要があるため、サブタブで生のブロックエディタが **Pre-Coord** と **Post-Coord** の2つのタブに分かれています。 |
 | **Second Job (`$new_job`)** | ORCA の複合マルチジョブ構文用の、完全に独立したミニフォーム — 独自のリソース/`%maxcore`、独自の Simple Input Line、独自の Coordinates グループ、独自の任意 `%` ブロックを持ちます。 |
 | **Input Preview** | 完全な `.inp` テキストを読み取り専用でライブ表示します。**Reset/Refresh Preview** ボタンで、表示がずれた場合に強制的に再構築できます。 |
@@ -121,4 +121,4 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 
 -----
 
-*このページは **ORCA Input Generator Pro v3.5.0** を対象に、2026-08-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v3.7.0** を対象に、2026-08-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

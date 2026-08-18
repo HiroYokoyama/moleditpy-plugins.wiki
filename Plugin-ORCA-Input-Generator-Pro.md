@@ -32,7 +32,7 @@ Opening `Export ▸ ORCA Input...` shows a single window with these sections, to
 | **Resources (`%pal`, `%maxcore`)** | Number-of-processes and per-core memory (MB) fields, each with an **Auto** button that fills in a suggested value. |
 | **Simple Input Line (`!`)** | The ORCA route line — directly editable, or built interactively via the **Builder...** button (see [§3](#3-the-keyword-builder)). |
 | **Molecular Specification** | Charge and multiplicity fields. |
-| **Coordinate Format** | Selects how the geometry block is written (e.g. plain xyz). |
+| **Coordinate Format** | Selects how the geometry block is written (e.g. plain xyz). Choosing "XYZ File (xyzfile)" reveals a **Use Job Manager relay tag** checkbox that fills the filename with an editable tag (`[prevfile:.xyz]` by default) instead of a literal name — the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin resolves it to the real geometry from whichever job you pick when the input is submitted, and **Save as Default** remembers the tag text for new documents. |
 | **Advanced Blocks** | A block-template dropdown + **Insert** button that appends an annotated `%block ... end` stub for one of 22 ORCA blocks: `%output`, `%eprnmr`, `%scf`, `%geom`, `%elprop`, `%plots`, `%tddft`, `%cis`, `%rocis`, `%mrci`, `%casscf`, `%mdci`, `%neb`, `%md`, `%compound`, `%basis`, `%cpcm`, `%rel`, `%mp2`, `%dft`, `%frag`, `%freq`, `%loc`, `%esd`. A sub-tab widget splits the raw block editor into **Pre-Coord** and **Post-Coord** tabs, since some blocks must appear before the coordinate block and others after. |
 | **Second Job (`$new_job`)** | A full parallel mini-form — its own resources/`%maxcore`, its own Simple Input Line, its own Coordinates group, and its own optional `%` blocks — for ORCA's compound multi-job syntax. |
 | **Input Preview** | Read-only, live-updating view of the complete `.inp` text; a **Reset/Refresh Preview** button forces a rebuild if it ever falls out of sync. |
@@ -121,4 +121,4 @@ To revisit a previous job, use **Open...** to load an existing `.inp` — includ
 
 -----
 
-*This page documents **ORCA Input Generator Pro v3.5.0**, and was last updated on 2026-08-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v3.7.0**, and was last updated on 2026-08-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

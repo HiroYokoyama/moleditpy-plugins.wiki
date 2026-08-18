@@ -17,7 +17,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Overview
 
-The main dialog is titled "Gaussian Input Generator Pro v1.2.0" and is organized top-to-bottom as one continuous form, with the actual `#` route line assembled interactively through a separate **Route Builder** sub-dialog.
+The main dialog is titled "Gaussian Input Generator Pro v1.4.0" and is organized top-to-bottom as one continuous form, with the actual `#` route line assembled interactively through a separate **Route Builder** sub-dialog.
 
 -----
 
@@ -27,7 +27,7 @@ The main dialog is titled "Gaussian Input Generator Pro v1.2.0" and is organized
 | :--- | :--- |
 | **Preset Management** | Preset dropdown, `Save New...`, `Delete` — stores the full dialog state. |
 | **Title** | Free-text title/comment line. |
-| **Link 0 Commands** | `%nprocshared` (with an **Auto** button), `%mem` value+unit (with **Auto**), `%chk` (auto-named from the save filename), and an optional `%oldchk`. |
+| **Link 0 Commands** | `%nprocshared` (with an **Auto** button), `%mem` value+unit (with **Auto**), `%chk` (auto-named from the save filename), and an optional `%oldchk`. A **Use Job Manager relay tag** checkbox fills `%oldchk` with an editable tag (`[prevfile:.chk]` by default) instead of a literal filename — the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin resolves it to the real checkpoint from whichever job you pick when the input is submitted, and **Save as Default** remembers the tag text for new documents. |
 | **Route Section (#)** | Directly editable route text, or built via the **Builder...** button (§3). |
 | **Molecular Specification** | Charge and Multiplicity. |
 | **Coordinate Format** | Cartesian (XYZ), Gaussian Z-matrix, or Z-matrix with a `Variables:` section. |
@@ -92,4 +92,4 @@ A table of ModRedundant freeze/scan rows built by clicking 2, 3, or 4 atoms in t
 
 -----
 
-*This page documents **Gaussian Input Generator Pro v1.2.0**, and was last updated on 2026-08-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Input Generator Pro v1.4.0**, and was last updated on 2026-08-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -17,7 +17,7 @@
 
 ## 1. 概要
 
-メインダイアログのタイトルは "Gaussian Input Generator Pro v1.2.0" で、上から下まで1つの連続したフォームとして構成されています。実際の `#` ルートラインは、独立した **Route Builder** サブダイアログを通じて対話的に組み立てます。
+メインダイアログのタイトルは "Gaussian Input Generator Pro v1.4.0" で、上から下まで1つの連続したフォームとして構成されています。実際の `#` ルートラインは、独立した **Route Builder** サブダイアログを通じて対話的に組み立てます。
 
 -----
 
@@ -27,7 +27,7 @@
 | :--- | :--- |
 | **Preset Management** | プリセットのドロップダウン、`Save New...`、`Delete` — ダイアログ全体の状態を保存します。 |
 | **Title** | 自由記述のタイトル/コメント行。 |
-| **Link 0 Commands** | `%nprocshared`（**Auto** ボタン付き）、`%mem` の値と単位（**Auto** 付き）、`%chk`（保存ファイル名から自動命名）、任意の `%oldchk`。 |
+| **Link 0 Commands** | `%nprocshared`（**Auto** ボタン付き）、`%mem` の値と単位（**Auto** 付き）、`%chk`（保存ファイル名から自動命名）、任意の `%oldchk`。**Use Job Manager relay tag** チェックボックスを使うと、`%oldchk` にリテラルなファイル名の代わりに編集可能なタグ（既定値 `[prevfile:.chk]`）を入れられます — 入力を提出する際に [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインがこれを、選択したジョブの実際のチェックポイントに解決します。**Save as Default** でタグ文字列を新規ドキュメント用の既定値として保存できます。 |
 | **Route Section (#)** | 直接編集可能なルートテキスト、または **Builder...** ボタン（§3）で組み立てます。 |
 | **Molecular Specification** | 電荷と多重度。 |
 | **Coordinate Format** | 直交座標（XYZ）、Gaussian Z-マトリックス、または `Variables:` セクション付きの Z-マトリックス。 |
@@ -92,4 +92,4 @@ MoleditPy の3Dビューアで2、3、または4個の原子をクリックし�
 
 -----
 
-*このページは **Gaussian Input Generator Pro v1.2.0** を対象に、2026-08-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Input Generator Pro v1.4.0** を対象に、2026-08-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
