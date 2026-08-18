@@ -22,6 +22,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) — [JP](./Plugin-Gaussian-Input-Generator-Pro-JP)
   * [CIF Viewer](./Plugin-CIF-Viewer) — [JP](./Plugin-CIF-Viewer-JP)
   * [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)
+  * [Job Manager](./Plugin-Job-Manager) — [JP](./Plugin-Job-Manager-JP)
 
 ## Writing your own plugin
 

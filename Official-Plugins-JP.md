@@ -2,7 +2,7 @@
 
 このページは、MoleditPy の公式プラグインコレクション — [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins)（`REGISTRY/plugins.json` が、ブラウザ版 [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) と **Plugin Installer** プラグインの両方が参照する権威あるインデックスです）に含まれるすべてのプラグインをカタログ化したものです。インストール方法は [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) を参照してください。
 
-大型プラグインのうち6つには、それぞれ専用の解説ページがあり、以下のエントリからリンクされています。
+大型プラグインのうち7つには、それぞれ専用の解説ページがあり、以下のエントリからリンクされています。
 
 - [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP)
 - [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP)
@@ -10,6 +10,7 @@
 - [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP)
 - [CIF Viewer](./Plugin-CIF-Viewer-JP)
 - [PMEFF](./Plugin-PMEFF-JP)
+- [Job Manager](./Plugin-Job-Manager-JP)
 
 特に断りのない限り、以下のすべてのプラグインは Windows、macOS、Linux、WSL および Python `>=3.9, <3.15` に対応しており、作者は HiroYokoyama です。
 
@@ -90,7 +91,7 @@
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | 周期系 |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | 周期系 |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | (hkl) 面のスラブを切り出して CIF で出力 |
-| [Job Manager](#job-manager) | Utility | `Plugins ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH でのクラスタ投入 + `.pmejbs` オープナー |
+| [Job Manager](./Plugin-Job-Manager-JP) | Utility | `Plugins ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH でのクラスタ投入 + `.pmejbs` オープナー — **[詳細ページ](./Plugin-Job-Manager-JP)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | ORCA の `.out` から NICS を読み取り |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis メニュー（`add_analysis_tool`） | |
 
@@ -419,6 +420,7 @@ SSH 経由でリモートの HPC クラスタに計算を投入し、キュー�
 - [Plugin: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP)
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer-JP)
 - [Plugin: PMEFF](./Plugin-PMEFF-JP)
+- [Plugin: Job Manager](./Plugin-Job-Manager-JP)
 
 -----
 

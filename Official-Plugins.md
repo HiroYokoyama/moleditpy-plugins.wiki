@@ -2,7 +2,7 @@
 
 This page catalogues every plugin in MoleditPy's official collection — [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins), whose `REGISTRY/plugins.json` is the authoritative index read by both the in-browser [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) and the **Plugin Installer** plugin. See [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) for how to install any of these.
 
-Six of the larger plugins have their own dedicated walkthrough page, linked from their entry below:
+Seven of the larger plugins have their own dedicated walkthrough page, linked from their entry below:
 
 - [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — [JP](./Plugin-ORCA-Input-Generator-Pro-JP)
 - [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — [JP](./Plugin-ORCA-Result-Analyzer-JP)
@@ -10,6 +10,7 @@ Six of the larger plugins have their own dedicated walkthrough page, linked from
 - [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) — [JP](./Plugin-Gaussian-Input-Generator-Pro-JP)
 - [CIF Viewer](./Plugin-CIF-Viewer) — [JP](./Plugin-CIF-Viewer-JP)
 - [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)
+- [Job Manager](./Plugin-Job-Manager) — [JP](./Plugin-Job-Manager-JP)
 
 Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and WSL, and Python `>=3.9, <3.15`, and is authored by HiroYokoyama.
 
@@ -90,7 +91,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | periodic |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | periodic |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | cuts (hkl) surface slabs, writes CIF |
-| [Job Manager](#job-manager) | Utility | `Plugins ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH cluster submission + `.pmejbs` opener |
+| [Job Manager](./Plugin-Job-Manager) | Utility | `Plugins ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH cluster submission + `.pmejbs` opener — **[full page](./Plugin-Job-Manager)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | reads NICS out of an ORCA `.out` |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis menu (`add_analysis_tool`) | |
 
@@ -419,6 +420,7 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 - [Plugin: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro)
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer)
 - [Plugin: PMEFF](./Plugin-PMEFF)
+- [Plugin: Job Manager](./Plugin-Job-Manager)
 - [Official Plugins (JP)](./Official-Plugins-JP)
 
 -----
