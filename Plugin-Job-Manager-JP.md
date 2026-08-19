@@ -91,13 +91,13 @@ ORCA、Gaussian、Psi4、NWChem、Q-Chem、GAMESS の入力ファイルは自身
 
 何かが実行中・キュー中・ブロック中の間は MoleditPy 自身のステータスバーにカウンターが表示され、クリックするとモニターが開きます。ジョブがなければ何も表示されず、ポーリングも行われません。ジョブが完了・失敗・キューから消えたときはデスクトップ通知でジョブ名とホスト名が知らされます — 既定でオンで、チェックボックス1つでオフにできます。
 
-ジョブが終了すると、出力は既定で入力ファイルの隣に自動的に取得され、そのファイル形式をすでに扱えるプラグインに渡されます — ORCA のジョブが完了すれば、追加設定なしでそのまま [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) で開かれます。**Resubmit** はワンクリックで同じホスト・同じ入力・同じリソースでジョブを再投入します。
+ジョブが終了すると、出力は既定で入力ファイルの隣に自動的に取得され、そのファイル形式をすでに扱えるプラグインに渡されます — ORCA のジョブが完了すれば、追加設定なしでそのまま [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) で開かれます。結果を開く際にはまずエディタがクリアされるので、投入した分子が 2D キャンバスに残ったまま、戻ってきた結果の 3D 表示と並ぶことはありません。未保存の作業があるときは **File > New** と同じように確認されます。**Resubmit** はワンクリックで同じホスト・同じ入力・同じリソースでジョブを再投入します。
 
 -----
 
 ## 6. 入力ジェネレータからの投入
 
-[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) と [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) は、このプラグインがインストールされていると Save の隣に **Submit to Cluster...** ボタンを表示します — インストールされていなければボタン自体が現れません。入力を保存してこのプラグインに渡し、ファイル選択もジョブ名の再入力も不要です。他のプラグインも、ホストのプラグインリストから見つかる公開 API `job_manager.submit_file(paths, name="")` を使って同じことができます。
+[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) と [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) は、このプラグインがインストールされていると Save の隣に **Submit to Cluster...** ボタンを表示します — インストールされていなければボタン自体が現れません。入力を保存してこのプラグインに渡し、ファイル選択もジョブ名の再入力も不要です。この経路で渡された仕事には投入先のホストの手がかりがない（ファイルは保存ダイアログで指定した場所に書かれるだけ）ため、**equal path** を設定したホストがあればそちらでウィザードが開きます — 結果のダウンロードが不要な唯一のマシンだからです。自分でホストを選べばその選択が優先されます。他のプラグインも、ホストのプラグインリストから見つかる公開 API `job_manager.submit_file(paths, name="")` を使って同じことができます。
 
 -----
 
@@ -148,4 +148,4 @@ python -m job_manager --host-monitor     # Host Monitor
 
 -----
 
-*このページは **Job Manager v1.0.1** を対象に、2026-08-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v1.0.2** を対象に、2026-08-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -184,8 +184,11 @@ When a job ends, outputs are fetched automatically — next to the input file
 by default — and handed to whichever plugin already claims that file type: a
 finished ORCA run opens straight in the
 [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) with no extra
-configuration. **Resubmit** repeats a job with one click: same host, same
-inputs, same resources.
+configuration. Opening a result clears the editor first, so the molecule you
+submitted does not stay on the 2D canvas beside a 3D view of what came back;
+you are asked about unsaved work exactly as **File > New** would ask.
+**Resubmit** repeats a job with one click: same host, same inputs, same
+resources.
 
 -----
 
@@ -196,7 +199,11 @@ inputs, same resources.
 show a **Submit to Cluster...** button beside Save once this plugin is
 installed — without it, the button does not appear at all. It saves the
 input and hands it here, prefilled, with no file picker and no retyping the
-job name. Any other plugin can do the same through
+job name. Work arriving that way has no host in mind — the file was saved
+wherever you pointed the save dialog — so the wizard opens on a host that has
+an **equal path** configured where you have one, that being the machine whose
+results need no downloading. Pick a host yourself and it stays picked. Any
+other plugin can do the same through
 `job_manager.submit_file(paths, name="")`, a public API found via the host's
 plugin list.
 
@@ -262,4 +269,4 @@ decide what comes back; there is no `sacct`, no `sinfo`, no quota lookup.
 
 -----
 
-*This page documents **Job Manager v1.0.1**, and was last updated on 2026-08-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v1.0.2**, and was last updated on 2026-08-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
