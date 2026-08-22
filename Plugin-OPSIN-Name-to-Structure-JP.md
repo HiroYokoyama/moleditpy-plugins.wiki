@@ -122,4 +122,4 @@ OPSIN は一方向のパーサーです：**名前 → 構造**。逆方向の�
 
 -----
 
-*このページは **OPSIN Name to Structure v0.2.0** を対象に、2026-08-22 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **OPSIN Name to Structure v1.0.0** を対象に、2026-08-22 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
