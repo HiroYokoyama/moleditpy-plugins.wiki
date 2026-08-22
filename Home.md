@@ -23,6 +23,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [CIF Viewer](./Plugin-CIF-Viewer) — [JP](./Plugin-CIF-Viewer-JP)
   * [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)
   * [Job Manager](./Plugin-Job-Manager) — [JP](./Plugin-Job-Manager-JP)
+  * [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) — [JP](./Plugin-OPSIN-Name-to-Structure-JP)
 
 ## Writing your own plugin
 

@@ -2,7 +2,7 @@
 
 This page catalogues every plugin in MoleditPy's official collection — [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins), whose `REGISTRY/plugins.json` is the authoritative index read by both the in-browser [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) and the **Plugin Installer** plugin. See [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) for how to install any of these.
 
-Seven of the larger plugins have their own dedicated walkthrough page, linked from their entry below:
+Eight of the larger plugins have their own dedicated walkthrough page, linked from their entry below:
 
 - [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — [JP](./Plugin-ORCA-Input-Generator-Pro-JP)
 - [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — [JP](./Plugin-ORCA-Result-Analyzer-JP)
@@ -11,12 +11,13 @@ Seven of the larger plugins have their own dedicated walkthrough page, linked fr
 - [CIF Viewer](./Plugin-CIF-Viewer) — [JP](./Plugin-CIF-Viewer-JP)
 - [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)
 - [Job Manager](./Plugin-Job-Manager) — [JP](./Plugin-Job-Manager-JP)
+- [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) — [JP](./Plugin-OPSIN-Name-to-Structure-JP)
 
 Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and WSL, and Python `>=3.9, <3.15`, and is authored by HiroYokoyama.
 
 -----
 
-## Summary table (75 plugins)
+## Summary table (76 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -95,6 +96,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | reads NICS out of an ORCA `.out` |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis menu (`add_analysis_tool`) | |
 | [Group Template](#group-template) | Editing | Plugin Toolbar (**Groups**) + `Plugins ▸ Group Template...` | 310-substituent palette |
+| [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) | Import | `Plugins ▸ OPSIN Name to Structure...` | offline IUPAC name → structure; requires a JRE — **[full page](./Plugin-OPSIN-Name-to-Structure)** |
 
 -----
 
@@ -388,6 +390,10 @@ Adds a dedicated 2D reaction-drawing toolset directly on the main canvas: reacti
 
 A searchable palette of 310 substituent abbreviations for the 2D editor — Me, Ph, Boc, Ts, TBS, Bpin, amino-acid side chains, nucleobases and more — placed through MoleditPy's own user-template mode, so you get the editor's live hover preview and its own undo. Unlike the built-in User Templates, which turn the clicked atom into the template's first atom, every entry here carries a `*` attachment point: click an existing atom and the group is **bonded** to it, keeping that atom's element, so clicking a nitrogen and picking `Ph` gives N–Ph. Click empty space instead and the group lands with its `*` still visible. Search folds case, hyphens and subscripts and takes several words, so `tert butyl` finds `tBu` and `cf3` finds `CF₃`; the abbreviation a query names outright comes first. Picking works from the keyboard (Enter arms the best match, arrows walk the grid), and a **Recently used** filter keeps the last 12 groups — kept between sessions only if you tick **Save history**, which is off by default. Thumbnails are drawn with the editor's own atom and bond items, so a tile looks like what lands on the canvas. Ships from its own repository ([`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)). **Groups** on the Plugin Toolbar, or `Plugins ▸ Group Template...`. Dependencies: PyQt6, RDKit. Compatible back to MoleditPy 3.0.0.
 
+### OPSIN Name to Structure
+
+Turns systematic IUPAC names into structures on your own computer with [OPSIN](https://github.com/dan2097/opsin), and loads them into the 2D editor — no network call and no database lookup, so it handles names no database has ever indexed. Paste a whole list, one name per line, and the batch is parsed in a single JVM start off the GUI thread. Every name gets a row, successes and failures alike, and a failed row carries **the reason OPSIN itself gave** — `pyridin-2-yl` reports that the name is just a substituent, `acetic` reports `"acid" not found after ic` — which usually names the option to tick. Results sort by any column (the first column is the input line, so there is always a way back to the order you typed), copy as SMILES/InChI/InChIKey across every selected row, and export to CSV. **OPSIN is a Java program: a Java runtime is required and cannot be installed with pip** — the plugin ships no jar of its own (it comes from `py2opsin`), and without Java the window opens with Convert disabled and an explanation rather than failing mid-batch. Ships from its own repository ([`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)). `Plugins ▸ OPSIN Name to Structure...`. Dependency: `py2opsin`, plus a JRE. Compatible back to MoleditPy 3.0.0. **[full page](./Plugin-OPSIN-Name-to-Structure)**
+
 ### DECIMER Image Importer
 
 Predicts a SMILES structure from a PNG/JPG/JPEG chemical-structure drawing using the [DECIMER](https://github.com/Kohulan/DECIMER-Image_Transformer) deep-learning model, running inference on a background thread (typically 10–30 seconds) so the UI stays responsive; drag-and-dropping an image file onto the main window also triggers prediction. `File ▸ Import from Image (DECIMER)...`. Dependencies: `DECIMER` (pulls in TensorFlow) and Pillow — on Windows, install `tensorflow-cpu` *before* DECIMER, and the plugin runs TensorFlow inference in an isolated subprocess to avoid a DLL conflict with PyQt6/PyVista.
@@ -426,6 +432,7 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer)
 - [Plugin: PMEFF](./Plugin-PMEFF)
 - [Plugin: Job Manager](./Plugin-Job-Manager)
+- [Plugin: OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure)
 - [Official Plugins (JP)](./Official-Plugins-JP)
 
 -----

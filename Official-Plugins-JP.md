@@ -2,7 +2,7 @@
 
 このページは、MoleditPy の公式プラグインコレクション — [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins)（`REGISTRY/plugins.json` が、ブラウザ版 [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) と **Plugin Installer** プラグインの両方が参照する権威あるインデックスです）に含まれるすべてのプラグインをカタログ化したものです。インストール方法は [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) を参照してください。
 
-大型プラグインのうち7つには、それぞれ専用の解説ページがあり、以下のエントリからリンクされています。
+大型プラグインのうち8つには、それぞれ専用の解説ページがあり、以下のエントリからリンクされています。
 
 - [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP)
 - [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP)
@@ -11,12 +11,13 @@
 - [CIF Viewer](./Plugin-CIF-Viewer-JP)
 - [PMEFF](./Plugin-PMEFF-JP)
 - [Job Manager](./Plugin-Job-Manager-JP)
+- [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP)
 
 特に断りのない限り、以下のすべてのプラグインは Windows、macOS、Linux、WSL および Python `>=3.9, <3.15` に対応しており、作者は HiroYokoyama です。
 
 -----
 
-## 一覧表（75件）
+## 一覧表（76件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -95,6 +96,7 @@
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | ORCA の `.out` から NICS を読み取り |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis メニュー（`add_analysis_tool`） | |
 | [Group Template](#group-template) | Editing | プラグインツールバー（**Groups**）＋ `Plugins ▸ Group Template...` | 310種の置換基パレット |
+| [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP) | Import | `Plugins ▸ OPSIN Name to Structure...` | オフラインの IUPAC 名 → 構造変換。JRE が必要 — **[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)** |
 
 -----
 
@@ -388,6 +390,10 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 
 2Dエディタ向けに、310種の置換基略号（Me、Ph、Boc、Ts、TBS、Bpin、アミノ酸側鎖、核酸塩基など）を検索可能なパレットとして提供します。配置は MoleditPy 自身のユーザーテンプレートモードを通して行われるため、ホバープレビューも Undo もエディタ本来のものがそのまま働きます。組み込みの User Templates が「クリックした原子をテンプレートの先頭原子で置き換える」のに対し、本プラグインの各エントリは `*` の結合点を持ち、既存の原子をクリックするとその原子の元素を保ったまま**結合**されます（窒素をクリックして `Ph` を選べば N–Ph になります）。空白をクリックした場合は `*` を残したまま配置されます。検索は大文字小文字・ハイフン・下付き文字を無視し、複数語も扱えるので `tert butyl` で `tBu`、`cf3` で `CF₃` が見つかり、クエリと完全一致する略号が先頭に来ます。キーボード操作にも対応し（Enter で最有力候補を選択、矢印キーでグリッドを移動）、**Recently used** フィルタが直近12件を保持します。この履歴をセッションをまたいで保存するのは **Save history** にチェックを入れたときだけで、既定ではオフです。サムネイルはエディタ自身の原子/結合アイテムで描画されるため、タイルの見た目がそのまま配置結果になります。独自リポジトリ（[`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)）から配布されます。プラグインツールバーの **Groups** ボタン、または `Plugins ▸ Group Template...`。依存関係：PyQt6、RDKit。MoleditPy 3.0.0 まで対応。
 
+### OPSIN Name to Structure
+
+[OPSIN](https://github.com/dan2097/opsin) を用いて、IUPAC 系統名をお使いのコンピュータ上で構造に変換し、2Dエディタに読み込みます。ネットワーク通信もデータベース検索も行わないため、どのデータベースにも収録されていない名前でも扱えます。1行に1つずつ名前をペーストすれば、バッチ全体が JVM の1回の起動で、GUI スレッドの外で解析されます。成功・失敗を問わずすべての名前が1行として表示され、失敗した行には **OPSIN 自身が示した理由**が入ります（`pyridin-2-yl` なら「置換基のみの名前である」、`acetic` なら `"acid" not found after ic`）。多くの場合、有効にすべきオプションがそのまま分かります。結果は任意の列で並び替えでき（先頭列は入力行番号なので、いつでも入力順に戻せます）、選択したすべての行の SMILES / InChI / InChIKey をコピーでき、CSV にエクスポートできます。**OPSIN は Java プログラムであり、Java ランタイムが必須で、pip ではインストールできません** — プラグイン自体は jar を同梱せず（`py2opsin` から取得します）、Java が無い場合はバッチ途中で失敗する代わりに、Convert を無効化して説明を表示します。独自リポジトリ（[`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)）から配布されます。`Plugins ▸ OPSIN Name to Structure...`。依存関係：`py2opsin` と JRE。MoleditPy 3.0.0 まで対応。**[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)**
+
 ### DECIMER Image Importer
 
 化学構造の描画（PNG/JPG/JPEG）から、[DECIMER](https://github.com/Kohulan/DECIMER-Image_Transformer) ディープラーニングモデルを使って SMILES 構造を予測します。推論はバックグラウンドスレッドで実行され（通常10〜30秒）UI の応答性は保たれます。画像ファイルをメインウィンドウにドラッグ&ドロップしても予測がトリガーされます。`File ▸ Import from Image (DECIMER)...`。依存関係：`DECIMER`（TensorFlow を引き込みます）と Pillow — Windows では DECIMER より *先に* `tensorflow-cpu` をインストールしてください。また、このプラグインは PyQt6/PyVista との DLL 競合を避けるため、TensorFlow の推論を隔離されたサブプロセスで実行します。
@@ -426,6 +432,7 @@ SSH 経由でリモートの HPC クラスタに計算を投入し、キュー�
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer-JP)
 - [Plugin: PMEFF](./Plugin-PMEFF-JP)
 - [Plugin: Job Manager](./Plugin-Job-Manager-JP)
+- [Plugin: OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP)
 
 -----
 
