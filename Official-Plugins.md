@@ -294,7 +294,7 @@ Saves debug/trace metadata (timestamp, file path, username, OS info, …) into t
 
 ### Settings Saver
 
-Save, load, edit, and manage settings presets in one unified dialog. `Settings ▸ Presets...`. **Edit...** opens a preset key by key: change values, rename it, add or remove keys, and tick which keys are applied on load — unticked ones are kept aside so the current value survives. A key left with an empty value, or one that carries no value at all, is skipped. Dependency: PyQt6.
+Save, load, edit, and manage settings presets in one unified dialog. `Settings ▸ Presets...`. **Edit...** opens a preset key by key: change values, rename it, add or remove keys, and tick which keys are applied on load — unticked ones are kept aside so the current value survives. A key whose value is empty — left that way by an older preset, or cleared here — is greyed out and skipped, and comes back to life as soon as a value is typed. Dependency: PyQt6.
 
 ### Structural Updater
 
