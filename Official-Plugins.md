@@ -16,7 +16,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (74 plugins)
+## Summary table (75 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -94,6 +94,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Job Manager](./Plugin-Job-Manager) | Utility | `Plugins ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH cluster submission + `.pmejbs` opener — **[full page](./Plugin-Job-Manager)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | reads NICS out of an ORCA `.out` |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis menu (`add_analysis_tool`) | |
+| [Group Template](#group-template) | Editing | Plugin Toolbar (**Groups**) + `Plugins ▸ Group Template...` | 310-substituent palette |
 
 -----
 
@@ -382,6 +383,10 @@ Brings 3D depth cues, rotation, and 3D-aware export into the 2D editor: distance
 ### Reaction Sketcher
 
 Adds a dedicated 2D reaction-drawing toolset directly on the main canvas: reaction arrows (forward, equilibrium, resonance, retrosynthetic, dashed, no-reaction), curved single/double electron-pushing arrows, text/plus/minus annotations, brackets (square/round/curly) and circles/ellipses, grouping (Ctrl+G/Ctrl+U) and alignment/distribution tools, a typography toolbar with chemistry auto-subscripting (typing `H2O` renders as H₂O), full undo/redo integration, a Shift+Right-Click context menu, and 15° angle snapping (hold Alt to bypass). Dependencies: RDKit, PyQt6.
+
+### Group Template
+
+A searchable palette of 310 substituent abbreviations for the 2D editor — Me, Ph, Boc, Ts, TBS, Bpin, amino-acid side chains, nucleobases and more — placed through MoleditPy's own user-template mode, so you get the editor's live hover preview and its own undo. Unlike the built-in User Templates, which turn the clicked atom into the template's first atom, every entry here carries a `*` attachment point: click an existing atom and the group is **bonded** to it, keeping that atom's element, so clicking a nitrogen and picking `Ph` gives N–Ph. Click empty space instead and the group lands with its `*` still visible. Search folds case, hyphens and subscripts and takes several words, so `tert butyl` finds `tBu` and `cf3` finds `CF₃`; the abbreviation a query names outright comes first. Picking works from the keyboard (Enter arms the best match, arrows walk the grid), and a **Recently used** filter keeps the last 12 groups — kept between sessions only if you tick **Save history**, which is off by default. Thumbnails are drawn with the editor's own atom and bond items, so a tile looks like what lands on the canvas. Ships from its own repository ([`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)). **Groups** on the Plugin Toolbar, or `Plugins ▸ Group Template...`. Dependencies: PyQt6, RDKit. Compatible back to MoleditPy 3.0.0.
 
 ### DECIMER Image Importer
 

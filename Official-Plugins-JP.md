@@ -16,7 +16,7 @@
 
 -----
 
-## 一覧表（74件）
+## 一覧表（75件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -94,6 +94,7 @@
 | [Job Manager](./Plugin-Job-Manager-JP) | Utility | `Plugins ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH でのクラスタ投入 + `.pmejbs` オープナー — **[詳細ページ](./Plugin-Job-Manager-JP)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | ORCA の `.out` から NICS を読み取り |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis メニュー（`add_analysis_tool`） | |
+| [Group Template](#group-template) | Editing | プラグインツールバー（**Groups**）＋ `Plugins ▸ Group Template...` | 310種の置換基パレット |
 
 -----
 
@@ -382,6 +383,10 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 ### Reaction Sketcher
 
 メインキャンバス上に、反応式描画専用の2Dツールセットを直接追加します：反応矢印（順方向、平衡、共鳴、逆合成、破線、反応なし）、単/二電子の巻き矢印、テキスト/プラス/マイナスの注釈、括弧（角括弧/丸括弧/波括弧）と円/楕円、グルーピング（Ctrl+G/Ctrl+U）と整列/分布ツール、化学記法の自動下付き文字対応の書体ツールバー（`H2O` と入力すると H₂O と表示される）、完全な Undo/Redo 統合、Shift+右クリックのコンテキストメニュー、15°角度スナップ（Alt 押下でバイパス可能）に対応しています。依存関係：RDKit、PyQt6。
+
+### Group Template
+
+2Dエディタ向けに、310種の置換基略号（Me、Ph、Boc、Ts、TBS、Bpin、アミノ酸側鎖、核酸塩基など）を検索可能なパレットとして提供します。配置は MoleditPy 自身のユーザーテンプレートモードを通して行われるため、ホバープレビューも Undo もエディタ本来のものがそのまま働きます。組み込みの User Templates が「クリックした原子をテンプレートの先頭原子で置き換える」のに対し、本プラグインの各エントリは `*` の結合点を持ち、既存の原子をクリックするとその原子の元素を保ったまま**結合**されます（窒素をクリックして `Ph` を選べば N–Ph になります）。空白をクリックした場合は `*` を残したまま配置されます。検索は大文字小文字・ハイフン・下付き文字を無視し、複数語も扱えるので `tert butyl` で `tBu`、`cf3` で `CF₃` が見つかり、クエリと完全一致する略号が先頭に来ます。キーボード操作にも対応し（Enter で最有力候補を選択、矢印キーでグリッドを移動）、**Recently used** フィルタが直近12件を保持します。この履歴をセッションをまたいで保存するのは **Save history** にチェックを入れたときだけで、既定ではオフです。サムネイルはエディタ自身の原子/結合アイテムで描画されるため、タイルの見た目がそのまま配置結果になります。独自リポジトリ（[`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)）から配布されます。プラグインツールバーの **Groups** ボタン、または `Plugins ▸ Group Template...`。依存関係：PyQt6、RDKit。MoleditPy 3.0.0 まで対応。
 
 ### DECIMER Image Importer
 
