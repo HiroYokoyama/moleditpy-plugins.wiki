@@ -63,7 +63,7 @@
 | [PySCF Calculator](./Plugin-PySCF-Calculator-JP) | DFT, Optimization, Visualization | `Extensions ▸ PySCF Calculator...` | macOS/Linux/WSL のみ — **[詳細ページ](./Plugin-PySCF-Calculator-JP)** |
 | [CIF Viewer](./Plugin-CIF-Viewer-JP) | File | `View ▸ CIF Viewer Panel` + `.cif` オープナー | **[詳細ページ](./Plugin-CIF-Viewer-JP)** |
 | [Metadata Saver](#metadata-saver) | Utility | `Settings ▸ Metadata Saver...` | デバッグ/トレース用メタデータ |
-| [Settings Saver](#settings-saver) | Utility | `Settings ▸ Presets...` | |
+| [Settings Saver](#settings-saver) | Utility | `Settings ▸ Presets...` | キー単位のプリセット編集 |
 | [Structural Updater](#structural-updater) | Utility | `Settings ▸ Structural Updater...` | |
 | [Dummy Atom Mode](#dummy-atom-mode) | Utility | 2D エディタのツールバートグル | `*` プレースホルダー原子 |
 | [Plugin Installer](#plugin-installer) | Utility | `Plugin ▸ Plugin Installer...` | |
@@ -292,7 +292,7 @@ POSCAR/INCAR/KPOINTS を出力します。タスクプリセット（一点計�
 
 ### Settings Saver
 
-1つの統合ダイアログで設定プリセットの保存、読み込み、管理ができます。`Settings ▸ Presets...`。依存関係：PyQt6。
+1つの統合ダイアログで設定プリセットの保存、読み込み、編集、管理ができます。`Settings ▸ Presets...`。**Edit...** ではプリセットをキー単位で編集でき、値の変更、名前の変更、キーの追加・削除に加えて、読み込み時に適用するキーをチェックボックスで選べます。チェックを外したキーは適用されず、現在の値がそのまま保持されます。値が空のキー、および値を持たないキーはスキップされます。依存関係：PyQt6。
 
 ### Structural Updater
 
@@ -429,4 +429,4 @@ SSH 経由でリモートの HPC クラスタに計算を投入し、キュー�
 
 -----
 
-*このカタログは 2026-08-05 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
+*このカタログは 2026-08-22 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*

@@ -63,7 +63,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [PySCF Calculator](./Plugin-PySCF-Calculator) | DFT, Optimization, Visualization | `Extensions ▸ PySCF Calculator...` | macOS/Linux/WSL only — **[full page](./Plugin-PySCF-Calculator)** |
 | [CIF Viewer](./Plugin-CIF-Viewer) | File | `View ▸ CIF Viewer Panel` + `.cif` opener | **[full page](./Plugin-CIF-Viewer)** |
 | [Metadata Saver](#metadata-saver) | Utility | `Settings ▸ Metadata Saver...` | debug/trace metadata |
-| [Settings Saver](#settings-saver) | Utility | `Settings ▸ Presets...` | |
+| [Settings Saver](#settings-saver) | Utility | `Settings ▸ Presets...` | per-key preset editor |
 | [Structural Updater](#structural-updater) | Utility | `Settings ▸ Structural Updater...` | |
 | [Dummy Atom Mode](#dummy-atom-mode) | Utility | 2D editor toolbar toggle | `*` placeholder atoms |
 | [Plugin Installer](#plugin-installer) | Utility | `Plugin ▸ Plugin Installer...` | |
@@ -292,7 +292,7 @@ Saves debug/trace metadata (timestamp, file path, username, OS info, …) into t
 
 ### Settings Saver
 
-Save, load, and manage settings presets in one unified dialog. `Settings ▸ Presets...`. Dependency: PyQt6.
+Save, load, edit, and manage settings presets in one unified dialog. `Settings ▸ Presets...`. **Edit...** opens a preset key by key: change values, rename it, add or remove keys, and tick which keys are applied on load — unticked ones are kept aside so the current value survives. A key left with an empty value, or one that carries no value at all, is skipped. Dependency: PyQt6.
 
 ### Structural Updater
 
@@ -430,4 +430,4 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 
 -----
 
-*This catalogue was written on 2026-08-05. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
+*This catalogue was written on 2026-08-22. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
