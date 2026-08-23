@@ -67,6 +67,10 @@ Absorption and CD spectra with Gaussian broadening (adjustable sigma) and a peak
 
 A nucleus-specific (1H/13C/...) stick spectrum plotted against experimental reference standards (TMS, CDCl₃, DMSO-d6, etc.), with multiplet simulation using J-coupling/first-order multiplicity and an adjustable Lorentzian linewidth. The **Custom References** dialog lets you add and manage your own δ_ref/σ_ref standards. Equivalent atoms can be merged manually, with an explicit **Save Merges** button (a close-without-saving prompt appears if merges are unsaved). Spectrum peaks and 3D atoms stay in sync bidirectionally — select one, and the other highlights — and an optional "Show shift values" 3D label mode shows `δ original → merged` for merged atoms.
 
+### NICS (optional)
+
+`Analysis ▸ NICS Analysis...` hands the output file already open in the analyzer straight to the separate [ORCA NICS Analyzer](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) plugin, so no second file dialog is needed. The entry only appears while that plugin is installed and loaded — it is re-checked every time the Analysis menu opens, so installing the NICS analyzer mid-session makes it show up — and stays hidden otherwise.
+
 ### Bond Analysis
 
 A Mayer bond-order matrix table and an NBO orbital list with %s/%p/%d/%f hybridization breakdown (double-click a row for the raw NBO detail), plus an E(2) second-order perturbation donor–acceptor table. Selecting a row highlights the involved atoms in 3D.
@@ -94,8 +98,9 @@ A separate panel for reference/correlation (MP2, CCSD) / triples (CCSD(T)) energ
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — for generating the `.inp` this `.out` file came from
+- [ORCA NICS Analyzer](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) — the optional plugin behind `Analysis ▸ NICS Analysis...`
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)
 
 -----
 
-*This page documents **ORCA Result Analyzer v3.14.2**, and was last updated on 2026-08-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v3.15.0**, and was last updated on 2026-08-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

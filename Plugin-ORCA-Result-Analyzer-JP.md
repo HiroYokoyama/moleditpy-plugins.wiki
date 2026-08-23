@@ -67,6 +67,10 @@ Electronic Energy / ZPE / Enthalpy / Gibbs のサマリーで、振動/回転/�
 
 TMS、CDCl₃、DMSO-d6 などの実験参照標準に対してプロットされる核種別（1H/13C/…）スティックスペクトルで、J カップリング/一次多重度を用いた多重線シミュレーションと調整可能なローレンツ線幅を備えます。**Custom References** ダイアログで独自の δ_ref/σ_ref 標準を追加・管理できます。等価な原子は手動でマージでき、明示的な **Save Merges** ボタンがあります（未保存のマージがある状態で閉じようとすると確認プロンプトが表示されます）。スペクトルのピークと3D原子は双方向に同期しており、一方を選択すると他方がハイライトされます。オプションの「Show shift values」3Dラベルモードでは、マージされた原子について `δ original → merged` が表示されます。
 
+### NICS（オプション）
+
+`Analysis ▸ NICS Analysis...` は、アナライザーで既に開いている出力ファイルを別プラグインの [ORCA NICS Analyzer](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) にそのまま渡すため、ファイル選択をやり直す必要がありません。このメニュー項目は、そのプラグインがインストールされ読み込まれている場合にのみ表示されます（Analysis メニューを開くたびに再確認されるため、セッション中にインストールしても反映されます）。インストールされていない場合は非表示のままです。
+
 ### Bond Analysis
 
 Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ NBO 軌道リスト（行をダブルクリックすると生の NBO 詳細を表示）、さらに E(2) 二次摂動ドナー–アクセプターテーブル。行を選択すると関与する原子が3Dでハイライトされます。
@@ -94,8 +98,9 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) — この `.out` ファイルの元になった `.inp` の生成
+- [ORCA NICS Analyzer](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) — `Analysis ▸ NICS Analysis...` から呼び出されるオプションのプラグイン
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export-JP)
 
 -----
 
-*このページは **ORCA Result Analyzer v3.14.2** を対象に、2026-08-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v3.15.0** を対象に、2026-08-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
