@@ -2,7 +2,7 @@
 
 This page catalogues every plugin in MoleditPy's official collection — [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins), whose `REGISTRY/plugins.json` is the authoritative index read by both the in-browser [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) and the **Plugin Installer** plugin. See [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) for how to install any of these.
 
-Eight of the larger plugins have their own dedicated walkthrough page, linked from their entry below:
+Nine of the larger plugins have their own dedicated walkthrough page, linked from their entry below:
 
 - [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — [JP](./Plugin-ORCA-Input-Generator-Pro-JP)
 - [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — [JP](./Plugin-ORCA-Result-Analyzer-JP)
@@ -12,12 +12,13 @@ Eight of the larger plugins have their own dedicated walkthrough page, linked fr
 - [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)
 - [Job Manager](./Plugin-Job-Manager) — [JP](./Plugin-Job-Manager-JP)
 - [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) — [JP](./Plugin-OPSIN-Name-to-Structure-JP)
+- [Camera Position Setter](./Plugin-Camera-Position-Setter) — [JP](./Plugin-Camera-Position-Setter-JP)
 
 Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and WSL, and Python `>=3.9, <3.15`, and is authored by HiroYokoyama.
 
 -----
 
-## Summary table (76 plugins)
+## Summary table (77 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -83,6 +84,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins menu (legacy) | multi-frame XYZ player + GIF recording |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | live camera spin |
+| [Camera Position Setter](./Plugin-Camera-Position-Setter) | Visualization, Utility | `View ▸ Camera Position Setter...` | numeric camera control + viewpoint bookmarks — **[full page](./Plugin-Camera-Position-Setter)** |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | depth cues on the 2D canvas |
 | [Reaction Sketcher](#reaction-sketcher) | File, Utility, Visualization | 2D-canvas toolbar | reaction drawing tools |
 | [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
@@ -377,6 +379,10 @@ Exports a rotating GIF by orbiting the camera around either global (X/Y/Z) or lo
 ### Auto Rotator
 
 Continuously spins the 3D viewer by orbiting the camera around a chosen axis — Global X/Y/Z or view-relative Roll/Elevation/Azimuth — at an adjustable, sign-reversible °/s speed, for live presentation (a non-recording companion to Rotation Giffer). `View ▸ Auto Rotator...`. Dependencies: PyVista, PyQt6, NumPy.
+
+### Camera Position Setter
+
+Numeric control panel for the 3D camera: type the position, focal point, view-up vector, distance, and FOV directly, switch between perspective and parallel (orthographic) projection, jump to any standard Cartesian or isometric view, center the focal point on the molecule or on the atoms selected in the 3D viewport, and nudge by exact 5°/15°/45°/90° yaw/pitch/roll steps. Viewpoints can be bookmarked either globally (all sessions) or into the `.pmeprj` project file, and the camera state copies to and pastes from the clipboard as JSON or a PyVista `[position, focal_point, view_up]` list. `View ▸ Camera Position Setter...`. Dependencies: PyVista, PyQt6, NumPy. **[Full page](./Plugin-Camera-Position-Setter)**
 
 ### 3D Molecule on 2D
 

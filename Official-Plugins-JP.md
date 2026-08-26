@@ -2,7 +2,7 @@
 
 このページは、MoleditPy の公式プラグインコレクション — [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins)（`REGISTRY/plugins.json` が、ブラウザ版 [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) と **Plugin Installer** プラグインの両方が参照する権威あるインデックスです）に含まれるすべてのプラグインをカタログ化したものです。インストール方法は [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) を参照してください。
 
-大型プラグインのうち8つには、それぞれ専用の解説ページがあり、以下のエントリからリンクされています。
+大型プラグインのうち9つには、それぞれ専用の解説ページがあり、以下のエントリからリンクされています。
 
 - [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP)
 - [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP)
@@ -12,12 +12,13 @@
 - [PMEFF](./Plugin-PMEFF-JP)
 - [Job Manager](./Plugin-Job-Manager-JP)
 - [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP)
+- [Camera Position Setter](./Plugin-Camera-Position-Setter-JP)
 
 特に断りのない限り、以下のすべてのプラグインは Windows、macOS、Linux、WSL および Python `>=3.9, <3.15` に対応しており、作者は HiroYokoyama です。
 
 -----
 
-## 一覧表（76件）
+## 一覧表（77件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -83,6 +84,7 @@
 | [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins メニュー（レガシー） | マルチフレーム XYZ の再生と GIF 録画 |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | カメラのライブ回転 |
+| [Camera Position Setter](./Plugin-Camera-Position-Setter-JP) | Visualization, Utility | `View ▸ Camera Position Setter...` | カメラの数値制御＋視点ブックマーク — **[詳細ページ](./Plugin-Camera-Position-Setter-JP)** |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | 2D キャンバス上の奥行き表現 |
 | [Reaction Sketcher](#reaction-sketcher) | File, Utility, Visualization | 2D キャンバスのツールバー | 反応式描画ツール |
 | [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
@@ -377,6 +379,10 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 ### Auto Rotator
 
 選択した軸 — グローバル X/Y/Z、またはビュー相対の Roll/Elevation/Azimuth — を中心にカメラを周回させ続けることで、3Dビューアを連続的に回転させます。調整可能で符号反転もできる °/s 単位の速度で、ライブプレゼンテーション向けです（Rotation Giffer の、記録を行わない対になるツールです）。`View ▸ Auto Rotator...`。依存関係：PyVista、PyQt6、NumPy。
+
+### Camera Position Setter
+
+3Dカメラのための数値制御パネルです。カメラ位置・注視点・上方向ベクトル・距離・視野角を直接入力でき、透視投影と平行（正射）投影を切り替え、標準的な直交軸ビューや等角ビューへワンクリックで移動し、注視点を分子全体または3Dビューポートで選択した原子に合わせ、5°/15°/45°/90° の厳密な刻みで Yaw/Pitch/Roll を回転させられます。視点はグローバル（全セッション）または `.pmeprj` プロジェクトファイルにブックマークでき、カメラ状態は JSON もしくは PyVista の `[position, focal_point, view_up]` 形式でクリップボードとやり取りできます。`View ▸ Camera Position Setter...`。依存関係：PyVista、PyQt6、NumPy。**[詳細ページ](./Plugin-Camera-Position-Setter-JP)**
 
 ### 3D Molecule on 2D
 

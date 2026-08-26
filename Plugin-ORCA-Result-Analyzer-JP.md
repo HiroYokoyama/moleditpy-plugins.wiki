@@ -103,4 +103,4 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 
 -----
 
-*このページは **ORCA Result Analyzer v3.15.0** を対象に、2026-08-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v3.15.4** を対象に、2026-08-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

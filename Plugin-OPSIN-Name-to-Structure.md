@@ -122,4 +122,4 @@ For the other direction, and for trade names and CAS numbers — which are looku
 
 -----
 
-*This page documents **OPSIN Name to Structure v1.0.0**, and was written on 2026-08-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OPSIN Name to Structure v1.0.1**, and was last updated on 2026-08-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

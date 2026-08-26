@@ -180,6 +180,31 @@ nothing is polled, when there are no jobs. A desktop notification names the
 job and host when one finishes, fails, or vanishes from the queue — on by
 default, one checkbox away from off.
 
+### Chat alerts
+
+A desktop notification reaches whoever is sitting at this machine, and an
+overnight calculation ends when nobody is. **Chat alerts...** takes a webhook
+URL and posts the same sentence to Slack, Discord, Teams, or anything else
+that accepts a JSON POST — which is what puts it on a phone.
+
+Nothing is installed for it (it uses `urllib`), and nothing leaves the machine
+until you paste a URL in. The payload key is chosen from the URL, because the
+services disagree and are unforgiving: Discord reads `content` and rejects a
+body carrying fields it does not know, while Slack and Teams read `text`. Only
+`http` and `https` are accepted, so a pasted file path cannot make the plugin
+read a local file.
+
+Chat alerts have their own checkbox beside the desktop one, so you can pause
+room messages for a week without deleting a URL you would then have to dig out
+of your workspace again. Two deliberate asymmetries:
+
+- The tick **cannot be set before a room is configured** — a tick with nothing
+  behind it would claim messages are going out when none are, and only a job
+  ending would disprove it.
+- **Saving a URL does not switch it on.** Sending a job's name and host off
+  this machine is a decision to take deliberately. Clearing the URL *does*
+  switch it off, there being nothing left to post to.
+
 When a job ends, outputs are fetched automatically — next to the input file
 by default — and handed to whichever plugin already claims that file type: a
 finished ORCA run opens straight in the
@@ -269,4 +294,4 @@ decide what comes back; there is no `sacct`, no `sinfo`, no quota lookup.
 
 -----
 
-*This page documents **Job Manager v1.0.2**, and was last updated on 2026-08-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v1.1.3**, and was last updated on 2026-08-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
