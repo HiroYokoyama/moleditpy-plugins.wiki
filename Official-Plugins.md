@@ -39,7 +39,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | GFN2/GFN1-xTB via tblite |
 | [All-Trans Optimizer](#all-trans-optimizer) | Optimization | `3D Edit ▸ All-Trans Optimizer` | |
 | [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugins menu (legacy) | Monte Carlo declash |
-| [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG sampling |
+| [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG sampling, threaded + stoppable |
 | [Step Optimizer](#step-optimizer) | Optimization | `3D Edit ▸ Step Optimizer...` | live per-step animation |
 | [PMEFF](./Plugin-PMEFF) | Optimization | selectable Optimize 3D method + `Analysis`/`Settings`/`3D Edit` | full periodic table FF — **[full page](./Plugin-PMEFF)** |
 | [Symmetry Analyzer](#symmetry-analyzer) | Analysis | `3D Edit ▸ Symmetrize...` | point group + symmetrization |
@@ -182,7 +182,7 @@ A Monte Carlo-based tool for resolving steric clashes in complex or roughly-draw
 
 ### Conformational Search
 
-Performs RDKit ETKDG-based conformational sampling and energy minimization to find low-energy conformers. `3D Edit ▸ Conformational Search...`. Dependency: RDKit.
+Performs RDKit ETKDG-based conformational sampling and energy minimization to find low-energy conformers, ranked by energy in a table — select a row to preview that conformer in the 3D view. The search runs on a background thread with a progress bar and a **Stop** button, so the window stays responsive and a long run can be abandoned; stopping keeps whatever conformers were already optimized. The number of conformers to generate is set in the dialog (default 30), and the force field (MMFF94 or UFF) defaults to the app's Optimize 3D setting. `3D Edit ▸ Conformational Search...`. Dependency: RDKit.
 
 ### Step Optimizer
 
@@ -443,4 +443,4 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 
 -----
 
-*This catalogue was written on 2026-08-22. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
+*This catalogue was written on 2026-08-27. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*

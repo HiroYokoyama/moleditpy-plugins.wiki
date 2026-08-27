@@ -39,7 +39,7 @@
 | [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | tblite 経由の GFN2/GFN1-xTB |
 | [All-Trans Optimizer](#all-trans-optimizer) | Optimization | `3D Edit ▸ All-Trans Optimizer` | |
 | [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugins メニュー（レガシー） | モンテカルロ法による立体障害解消 |
-| [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG サンプリング |
+| [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG サンプリング、別スレッドで中断可能 |
 | [Step Optimizer](#step-optimizer) | Optimization | `3D Edit ▸ Step Optimizer...` | 1ステップごとのライブアニメーション |
 | [PMEFF](./Plugin-PMEFF-JP) | Optimization | Optimize 3D の選択可能な手法 + `Analysis`/`Settings`/`3D Edit` | 全周期表対応のフォースフィールド — **[詳細ページ](./Plugin-PMEFF-JP)** |
 | [Symmetry Analyzer](#symmetry-analyzer) | Analysis | `3D Edit ▸ Symmetrize...` | 点群 + 対称化 |
@@ -182,7 +182,7 @@ Gaussian Freq Analyzer の ORCA 出力版です：ORCA の `.out`/`.log` ファ�
 
 ### Conformational Search
 
-RDKit の ETKDG ベースのコンフォメーションサンプリングとエネルギー最小化を実行し、低エネルギーのコンフォマーを探索します。`3D Edit ▸ Conformational Search...`。依存関係：RDKit。
+RDKit の ETKDG ベースのコンフォメーションサンプリングとエネルギー最小化を実行し、低エネルギーのコンフォマーをエネルギー順の表に一覧表示します（行を選択するとそのコンフォマーを 3D ビューでプレビューできます）。探索はバックグラウンドスレッドで実行され、進捗バーと **Stop** ボタンを備えています。このため探索中もウィンドウは応答し続け、長い計算を途中で中断できます（中断してもそれまでに最適化されたコンフォマーは保持されます）。生成するコンフォマー数はダイアログで指定でき（既定値 30）、フォースフィールド（MMFF94 / UFF）の初期値はアプリの Optimize 3D 設定に従います。`3D Edit ▸ Conformational Search...`。依存関係：RDKit。
 
 ### Step Optimizer
 
@@ -442,4 +442,4 @@ SSH 経由でリモートの HPC クラスタに計算を投入し、キュー�
 
 -----
 
-*このカタログは 2026-08-22 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
+*このカタログは 2026-08-27 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
