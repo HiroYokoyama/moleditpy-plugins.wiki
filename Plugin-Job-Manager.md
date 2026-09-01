@@ -12,7 +12,7 @@ watch, fetch, open.
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
-| Menu location | `Extensions ▸ Job Manager ▸ Job Monitor` / `▸ Submit Job...` |
+| Menu location | `Extensions ▸ Job Manager ▸ Job Monitor` / `▸ Host Monitor` / `▸ Submit Job...` / `▸ Local API...` |
 | Extra dependencies | None — uses the system `ssh`/`scp`. `pip install paramiko` only if a host needs password auth |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -174,6 +174,13 @@ at all — a hard kill, an OOM, a node falling over — and the remote directory
 is still listed in the tooltip, with **Download** and **Tail Log** both still
 working.
 
+Two MoleditPy windows share one job list, and each keeps its own view of it
+in memory. **Reload List** re-reads the file and says what the other instance
+changed — jobs added, removed, or moved on — rather than leaving one window
+quietly showing a list that stopped being true. A job that arrives that way is
+picked up by the poller immediately, since nothing here had been asking its
+host about it.
+
 A counter appears in MoleditPy's own status bar while anything is running,
 queued or blocked, and opens the monitor when clicked; nothing is shown, and
 nothing is polled, when there are no jobs. A desktop notification names the
@@ -217,7 +224,9 @@ resources.
 
 -----
 
-## 6. Submitting from an input generator
+## 6. Submitting from other programs
+
+### From an input generator
 
 [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) and
 [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) both
@@ -231,6 +240,62 @@ results need no downloading. Pick a host yourself and it stays picked. Any
 other plugin can do the same through
 `job_manager.submit_file(paths, name="")`, a public API found via the host's
 plugin list.
+
+### From a script, over the local API
+
+A program that is not a MoleditPy plugin — a script, a pipeline, another
+application — can submit jobs, watch them and collect results through a small
+HTTP API the plugin serves on `127.0.0.1`.
+
+It is **off until you switch it on**, under `Extensions ▸ Job Manager ▸ Local
+API...`. Nothing listens, and no token is even written to disk, on a machine
+where the plugin is merely installed. Ticking the box shows the URL and the
+token a client needs, and starts the API again at every launch until you
+untick it.
+
+```bash
+python -m job_manager.api_client submit h2o.inp \
+    --host mycluster \
+    --command "/opt/orca/orca {input} > {stem}.out" --cpus 8 --memory 16GB
+
+python -m job_manager.api_client wait <job id> --download
+```
+
+```python
+from job_manager.api_client import JobManagerClient
+
+client = JobManagerClient()          # finds the running MoleditPy itself
+job = client.submit(host="mycluster", files=["h2o.inp"],
+                    command="/opt/orca/orca {input} > {stem}.out")
+final = client.wait(job["id"])
+```
+
+A submission arriving this way is not a second submission path: it builds the
+same preset the wizard builds and hands it to the same code, so it is polled,
+chained, downloaded and announced exactly like one you typed in — and it
+appears in the job table beside the others. The client is standard library
+only and imports nothing else from the plugin, so it can be copied next to
+whatever program needs it. Routes cover submitting, listing, cancelling,
+downloading, tailing a log and listing a job's remote files.
+
+A plugin running *inside* MoleditPy should not go out over a socket to reach
+the process it is already in: `job_manager.submit_job(request)` is the same
+handler, taking the same fields. It submits without opening the wizard, which
+is the difference from `submit_file()` above — use that one when a person is
+there to choose a host, and this one when nobody is.
+
+**What the token protects, and what it does not.** The socket binds
+`127.0.0.1` only and that is not configurable; every request must carry the
+token; and a request carrying a web page's `Origin` is refused, so a site
+cannot make your browser submit a job on your behalf. But any program running
+as you can read the token and then submit to your clusters exactly as you
+could — this is a convenience for programs you run, not a sandbox around
+them. *New token* invalidates every client using the old one.
+
+The port defaults to 8765, which does not collide with the MCP Server
+plugin's 7891; a port already in use is not an error either way, since the API takes a free one and records it where
+clients look. Every route, every field and the full security model are in
+[`docs/API.md`](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/docs/API.md).
 
 -----
 
@@ -260,6 +325,8 @@ run for days.
 | `jobs.pmejbs` | the tracked job list, plain JSON |
 | `archived/jobs_<date>.pmejbs` | lists written by **Clear List** — clearing never deletes |
 | `downloads/` | fetched results, one directory per job |
+| `api_token` | the local API's shared secret — written on first use only if you switched that API on, and readable only by you |
+| `api.json` | where the local API is listening, written while it runs and deleted when it stops; this is how a client finds it |
 
 A folder of results nobody tracked — fetched by hand, copied off a cluster,
 or run before this plugin existed — can be rebuilt into a read-only job
@@ -280,6 +347,10 @@ hand, which Job Manager passes through and then tracks normally.
 and one-predecessor dependencies — no priorities, no backfill, no fair
 share, no reservations, no accounting.
 
+**The local API is local.** It binds the loopback address and there is no
+setting that puts it on a network, so it cannot be used to drive MoleditPy on
+one machine from another.
+
 **No file browser and no allocation/accounting queries** — fetch patterns
 decide what comes back; there is no `sacct`, no `sinfo`, no quota lookup.
 
@@ -294,4 +365,4 @@ decide what comes back; there is no `sacct`, no `sinfo`, no quota lookup.
 
 -----
 
-*This page documents **Job Manager v1.1.3**, and was last updated on 2026-08-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v1.3.0**, and was last updated on 2026-09-02. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

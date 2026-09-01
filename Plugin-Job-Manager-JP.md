@@ -8,7 +8,7 @@
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
-| メニュー位置 | `Extensions ▸ Job Manager ▸ Job Monitor` / `▸ Submit Job...` |
+| メニュー位置 | `Extensions ▸ Job Manager ▸ Job Monitor` / `▸ Host Monitor` / `▸ Submit Job...` / `▸ Local API...` |
 | 追加の依存関係 | なし — システムの `ssh`/`scp` を使用。パスワード認証が必要なホストのみ `pip install paramiko` |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
@@ -89,6 +89,8 @@ ORCA、Gaussian、Psi4、NWChem、Q-Chem、GAMESS の入力ファイルは自身
 
 `FAILED (rc=143)` はスケジューラ自身がジョブを kill したサイン — 143 は `128 + SIGTERM`、つまりウォールタイム超過、プリエンプション、あるいはノードドレインです。`LOST` はラッパーが終了コードを書き込まないままジョブがキューから消えたことを意味します — 強制 kill、OOM、ノードのクラッシュなどです。リモートディレクトリはツールチップに表示され続け、**Download** と **Tail Log** はどちらも引き続き使えます。
 
+2つの MoleditPy ウィンドウは1つのジョブリストを共有しますが、それぞれがメモリ上に自分の view を持ちます。**Reload List** はファイルを読み直し、もう一方のインスタンスが何を変更したか（ジョブの追加・削除・状態の変化）を知らせます — 片方のウィンドウが、すでに真実でなくなったリストを黙って表示し続けることがないようにするためです。この経路で現れたジョブはただちにポーラーが拾います。こちら側はそのホストにまだ何も問い合わせていなかったからです。
+
 何かが実行中・キュー中・ブロック中の間は MoleditPy 自身のステータスバーにカウンターが表示され、クリックするとモニターが開きます。ジョブがなければ何も表示されず、ポーリングも行われません。ジョブが完了・失敗・キューから消えたときはデスクトップ通知でジョブ名とホスト名が知らされます — 既定でオンで、チェックボックス1つでオフにできます。
 
 ### チャット通知
@@ -106,9 +108,42 @@ ORCA、Gaussian、Psi4、NWChem、Q-Chem、GAMESS の入力ファイルは自身
 
 -----
 
-## 6. 入力ジェネレータからの投入
+## 6. 他のプログラムからの投入
+
+### 入力ジェネレータから
 
 [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) と [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) は、このプラグインがインストールされていると Save の隣に **Submit to Cluster...** ボタンを表示します — インストールされていなければボタン自体が現れません。入力を保存してこのプラグインに渡し、ファイル選択もジョブ名の再入力も不要です。この経路で渡された仕事には投入先のホストの手がかりがない（ファイルは保存ダイアログで指定した場所に書かれるだけ）ため、**equal path** を設定したホストがあればそちらでウィザードが開きます — 結果のダウンロードが不要な唯一のマシンだからです。自分でホストを選べばその選択が優先されます。他のプラグインも、ホストのプラグインリストから見つかる公開 API `job_manager.submit_file(paths, name="")` を使って同じことができます。
+
+### スクリプトから — ローカル API 経由
+
+MoleditPy のプラグインではないプログラム — スクリプト、パイプライン、別のアプリケーション — も、このプラグインが `127.0.0.1` で提供する小さな HTTP API を通じて、ジョブの投入・監視・結果の回収ができます。
+
+これは**自分で有効にするまでオフ**です（`Extensions ▸ Job Manager ▸ Local API...`）。プラグインをインストールしただけのマシンでは、何もリッスンせず、トークンがディスクに書かれることもありません。チェックを入れるとクライアントに必要な URL とトークンが表示され、以後はチェックを外すまで起動のたびに API が立ち上がります。
+
+```bash
+python -m job_manager.api_client submit h2o.inp \
+    --host mycluster \
+    --command "/opt/orca/orca {input} > {stem}.out" --cpus 8 --memory 16GB
+
+python -m job_manager.api_client wait <job id> --download
+```
+
+```python
+from job_manager.api_client import JobManagerClient
+
+client = JobManagerClient()          # 起動中の MoleditPy を自分で見つけます
+job = client.submit(host="mycluster", files=["h2o.inp"],
+                    command="/opt/orca/orca {input} > {stem}.out")
+final = client.wait(job["id"])
+```
+
+この経路で届いた投入は第2の投入経路ではありません。ウィザードが組み立てるのと同じプリセットを組み立て、同じコードに渡します — したがってポーリング、連鎖、ダウンロード、通知はすべて手で入力したジョブとまったく同じに扱われ、ジョブテーブルにも並んで現れます。クライアントは標準ライブラリのみで、プラグインの他のモジュールを一切 import しないため、必要なプログラムの隣にコピーして使えます。ルートは投入・一覧・キャンセル・ダウンロード・ログの tail・リモートファイル一覧をカバーします。
+
+MoleditPy の*内側*で動くプラグインは、すでに自分がいるプロセスにソケット経由で到達する必要はありません。`job_manager.submit_job(request)` が同じハンドラで、同じフィールドを受け取ります。ウィザードを開かずに投入する点が上記の `submit_file()` との違いです — ホストを選ぶ人がいるときは前者を、いないときはこちらを使ってください。
+
+**トークンが守るもの、守らないもの。** ソケットは `127.0.0.1` のみにバインドし、それは設定で変更できません。すべてのリクエストにトークンが必要で、Web ページの `Origin` を伴うリクエストは拒否されるため、サイトがあなたのブラウザにジョブを投入させることはできません。ただし、あなたと同じ権限で動くプログラムはそのトークンを読めるため、あなた自身とまったく同じようにクラスタへ投入できます — これはあなたが実行するプログラムのための利便性であって、それらを閉じ込めるサンドボックスではありません。*New token* は古いトークンを使っているクライアントをすべて無効にします。
+
+ポートの既定は 8765 で、MCP Server プラグインの 7891 とは衝突しません。すでに使われているポートでもエラーにはならず、API は空いているポートを取り、クライアントが参照する場所にその番号を記録します。全ルート・全フィールド・セキュリティモデルの詳細は [`docs/API.md`](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/docs/API.md) にあります。
 
 -----
 
@@ -135,6 +170,8 @@ python -m job_manager --host-monitor     # Host Monitor
 | `jobs.pmejbs` | 追跡中のジョブ一覧（プレーンな JSON） |
 | `archived/jobs_<date>.pmejbs` | **Clear List** で書き出されたリスト — クリアしても削除はされません |
 | `downloads/` | 取得済みの結果（ジョブごとに1ディレクトリ） |
+| `api_token` | ローカル API の共有シークレット — ローカル API を有効にした場合にのみ、初回使用時に書き込まれます。読めるのは本人だけです |
+| `api.json` | ローカル API の待ち受け先。稼働中に書かれ、停止時に削除されます — クライアントはこれで API を見つけます |
 
 手作業で取得した、クラスタからコピーしてきた、あるいはこのプラグインが存在する前に実行された — 誰も追跡していない結果のフォルダは、**Rebuild list from folder** で読み取り専用のジョブ記録として再構築できます：出力を含むディレクトリごとに1エントリが、その隣に保存されます。再構築されたリストの中身は、背後にホストがないため投入もキャンセルもポーリングもできません。
 
@@ -145,6 +182,8 @@ python -m job_manager --host-monitor     # Host Monitor
 **ワークフローグラフはありません。** 連鎖は一直線です — 各ジョブは正確に1つの先行ジョブを待ちます。ファンアウトも、「A と B の両方の後に C を実行する」も、失敗時のリトライもありません。分岐が必要な場合は *Extra directives* に手で依存関係を書いてください。Job Manager はそれをそのまま通し、通常どおり追跡します。
 
 **ヘルパーキューはバッチシステムではありません。** 2つのリソース予算と単一先行依存を持つ FIFO です — 優先度、バックフィル、フェアシェア、予約、アカウンティングはありません。
+
+**ローカル API はローカル専用です。** ループバックアドレスにバインドし、ネットワークに公開する設定は存在しません。したがって、別のマシンからこのマシンの MoleditPy を操作する用途には使えません。
 
 **ファイルブラウザはありません。また割り当て/アカウンティング照会もありません** — 何が戻ってくるかは取得パターンが決めます。`sacct` も `sinfo` もクォータ照会もありません。
 
@@ -159,4 +198,4 @@ python -m job_manager --host-monitor     # Host Monitor
 
 -----
 
-*このページは **Job Manager v1.1.3** を対象に、2026-08-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v1.3.0** を対象に、2026-09-02 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
