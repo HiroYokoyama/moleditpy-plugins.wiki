@@ -1,0 +1,42 @@
+# Plugin: High Resolution Imager
+
+**High Resolution Imager** captures publication-ready screenshots of MoleditPy's 3D molecular viewport at arbitrary user-defined resolutions (up to 4K, 8K, or print-DPI standards) independent of your computer monitor's physical dimensions.
+
+| | |
+| :--- | :--- |
+| Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/High_Resolution_Imager`) |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Menu location | `File ▸ Export ▸ High Resolution Screenshot...` |
+| Extra dependencies | None (uses PyVista, PyQt6 from the MoleditPy environment) |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+-----
+
+## 1. Offscreen supersampled rendering
+
+- **Monitor-independent resolution**: Render 3D images at dimensions far exceeding physical display boundaries (e.g. $3840 \times 2160$, $7680 \times 4320$, or 300/600 DPI print resolutions) using PyVista off-screen rendering buffers.
+- **Aspect ratio preservation**: Locks the current camera viewpoint, field-of-view, and perspective projection so the exported image exactly frames what is seen on screen.
+
+-----
+
+## 2. Image export options
+
+- **Transparent background**: Export PNG images with clean alpha channel transparency, ready for immediate inclusion into journal manuscripts, PowerPoint slides, or posters.
+- **Format support**: Save directly to PNG, JPEG, TIFF, or BMP.
+- **Antialiased edges**: High-resolution supersampling naturally smooths atomic silhouettes and specular highlights.
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Plugin: Rotation Giffer](./Plugin-Rotation-Giffer) — export animated rotating GIFs
+- [Plugin: Advanced Rendering](./Plugin-Advanced-Rendering) — PBR shading and ambient occlusion
+- [Plugin: Camera Position Setter](./Plugin-Camera-Position-Setter) — reproducible camera angles
+
+-----
+
+*This page documents **High Resolution Imager v2026.06.27**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
