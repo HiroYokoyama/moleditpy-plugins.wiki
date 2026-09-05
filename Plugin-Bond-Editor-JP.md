@@ -1,0 +1,50 @@
+# Plugin: Bond Editor (日本語)
+
+**Bond Editor** は、化学結合の追加・削除、結合次数（単結合・二重結合・三重結合・芳香族）の変更、結合長（$\text{\AA}$）の数値調整をテーブルおよび3Dビューポートのインタラクティブなクリック操作で行えるプラグインです。
+
+| | |
+| :--- | :--- |
+| リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/Bond_Editor`) |
+| 作者 | HiroYokoyama |
+| 対応 OS | Windows, macOS, Linux, WSL |
+| 対応 Python | `>=3.9, <3.15` |
+| メニュー配置 | `3D Edit ▸ Bond Editor...` |
+| 追加依存パッケージ | なし (MoleditPy環境の RDKit, NumPy, PyVista, PyQt6 を利用) |
+
+プラグイン全体のカタログは [Official Plugins (日本語)](./Official-Plugins-JP) を参照してください。
+
+-----
+
+## 1. 主な機能
+
+- **結合情報テーブル**:
+  - 分子内のすべての結合を、原子1、原子2、結合種別（Single, Double, Triple, Aromatic）、現在の結合長（$\text{\AA}$）として一覧表示します。
+  - ドロップダウンで結合種別を切り替えると、即座にトポロジーが更新されます。
+  - 結合長の数値を編集すると、原子間ベクトルに沿って一方の原子（または連結されたフラグメント）を移動させて結合長を調整できます。
+- **3Dビューポートからの直接選択・作成**:
+  - **Pick Bond モード**: 3D画面上の結合を直接クリックすると、テーブル内の該当結合が選択・ハイライトされます。
+  - **Create Bond モード**: 3D画面上の2つの原子を順番にクリックすることで、新規結合を即座に架橋・生成します。
+- **結合の削除**:
+  - テーブルで選択した結合を削除（または `Delete` キー）することで、原子そのものを残したまま結合のみを切断できます。
+
+-----
+
+## 2. 基本的な操作手順
+
+1. `3D Edit ▸ Bond Editor...` を開きます。
+2. 編集したい結合を3D画面上でクリック（またはテーブル行を選択）します。
+3. **Type** ドロップダウンから結合次数を変更するか、目標とする結合長（$\text{\AA}$）を入力します。
+4. 新たな結合を引く場合は **Create Bond** モードに切り替え、連結したい2つの原子を連続クリックします。
+
+-----
+
+## 3. 関連項目
+
+- [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
+- [Plugin: XYZ Editor (日本語)](./Plugin-XYZ-Editor-JP) — 原子座標テーブルエディタ
+- [Plugin: Charge Editor (日本語)](./Plugin-Charge-Editor-JP) — 形式電荷・ラジカル電子エディタ
+- [Plugin: Structural Updater (日本語)](./Plugin-Structural-Updater-JP) — 2D編集内容の3D構造への部分的反映
+
+-----
+
+*このページは **Bond Editor v2026.07.31** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
