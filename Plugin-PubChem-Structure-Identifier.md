@@ -23,8 +23,6 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Detailed property display dialog**:
   - Displays Common / Trivial Name, IUPAC Systematic Name, Molecular Formula, Exact Molecular Weight, and InChIKey in a clean dialog.
   - One-click **Copy Details** button formats all fields for research notes or lab notebooks.
-- **Chemical name importer**:
-  - Includes an embedded chemical name resolver to fetch structures by name and load them directly into MoleditPy.
 
 -----
 
