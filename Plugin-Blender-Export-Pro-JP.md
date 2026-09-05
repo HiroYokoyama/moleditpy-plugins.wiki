@@ -1,0 +1,64 @@
+# プラグイン: Blender Export Pro
+
+**Blender Export Pro** は、[Blender](https://www.blender.org/) 向けのスタイリッシュで芸術的に変形された 3D シーン生成スクリプト（`bpy`）を出力するプラグインです。36 種類の豊富なプリセットと、MoleditPy 画面上で質感を事前確認できるライブプレビュー描画スタイルを備えています。
+
+| | |
+| :--- | :--- |
+| リポジトリ | [`moleditpy_blender-export-pro`](https://github.com/HiroYokoyama/moleditpy_blender-export-pro) |
+| 作者 | HiroYokoyama |
+| 対応OS | Windows, macOS, Linux, WSL |
+| 対応Python | `>=3.9, <3.15` |
+| メニュー位置 | `Extensions ▸ Blender Export Pro...`（および 3D 描画スタイル `Blender Export Pro (Preview)`） |
+| 追加依存関係 | なし（MoleditPy 実行マシンに Blender がインストールされていなくても動作します） |
+
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
+
+-----
+
+## 1. Blender 本体のインストール不要なスクリプト生成
+
+本プラグインは Blender の Python API（`bpy`）を用いたスタンドアロンな Python スクリプトを出力します：
+- **MoleditPy 側で `bpy` のインポート不要**: テンプレート生成により動作するため、MoleditPy を実行している PC に Blender がインストールされていなくてもスクリプトを生成できます。
+- **どこでもレンダリング**: 生成された `.py` スクリプトを Blender が導入されたマシンに持ち込み、`blender --background --python script.py` で即座にレンダリング、または Blender の Scripting 画面に貼り付けてシーンを編集できます。
+
+-----
+
+## 2. 36 種類の豊富なデザインプリセット
+
+学術用途からポスター、グラフィックデザイン向けまで多彩なプリセットを標準搭載：
+- **科学・標準系**: Classic Ball-and-Stick（結合色の2分割表示）、Space-Filling CPK（空間充填モデル）、Wire Model、Gradient Bonds（グラデーション結合）
+- **アート・グラフィック系**: Toon Comic（アメコミ風）、Cute Cartoon、Chalkboard Sketch（黒板チョーク画風）、Paper Origami（折り紙風）、Low-Poly Toy（ローポリ玩具風）
+- **マテリアル・質感系**: Glass Sculpture（ガラス彫刻）、Ice Crystal（氷結晶）、Claymation（粘土アニメ風）、Velvet Plush（ぬいぐるみ風）、Wax Crayon（クレヨン風）、Ceramic Figurine（陶器フィギュア）、Gummy Candy（グミ）
+- **特殊ライティング系**: Neon Glow（ネオン発光）、Chrome Showroom（金属クロム）、Gold Jewelry（ゴールド宝飾品）、Copper Steampunk、Holographic Display、Disco Party
+- **芳香環プレート表現**: Aromatic Plates、Stained Glass Rings、Hexagon Outlines、Glass Plate Rings（六角形プレートやリング外周チューブなど）
+
+-----
+
+## 3. 詳細な設定パネル
+
+タブ別に細やかなシーン調整が可能です：
+- **Presets**: プリセットの選択・プレビュー、独自設定の JSON 保存・読み込み
+- **Atoms**: 原子の半径スケーリング、ポリゴン分割数、頂点ベベル、有機的な変形
+- **Bonds**: 結合シリンダーの太さ、2色分割、テーパー、曲線スプライン結合
+- **Deformation**: ランダムな歪み、格子変形（スカッシュ＆ストレッチ）、手描き風の揺らぎノイズ
+- **Material**: Principled BSDF シェーダー設定、ラフネス、メタリック、サブサーフェス・スキャッタリング（SSS）、透過・屈折ガラス、放射光、輪郭線（Toon アウトライン）
+- **Scene & Export**: カメラ焦点距離、スタジオ照明（3点照明）、HDRI 環境光、レンダラー選択（Eevee / Cycles）、出力解像度
+
+-----
+
+## 4. MoleditPy 内でのリアルタイムプレビュー
+
+本プラグインを導入すると、MoleditPy の 3D スタイル一覧に **Blender Export Pro (Preview)** が追加されます。Blender を起動することなく、原子サイズ比率、結合の分割色、芳香環プレートの幾何形状を PyVista 画面上でインタラクティブに確認しながらデザインを追い込めます。
+
+-----
+
+## 5. 関連ページ
+
+- [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
+- [プラグイン: Blender Export](./Plugin-Blender-Export-JP) — 標準的な Ball-and-Stick Blender エクスポーター
+- [プラグイン: POV-Ray Export](./Plugin-POV-Ray-Export-JP) — POV-Ray レイトレーシング出力
+- [プラグイン: High Resolution Imager](./Plugin-High-Resolution-Imager-JP) — 3D ビューアからの超高解像度静止画出力
+
+-----
+
+*このページは **Blender Export Pro v1.1.0** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
