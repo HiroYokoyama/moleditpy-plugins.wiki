@@ -58,6 +58,10 @@ scheduler. Running **inside WSL** from Windows keeps the job directory, the
 wrapper and the outputs on the Linux side — the same bash script a cluster
 would run — with input files translated and copied across via `wslpath`.
 
+### Host Monitor
+
+`Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average.
+
 -----
 
 ## 3. Submitting a job
@@ -365,4 +369,4 @@ decide what comes back; there is no `sacct`, no `sinfo`, no quota lookup.
 
 -----
 
-*This page documents **Job Manager v1.3.0**, and was last updated on 2026-09-02. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v1.3.1**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

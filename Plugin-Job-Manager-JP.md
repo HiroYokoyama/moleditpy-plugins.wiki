@@ -36,6 +36,10 @@ OpenSSH バックエンドは `ssh` をバッチモードで実行するため�
 
 **Windows ネイティブ**での実行には何もインストールする必要がありません — ラッパー、状態確認、プラグイン自身のコマンドはすべて OS 標準の PowerShell で、スケジューラのないホスト向けの PowerShell 版ヘルパーキューも用意されています。**WSL 内**での実行は、ジョブディレクトリ・ラッパー・出力をすべて Linux 側に保ちます（クラスタに送るのと同じ bash スクリプト）。入力ファイルは `wslpath` 経由で変換・コピーされます。
 
+### Host Monitor
+
+`Extensions ▸ Job Manager ▸ Host Monitor` は、ウィンドウが開いている間、設定された全ホストのリアルタイムな CPU 負荷とメモリ使用率の履歴を表示します。ログインノードへの不要なアクセスを防ぐため、ウィンドウが閉じるとサンプリングは直ちに停止します。各ホストカードには瞬間的な CPU メーターとともに、カーネルの3つのロードアベレージ（1分、5分、15分。`/proc/loadavg` または `uptime` から取得）が表示されます。ランキュー平均が存在しない Windows ホストでは、CPU 使用率をロードアベレージと誤認させないよう、瞬間負荷のみが表示されます。
+
 -----
 
 ## 3. ジョブの投入
@@ -198,4 +202,4 @@ python -m job_manager --host-monitor     # Host Monitor
 
 -----
 
-*このページは **Job Manager v1.3.0** を対象に、2026-09-02 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v1.3.1** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
