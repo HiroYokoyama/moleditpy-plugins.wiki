@@ -1,0 +1,45 @@
+# Plugin: Cube File Viewer Advanced
+
+**Cube File Viewer Advanced** enhances volumetric Gaussian Cube file visualization with advanced post-processing effects, including Physically Based Rendering (PBR), Screen Space Ambient Occlusion (SSAO), depth peeling for transparent isosurfaces, and tone mapping.
+
+| | |
+| :--- | :--- |
+| Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Cube_File_Viewer_Advanced`) |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Menu location | Associated with `.cube` and `.cub` files |
+| Extra dependencies | None (uses RDKit, PyVista, NumPy, PyQt6 from the MoleditPy environment) |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+-----
+
+## 1. Advanced post-processing pipeline
+
+While the standard Cube File Viewer focuses on basic geometric isosurfaces, the Advanced viewer routes rendering through the modern PyVista / VTK graphics pipeline:
+- **Screen Space Ambient Occlusion (SSAO)**: Generates soft contact shadows in recessed grooves, cavities, and intersecting lobes of molecular orbitals, dramatically improving 3D depth perception.
+- **Physically Based Rendering (PBR)**: Realistic specular highlights, roughness, and metallic material properties on isosurfaces.
+- **Depth Peeling**: Solves order-dependent transparency sorting artifacts when viewing multiple overlapping transparent isosurfaces.
+- **Tone Mapping & Anti-Aliasing**: High-dynamic-range tone mapping with Multi-Sample Anti-Aliasing (MSAA).
+
+-----
+
+## 2. Controls and options
+
+- **Interactive Shading Controls**: Sliders for ambient occlusion radius, bias, and blur.
+- **Material parameters**: Custom roughness, metallic luster, and specular intensity.
+- **Publication-quality exports**: Direct high-resolution figure generation with ambient occlusion shadows preserved.
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Plugin: Cube File Viewer](./Plugin-Cube-File-Viewer) — standard fast Cube file viewer
+- [Plugin: Advanced Rendering](./Plugin-Advanced-Rendering) — PBR and SSAO for molecular structures
+- [Plugin: Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer) — scalar mapping across cube isosurfaces
+
+-----
+
+*This page documents **Cube File Viewer Advanced v2026.09.02**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
