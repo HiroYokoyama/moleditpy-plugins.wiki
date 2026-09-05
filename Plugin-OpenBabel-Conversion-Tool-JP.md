@@ -1,0 +1,51 @@
+# Plugin: OpenBabel Conversion Tool (日本語)
+
+**OpenBabel Conversion Tool** は、[OpenBabel](http://openbabel.org/) (`pybel`) を利用して MoleditPy の対応ファイルフォーマットを大幅に拡張し、100種類以上の化学ファイル形式のドラッグ＆ドロップ読み込みおよび相互エクスポートを可能にするプラグインです。
+
+| | |
+| :--- | :--- |
+| リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/OpenBabel_Conversion_Tool`) |
+| 作者 | HiroYokoyama |
+| 対応 OS | Windows, macOS, Linux, WSL |
+| 対応 Python | `>=3.9, <3.15` |
+| メニュー配置 | `File ▸ Export ▸ Export via OpenBabel...` (ファイルD&Dおよびオープン処理にも自動登録) |
+| 追加依存パッケージ | `openbabel` (PyPI または Conda の `openbabel` パッケージ) |
+
+プラグイン全体のカタログは [Official Plugins (日本語)](./Official-Plugins-JP) を参照してください。
+
+-----
+
+## 1. 主な機能
+
+- **膨大なフォーマットへの対応**: OpenBabel が備える多種多様なドライバと連携し、PDB、CIF、InChI、SMILES、CML、Mol2、CDX、CDXML、各種量子化学計算ログ（GAMESS、Gaussian、NWChem等）を直接インポート・エクスポートできます。
+- **ドラッグ＆ドロップ自動変換**: MoleditPyのファイルドロップハンドラに登録され、OpenBabel対応拡張子のファイルをウィンドウ内にドロップするだけで自動的に変換・ロードされます。
+- **複数分子セレクター**: 複数エントリーを含むSDFファイルなどを読み込む場合、ダイアログで分子リスト（タイトルやインデックス）から選択して開くことができます。
+- **相互エクスポート**: `File ▸ Export ▸ Export via OpenBabel...` から、現在編集中の分子をOpenBabel対応の任意の形式に書き出せます。
+- **Unicodeパス安全処理**: Windows環境のOpenBabelで日本語や特殊文字を含むパスが開けない問題を、内部一時キャッシュ機構により自動回避します。
+
+-----
+
+## 2. 主な対応拡張子
+
+| 拡張子 | フォーマット概要 |
+| :--- | :--- |
+| `.cml` | Chemical Markup Language |
+| `.mol2` | Tripos Mol2 形式 |
+| `.pdb` / `.ent` | Protein Data Bank 座標ファイル |
+| `.sdf` | Structure-Data File (複数分子選択対応) |
+| `.smi` / `.smiles` | SMILES 表記ファイル |
+| `.inchi` | IUPAC International Chemical Identifier |
+| `.log` / `.out` | 量子化学計算出力ログ |
+
+-----
+
+## 3. 関連項目
+
+- [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
+- [Plugin: CIF Viewer (日本語)](./Plugin-CIF-Viewer-JP) — 結晶構造CIFファイル専用ビューア
+- [Plugin: Paste XYZ (日本語)](./Plugin-Paste-XYZ-JP) — クリップボードからのXYZ座標クイック貼り付け
+- [Plugin: Paste from ChemDraw (日本語)](./Plugin-Paste-from-ChemDraw-JP) — ChemDrawからの直接貼り付け
+
+-----
+
+*このページは **OpenBabel Conversion Tool v2026.07.31** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
