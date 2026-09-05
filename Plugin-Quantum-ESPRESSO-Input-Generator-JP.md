@@ -1,0 +1,93 @@
+# プラグイン: Quantum ESPRESSO Input Generator
+
+**Quantum ESPRESSO Input Generator** は、分子や結晶構造から [Quantum ESPRESSO](https://www.quantum-espresso.org/) の **pw.x** プログラム用入力ファイルを生成するプラグインです。入力ファイルのリアルタイムプレビュー、擬ポテンシャルファイルの自動マッチング、詳細な物理パラメータ設定を提供します。
+
+| | |
+| :--- | :--- |
+| リポジトリ | [`moleditpy_quantum_espresso_input_generator`](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_input_generator) |
+| 作者 | HiroYokoyama |
+| 対応OS | Windows, macOS, Linux, WSL |
+| 対応Python | `>=3.9, <3.15` |
+| メニュー位置 | `File ▸ Export ▸ Quantum ESPRESSO Input (pw.x)...` |
+| 追加依存関係 | なし（MoleditPy 環境の NumPy, PyVista, RDKit を使用） |
+
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
+
+-----
+
+## 1. 構造の入力元
+
+以下の3系統の構造入力をサポートしています：
+
+1. **現在の分子 (Current Molecule)**: MoleditPy のエディタ上の分子構造。指定した真空層マージンを持つ直交セルに配置されます。
+2. **CIF ファイル**: ディスク上の `.cif` ファイルを直接読み込み、空間群対称操作を展開して入力構造とします。
+3. **CIF Viewer パネル**: MoleditPy の **CIF Viewer** パネルで表示中の結晶構造を再読み込み不要で直接インポートします。
+
+**Slab Builder** プラグインで作成したスラブ構造もシームレスに読み込めるため、表面科学や不均一触媒反応の計算準備に直結します。
+
+-----
+
+## 2. 計算タイプ
+
+`&CONTROL` 内の主要な `calculation` タイプを網羅しています：
+
+- `scf`: 自己無撞着場（SCF）による一点エネルギー計算
+- `nscf`: 固定ポテンシャル下の非自己無撞着計算（状態密度計算用）
+- `bands`: 指定した k 点パスに沿ったバンド構造計算
+- `relax`: 原子位置の構造緩和（`&IONS` ネームリストを出力）
+- `vc-relax`: 格子定数および原子位置の構造緩和（`&IONS` および `&CELL` ネームリストを出力）
+- `md`: ボーン・オッペンハイマー分子動力学法
+- `vc-md`: 格子可変分子動力学法
+
+`&IONS` や `&CELL` ネームリストは、選択した計算タイプに必要な場合のみ自動的に出力されます。
+
+-----
+
+## 3. 物理設定とネームリスト
+
+### &SYSTEM の設定
+
+- **平面波カットオフ**: 波動関数の運動エネルギーカットオフ（`ecutwfc`）および電荷密度カットオフ（`ecutrho`。通常 Ultrasoft/PAW 向けに `8 × ecutwfc`、Norm-conserving 向けに `4 × ecutwfc` を推奨）の設定
+- **占有数とスメアリング**: 絶縁体・孤立分子用の固定占有数、または金属用の各種スメアリング（`smearing = 'gaussian'`, `'marzari-vanderbilt'`, `'methfessel-paxton'`, `'fermi-dirac'`）と `degauss` 値
+- **スピンと磁気モーメント**: スピン分極計算（`nspin = 2`）および元素ごとの初期磁化（`starting_magnetization`）
+- **DFT 汎関数の上書き**: 擬ポテンシャル内の記述に依存せず `input_dft` を明示指定可能
+- **ファンデルワールス補正 (`vdw_corr`)**: Grimme-D2 (`'grimme-d2'`), Grimme-D3 zero damping (`'dft-d3'`), Grimme-D3(BJ) (`'dft-d3bj'`), XDM (`'xdm'`), Tkatchenko-Scheffler (`'ts'`)
+
+### &ELECTRONS の設定
+
+- **収束条件**: 電子収束閾値 `conv_thr`
+- **電荷密度ミキシング**: ミキシング比率 `mixing_beta` およびモード（`mixing_mode = 'plain'`, `'TF'`, `'local-TF'`）
+- **最大反復回数**: `electron_maxstep`
+- **対角化手法**: Davidson 法または共役勾配法
+
+-----
+
+## 4. 擬ポテンシャルと ATOMIC_SPECIES
+
+擬ポテンシャル（UPF ファイル）の指定を強力にサポートします：
+- **ローカルフォルダのスキャン**: 手持ちの擬ポテンシャルフォルダ（SSSP や PseudoDojo など）を指定すると、構造中の元素に合致する UPF ファイル名を自動検出します。
+- **パターンマッチングのフォールバック**: 該当ファイルが見つからない場合、編集可能な命名パターン（例: `{El}.pbe-n-kjpaw_psl.1.0.0.UPF`）で自動補完します。
+- **原子量**: IUPAC 標準原子量を自動入力します。
+
+-----
+
+## 5. K_POINTS の設定
+
+- **自動 Monkhorst-Pack メッシュ**: グリッド分割数とシフト（`0` または `1`）の指定
+- **逆空間分解能による設定**: 目標間隔（$\mathrm{\AA}^{-1}$）から必要な k 点分割数を自動計算
+- **Gamma 点のみ**: 分子や巨大セル向けに `K_POINTS gamma` を出力
+- **スラブ対応**: 真空層が設定された軸の k 点を自動的に 1 に設定
+
+-----
+
+## 6. 関連ページ
+
+- [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
+- [プラグイン: VASP Input Generator](./Plugin-VASP-Input-Generator-JP) — VASP 入力生成
+- [プラグイン: CP2K Input Generator](./Plugin-CP2K-Input-Generator-JP) — CP2K Quickstep 入力生成
+- [プラグイン: Slab Builder](./Plugin-Slab-Builder-JP) — バルク結晶からのスラブ切り出し
+- [プラグイン: CIF Viewer](./Plugin-CIF-Viewer-JP) — 結晶構造ビューア
+
+-----
+
+*このページは **Quantum ESPRESSO Input Generator v0.8.3** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

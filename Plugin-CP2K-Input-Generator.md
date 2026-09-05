@@ -1,0 +1,92 @@
+# Plugin: CP2K Input Generator
+
+**CP2K Input Generator** creates input files for the **Quickstep** electronic structure module of [CP2K](https://www.cp2k.org/) from molecules or periodic systems, featuring automatic basis set and GTH potential pairings, dual SCF strategies, and real-time input preview.
+
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_cp2k_input_generator`](https://github.com/HiroYokoyama/moleditpy_cp2k_input_generator) |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Menu location | `File ▸ Export ▸ CP2K Input (Quickstep)...` |
+| Extra dependencies | None (uses NumPy, PyVista, RDKit from the MoleditPy environment) |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+-----
+
+## 1. Structure sources
+
+The plugin supports three structure inputs:
+
+1. **Current Molecule**: The molecule open in MoleditPy, wrapped in an orthorhombic simulation box with configurable vacuum padding.
+2. **CIF File**: Load crystal structures from disk with automatic space-group symmetry expansion.
+3. **CIF Viewer Panel**: Directly import geometry from the active **CIF Viewer** plugin panel without reloading files.
+
+Supports supercell multiplication ($a \times b \times c$) and axis-specific vacuum padding for surface slab models prepared with **Slab Builder**.
+
+-----
+
+## 2. Run types
+
+Configures standard `&GLOBAL` run types:
+
+- `ENERGY_FORCE`: Single-point energy and nuclear force calculation.
+- `GEO_OPT`: Geometry optimization of atomic coordinates (`&MOTION` section included).
+- `CELL_OPT`: Full optimization of both atomic coordinates and cell parameters.
+- `MD`: Born-Oppenheimer molecular dynamics (`&MD` subsection with thermostat).
+
+The `&MOTION` section is omitted automatically for single-point calculations.
+
+-----
+
+## 3. DFT and Quickstep configuration
+
+### Basis sets and GTH potentials
+
+- **MOLOPT basis sets**: Pre-configured standard Gaussian basis sets (`DZVP-MOLOPT-SR-GTH`, `TZVP-MOLOPT-GTH`, etc.).
+- **Matching GTH pseudopotentials**: Automatically pairs basis sets with Goedecker-Teter-Hutter (GTH) pseudopotentials matching the selected exchange-correlation functional (e.g. `GTH-PBE`, `GTH-BLYP`, `GTH-PADE`).
+- **Plane-wave multigrid (`&MGRID`)**: Sets cutoff (`CUTOFF`) and relative cutoff (`REL_CUTOFF`) for plane-wave expansion of charge density.
+- **Quickstep precision (`&QS`)**: Configures `EPS_DEFAULT` for integral screening.
+
+### Exchange-correlation functionals
+
+- **Supported XC functionals**: PBE, BLYP, BP86, PADE (LDA), PBE0, B3LYP.
+- **Dispersion corrections**: Grimme DFT-D2, DFT-D3 zero damping, and DFT-D3(BJ) configured via `&PAIR_POTENTIAL`.
+- **Spin and charge**: Total system charge and spin multiplicity with automatic Unrestricted Kohn-Sham (UKS) activation for open-shell systems.
+
+-----
+
+## 4. Two SCF strategies
+
+The plugin provides tailored SCF approaches depending on the electronic characteristics of the system:
+
+1. **Orbital Transformation (`&OT`)**:
+   - Highly efficient, guaranteed-convergence minimization using preconditioned conjugate gradients.
+   - Combined with `&OUTER_SCF` for difficult cases.
+   - Ideal for large insulating systems, semiconductor surfaces, and closed-shell molecules.
+2. **Traditional Diagonalization**:
+   - Diagonalization with Fermi-Dirac smearing (`&SMEAR`), extra molecular orbitals (`ADDED_MOS`), and Broyden or DIIS mixing.
+   - Essential for metals and zero-bandgap systems where OT cannot be applied due to fractional occupations.
+
+-----
+
+## 5. Periodic boundary conditions and &KPOINTS
+
+- **Gamma-only calculations**: For large periodic cells or isolated clusters, the `&KPOINTS` section is omitted, executing efficient $\Gamma$-point Quickstep algorithms.
+- **Monkhorst-Pack k-mesh**: Full k-point sampling (`&KPOINTS` section) for small metallic or semiconducting unit cells.
+- **Reciprocal spacing target**: Automatically computes mesh subdivisions from target reciprocal space spacing ($\mathrm{\AA}^{-1}$).
+
+-----
+
+## 6. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Plugin: VASP Input Generator](./Plugin-VASP-Input-Generator) — VASP input generator
+- [Plugin: Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator) — Quantum ESPRESSO input generator
+- [Plugin: Slab Builder](./Plugin-Slab-Builder) — build slab models for surface DFT
+- [Plugin: CIF Viewer](./Plugin-CIF-Viewer) — visual crystal structure viewer
+
+-----
+
+*This page documents **CP2K Input Generator v0.7.3**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

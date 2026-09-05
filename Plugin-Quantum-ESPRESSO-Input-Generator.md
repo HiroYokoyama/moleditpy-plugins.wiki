@@ -1,0 +1,93 @@
+# Plugin: Quantum ESPRESSO Input Generator
+
+**Quantum ESPRESSO Input Generator** generates input files for the **pw.x** program of the [Quantum ESPRESSO](https://www.quantum-espresso.org/) suite from molecules or crystal structures, featuring live input file preview, automatic pseudopotential filename resolution, and comprehensive calculation controls.
+
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_quantum_espresso_input_generator`](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_input_generator) |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Menu location | `File ▸ Export ▸ Quantum ESPRESSO Input (pw.x)...` |
+| Extra dependencies | None (uses NumPy, PyVista, RDKit from the MoleditPy environment) |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+-----
+
+## 1. Structure sources
+
+The plugin supports three structural inputs:
+
+1. **Current Molecule**: The molecule currently drawn in MoleditPy, wrapped in an orthorhombic cell with customizable vacuum padding.
+2. **CIF File**: Load crystal structures directly from `.cif` files with full space-group symmetry expansion.
+3. **CIF Viewer Panel**: Seamlessly import crystal geometry from the active **CIF Viewer** panel without reopening files.
+
+Surface slabs created with the **Slab Builder** plugin can be imported directly for heterogeneous catalysis and surface science calculations.
+
+-----
+
+## 2. Calculation types
+
+Supports all primary `pw.x` run types (`calculation` parameter in `&CONTROL`):
+
+- `scf`: Self-consistent field single-point energy calculation.
+- `nscf`: Non-self-consistent calculation with fixed potential (for DOS calculations).
+- `bands`: Band structure calculation along specified k-paths.
+- `relax`: Ionic position optimization (`&IONS` namelist included).
+- `vc-relax`: Variable-cell relaxation optimizing both cell parameters and atomic coordinates (`&IONS` and `&CELL` namelists included).
+- `md`: Born-Oppenheimer molecular dynamics.
+- `vc-md`: Variable-cell molecular dynamics.
+
+Namelists `&IONS` and `&CELL` are dynamically included only when required by the chosen calculation type.
+
+-----
+
+## 3. Physical settings and namelists
+
+### &SYSTEM settings
+
+- **Plane-wave cutoffs**: Set kinetic energy cutoff for wavefunctions (`ecutwfc`) with an automatic recommendation for charge density cutoff (`ecutrho = 8 × ecutwfc` for ultrasoft/PAW or `4 × ecutwfc` for norm-conserving).
+- **Occupations and smearing**: Fixed occupations for insulators/molecules, or smearing (`smearing = 'gaussian'`, `'marzari-vanderbilt'`, `'methfessel-paxton'`, `'fermi-dirac'`) with user-specified `degauss`.
+- **Spin and magnetization**: Support for spin-polarized calculations (`nspin = 2`) with per-species `starting_magnetization`.
+- **DFT functional override**: Specify `input_dft` to override functional definitions in pseudopotentials.
+- **Dispersion correction (`vdw_corr`)**: Grimme-D2 (`'grimme-d2'`), Grimme-D3 zero damping (`'dft-d3'`), Grimme-D3(BJ) (`'dft-d3bj'`), XDM (`'xdm'`), or Tkatchenko-Scheffler (`'ts'`).
+
+### &ELECTRONS settings
+
+- **Convergence criteria**: Self-consistency threshold `conv_thr`.
+- **Mixing**: Charge density mixing factor `mixing_beta` and mixing mode (`mixing_mode = 'plain'`, `'TF'`, `'local-TF'`).
+- **Iteration limit**: `electron_maxstep`.
+- **Diagonalization method**: Davidson or conjugate gradient.
+
+-----
+
+## 4. Pseudopotentials and ATOMIC_SPECIES
+
+The plugin provides smart pseudopotential handling:
+- **Local directory scanning**: Point the plugin to your local UPF pseudopotential repository (e.g. SSSP or PseudoDojo); it automatically scans the directory and matches filenames to each element present.
+- **Pattern fallback**: If a matching file is not found locally, uses an editable template pattern (e.g. `{El}.pbe-n-kjpaw_psl.1.0.0.UPF`).
+- **Atomic masses**: Automatically populated with standard IUPAC atomic weights.
+
+-----
+
+## 5. K_POINTS grid options
+
+- **Automatic grid**: Calculates a uniform Monkhorst-Pack grid with user-defined coordinate shifts (`0` or `1`).
+- **Reciprocal spacing target**: Automatically computes grid divisions based on a desired spacing (in $\mathrm{\AA}^{-1}$).
+- **Gamma-point**: Generates `K_POINTS gamma` for isolated molecular calculations or large supercells.
+- **Slab adaptation**: Automatically constrains k-points along the vacuum dimension to 1.
+
+-----
+
+## 6. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Plugin: VASP Input Generator](./Plugin-VASP-Input-Generator) — VASP input generator
+- [Plugin: CP2K Input Generator](./Plugin-CP2K-Input-Generator) — Quickstep CP2K input generator
+- [Plugin: Slab Builder](./Plugin-Slab-Builder) — construct surface slabs from bulk crystals
+- [Plugin: CIF Viewer](./Plugin-CIF-Viewer) — crystallographic structure viewer
+
+-----
+
+*This page documents **Quantum ESPRESSO Input Generator v0.8.3**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
