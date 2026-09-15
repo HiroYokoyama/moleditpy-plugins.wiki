@@ -41,6 +41,7 @@ The sketcher provides specialized reaction arrows:
 - **Geometric shapes**: Draw circles and ellipses to highlight functional groups or reaction centers.
 - **Grouping**: Select multiple items (atoms, bonds, text, arrows) and press **Ctrl+G** to group them into a single manipulable unit. Press **Ctrl+U** to ungroup.
 - **Alignment and distribution**: Align selected elements to top, bottom, left, right, or horizontal/vertical centers. Distribute items evenly with single-click actions.
+- **Flip in place**: Mirror the selection about its own centre, horizontally or vertically. Arrows and freehand strokes are reflected exactly, single-sided brackets swap side (`[` becomes `]`), and text labels stay upright and readable.
 
 -----
 
@@ -50,6 +51,8 @@ The sketcher provides specialized reaction arrows:
 - **Full Undo/Redo**: Every reaction drawing action, move, resize, and styling modification is integrated with MoleditPy's global undo stack (**Ctrl+Z** / **Ctrl+Y**).
 - **Shift+Right-Click context menu**: Access contextual properties, line widths, and arrowheads directly on any selected item.
 - **Auto-start per project**: Configure projects to automatically open with reaction drawing tools enabled.
+- **Show C**: Label skeletal carbons together with their implicit hydrogens. Press it with carbons selected to label only those; with nothing selected it labels every carbon. The choice is saved in the project file and follows undo/redo.
+- **Reaction-aware image export**: While Reaction Mode is active, `File -> Export -> 2D Formats` (PNG and SVG) writes the reaction items along with the molecules.
 
 -----
 
@@ -61,4 +64,4 @@ The sketcher provides specialized reaction arrows:
 
 -----
 
-*This page documents **Reaction Sketcher v3.3.9**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Reaction Sketcher v3.4.0**, and was last updated on 2026-09-15. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
