@@ -95,4 +95,4 @@ If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selec
 
 -----
 
-*This page documents **CIF Viewer v1.3.0**, and was written on 2026-08-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CIF Viewer v1.3.1**, and was written on 2026-09-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

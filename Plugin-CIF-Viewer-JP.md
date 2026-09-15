@@ -95,4 +95,4 @@ Thermal Ellipsoids スタイルが選択されている状態で CIF 以外の�
 
 -----
 
-*このページは **CIF Viewer v1.3.0** を対象に、2026-08-05 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CIF Viewer v1.3.1** を対象に、2026-09-16 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
