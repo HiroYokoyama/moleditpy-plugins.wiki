@@ -65,4 +65,4 @@ When generating input files:
 
 -----
 
-*This page documents **NICS Placer v2.2.1**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NICS Placer v2.3.0**, and was last updated on 2026-09-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
