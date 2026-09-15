@@ -62,6 +62,12 @@ would run — with input files translated and copied across via `wslpath`.
 
 `Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average.
 
+**Checking on it from a phone.** **Web…** in the Host Monitor's top bar serves the same cards, meters and job lists as a web page. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg 8770`, which the dialog can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The page follows the browser's light/dark scheme, has its own theme button, and lets you choose how often it polls. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing.
+
+### About
+
+`Extensions ▸ Job Manager ▸ About` shows the plugin's version, repository and licence.
+
 -----
 
 ## 3. Submitting a job
@@ -369,4 +375,4 @@ decide what comes back; there is no `sacct`, no `sinfo`, no quota lookup.
 
 -----
 
-*This page documents **Job Manager v1.3.1**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v1.6.7**, and was last updated on 2026-09-15. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

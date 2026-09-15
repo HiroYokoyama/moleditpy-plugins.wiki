@@ -30,18 +30,23 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 
 ### 分子の照会と探索
 - `get_current_molecule`: 現在の分子の SMILES、組成式、分子量、原子・結合テーブル、3D 直交座標を取得。
+- `get_molecule_xyz`, `get_atom_properties`, `get_bond_info`: XYZ ブロック、原子ごとのプロパティ、結合テーブルを取得。
 - `get_selected_atoms`: ユーザーが選択中の原子番号と元素種を取得。
-- `find_files`: ワークスペース内の化学ファイル（`.mol`, `.xyz`, `.cif`, `.inp`, `.out` など）を検索。
+- `get_mapped_smiles`, `substructure_search`, `get_molecule_descriptors`, `compute_partial_charges`: 原子番号付き SMILES、SMARTS 一致、RDKit 標準の記述子一式、Gasteiger 電荷。
+- `get_molecule_image`: 2D キャンバスまたは 3D ビューアを画像（PNG）として返し、AI が実際に「見る」ことができます。
+- `find_files`, `grep_files`, `read_text_file`, `list_directory`: ワークスペース内の化学ファイル（`.mol`, `.xyz`, `.cif`, `.inp`, `.out` など）の検索と読み取り。
 
 ### 分子構造の編集
 - `load_molecule_by_name`: PubChem をオンライン検索（例: 「イブプロフェンを読み込んで」）し、即座にキャンバスへ展開。
-- `load_file`: ローカルの幾何構造ファイルをエディタに直接開く。
+- `load_molecule_from_smiles`, `load_from_mol_block`, `show_xyz_in_viewer`: SMILES・MOL/SDF ブロック・XYZ ブロックからの読み込み。
+- `apply_reaction_smarts`, `add_hydrogens`, `remove_hydrogens`, `set_atom_charge`, `delete_atoms`: 現在の分子を直接編集。いずれも再サニタイズを行い、不正な構造になる場合は変更を拒否します。
 - `run_python`: RDKit の `rdkit.Chem.Mol` オブジェクトに対して任意の Python / RDKit スクリプトを実行。
-- `convert_2d_to_3d`: 力場による立体構造生成と 3D 最適化を実行。
+- `trigger_3d_conversion`: 力場による立体構造生成と 3D 最適化を実行。
+- `optimize_geometry`: 既存の 3D 配座を MMFF94 / UFF で再最適化。
 
 ### 3D 可視化とカメラ制御
-- `highlight_atoms`: 3D ビューア上で特定の原子や官能基を着色ハイライト。
-- `fit_camera`: 分子全体または選択部位が見やすいようにカメラ視点を自動調整。
+- `set_cpk_color_override` / `set_bond_color_override`: 3D ビューア上で特定の原子・結合を着色。再描画後も保持され、`reset_cpk_color_override` で解除できます。
+- `reset_3d_camera`, `fit_2d_view`, `refresh_3d_view`, `enter_3d_mode` / `exit_3d_mode`: 表示範囲の調整と 2D/3D モードの切り替え。
 
 ### 安全性と Undo 統合
 - AI によるすべての分子変更操作は、MoleditPy 本体の Undo スタックに自動登録されます。AI の提案や修正が意図と異なった場合でも、**Ctrl+Z** でいつでも安全に元に戻せます。
@@ -74,4 +79,4 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 -----
 
-*このページは **MCP Server v1.5.3** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v1.6.0** を対象に、2026-09-15 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

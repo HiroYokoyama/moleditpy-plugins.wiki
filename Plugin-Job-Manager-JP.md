@@ -40,6 +40,12 @@ OpenSSH バックエンドは `ssh` をバッチモードで実行するため�
 
 `Extensions ▸ Job Manager ▸ Host Monitor` は、ウィンドウが開いている間、設定された全ホストのリアルタイムな CPU 負荷とメモリ使用率の履歴を表示します。ログインノードへの不要なアクセスを防ぐため、ウィンドウが閉じるとサンプリングは直ちに停止します。各ホストカードには瞬間的な CPU メーターとともに、カーネルの3つのロードアベレージ（1分、5分、15分。`/proc/loadavg` または `uptime` から取得）が表示されます。ランキュー平均が存在しない Windows ホストでは、CPU 使用率をロードアベレージと誤認させないよう、瞬間負荷のみが表示されます。
 
+**スマートフォンからの確認。** Host Monitor 上部の **Web…** ボタンで、同じカード・メーター・ジョブ一覧を Web ページとして配信できます。このページは**読み取り専用**で、キャンセル・投入・ダウンロード・削除を行う経路はありません。ソケットは `127.0.0.1` のみにバインドされ、外部からの到達は [Tailscale](https://tailscale.com) に任せます（`tailscale serve --bg 8770`。ダイアログから実行でき、実際の tailnet リンクがそのまま表示されます。**Unpublish** で公開を取り消せます）。ページはブラウザのライト／ダークに追従し、テーマ切り替えボタンと更新間隔の選択を備えています。tailnet 経由の公開にはその tailnet で HTTPS を有効化しておく必要があります（`127.0.0.1` での配信には不要です）。
+
+### About
+
+`Extensions ▸ Job Manager ▸ About` からバージョン・リポジトリ・ライセンスを確認できます。
+
 -----
 
 ## 3. ジョブの投入
@@ -202,4 +208,4 @@ python -m job_manager --host-monitor     # Host Monitor
 
 -----
 
-*このページは **Job Manager v1.3.1** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v1.6.7** を対象に、2026-09-15 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

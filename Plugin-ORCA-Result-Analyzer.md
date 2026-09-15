@@ -103,4 +103,4 @@ A separate panel for reference/correlation (MP2, CCSD) / triples (CCSD(T)) energ
 
 -----
 
-*This page documents **ORCA Result Analyzer v3.15.4**, and was last updated on 2026-08-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v3.15.5**, and was last updated on 2026-09-15. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
