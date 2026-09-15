@@ -31,13 +31,22 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 3. Coordinate export
+## 3. Loading structures
+
+- **Add Current**: takes the molecule in the main window (it needs 3D coordinates; convert it first otherwise).
+- **Load File…**: several files at once, as `.mol`, `.sdf`, `.pdb`, `.xyz` or `.mol2`. Every record of an SDF is loaded, not just the first, and a file with an unfamiliar extension is still tried as XYZ.
+- **Drag and drop**: drop structure files straight onto the dialog.
+- **XYZ**: read through the main window's own importer first, so the headerless, commented, mis-counted, multi-frame and non-UTF-8 files it accepts load here too; bonds are perceived from the geometry for display. Anything that cannot be read is named in one summary rather than failing silently.
+
+-----
+
+## 4. Coordinate export
 
 - **Export aligned coordinates**: Right-click any structure in the comparator list to export its rotated and translated Cartesian coordinates as a clean `.mol` or `.xyz` file.
 
 -----
 
-## 4. See also
+## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Symmetry Analyzer](./Plugin-Symmetry-Analyzer) — molecular symmetry analysis
@@ -45,4 +54,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Molecule Comparator v2026.09.02**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molecule Comparator v2026.09.15**, and was last updated on 2026-09-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

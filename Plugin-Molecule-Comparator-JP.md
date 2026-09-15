@@ -31,13 +31,22 @@
 
 -----
 
-## 3. アライメント済み座標のエクスポート
+## 3. 構造の読み込み
+
+- **Add Current**: メインウィンドウの分子を取り込みます（3D 座標が必要です。無い場合は先に 3D 化してください）。
+- **Load File…**: `.mol` / `.sdf` / `.pdb` / `.xyz` / `.mol2` を複数まとめて選択できます。SDF は先頭レコードだけでなく全レコードを読み込み、未知の拡張子でも XYZ として解釈を試みます。
+- **ドラッグ＆ドロップ**: 構造ファイルをダイアログへ直接ドロップできます。
+- **XYZ**: まずメインウィンドウ自身のインポータ経由で読むため、ヘッダ無し・コメント付き・原子数不一致・複数フレーム・非 UTF-8 のファイルもここで開けます。結合は座標から推定して表示します。読めなかったファイルは黙って失敗せず、まとめて理由が表示されます。
+
+-----
+
+## 4. アライメント済み座標のエクスポート
 
 - **座標書き出し**: テーブル内の項目を右クリックすることで、重ね合わせ後の回転・並進が適用された直交座標を `.mol` または `.xyz` 形式で直接保存できます。
 
 -----
 
-## 4. 関連ページ
+## 5. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Symmetry Analyzer](./Plugin-Symmetry-Analyzer-JP) — 分子の対称性判定と対称化
@@ -45,4 +54,4 @@
 
 -----
 
-*このページは **Molecule Comparator v2026.09.02** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Molecule Comparator v2026.09.15** を対象に、2026-09-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
