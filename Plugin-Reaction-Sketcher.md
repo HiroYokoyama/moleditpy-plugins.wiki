@@ -51,7 +51,7 @@ The sketcher provides specialized reaction arrows:
 - **Full Undo/Redo**: Every reaction drawing action, move, resize, and styling modification is integrated with MoleditPy's global undo stack (**Ctrl+Z** / **Ctrl+Y**).
 - **Shift+Right-Click context menu**: Access contextual properties, line widths, and arrowheads directly on any selected item.
 - **Auto-start per project**: Configure projects to automatically open with reaction drawing tools enabled.
-- **Show C**: Label skeletal carbons together with their implicit hydrogens. Press it with nothing selected to label every carbon. Press it with carbons selected and only those are labelled — the labels then follow the selection, moving to whatever carbons you select next and switching the button off once no carbon is selected. The choice is saved in the project file and follows undo/redo.
+- **Show C**: Label skeletal carbons together with their implicit hydrogens. It works like the Bold/Italic/Underline buttons: with carbons selected it changes only those carbons, so pressing it while every carbon is labelled hides just the selected ones and leaves the rest as they are. With nothing selected it covers every carbon in the scene. The button reads the first selected carbon, and the labels stay put when the selection moves away. The whole state is saved in the project file and follows undo/redo.
 - **Reaction-aware image export**: While Reaction Mode is active, `File -> Export -> 2D Formats` (PNG and SVG) writes the reaction items along with the molecules.
 
 -----
@@ -64,4 +64,4 @@ The sketcher provides specialized reaction arrows:
 
 -----
 
-*This page documents **Reaction Sketcher v3.4.1**, and was last updated on 2026-09-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Reaction Sketcher v3.4.2**, and was last updated on 2026-09-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
