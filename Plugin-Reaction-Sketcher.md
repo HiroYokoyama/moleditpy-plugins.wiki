@@ -64,4 +64,4 @@ The sketcher provides specialized reaction arrows:
 
 -----
 
-*This page documents **Reaction Sketcher v3.4.2**, and was last updated on 2026-09-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Reaction Sketcher v3.4.3**, and was last updated on 2026-09-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
