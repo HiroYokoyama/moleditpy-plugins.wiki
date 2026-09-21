@@ -499,6 +499,7 @@ SSH 経由でリモートの HPC クラスタに計算を投入し、キュー�
 
 ## 関連ページ
 
+- [プラグインでできること](./What-You-Can-Do-with-Plugins-JP) — 代表的なユースケースと公式プラグインの課題・解決策一覧
 - [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) — プラグインのインストール、管理、信頼性について
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP)
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP)

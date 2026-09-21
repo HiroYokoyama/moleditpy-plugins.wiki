@@ -12,10 +12,12 @@ in the main application wiki. This wiki covers what the individual plugins do.
 
 ## Wiki pages
 
-* **Catalogue**
+* **Catalogue & Solutions**
   * [Official Plugins](./Official-Plugins) — [JP](./Official-Plugins-JP) — every plugin in the registry, with menu location, features and requirements
+  * [What You Can Do with Plugins](./What-You-Can-Do-with-Plugins) — [JP](./What-You-Can-Do-with-Plugins-JP) — typical use cases, recommended toolchains, and comprehensive problem-solution guide
 
-* **Detailed guides (73 plugins)**
+* **Detailed guides (74 plugins)**
+  * [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer) — [JP](./Plugin-3D-Functional-Group-Replacer-JP)
   * [3D Molecule on 2D](./Plugin-3D-Molecule-on-2D) — [JP](./Plugin-3D-Molecule-on-2D-JP)
   * [Advanced Rendering](./Plugin-Advanced-Rendering) — [JP](./Plugin-Advanced-Rendering-JP)
   * [All-Trans Optimizer](./Plugin-All-Trans-Optimizer) — [JP](./Plugin-All-Trans-Optimizer-JP)
@@ -104,6 +106,7 @@ Getting a released plugin listed here is a separate, manual step — see
 [CONTRIBUTING.md](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/CONTRIBUTING.md).
 
 ## See also
-
+ 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [What You Can Do with Plugins](./What-You-Can-Do-with-Plugins) — typical use cases and problem-solution matrix
 - [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) — installing, updating and removing plugins (main app wiki)

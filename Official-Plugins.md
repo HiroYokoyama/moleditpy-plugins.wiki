@@ -499,6 +499,7 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 
 ## See also
 
+- [What You Can Do with Plugins](./What-You-Can-Do-with-Plugins) — typical use cases, recommended toolchains, and complete problem-solution matrix
 - [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) — installing, managing, and trusting plugins
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro)
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer)
