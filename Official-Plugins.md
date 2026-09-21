@@ -4,6 +4,7 @@ This page catalogues every plugin in MoleditPy's official collection — [moledi
 
 Individual plugins have dedicated documentation pages, linked below and throughout the catalogue:
 
+- [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer) — [JP](./Plugin-3D-Functional-Group-Replacer-JP)
 - [3D Molecule on 2D](./Plugin-3D-Molecule-on-2D) — [JP](./Plugin-3D-Molecule-on-2D-JP)
 - [Advanced Rendering](./Plugin-Advanced-Rendering) — [JP](./Plugin-Advanced-Rendering-JP)
 - [All-Trans Optimizer](./Plugin-All-Trans-Optimizer) — [JP](./Plugin-All-Trans-Optimizer-JP)
@@ -447,6 +448,10 @@ Continuously spins the 3D viewer by orbiting the camera around a chosen axis —
 ### Camera Position Setter
 
 Numeric control panel for the 3D camera: type the position, focal point, view-up vector, distance, and FOV directly, switch between perspective and parallel (orthographic) projection, jump to any standard Cartesian or isometric view, center the focal point on the molecule or on the atoms selected in the 3D viewport, and nudge by exact 5°/15°/45°/90° yaw/pitch/roll steps. Viewpoints can be bookmarked either globally (all sessions) or into the `.pmeprj` project file, and the camera state copies to and pastes from the clipboard as JSON or a PyVista `[position, focal_point, view_up]` list. `View ▸ Camera Position Setter...`. Dependencies: PyVista, PyQt6, NumPy. **[Full page](./Plugin-Camera-Position-Setter)**
+
+### 3D Functional Group Replacer
+
+Substitutes any selected atom (such as a hydrogen or terminal group) with one of 60+ curated functional groups in 3D space, automatically aligning the attachment bond along the original vector and performing constrained MMFF94 / UFF force field minimization while holding the parent molecule rigid. Features default interactive 3D picking with yellow atom point labels, real-time name and SMILES search, and full undo/redo integration. `3D Edit ▸ 3D Functional Group Replacer...`. Dependencies: RDKit, PyQt6. **[Full page](./Plugin-3D-Functional-Group-Replacer)**
 
 ### 3D Molecule on 2D
 

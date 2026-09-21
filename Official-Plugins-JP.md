@@ -4,6 +4,7 @@
 
 各プラグインには専用の解説ページが用意されており、以下およびカタログ各項目からリンクされています:
 
+- [3D Functional Group Replacer (日本語)](./Plugin-3D-Functional-Group-Replacer-JP) — [EN](./Plugin-3D-Functional-Group-Replacer)
 - [3D Molecule on 2D (日本語)](./Plugin-3D-Molecule-on-2D-JP) — [EN](./Plugin-3D-Molecule-on-2D)
 - [Advanced Rendering (日本語)](./Plugin-Advanced-Rendering-JP) — [EN](./Plugin-Advanced-Rendering)
 - [All-Trans Optimizer (日本語)](./Plugin-All-Trans-Optimizer-JP) — [EN](./Plugin-All-Trans-Optimizer)
@@ -447,6 +448,10 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 ### Camera Position Setter
 
 3Dカメラのための数値制御パネルです。カメラ位置・注視点・上方向ベクトル・距離・視野角を直接入力でき、透視投影と平行（正射）投影を切り替え、標準的な直交軸ビューや等角ビューへワンクリックで移動し、注視点を分子全体または3Dビューポートで選択した原子に合わせ、5°/15°/45°/90° の厳密な刻みで Yaw/Pitch/Roll を回転させられます。視点はグローバル（全セッション）または `.pmeprj` プロジェクトファイルにブックマークでき、カメラ状態は JSON もしくは PyVista の `[position, focal_point, view_up]` 形式でクリップボードとやり取りできます。`View ▸ Camera Position Setter...`。依存関係：PyVista、PyQt6、NumPy。**[詳細ページ](./Plugin-Camera-Position-Setter-JP)**
+
+### 3D Functional Group Replacer
+
+3D空間上で選択した任意の原子（水素原子や末端基など）を60種類以上の厳選官能基へと置換できる対話型ツールです。元の結合ベクトルに沿って自動整列し、親分子の座標を完全固定した力場最適化（MMFF94 / UFF）を実行します。黄色いラベル追従を伴うデフォルト3Dピッキング、名称・SMILESによるリアルタイム検索、および完全な Undo/Redo に対応しています。`3D Edit ▸ 3D Functional Group Replacer...`。依存関係：RDKit、PyQt6。**[詳細ページ](./Plugin-3D-Functional-Group-Replacer-JP)**
 
 ### 3D Molecule on 2D
 
