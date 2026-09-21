@@ -41,7 +41,7 @@ Compiles comprehensive chemical information for synthesized or studied compounds
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
-- [Plugin: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — mass spectrometry fragmentation simulation
+- [Plugin: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — mass spectrometry molecular ion isotopic pattern simulation
 - [Plugin: PubChem Structure Identifier](./Plugin-PubChem-Structure-Identifier) — identify compound names online
 
 -----

@@ -107,7 +107,7 @@ This guide is organized into two parts:
   4. **Strain & Homodesmotic Reactions**: Use [**`strain_homodesmotic_reaction_generator`**](./Official-Plugins#strain-homodesmotic-reaction-generator) to classify atom bonding environments and construct a balanced homodesmotic equation for ring strain quantification.
   5. **Spectra & Adduct Prediction**:
      - NMR chemical shifts: [**`nmr_predictor_nmrshiftdb2`**](./Plugin-NMR-Predictor-nmrshiftdb2) ($^1\text{H}$ and $^{13}\text{C}$).
-     - Mass spectrometry & adducts: [**`ms_spectrum_simulation_neo`**](./Plugin-MS-Spectrum-Simulation-Neo) (EI-MS isotopic pattern simulator) and [**`compound_info_report`**](./Plugin-Compound-Info-Report) (printable synthesis sheet with $[M+H]^+$, $[M+Na]^+$, $[M-H]^-$ adducts).
+      - Mass spectrometry & adducts: [**`ms_spectrum_simulation_neo`**](./Plugin-MS-Spectrum-Simulation-Neo) (molecular ion isotopic pattern simulator; fragmentation is not simulated) and [**`compound_info_report`**](./Plugin-Compound-Info-Report) (printable synthesis sheet with $[M+H]^+$, $[M+Na]^+$, $[M-H]^-$ adducts).
 
 ---
 
@@ -203,7 +203,7 @@ This guide is organized into two parts:
 | Map ESP onto electron density isosurface from two Cube files | [**Mapped Cube Viewer**](./Plugin-Mapped-Cube-Viewer) | `mapped_cube_viewer` | Maps property values (e.g. ESP) onto geometric isosurfaces (e.g. electron density) using two `.cube` files. | `pyvista`, `numpy` |
 | Compare up to 4 Cube files simultaneously in 3D | [**Orbital Comparator**](./Plugin-Orbital-Comparator) | `orbital_comparator` | Loads up to 4 Cube files side-by-side or overlaid with independent color maps, isovalues, and opacities. | `pyvista`, `numpy` |
 | Predict $^1\text{H}$ and $^{13}\text{C}$ NMR chemical shifts | [**NMR Predictor (nmrshiftdb2)**](./Plugin-NMR-Predictor-nmrshiftdb2) | `nmr_predictor_nmrshiftdb2` | Queries nmrshiftdb2 engine to predict $^1\text{H}$ and $^{13}\text{C}$ chemical shifts and displays spectra. | Java JRE |
-| Simulate mass spectrometry (EI-MS) fragmentation pattern | [**MS Spectrum Simulation Neo**](./Plugin-MS-Spectrum-Simulation-Neo) | `ms_spectrum_simulation_neo` | Simulates electron ionization mass spectrum with Gaussian peak broadening and isotopic abundances. | Built-in |
+| Simulate mass spectrometry molecular ion isotopic pattern | [**MS Spectrum Simulation Neo**](./Plugin-MS-Spectrum-Simulation-Neo) | `ms_spectrum_simulation_neo` | Simulates molecular ion peak isotopic distribution with Gaussian peak broadening (does not simulate fragmentation). | Built-in |
 | Detect Schoenflies point group symmetry and symmetrize 3D | [**Symmetry Analyzer**](./Plugin-Symmetry-Analyzer) | `symmetry_analyzer` | Detects point group symmetry ($C_{2v}$, $D_{3h}$, $O_h$, etc.) and refines/symmetrizes coordinates. | `pymatgen` |
 | Align multiple conformations and calculate RMSD | [**Molecule Comparator**](./Plugin-Molecule-Comparator) | `molecule_comparator` | Aligns multiple structures in 3D space, calculates RMSD, and renders visual overlay with custom colors. | Built-in |
 

@@ -271,7 +271,7 @@ RDKit の ETKDG ベースのコンフォメーションサンプリングとエ�
 
 ### MS Spectrum Simulation Neo
 
-RDKit の記述子を使って現在の分子のマススペクトルをシミュレートし、ガウス関数によるピークのブロードニングと、インタラクティブなズーム/パンに対応します。`add_analysis_tool` 経由で登録されるため、**Analysis** メニューに置かれます。依存関係：RDKit、NumPy、PyQt6。
+RDKit の記述子を使って現在の分子の分子イオンピークと同位体パターンをシミュレートし、ガウス関数によるピークのブロードニングと、インタラクティブなズーム/パンに対応します（開裂・フラグメンテーションはシミュレーションしません）。`add_analysis_tool` 経由で登録されるため、**Analysis** メニューに置かれます。依存関係：RDKit、NumPy、PyQt6。
 
 ### Molecule Comparator
 

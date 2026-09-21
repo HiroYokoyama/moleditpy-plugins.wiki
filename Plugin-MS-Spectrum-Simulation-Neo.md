@@ -1,6 +1,9 @@
 # Plugin: MS Spectrum Simulation Neo
 
-**MS Spectrum Simulation Neo** simulates electron ionization mass spectrometry (EI-MS) fragmentation and isotopic patterns for molecular structures in MoleditPy, rendering interactive mass spectra with Gaussian peak broadening and formula assignments.
+**MS Spectrum Simulation Neo** calculates and visualizes the molecular ion peak and isotopic distribution patterns for molecular structures in MoleditPy, rendering interactive mass spectra with optional Gaussian peak broadening.
+
+> [!NOTE]
+> This plugin predicts the intact **molecular ion peak** ($[M]^{+\bullet}$) and adduct isotopic clusters only ($[M+\mathrm{H}]^+$, $[M+\mathrm{Na}]^+$, etc.). It does **not** simulate mass spectrometry fragmentation, cleavage pathways, or neutral losses.
 
 | | |
 | :--- | :--- |
@@ -17,17 +20,19 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Mass spectrometry simulation features
 
-- **Molecular ion & isotope distribution**: Calculates exact monoisotopic mass and simulates isotopic cluster abundances ($M, M+1, M+2$) based on IUPAC natural isotopic abundances ($^{13}\mathrm{C}, ^{2}\mathrm{H}, ^{15}\mathrm{N}, ^{18}\mathrm{O}, ^{34}\mathrm{S}, ^{37}\mathrm{Cl}, ^{81}\mathrm{Br}$).
-- **Fragmentation rules**: Evaluates common mass-spectral cleavage pathways (alpha-cleavage, inductive cleavage, McLafferty-like rearrangements, neutral losses such as $-\mathrm{H_2O}, -\mathrm{CO}, -\mathrm{CH_3}$).
-- **Gaussian peak broadening**: Applies realistic instrumental peak-broadening convolutions across discrete $m/z$ stick peaks.
+- **Molecular ion & isotope distribution**: Calculates exact monoisotopic mass and simulates isotopic cluster abundances ($M, M+1, M+2, \dots$) based on IUPAC natural isotopic abundances ($^{13}\mathrm{C}, ^{2}\mathrm{H}, ^{15}\mathrm{N}, ^{18}\mathrm{O}, ^{34}\mathrm{S}, ^{37}\mathrm{Cl}, ^{81}\mathrm{Br}$, etc.). Faithfully reproduces isotope distributions for halogenated and heteroatomic compounds.
+- **Charge & adduct selection**: Supports customizable ionization charges ($z = \pm 1, \pm 2, \dots$) and common adduct species ($[M]^{+\bullet}, [M+\mathrm{H}]^+, [M+\mathrm{Na}]^+, [M+\mathrm{K}]^+, [M-\mathrm{H}]^-$, etc.).
+- **No fragmentation**: Simulates only the molecular ion / adduct isotopic envelope; fragmentation pathways (e.g. $\alpha$-cleavage, McLafferty rearrangements, radical fragmentations, or neutral losses) are not simulated.
+- **Gaussian peak broadening**: Applies realistic instrumental peak-broadening convolutions (with adjustable width $\sigma$ in Da) across discrete $m/z$ stick peaks to generate continuous profile curves.
 
 -----
 
-## 2. Interactive spectrum viewer
+## 2. Interactive spectrum viewer & export
 
-- **Navigation**: Pan, zoom, and cursor tracking across the full mass-to-charge ($m/z$) domain.
-- **Fragment inspection**: Hovering or clicking on prominent peaks reveals the probable fragment composition, molecular formula, neutral loss identity, and relative abundance.
-- **Peak labeling**: Automatically annotates the base peak ($100\%$ intensity) and molecular ion cluster.
+- **Navigation**: Pan, zoom, and cursor tracking across the mass-to-charge ($m/z$) domain.
+- **Peak labeling**: Automatically annotates isotopic peak $m/z$ values and relative abundances within the molecular ion cluster.
+- **Export & reporting**: Export simulated spectra as high-resolution images, CSV peak tables, or PDF summary reports.
+- **Live synchronization**: Real-time synchronization with edits from the MoleditPy main window (supports both 2D and 3D molecular structures).
 
 -----
 

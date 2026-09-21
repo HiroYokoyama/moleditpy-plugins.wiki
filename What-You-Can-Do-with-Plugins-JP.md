@@ -107,7 +107,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
   4. **歪みエネルギーとホモデスモティック反応**: [**`strain_homodesmotic_reaction_generator`**](./Official-Plugins-JP#strain-homodesmotic-reaction-generator) で原子の結合環境を分類し、環歪みエネルギー評価用の量論バランス反応式を自動構築。
   5. **物性・スペクトル予測**:
      - NMR シフト予測: [**`nmr_predictor_nmrshiftdb2`**](./Plugin-NMR-Predictor-nmrshiftdb2-JP) ($^1\text{H}$ / $^{13}\text{C}$)。
-     - マススペクトル予測: [**`ms_spectrum_simulation_neo`**](./Plugin-MS-Spectrum-Simulation-Neo-JP)（EI-MS 開裂同位体シミュレーション）および [**`compound_info_report`**](./Plugin-Compound-Info-Report-JP)（付加イオン $[M+H]^+$, $[M+Na]^+$ 等の精密質量レポート）。
+      - マススペクトル予測: [**`ms_spectrum_simulation_neo`**](./Plugin-MS-Spectrum-Simulation-Neo-JP)（分子イオン同位体パターンシミュレーション；開裂フラグメンテーションは非対応）および [**`compound_info_report`**](./Plugin-Compound-Info-Report-JP)（付加イオン $[M+H]^+$, $[M+Na]^+$ 等の精密質量レポート）。
 
 ---
 
@@ -203,7 +203,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | 静電ポテンシャル (ESP) を電子密度等値面上にカラーマッピングしたい | [**Mapped Cube Viewer**](./Plugin-Mapped-Cube-Viewer-JP) | `mapped_cube_viewer` | 2つの Cube ファイルから、電子密度等の等値面上に静電ポテンシャルをカラーマップ。 | `pyvista`, `numpy` |
 | 最大4つの Cube ファイル（軌道・密度等）を 3D 空間で並列・重ね合わせ比較したい | [**Orbital Comparator**](./Plugin-Orbital-Comparator-JP) | `orbital_comparator` | 最大4つの Cube を個別の等値面・カラー・透過度で同時に 3D 比較表示。 | `pyvista`, `numpy` |
 | $^1\text{H}$ および $^{13}\text{C}$ の NMR 化学シフトを予測したい | [**NMR Predictor (nmrshiftdb2)**](./Plugin-NMR-Predictor-nmrshiftdb2-JP) | `nmr_predictor_nmrshiftdb2` | nmrshiftdb2 エンジンを照会して $^1\text{H}$ および $^{13}\text{C}$ の化学シフトを予測・表示。 | Java JRE |
-| 電子イオン化マススペクトル (EI-MS) の開裂パターンをシミュレーションしたい | [**MS Spectrum Simulation Neo**](./Plugin-MS-Spectrum-Simulation-Neo-JP) | `ms_spectrum_simulation_neo` | EI-MS スペクトルシミュレーション（同位体ピーク拡がり、拡大縮小、CSV 出力）。 | 標準機能 |
+| マススペクトルの分子イオンピーク・同位体パターンをシミュレーションしたい | [**MS Spectrum Simulation Neo**](./Plugin-MS-Spectrum-Simulation-Neo-JP) | `ms_spectrum_simulation_neo` | 分子イオン同位体ピーク分布シミュレーション（ガウス拡がり、拡大縮小、CSV 出力。開裂は非対応）。 | 標準機能 |
 | 分子の点群対称性 (Schoenflies 記号) を判定し、対称化座標を得たい | [**Symmetry Analyzer**](./Plugin-Symmetry-Analyzer-JP) | `symmetry_analyzer` | 分子の点群対称性（$C_{2v}$, $D_{3h}$ 等）を同定し、構造を対称化。 | `pymatgen` |
 | 複数の 3D 配座を重ね合わせて RMSD を計算したい | [**Molecule Comparator**](./Plugin-Molecule-Comparator-JP) | `molecule_comparator` | 複数の分子構造を 3D 空間で重ね合わせ、RMSD を計算して色分け比較。 | 標準機能 |
 

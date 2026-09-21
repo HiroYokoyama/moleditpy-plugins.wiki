@@ -271,7 +271,7 @@ Generates a compound information report (properties, adducts, structure) — use
 
 ### MS Spectrum Simulation Neo
 
-Simulates the mass spectrum of the current molecule using RDKit descriptors, with Gaussian peak broadening and interactive zoom/pan. Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, NumPy, PyQt6.
+Simulates the molecular ion peak and isotopic pattern of the current molecule using RDKit descriptors, with Gaussian peak broadening and interactive zoom/pan (does not simulate fragmentation). Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, NumPy, PyQt6.
 
 ### Molecule Comparator
 

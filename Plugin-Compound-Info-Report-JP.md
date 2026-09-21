@@ -41,7 +41,7 @@
 ## 3. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
-- [プラグイン: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo-JP) — 質量分析スペクトルのシミュレーション
+- [プラグイン: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo-JP) — 質量分析分子イオン同位体パターンのシミュレーション
 - [プラグイン: PubChem Structure Identifier](./Plugin-PubChem-Structure-Identifier-JP) — PubChem オンライン構造同定
 
 -----

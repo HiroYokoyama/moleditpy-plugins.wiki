@@ -42,7 +42,7 @@ The prediction engine is based on the nmrshiftdb2 Java library (`predictorh.jar`
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
-- [Plugin: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — mass spectrometry fragmentation simulation
+- [Plugin: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — mass spectrometry molecular ion isotopic pattern simulation
 - [Plugin: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — quantum-chemical NMR shielding tensor analysis
 
 -----
