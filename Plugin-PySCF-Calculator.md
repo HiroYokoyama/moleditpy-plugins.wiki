@@ -9,7 +9,7 @@
 | Supported OS | macOS, Linux, WSL only (PySCF has no native Windows build) |
 | Supported Python | `>=3.9, <3.15` |
 | Menu location | `Extensions ▸ PySCF Calculator...` |
-| Extra dependencies | PySCF, GeomeTRIC, NumPy, Matplotlib, PyQt6 |
+| Extra dependencies | PySCF, GeomeTRIC, NumPy, Matplotlib, PyQt6; optional: pyberny (fallback optimizer), pyscf-dispersion (D3/D4 — not on Apple Silicon Macs, where the only available wheel breaks `import pyscf`) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -30,19 +30,24 @@ The dialog has two tabs — **Calculation**, where you configure and run a job o
 | Job Type | Energy, Geometry Optimization, Frequency, Optimization + Frequency, Transition State Optimization, TS Optimization + Frequency, TDDFT, Rigid Surface Scan, Relaxed Surface Scan |
 | Configure Scan | Button shown only for the two scan job types — opens the Scan Configuration dialog (§2.1) |
 | N States | Spinbox (1–100, default 10), shown only for TDDFT |
+| Hessian | Analytic or Numerical (finite difference), shown only for frequency jobs. Numerical = central differences of analytic gradients (6 × N atoms gradient runs); use it for solvated frequencies (PySCF's analytic ddCOSMO Hessian does not run) or methods without an analytic Hessian |
+| Temperature / Pressure | Thermochemistry conditions (K, atm; default 298.15 K, 1 atm), shown only for frequency jobs |
 | Method | RKS, RHF, UKS, UHF, ROKS, ROHF |
-| Functional | Enabled only for the K-methods. GGA (B3LYP, PBE, BP86, BLYP, PW91); Hybrid GGA (PBE0, B3PW91, HSE06); Meta-GGA (TPSS, SCAN, M06-L); Hybrid Meta-GGA (M06, M06-2X, TPSSh, M11); Range-Separated (ωB97X-D, CAM-B3LYP, LRC-ωPBE, LRC-ωPBEh); LDA (LDA, SVWN) |
+| Functional | Enabled only for the K-methods. GGA (B3LYP, PBE, BP86, BLYP, PW91); Hybrid GGA (PBE0, B3PW91, HSE06); Meta-GGA (TPSS, SCAN, r²SCAN, M06-L); Hybrid Meta-GGA (M06, M06-2X, TPSSh, M11); Range-Separated (ωB97X-V, ωB97M-V, CAM-B3LYP, LRC-ωPBE, LRC-ωPBEh); LDA (LDA, SVWN) |
 | Basis Set | Pople (STO-3G through 6-311++G(3df,3pd)), Dunning cc-pVDZ/TZ/QZ/5Z and aug- variants, Karlsruhe def2-SVP/TZVP/QZVP/TZVPP/QZVPP, minimally-augmented "ma-" def2 variants, LANL2DZ |
-| Solvent | None (Vacuum), Water, Ethanol, Methanol, Acetone, THF, Chloroform, Dichloromethane, Toluene, Benzene |
+| Solvent | None (Vacuum), Water, Ethanol, Methanol, Acetone, THF, Chloroform, Dichloromethane, Toluene, Benzene — ddCOSMO, applied to every job type |
+| Dispersion | None, D3(BJ), D3(zero), D4 (needs `pyscf-dispersion`; not combined with ωB97X-V/ωB97M-V, which include VV10) |
 | Charge / Spin Multiplicity | Charge -5..5, Multiplicity Singlet..Sextet; **Auto Detect** button fills both from the loaded molecule (and runs automatically ~100&nbsp;ms after the dialog opens if a molecule is already loaded) |
 | Max Threads / Max Memory | 0 (auto) up to 64 threads; 500–256000&nbsp;MB |
-| Enable Symmetry / Break Initial Guess Symmetry | Checkboxes — the latter helps converge spin-polarized UKS/UHF solutions |
+| Enable Symmetry / Break Initial Guess Symmetry | Checkboxes — the first uses the point group (input orientation is kept); the second starts a closed-shell UHF/UKS from a spin-broken guess (singlet diradicals, antiferromagnetic coupling) |
 | Max SCF Cycles | 1–2000, default 100 |
 | Conv. Tolerance | Text field, default `1e-9` |
 | DFT Grid Level | 0–9, default 3 |
 | Output Dir | Defaults to `~/PySCF_Results`, with a Browse button |
 
-**Save as Default** persists the current Method/Basis/output path/etc. as the starting point for future sessions. **Run Calculation** / **Stop** control a background worker thread; an indeterminate progress bar and a log pane (showing the full PySCF stdout, including low-level warnings) update live.
+Open-shell RHF/RKS jobs switch to UHF/UKS automatically. **Save as Default** persists the current settings as the starting point for future sessions (every option is also saved with the project). **Run Calculation** / **Stop** control a background worker thread; an indeterminate progress bar and a log pane update live. Everything a job reports — PySCF's output, its C libraries' output and the plugin's summaries — is also written to the job's `pyscf.out`.
+
+Each job also writes `pyscf_input.py` (a standalone script reproducing its SCF) and logs the dipole moment and Mulliken charges. Frequency jobs check the number of imaginary modes against the job — none for a minimum, exactly one for a transition state — and warn otherwise; an SCF that does not converge is reported for every job type.
 
 ### 2.1 Scan Configuration dialog
 
@@ -86,4 +91,4 @@ A separate window (enabled after Frequency-type jobs) showing a table of thermoc
 
 -----
 
-*This page documents **PySCF Calculator v3.3.3**, and was last updated on 2026-09-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PySCF Calculator v4.0.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

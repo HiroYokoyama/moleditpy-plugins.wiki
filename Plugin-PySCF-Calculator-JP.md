@@ -9,7 +9,7 @@
 | 対応 OS | macOS, Linux, WSL のみ（PySCF にはネイティブの Windows ビルドがありません） |
 | 対応 Python | `>=3.9, <3.15` |
 | メニュー位置 | `Extensions ▸ PySCF Calculator...` |
-| 追加の依存関係 | PySCF, GeomeTRIC, NumPy, Matplotlib, PyQt6 |
+| 追加の依存関係 | PySCF, GeomeTRIC, NumPy, Matplotlib, PyQt6；任意：pyberny（予備の最適化器）、pyscf-dispersion（D3/D4 — Apple Silicon の Mac では入れないこと。入手できる唯一の wheel で `import pyscf` が失敗します） |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
 
@@ -30,19 +30,24 @@
 | Job Type | Energy, Geometry Optimization, Frequency, Optimization + Frequency, Transition State Optimization, TS Optimization + Frequency, TDDFT, Rigid Surface Scan, Relaxed Surface Scan |
 | Configure Scan | 2つのスキャン系ジョブタイプでのみ表示されるボタン — Scan Configuration ダイアログ（§2.1）を開く |
 | N States | スピンボックス（1–100、デフォルト 10）、TDDFT の場合のみ表示 |
+| Hessian | Analytic または Numerical（有限差分）、振動数ジョブの場合のみ表示。Numerical は解析勾配の中心差分（勾配計算 6 × 原子数 回）；溶媒中の振動数（PySCF の ddCOSMO 解析 Hessian は動作しません）や解析 Hessian のない手法に使います |
+| Temperature / Pressure | 熱化学の条件（K、atm；デフォルト 298.15 K、1 atm）、振動数ジョブの場合のみ表示 |
 | Method | RKS, RHF, UKS, UHF, ROKS, ROHF |
-| Functional | K 系メソッドでのみ有効。GGA（B3LYP, PBE, BP86, BLYP, PW91）；Hybrid GGA（PBE0, B3PW91, HSE06）；Meta-GGA（TPSS, SCAN, M06-L）；Hybrid Meta-GGA（M06, M06-2X, TPSSh, M11）；Range-Separated（ωB97X-D, CAM-B3LYP, LRC-ωPBE, LRC-ωPBEh）；LDA（LDA, SVWN） |
+| Functional | K 系メソッドでのみ有効。GGA（B3LYP, PBE, BP86, BLYP, PW91）；Hybrid GGA（PBE0, B3PW91, HSE06）；Meta-GGA（TPSS, SCAN, r²SCAN, M06-L）；Hybrid Meta-GGA（M06, M06-2X, TPSSh, M11）；Range-Separated（ωB97X-V, ωB97M-V, CAM-B3LYP, LRC-ωPBE, LRC-ωPBEh）；LDA（LDA, SVWN） |
 | Basis Set | Pople（STO-3G から 6-311++G(3df,3pd) まで）、Dunning cc-pVDZ/TZ/QZ/5Z と aug- 変種、Karlsruhe def2-SVP/TZVP/QZVP/TZVPP/QZVPP、最小拡張の "ma-" def2 変種、LANL2DZ |
-| Solvent | None (Vacuum), Water, Ethanol, Methanol, Acetone, THF, Chloroform, Dichloromethane, Toluene, Benzene |
+| Solvent | None (Vacuum), Water, Ethanol, Methanol, Acetone, THF, Chloroform, Dichloromethane, Toluene, Benzene — ddCOSMO、すべてのジョブタイプに適用 |
+| Dispersion | None, D3(BJ), D3(zero), D4（`pyscf-dispersion` が必要；VV10 を含む ωB97X-V/ωB97M-V とは併用不可） |
 | Charge / Spin Multiplicity | 電荷 -5..5、多重度 Singlet..Sextet；**Auto Detect** ボタンで読み込んだ分子から両方を自動入力（分子が既に読み込まれていれば、ダイアログを開いてから約100&nbsp;ms後に自動実行もされます） |
 | Max Threads / Max Memory | 0（自動）から最大64スレッド；500–256000&nbsp;MB |
-| Enable Symmetry / Break Initial Guess Symmetry | チェックボックス — 後者はスピン分極した UKS/UHF 解の収束を助けます |
+| Enable Symmetry / Break Initial Guess Symmetry | チェックボックス — 前者は点群対称性を使用（入力の向きは保持）；後者は閉殻の UHF/UKS をスピン対称性を破った初期推測から開始（一重項ジラジカル、反強磁性的結合） |
 | Max SCF Cycles | 1–2000、デフォルト 100 |
 | Conv. Tolerance | テキストフィールド、デフォルト `1e-9` |
 | DFT Grid Level | 0–9、デフォルト 3 |
 | Output Dir | デフォルトは `~/PySCF_Results`、Browse ボタンあり |
 
-**Save as Default** で現在の Method/Basis/出力パスなどを今後のセッションの初期値として保存します。**Run Calculation** / **Stop** はバックグラウンドのワーカースレッドを制御し、不確定プログレスバーとログペイン（PySCF の標準出力全体、低レベルの警告を含む）がライブ更新されます。
+開殻の RHF/RKS ジョブは自動的に UHF/UKS に切り替わります。**Save as Default** で現在の設定を今後のセッションの初期値として保存します（すべての設定はプロジェクトにも保存されます）。**Run Calculation** / **Stop** はバックグラウンドのワーカースレッドを制御し、不確定プログレスバーとログペインがライブ更新されます。ジョブが出力するもの — PySCF の出力、C ライブラリの出力、プラグインの要約 — はすべてジョブの `pyscf.out` にも書き込まれます。
+
+各ジョブは `pyscf_input.py`（その SCF を再現する単独のスクリプト）も書き出し、双極子モーメントと Mulliken 電荷をログに出します。振動数ジョブは虚振動の数をジョブの目的 — 極小なら0個、遷移状態ならちょうど1個 — と照合し、合わなければ警告します。SCF が収束しなかった場合はどのジョブタイプでも報告されます。
 
 ### 2.1 Scan Configuration ダイアログ
 
@@ -86,4 +91,4 @@ Frequency 系ジョブの後にのみ有効になる独立したウィンドウ�
 
 -----
 
-*このページは **PySCF Calculator v3.3.3** を対象に、2026-09-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PySCF Calculator v4.0.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
