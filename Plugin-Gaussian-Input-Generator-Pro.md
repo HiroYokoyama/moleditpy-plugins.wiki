@@ -92,4 +92,4 @@ A table of ModRedundant freeze/scan rows built by clicking 2, 3, or 4 atoms in t
 
 -----
 
-*This page documents **Gaussian Input Generator Pro v1.4.1**, and was last updated on 2026-08-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Input Generator Pro v1.4.2**, and was last updated on 2026-09-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

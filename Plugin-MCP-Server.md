@@ -79,4 +79,4 @@ Start the server from `Plugins ▸ MCP Server ▸ Start Server`, or enable auto-
 
 -----
 
-*This page documents **MCP Server v1.6.0**, and was last updated on 2026-09-15. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v1.6.1**, and was last updated on 2026-09-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

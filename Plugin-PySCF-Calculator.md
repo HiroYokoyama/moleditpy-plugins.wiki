@@ -86,4 +86,4 @@ A separate window (enabled after Frequency-type jobs) showing a table of thermoc
 
 -----
 
-*This page documents **PySCF Calculator v3.3.2**, and was written on 2026-08-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PySCF Calculator v3.3.3**, and was last updated on 2026-09-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
