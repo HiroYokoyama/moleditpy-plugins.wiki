@@ -40,19 +40,26 @@ NICS is a computational probe of aromaticity based on magnetic shielding tensors
 
 ## 3. Interactive 3D preview
 
-In the 3D viewport, probes are rendered with interactive visual feedback:
-- **Green spheres**: Active probes that will be committed to the molecular model.
-- **Grey/Ghost spheres**: Deselected or inactive candidate positions.
-- **Interactive selection**: Click probes in the 3D viewer or check/uncheck rows in the table to add or exclude specific probes.
+In the 3D viewport, each probe position is drawn as a sphere whose colour gives its state:
+- **Yellow**: available, not staged. Click it to stage it.
+- **Red**: staged. Click again to unstage; **Apply** places a ghost atom at every red sphere.
+- **Green**: a ghost atom already sits there. **Clear All Probes** removes it.
+
+The table buttons stage NICS(0) or NICS(1)± for the selected rings (all rings when none is selected), and **Place All** stages and places everything at once.
+
+The probes follow the molecule. Loading a file, undo/redo, and editing atoms in place (dragging, alignment, geometry optimisation) all recompute the rings and probe positions, in both the NICS Placer and the NICS Grid window. Ghost atoms that match none of the current probe positions — probes placed at an earlier probe height, grid probes, or ghosts from another tool — are not drawn, so a notice above the table counts them.
+
+A probe is never placed on top of an existing ghost atom: pressing **Place Grid** twice, or a grid point landing on a NICS(0) probe, skips those positions instead of stacking a second ghost there.
 
 -----
 
 ## 4. Integration with DFT input generators
 
-Probes placed by the plugin are assigned ghost atom properties (`custom_symbol = "Bq"`).
-When generating input files:
-- **ORCA Input Generator Pro**: Ghost atoms are automatically translated into `Bq` entries in the coordinate block with `! NMR` keywords enabled.
-- **Gaussian Input Generator Pro**: Exported as `Bq` ghost atoms with NMR shielding tensor calculation options.
+Each probe is a dummy atom carrying a `custom_symbol` property, which the input generators write into the coordinate block. Choose the label for the program you are preparing:
+- **`Bq`** for **Gaussian Input Generator Pro**.
+- **`H:`** for **ORCA Input Generator Pro**. ORCA does not recognise `Bq`. An `H:` ghost keeps a full hydrogen basis, which perturbs the shielding it measures, so set it to **Bare** in the generator's Per-atom Basis box.
+
+The label is shared by both windows and saved with the project. Changing it in either window relabels every probe already placed and updates the other window, so one molecule never carries a mix of `Bq` and `H:`.
 
 -----
 
@@ -65,4 +72,4 @@ When generating input files:
 
 -----
 
-*This page documents **NICS Placer v2.3.2**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NICS Placer v2.4.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
