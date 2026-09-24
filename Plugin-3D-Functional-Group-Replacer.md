@@ -24,10 +24,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **60+ Curated Functional Groups**:
   - Spans 7 categories: Alkyl & Aliphatic, Alkenyl & Alkynyl, Aryl & Heteroaryl, Oxygen & Carbonyl, Nitrogen & Amine, Halogen, and Sulfur, Phosphorus & Boron.
   - Attachment point `[*:1]` dynamically bonds to the target atom's neighbor while preserving all existing connectivity and remaining neighbors.
-- **Real-Time Search by Name or SMILES**:
-  - Filter groups instantly by category dropdown or by typing in the search box (e.g. `phenyl`, `amino`, `nitrile`, or SMILES like `c1ccccc1`, `C(=O)O`, `C#N`).
+- **Real-Time Search by Name, Abbreviation or SMILES**:
+  - Filter groups instantly by category dropdown or by typing in the search box (e.g. `phenyl`, `amino`, `nitrile`, shorthand like `CF3`, `COOH`, `OMe`, `tBu`, or SMILES like `c1ccccc1`, `C(=O)O`, `C#N`).
 - **Physically Realistic 3D Conformation**:
-  - Aligns the replacement group along the original bond vector and performs constrained **MMFF94 / UFF force field minimization**, optimizing the added group while holding the parent molecule rigid.
+  - Aligns the replacement group along the original bond vector at the group's own bond length, turns it to the orientation with the most clearance, and performs constrained **MMFF94 / UFF force field minimization**, optimizing the added group while holding the parent molecule rigid.
 - **Full Undo/Redo & State Persistence**:
   - Pushes checkpoints to MoleditPy's undo stack (`Ctrl+Z`) and preserves settings between sessions.
 
@@ -37,7 +37,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 1. Open a molecule in MoleditPy and enter the **3D View**.
 2. Open `3D Edit ▸ 3D Functional Group Replacer...`.
-3. Click an atom in the 3D viewport (e.g., a hydrogen atom).
+3. Click an atom in the 3D viewport (e.g., a hydrogen atom). Selecting a heavy atom, such as the carbon of a methyl group, replaces it together with its hydrogens.
 4. Select a category or search for the desired functional group in the dropdown list.
 5. Keep **Relax group 3D geometry (MMFF/UFF)** enabled for optimized geometry.
 6. Click **Replace Selected Atom**.
@@ -53,4 +53,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **3D Functional Group Replacer v0.8.3**, and was last updated on 2026-09-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **3D Functional Group Replacer v0.9.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
