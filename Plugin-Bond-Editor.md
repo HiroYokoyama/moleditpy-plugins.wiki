@@ -21,9 +21,14 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
   - Displays all bonds in the molecule with Atom 1, Atom 2, Bond Type (Single, Double, Triple, Aromatic), and current Bond Length ($\text{\AA}$).
   - Changing the bond type in the dropdown instantly updates the RDKit molecular topology.
   - Editing the bond length numerically moves one end of the bond (or connected fragment) along the interatomic vector.
-- **Interactive 3D viewport picking**:
-  - **Pick Bond Mode**: Click directly on any bond cylinder in the 3D viewport to select and highlight the corresponding row in the table.
-  - **Create Bond Mode**: Sequentially click two atoms in the 3D viewport to instantly create a new bond between them.
+- **Interactive mode** (on by default):
+  - Left-click a bond to cycle its order (single, double, triple); right-click a bond to delete it.
+  - Drag from one atom to another to create a bond between them. Clicking an atom on its own changes nothing, and dragging from empty space still rotates the camera.
+  - **Auto-kekulize** (on by default) converts aromatic rings to alternating single/double bonds before an edit and restores aromaticity afterwards.
+- **3D click modes** (when Interactive mode is off):
+  - **Select bond**: Click directly on any bond cylinder in the 3D viewport to select and highlight the corresponding row in the table.
+  - **Create bond**: Sequentially click two atoms in the 3D viewport to instantly create a new bond between them.
+- **Structure tools**: **Adjust H** removes hydrogens from over-valent atoms and adds missing ones, **Estimate Bonds** re-derives bonds and bond orders from the 3D coordinates, and **Kekulize** / **Aromatize** toggles the aromatic representation.
 - **Bond deletion & management**:
   - Delete selected bonds from the table or press `Delete` to break connectivity without deleting the constituent atoms.
   - Visual halo highlights the selected bond in the 3D view.
@@ -33,9 +38,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 2. Typical Workflow
 
 1. Open `3D Edit ▸ Bond Editor...`.
-2. To modify an existing bond, click the bond in the 3D view (or select it in the table).
-3. Change its order using the **Type** dropdown (Single, Double, Triple, Aromatic) or type a target length in $\text{\AA}$.
-4. To create a new bond, switch to **Create Bond** mode and click the two atoms you want to connect.
+2. In Interactive mode, click a bond to cycle its order, right-click it to delete it, or drag between two atoms to connect them.
+3. Alternatively, select a bond in the table and change its order using the **Type** dropdown (Single, Double, Triple, Aromatic) or type a target length in $\text{\AA}$.
+4. With Interactive mode off, use the **Create bond** click mode and click the two atoms you want to connect.
+5. Press **Adjust H** to fix hydrogen counts after changing bond orders.
 
 -----
 
@@ -48,4 +54,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Bond Editor v2026.09.21**, and was last updated on 2026-09-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Bond Editor v2026.09.25**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
