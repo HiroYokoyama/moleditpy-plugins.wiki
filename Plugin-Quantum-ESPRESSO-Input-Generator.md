@@ -19,7 +19,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 The plugin supports three structural inputs:
 
-1. **Current Molecule**: The molecule currently drawn in MoleditPy, wrapped in an orthorhombic cell with customizable vacuum padding.
+1. **Current Molecule**: The molecule currently drawn in MoleditPy, wrapped in an orthorhombic cell with customizable vacuum padding. Ghost and dummy atoms (`Bq`, `H:` NICS probes, `*`) are left out and counted in a warning: the plane-wave codes have no ghost atoms, and writing them would add real atoms. Reading the charge from the molecule applies only to this source; a crystal from a CIF is written neutral.
 2. **CIF File**: Load crystal structures directly from `.cif` files with full space-group symmetry expansion.
 3. **CIF Viewer Panel**: Seamlessly import crystal geometry from the active **CIF Viewer** panel without reopening files.
 
@@ -37,7 +37,7 @@ Supports all primary `pw.x` run types (`calculation` parameter in `&CONTROL`):
 - `relax`: Ionic position optimization (`&IONS` namelist included).
 - `vc-relax`: Variable-cell relaxation optimizing both cell parameters and atomic coordinates (`&IONS` and `&CELL` namelists included).
 - `md`: Born-Oppenheimer molecular dynamics.
-- `vc-md`: Variable-cell molecular dynamics.
+- `vc-md`: Variable-cell molecular dynamics. It is written with `ion_dynamics = 'beeman'`, the only choice pw.x accepts for it.
 
 Namelists `&IONS` and `&CELL` are dynamically included only when required by the chosen calculation type.
 
@@ -74,7 +74,7 @@ The plugin provides smart pseudopotential handling:
 ## 5. K_POINTS grid options
 
 - **Automatic grid**: Calculates a uniform Monkhorst-Pack grid with user-defined coordinate shifts (`0` or `1`).
-- **Reciprocal spacing target**: Automatically computes grid divisions based on a desired spacing (in $\mathrm{\AA}^{-1}$).
+- **Reciprocal spacing target**: Automatically computes grid divisions based on a desired spacing (in $\mathrm{\AA}^{-1}$). The spacing is given **without** the $2\pi$ factor, $n_i = \lceil |\mathbf{b}_i| / \Delta k \rceil$; VASP's `KSPACING` and pymatgen include $2\pi$, so their 0.2 corresponds to about 0.032 here.
 - **Gamma-point**: Generates `K_POINTS gamma` for isolated molecular calculations or large supercells.
 - **Slab adaptation**: Automatically constrains k-points along the vacuum dimension to 1.
 
@@ -90,4 +90,4 @@ The plugin provides smart pseudopotential handling:
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v0.8.3**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Input Generator v0.9.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

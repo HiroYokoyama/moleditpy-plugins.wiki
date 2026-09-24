@@ -36,7 +36,7 @@ The plugin accepts bulk crystal inputs from two sources:
 - **Layer count**: Set the number of surface repeat layers to control the physical thickness of the slab.
 - **Constant-thickness termination shift**: Slide the cut window continuously through the bulk unit cell along the surface normal to expose different atomic surface terminations. The cut window maintains a strictly constant thickness, guaranteeing that the total atom count remains invariant while scanning terminations.
 - **Symmetric vacuum padding**: Add vacuum spacing along the surface normal. The vacuum is split symmetrically across the top and bottom faces, centering the slab in the periodic unit cell.
-- **Orthogonal normal alignment**: By default, reorients $\mathbf{c}$ strictly perpendicular to the surface plane ($\alpha = \beta = 90^\circ$), ensuring an orthogonal vacuum gap for efficient DFT calculations.
+- **Orthogonal normal alignment**: By default, reorients $\mathbf{c}$ strictly perpendicular to the surface plane ($\alpha = \beta = 90^\circ$), ensuring an orthogonal vacuum gap for efficient DFT calculations. Straightening $\mathbf{c}$ slides the upper layers sideways, so their atoms are folded back inside the $\mathbf{a}$/$\mathbf{b}$ faces.
 
 -----
 
@@ -57,4 +57,4 @@ The plugin accepts bulk crystal inputs from two sources:
 
 -----
 
-*This page documents **Slab Builder v0.4.4**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Slab Builder v0.5.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

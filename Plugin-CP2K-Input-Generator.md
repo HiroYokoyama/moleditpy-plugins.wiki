@@ -19,7 +19,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 The plugin supports three structure inputs:
 
-1. **Current Molecule**: The molecule open in MoleditPy, wrapped in an orthorhombic simulation box with configurable vacuum padding.
+1. **Current Molecule**: The molecule open in MoleditPy, wrapped in an orthorhombic simulation box with configurable vacuum padding. Ghost and dummy atoms (`Bq`, `H:` NICS probes, `*`) are left out and counted in a warning: the plane-wave codes have no ghost atoms, and writing them would add real atoms. Charge and multiplicity read from the molecule apply only to this source; a crystal from a CIF is written neutral and closed-shell. Setting `PERIODIC NONE` or `XY` also writes a matching `&POISSON` section with `PSOLVER MT`, so the electrostatics follow the cell.
 2. **CIF File**: Load crystal structures from disk with automatic space-group symmetry expansion.
 3. **CIF Viewer Panel**: Directly import geometry from the active **CIF Viewer** plugin panel without reloading files.
 
@@ -51,7 +51,7 @@ The `&MOTION` section is omitted automatically for single-point calculations.
 
 ### Exchange-correlation functionals
 
-- **Supported XC functionals**: PBE, BLYP, BP86, PADE (LDA), PBE0, B3LYP.
+- **Supported XC functionals**: PBE, BLYP, BP86, PADE (LDA), PBE0, B3LYP. For the hybrids the truncated-Coulomb `CUTOFF_RADIUS` is capped at half the shortest face-to-face width of the cell (not half the shortest cell vector, which is too long for a skewed cell).
 - **Dispersion corrections**: Grimme DFT-D2, DFT-D3 zero damping, and DFT-D3(BJ) configured via `&PAIR_POTENTIAL`.
 - **Spin and charge**: Total system charge and spin multiplicity with automatic Unrestricted Kohn-Sham (UKS) activation for open-shell systems.
 
@@ -75,7 +75,7 @@ The plugin provides tailored SCF approaches depending on the electronic characte
 
 - **Gamma-only calculations**: For large periodic cells or isolated clusters, the `&KPOINTS` section is omitted, executing efficient $\Gamma$-point Quickstep algorithms.
 - **Monkhorst-Pack k-mesh**: Full k-point sampling (`&KPOINTS` section) for small metallic or semiconducting unit cells.
-- **Reciprocal spacing target**: Automatically computes mesh subdivisions from target reciprocal space spacing ($\mathrm{\AA}^{-1}$).
+- **Reciprocal spacing target**: Automatically computes mesh subdivisions from target reciprocal space spacing ($\mathrm{\AA}^{-1}$). The spacing is given **without** the $2\pi$ factor, $n_i = \lceil |\mathbf{b}_i| / \Delta k \rceil$; VASP's `KSPACING` and pymatgen include $2\pi$, so their 0.2 corresponds to about 0.032 here.
 
 -----
 
@@ -89,4 +89,4 @@ The plugin provides tailored SCF approaches depending on the electronic characte
 
 -----
 
-*This page documents **CP2K Input Generator v0.7.3**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CP2K Input Generator v0.8.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

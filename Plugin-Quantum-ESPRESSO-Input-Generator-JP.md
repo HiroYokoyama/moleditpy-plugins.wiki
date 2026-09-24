@@ -19,7 +19,7 @@
 
 以下の3系統の構造入力をサポートしています：
 
-1. **現在の分子 (Current Molecule)**: MoleditPy のエディタ上の分子構造。指定した真空層マージンを持つ直交セルに配置されます。
+1. **現在の分子 (Current Molecule)**: MoleditPy のエディタ上の分子構造。指定した真空層マージンを持つ直交セルに配置されます。ゴースト原子・ダミー原子（NICS プローブの `Bq`・`H:`、`*`）は除外され、その数が警告に表示されます。平面波コードにはゴースト原子がなく、書き出すと実在の原子として扱われるためです。分子から電荷を読み取る設定はこのソースにのみ適用され、CIF の結晶は中性として書き出されます。
 2. **CIF ファイル**: ディスク上の `.cif` ファイルを直接読み込み、空間群対称操作を展開して入力構造とします。
 3. **CIF Viewer パネル**: MoleditPy の **CIF Viewer** パネルで表示中の結晶構造を再読み込み不要で直接インポートします。
 
@@ -37,7 +37,7 @@
 - `relax`: 原子位置の構造緩和（`&IONS` ネームリストを出力）
 - `vc-relax`: 格子定数および原子位置の構造緩和（`&IONS` および `&CELL` ネームリストを出力）
 - `md`: ボーン・オッペンハイマー分子動力学法
-- `vc-md`: 格子可変分子動力学法
+- `vc-md`: 格子可変分子動力学法（pw.x がこの計算で受け付ける唯一の `ion_dynamics = 'beeman'` で書き出されます）
 
 `&IONS` や `&CELL` ネームリストは、選択した計算タイプに必要な場合のみ自動的に出力されます。
 
@@ -74,7 +74,7 @@
 ## 5. K_POINTS の設定
 
 - **自動 Monkhorst-Pack メッシュ**: グリッド分割数とシフト（`0` または `1`）の指定
-- **逆空間分解能による設定**: 目標間隔（$\mathrm{\AA}^{-1}$）から必要な k 点分割数を自動計算
+- **逆空間分解能による設定**: 目標間隔（$\mathrm{\AA}^{-1}$）から必要な k 点分割数を自動計算。間隔は $2\pi$ を**含まない**値で指定します（$n_i = \lceil |\mathbf{b}_i| / \Delta k \rceil$）。VASP の `KSPACING` や pymatgen は $2\pi$ を含むため、それらの 0.2 はここでの約 0.032 に相当します。
 - **Gamma 点のみ**: 分子や巨大セル向けに `K_POINTS gamma` を出力
 - **スラブ対応**: 真空層が設定された軸の k 点を自動的に 1 に設定
 
@@ -90,4 +90,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Input Generator v0.8.3** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Input Generator v0.9.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

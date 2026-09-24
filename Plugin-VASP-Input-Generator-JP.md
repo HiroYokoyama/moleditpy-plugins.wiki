@@ -19,7 +19,7 @@
 
 本プラグインは3通りの幾何構造入力をサポートしています：
 
-1. **現在の分子 (Current Molecule)**: MoleditPy のエディタで現在開いている分子。ユーザー指定または自動マージンによる直交真空ボックスに配置されます。
+1. **現在の分子 (Current Molecule)**: MoleditPy のエディタで現在開いている分子。ユーザー指定または自動マージンによる直交真空ボックスに配置されます。ゴースト原子・ダミー原子（NICS プローブの `Bq`・`H:`、`*`）は除外され、その数が警告に表示されます。平面波コードにはゴースト原子がなく、書き出すと実在の原子として扱われるためです。
 2. **CIF ファイル**: ディスク上の `.cif` ファイルを直接読み込み。CIF 内に定義された空間群対称操作を用いて非対称単位から完全な単位格子を展開します。
 3. **CIF Viewer パネル**: MoleditPy の CIF Viewer プラグインで現在表示されている構造を、ファイルを再読み込みすることなく直接コピーします。
 
@@ -48,7 +48,7 @@
 
 ### 主要な INCAR 制御項目
 
-- **交換相関汎関数**: PBE, PBEsol, RPBE, LDA (`GGA = PE / PS / RP / --`)
+- **交換相関汎関数**: PBE, PBEsol, RPBE, LDA (`GGA = PE / PS / RP / --`)。LDA の場合、POTCAR 連結コマンドは PBE ではなく LDA 用のセット（`potpaw_LDA`）を指します。
 - **平面波カットオフ (`ENCUT`)**: ユーザー指定または含有元素に基づく自動推奨値
 - **収束条件**: 電子状態収束閾値 (`EDIFF`) および原子間力収束閾値 (`EDIFFG`)
 - **スメアリング**: ガウス法 (`ISMEAR = 0`), フェルミ・ディラック法 (`ISMEAR = -1`), Methfessel-Paxton 法 (`ISMEAR = 1`), 四面体法 (`ISMEAR = -5`)、および `SIGMA` の設定
@@ -63,7 +63,7 @@
 
 以下のスキームから `KPOINTS` ファイルを自動生成します：
 
-- **逆空間分解能による自動設定**: 逆格子空間の目標サンプリング間隔（$\mathrm{\AA}^{-1}$）を指定して格子定数に応じた $k_a \times k_b \times k_c$ を自動算出
+- **逆空間分解能による自動設定**: 逆格子空間の目標サンプリング間隔（$\mathrm{\AA}^{-1}$）を指定して格子定数に応じた $k_a \times k_b \times k_c$ を自動算出。間隔は $2\pi$ を**含まない**値で指定します（$n_i = \lceil |\mathbf{b}_i| / \Delta k \rceil$）。VASP の `KSPACING` や pymatgen は $2\pi$ を含むため、それらの 0.2 はここでの約 0.032 に相当します。
 - **Monkhorst-Pack / Gamma-centered メッシュ**: 明示的な分割数と座標シフトの指定
 - **Gamma 点のみ**: 単一 $\Gamma$ 点計算（$1 \times 1 \times 1$。巨大スーパーセルや孤立分子向け）
 - **スラブ構造の自動認識**: 真空層が追加された非周期軸を検知し、該当する軸の $k$ 点を自動的に 1 に設定
@@ -112,4 +112,4 @@ cat /path/to/potcar/PAW_PBE/C/POTCAR \
 
 -----
 
-*このページは **VASP Input Generator v0.6.3** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **VASP Input Generator v0.7.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

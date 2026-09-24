@@ -19,7 +19,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 The plugin supports three geometry inputs:
 
-1. **Current Molecule**: The molecule currently open in MoleditPy's editor, placed into an orthorhombic vacuum box with user-configurable dimensions or automatic margins.
+1. **Current Molecule**: The molecule currently open in MoleditPy's editor, placed into an orthorhombic vacuum box with user-configurable dimensions or automatic margins. Ghost and dummy atoms (`Bq`, `H:` NICS probes, `*`) are left out and counted in a warning: the plane-wave codes have no ghost atoms, and writing them would add real atoms.
 2. **CIF File**: Load a `.cif` file directly from disk. Asymmetric units are expanded into the full unit cell using the space-group symmetry operations defined in the CIF.
 3. **CIF Viewer Panel**: Directly copies the structure currently active in MoleditPy's CIF Viewer plugin panel without needing to re-open or reload the file.
 
@@ -48,7 +48,7 @@ Pre-configured task presets configure standard INCAR parameters for common calcu
 
 ### Key INCAR settings
 
-- **XC Functional**: PBE, PBEsol, RPBE, LDA (`GGA = PE / PS / RP / --`).
+- **XC Functional**: PBE, PBEsol, RPBE, LDA (`GGA = PE / PS / RP / --`). For LDA the POTCAR command points at the LDA set (`potpaw_LDA`), not the PBE one.
 - **Plane-wave cutoff (`ENCUT`)**: User-defined or auto-recommended based on elements present.
 - **Convergence criteria**: Electronic convergence (`EDIFF`) and ionic force convergence (`EDIFFG`).
 - **Smearing**: Gaussian (`ISMEAR = 0`), Fermi-Dirac (`ISMEAR = -1`), Methfessel-Paxton (`ISMEAR = 1`), or Tetrahedron method (`ISMEAR = -5`), with configurable `SIGMA`.
@@ -63,7 +63,7 @@ Pre-configured task presets configure standard INCAR parameters for common calcu
 
 Generates a standard `KPOINTS` file using one of several schemes:
 
-- **Automatic reciprocal spacing**: Calculates an appropriate $k_a \times k_b \times k_c$ grid given a target resolution in reciprocal space ($\mathrm{\AA}^{-1}$).
+- **Automatic reciprocal spacing**: Calculates an appropriate $k_a \times k_b \times k_c$ grid given a target resolution in reciprocal space ($\mathrm{\AA}^{-1}$). The spacing is given **without** the $2\pi$ factor, $n_i = \lceil |\mathbf{b}_i| / \Delta k \rceil$; VASP's `KSPACING` and pymatgen include $2\pi$, so their 0.2 corresponds to about 0.032 here.
 - **Monkhorst-Pack / Gamma-centered mesh**: Explicit grid subdivisions with optional coordinate shifts.
 - **Gamma-only**: Single $\Gamma$-point calculation ($1 \times 1 \times 1$) for large supercells or isolated molecules.
 - **Slab-aware mesh**: Automatically sets $k_z = 1$ when an isolated slab with vacuum padding along $c$ is detected.
@@ -112,4 +112,4 @@ The plugin includes an active warning banner that alerts you to common pitfalls:
 
 -----
 
-*This page documents **VASP Input Generator v0.6.3**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **VASP Input Generator v0.7.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

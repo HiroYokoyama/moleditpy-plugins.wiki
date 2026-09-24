@@ -19,7 +19,7 @@
 
 以下の3通りの入力元に対応しています：
 
-1. **現在の分子 (Current Molecule)**: MoleditPy エディタで開いている分子を直交セルに配置し、真空層マージンを設定可能。
+1. **現在の分子 (Current Molecule)**: MoleditPy エディタで開いている分子を直交セルに配置し、真空層マージンを設定可能。ゴースト原子・ダミー原子（NICS プローブの `Bq`・`H:`、`*`）は除外され、その数が警告に表示されます。平面波コードにはゴースト原子がなく、書き出すと実在の原子として扱われるためです。分子から読み取る電荷・スピン多重度はこのソースにのみ適用され、CIF の結晶は中性・閉殻として書き出されます。`PERIODIC NONE` または `XY` を選ぶと、対応する `&POISSON`（`PSOLVER MT`）も書き出され、静電相互作用がセルの周期性に一致します。
 2. **CIF ファイル**: ディスク上の `.cif` ファイルを読み込み、空間群対称操作を展開。
 3. **CIF Viewer パネル**: **CIF Viewer** プラグインで表示中の結晶構造を直接インポート。
 
@@ -51,7 +51,7 @@
 
 ### 交換相関汎関数と補正
 
-- **対応汎関数**: PBE, BLYP, BP86, PADE (LDA), PBE0, B3LYP
+- **対応汎関数**: PBE, BLYP, BP86, PADE (LDA), PBE0, B3LYP。ハイブリッド汎関数の打ち切りクーロン `CUTOFF_RADIUS` は、セルの最短の面間距離の半分を上限とします（斜交セルでは最短の格子ベクトル長の半分では長すぎるため）。
 - **ファンデルワールス補正**: Grimme DFT-D2, DFT-D3 zero damping, DFT-D3(BJ) を `&PAIR_POTENTIAL` 経由で設定
 - **スピンと電荷**: 開殻系に対する非制限コーン・シャム法（UKS）の自動有効化
 
@@ -75,7 +75,7 @@
 
 - **Gamma 点計算**: 巨大スーパーセルや孤立分子では `&KPOINTS` セクションを省略し、高速な $\Gamma$ 点アルゴリズムを実行
 - **Monkhorst-Pack メッシュ**: 比較的小さな金属・半導体結晶セル向けに明示的な k 点サンプリングを設定
-- **逆空間分解能による設定**: 目標とする逆空間サンプリング幅（$\mathrm{\AA}^{-1}$）から自動計算
+- **逆空間分解能による設定**: 目標とする逆空間サンプリング幅（$\mathrm{\AA}^{-1}$）から自動計算。間隔は $2\pi$ を**含まない**値で指定します（$n_i = \lceil |\mathbf{b}_i| / \Delta k \rceil$）。VASP の `KSPACING` や pymatgen は $2\pi$ を含むため、それらの 0.2 はここでの約 0.032 に相当します。
 
 -----
 
@@ -89,4 +89,4 @@
 
 -----
 
-*このページは **CP2K Input Generator v0.7.3** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CP2K Input Generator v0.8.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
