@@ -25,8 +25,10 @@ Opening or dragging in a `.cif` file docks a control panel with five tabs: **Str
 
 - File loader showing the current filename.
 - A structure-selector table for CIFs containing multiple structures.
-- A summary box: unit-cell atom count, currently-rendered atom count, inferred bond count, and the current supercell repetition.
-- **Export CIF** — writes the currently rendered supercell (including any duplicated/connectivity-fixed atoms) back out as a new `.cif` file.
+- A summary box: unit-cell atom count, currently-rendered atom count, inferred bond count, and the current supercell repetition. If a view cannot be built, the reason is shown here instead of the old structure staying on screen unexplained.
+- **Export CIF** — writes the currently rendered supercell (including any duplicated/connectivity-fixed atoms) back out as a new `.cif` file. Occupancies are kept, and a mixed site (e.g. Fe 0.3 / Ni 0.7 on one position) is written as one line per element.
+- **Occupancy and mixed sites** — partial occupancies are read from the file for every atom. When two elements share a position, the one with the higher occupancy is drawn, while the powder pattern and the export use the full composition.
+- **Fallback reader** — if pymatgen cannot read a file, the built-in reader takes over. It follows CIF quoting rules, so primed labels such as `C1'` and `O5''` (nucleotides, sugars) load, and it finds the coordinate loop even when the anisotropic-displacement loop comes first.
 
 -----
 
@@ -40,7 +42,7 @@ Read-only, selectable crystallographic metadata parsed from the CIF file, groupe
 | Data Collection | temperature, wavelength, crystal size, θ range, hkl ranges, reflections collected/unique, R(int), completeness |
 | Refinement | refinement method, number of reflections/parameters/restraints, GOOF, R1, wR2, R1 (all data), wR2 (all data), max shift, Flack parameter, difference peak/hole |
 
-Any field the CIF does not provide reads `N/A`. A **Simulate Powder Pattern (XRD)...** button (enabled once a structure is loaded) opens a separate dialog that computes and plots a simulated powder X-ray diffraction pattern from the current structure — if a disorder variant is selected on the Structure tab, the simulation uses that variant.
+Any field the CIF does not provide reads `N/A`. A **Simulate Powder Pattern (XRD)...** button (enabled once a structure is loaded) opens a separate dialog that computes and plots a simulated powder X-ray diffraction pattern from the current structure — if a disorder variant is selected on the Structure tab, the simulation uses that variant. With all parts shown, each part scatters at its refined occupancy, and a mixed site scatters from every element it holds.
 
 -----
 
@@ -61,7 +63,7 @@ Controls for the **Thermal Ellipsoids** rendering style:
 
 - **Show Circles** toggle, with a color picker (default black) and width spinbox (1–10, default 2) for the ellipsoid outline circles.
 - **Probability %** spinbox (1.0–99.9%, default 50.0%) — the standard crystallographic displacement-ellipsoid probability level.
-- **Fix Hydrogen Atom Size** toggle with an **H Scale (%VDW)** spinbox (1–100%, default 20%), since CIF files rarely refine anisotropic displacement parameters for hydrogen.
+- **Fix Hydrogen Atom Size** toggle with an **H Scale (%VDW)** spinbox (1–100%, default 20%), since CIF files rarely refine anisotropic displacement parameters for hydrogen. An atom refined isotropically is drawn as a sphere; it never takes another atom's ellipsoid.
 - **Switch to Ellipsoids Style** button, which also updates the main toolbar's style checkmark.
 
 If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selected, the viewer automatically falls back to Ball-and-Stick rather than erroring.
@@ -95,4 +97,4 @@ If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selec
 
 -----
 
-*This page documents **CIF Viewer v1.3.1**, and was written on 2026-09-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CIF Viewer v1.4.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
