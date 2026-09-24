@@ -8,8 +8,8 @@
 | 作者 | HiroYokoyama |
 | 対応OS | Windows, macOS, Linux, WSL |
 | 対応Python | `>=3.9, <3.15` |
-| メニュー位置 | `Plugins ▸ MCP Server ▸ Start Server` / `▸ Stop Server` / `▸ Status...` |
-| 追加依存関係 | なし（Python 標準ライブラリによる軽量 JSON-RPC / SSE サーバー） |
+| メニュー位置 | `Plugins ▸ MCP Server ▸ Start Server` / `▸ Stop Server` / `▸ Status & Settings...` |
+| 追加依存関係 | なし（Python 標準ライブラリによる軽量 HTTP JSON-RPC サーバー） |
 
 全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
@@ -18,9 +18,9 @@
 ## 1. 概要とアーキテクチャ
 
 Model Context Protocol (MCP) は、AI モデルをローカルの開発環境やツールと安全に接続するためのオープン標準プロトコルです：
-- `http://127.0.0.1:7891` 上で軽量な HTTP / Server-Sent Events (SSE) デーモンとして常駐。
+- `http://127.0.0.1:7891/mcp` で軽量な HTTP サーバー（MCP Streamable HTTP、POST による JSON-RPC）として常駐。`initialize` ハンドシェイク方式と、ステートレスな MCP 2026-07-28 方式の両方に対応。
 - MCP に対応した各種 AI クライアントから、追加の専用プラグインなしで MoleditPy を直接制御可能。
-- 外部ネットワークからの接続を遮断し、ローカルホスト（127.0.0.1）にのみ安全にバインドします。
+- ローカルホスト（127.0.0.1）にのみバインドし、さらに Web ページからのリクエスト（ローカル以外の `Origin`、DNS リバインディングによる `Host`）を拒否するため、ブラウザで開いたサイトから MoleditPy を操作されることはありません。
 
 -----
 
@@ -61,13 +61,14 @@ Claude Desktop などの設定ファイル（例: `claude_desktop_config.json`�
 {
   "mcpServers": {
     "moleditpy": {
-      "url": "http://127.0.0.1:7891/sse"
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:7891/mcp"
     }
   }
 }
 ```
 
-MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選ぶか、`Plugins ▸ MCP Server ▸ Status...` で起動時の自動開始を設定できます。
+MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選ぶか、`Plugins ▸ MCP Server ▸ Status & Settings...` で起動時の自動開始を設定できます。この画面には Claude Code・Cursor・Windsurf・Zed・VS Code・Codex CLI・Antigravity 向けの設定例も表示され、そのままコピーできます。
 
 -----
 
@@ -79,4 +80,4 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 -----
 
-*このページは **MCP Server v1.6.1** を対象に、2026-09-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v1.6.3** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

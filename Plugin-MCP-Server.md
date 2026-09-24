@@ -8,8 +8,8 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
-| Menu location | `Plugins ▸ MCP Server ▸ Start Server` / `▸ Stop Server` / `▸ Status...` |
-| Extra dependencies | None (standard library JSON-RPC / SSE server) |
+| Menu location | `Plugins ▸ MCP Server ▸ Start Server` / `▸ Stop Server` / `▸ Status & Settings...` |
+| Extra dependencies | None (standard-library HTTP JSON-RPC server) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -18,9 +18,9 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 1. Overview and architecture
 
 The Model Context Protocol (MCP) provides an open standard for connecting AI models to local software environments. With MCP Server active:
-- Runs as a lightweight local HTTP / SSE (Server-Sent Events) daemon on `http://127.0.0.1:7891`.
+- Runs as a lightweight local HTTP server (MCP Streamable HTTP, JSON-RPC over POST) at `http://127.0.0.1:7891/mcp`, speaking both the `initialize`-handshake protocol and the stateless MCP 2026-07-28 protocol.
 - Any MCP-compatible AI assistant can connect to MoleditPy without requiring custom client plugins.
-- Operates safely on localhost only, rejecting remote connections.
+- Listens on localhost only, and refuses requests made from a web page (a non-local `Origin`, or a DNS-rebinding `Host`), so a site open in your browser cannot drive MoleditPy.
 
 -----
 
@@ -61,13 +61,14 @@ Add the following to your AI tool's MCP configuration file (e.g. `claude_desktop
 {
   "mcpServers": {
     "moleditpy": {
-      "url": "http://127.0.0.1:7891/sse"
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:7891/mcp"
     }
   }
 }
 ```
 
-Start the server from `Plugins ▸ MCP Server ▸ Start Server`, or enable auto-start on launch via `Plugins ▸ MCP Server ▸ Status...`.
+Start the server from `Plugins ▸ MCP Server ▸ Start Server`, or enable auto-start on launch via `Plugins ▸ MCP Server ▸ Status & Settings...`, which also shows ready-to-copy snippets for Claude Code, Cursor, Windsurf, Zed, VS Code, Codex CLI and Antigravity.
 
 -----
 
@@ -79,4 +80,4 @@ Start the server from `Plugins ▸ MCP Server ▸ Start Server`, or enable auto-
 
 -----
 
-*This page documents **MCP Server v1.6.1**, and was last updated on 2026-09-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v1.6.3**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
