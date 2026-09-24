@@ -26,14 +26,14 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 
 ## 2. AI に提供される主なツール（Capabilities）
 
-接続した AI アシスタントは、以下の 58 個の構造化ツールを実行できます：
+接続した AI アシスタントは、以下の 61 個の構造化ツールを実行できます：
 
 ### 分子の照会
-- `get_current_molecule`: 現在の分子の SMILES、組成式、分子量、原子数・結合数、3D 座標の有無を取得。
+- `get_current_molecule`: 現在の分子の SMILES、組成式、分子量、原子数・結合数、3D 座標の有無を取得。距離に基づく結合だけで読み込んだ構造でも、組成式と分子量を返します（SMILES なし）。
 - `get_molecule_xyz`, `get_atom_properties`, `get_bond_info`: XYZ ブロック、原子ごとのプロパティ、結合テーブルを取得。
 - `get_selected_atoms`: ユーザーが 2D エディタで選択中の原子番号と元素種を取得。
 - `get_mapped_smiles`, `substructure_search`, `get_molecule_descriptors`, `compute_partial_charges`: 原子番号付き SMILES、SMARTS 一致、RDKit 標準の記述子一式、Gasteiger 電荷。
-- `get_molecule_image`: 2D キャンバスまたは 3D ビューアを画像（PNG）として返し、AI が実際に「見る」ことができます。`atom_labels=true` でその 1 枚だけ原子番号を重ねて表示します。
+- `get_molecule_image`: 2D キャンバスまたは 3D ビューアを画像（PNG）として返し、AI が実際に「見る」ことができます。`atom_labels=true` でその 1 枚だけ原子番号を重ねて表示し、`background` でその 1 枚の背景色または透過（`transparent`）を指定できます。
 - `measure_geometry`: 原子番号を指定して距離・角度・二面角を測定（1 回の呼び出しで複数可）。
 - `compare_structures`: 同じ原子順の別構造（貼り付けた XYZ またはファイル、軌跡の任意のフレーム）との RMSD を Kabsch 法で重ね合わせて計算。重原子のみでの比較も可能。`overlay=true` で表示を Stick モデルに切り替えて両方の構造を描画し、炭素の色で見分けます（他の元素は CPK 色のまま）。`clear_overlay` で表示スタイルと色を元に戻します。
 
@@ -43,6 +43,7 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 - `load_xyz_file`: ベースフォルダ内の `.xyz` ファイルを、座標を貼り付けずに読み込み。複数フレームのファイル（構造最適化の軌跡）にも対応し、`frame` で 1 つを選べます（既定は最後のフレーム）。
 - XYZ の読み込みが MoleditPy の電荷ダイアログで止まることはありません。イオンには `charge` を、距離に基づく結合だけでよい場合は `skip_chemistry=true` を渡します。どちらも無く電荷 0 で結合を決められない構造は、距離に基づく結合で読み込まれ、その旨が結果に示されます。読み込むたびにカメラを新しい構造に合わせ直します（フレームを順に送るときは `keep_camera=true` で維持）。
 - `apply_reaction_smarts`, `add_hydrogens`, `remove_hydrogens`, `set_atom_charge`, `delete_atoms`: 現在の分子を直接編集。いずれも再サニタイズを行い、不正な構造になる場合は変更を拒否します。
+- `edit_bonds`: 原子番号の組で結合を追加・削除。Bond Editor プラグインと同じ方法で、3D 座標は保たれ、Undo 1 回分として記録されます。距離に基づく結合で拾われない長い接触や部分結合に便利です。通常の原子価を超える編集も拒否せずに保持し、その旨を返します。
 - `trigger_3d_conversion`: 3D 座標を生成（ETKDG による埋め込み＋力場最適化）。
 - `optimize_geometry`: 既存の 3D 配座を MMFF94 / UFF で再最適化。
 - `run_python`: MoleditPy のメインスレッド上で、プラグインコンテキスト（`ctx`）に完全にアクセスできる Python / RDKit コードを実行。
@@ -51,13 +52,15 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 ### 3D 可視化とカメラ制御
 - `set_cpk_color_override` / `set_bond_color_override`: 3D ビューア上で特定の原子・結合を着色。再描画後も保持され、`reset_cpk_color_override` で解除できます。
 - `reset_3d_camera`, `fit_2d_view`, `refresh_3d_view`, `enter_3d_mode` / `exit_3d_mode`: 表示範囲の調整と 2D/3D モードの切り替え。
-- `set_3d_camera` / `get_3d_camera`: カメラを数値で指定（位置、または見る方向と画面の上方向・ズーム）し、読み出すこともできるので、同じ視点を再現できます。
-- `save_molecule_image`: 2D / 3D の表示を PNG としてベースフォルダに保存（レポートやノート用）。
+- `set_3d_camera` / `get_3d_camera`: カメラを数値で指定（位置、または見る方向と画面の上方向・ズーム）し、読み出すこともできるので、同じ視点を再現できます。原子からも指定でき、2 原子を結ぶ軸に沿って（`direction_atoms`）、環の最良平面を正面から（`plane_atoms`）、原子群の中心に向けて（`focal_atoms`）見られます。`parallel_projection` で平行投影に切り替えます。
+- `set_3d_style`: 3D の表示スタイル（ボール＆スティック、CPK、ワイヤーフレーム、スティック）を切り替え。色の上書きは保持されます。
+- `save_molecule_image`: 2D / 3D の表示を PNG としてベースフォルダに保存（レポートやノート用）。背景はビューアのまま・白・透過から選べます。
 
 ### ファイルと入力ファイル生成
 - `write_file_with_xyz_block`: 量子化学計算の入力ファイル（ORCA, Gaussian, GAMESS, xTB など）を書き出す推奨ツール。座標ブロックは現在の分子からヘッダーとフッターの間に直接挿入されるため、座標を手で書き写すことはありません。
 - `write_text_file`, `read_text_file`, `list_directory`, `delete_file`: 通常のファイル操作。
-- `get_file_io_config` / `set_file_io_config`: すべてのファイルツールが制限されるベースフォルダと拡張子の許可リスト。ベースフォルダが未設定の間、ファイルツールは無効です。
+- `get_file_io_config` / `set_file_io_config`: すべてのファイルツールが制限されるベースフォルダと拡張子の許可リスト。ベースフォルダが未設定の間、ファイルツールは無効です。AI からの変更は、MoleditPy のダイアログで **Yes** を押したときだけ適用されます。
+- `request_read_folder`: 別のフォルダへの**読み取り専用**アクセスを要求。MoleditPy が Yes/No ダイアログ（既定は No）を表示します。読み取り専用フォルダは `Status & Settings...` でも追加・クリアできます。その中では読み取り系ツールが絶対パスを受け付け、書き込みと削除はベースフォルダ内に限られます。
 - `find_files`, `grep_files`: ベースフォルダ、インストール済みの MoleditPy ソース、またはユーザーのプラグインフォルダを、ファイル名または内容で検索。
 
 ### プラグイン開発と検索
@@ -68,7 +71,7 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 
 ### 安全性と Undo 統合
 - 分子を編集するツールは MoleditPy 本体の Undo スタックに登録されるため、AI による変更は **Ctrl+Z** で元に戻せます。`push_undo_checkpoint` で任意の時点（例: `run_python` の後）を記録することもできます。
-- ファイルツールは設定したベースフォルダの外には出ず、`overwrite=true` がない限り既存ファイルを上書きせず、`delete_file` には `confirm=true` が必要です。
+- ファイルツールは設定したベースフォルダ（読み取りは承認した読み取り専用フォルダも）の外には出ず、AI がアプリ上のあなたの Yes なしにファイルアクセスを広げることはできず、`overwrite=true` がない限り既存ファイルを上書きせず、`delete_file` には `confirm=true` が必要です。
 
 -----
 
@@ -107,4 +110,4 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 -----
 
-*このページは **MCP Server v1.7.1** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v1.8.1** を対象に、2026-09-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

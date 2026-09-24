@@ -26,14 +26,14 @@ The Model Context Protocol (MCP) provides an open standard for connecting AI mod
 
 ## 2. Capabilities and AI tools exposed
 
-AI assistants connecting to the server gain access to 58 structured tools:
+AI assistants connecting to the server gain access to 61 structured tools:
 
 ### Molecular inspection
-- `get_current_molecule`: SMILES, molecular formula, molecular weight, atom and bond counts, and whether 3D coordinates exist.
+- `get_current_molecule`: SMILES, molecular formula, molecular weight, atom and bond counts, and whether 3D coordinates exist. A structure loaded with distance-based bonds only still reports its formula and weight (without SMILES).
 - `get_molecule_xyz`, `get_atom_properties`, `get_bond_info`: Geometry as an XYZ block, per-atom properties, and the full bond table.
 - `get_selected_atoms`: Indices and elements of the atoms the user has selected in the 2D editor.
 - `get_mapped_smiles`, `substructure_search`, `get_molecule_descriptors`, `compute_partial_charges`: Atom-mapped SMILES for targeting, SMARTS matches, RDKit's standard descriptor set, and Gasteiger charges.
-- `get_molecule_image`: Render the 2D canvas or the 3D viewer and return it as a real image the assistant can look at, not text. `atom_labels=true` overlays the atom indices for that one capture.
+- `get_molecule_image`: Render the 2D canvas or the 3D viewer and return it as a real image the assistant can look at, not text. `atom_labels=true` overlays the atom indices for that one capture; `background` sets a color or `transparent` for that capture.
 - `measure_geometry`: Distances, angles and dihedrals by atom index, several in one call.
 - `compare_structures`: RMSD against another structure with the same atom order (pasted XYZ or a file, any frame of a trajectory), Kabsch-aligned, optionally over heavy atoms only. `overlay=true` switches the viewer to the stick style and draws both structures, told apart by carbon color while every other element keeps its CPK color; `clear_overlay` restores the style and colors.
 
@@ -43,6 +43,7 @@ AI assistants connecting to the server gain access to 58 structured tools:
 - `load_xyz_file`: Load an `.xyz` file from the base folder without pasting coordinates. Multi-frame files (optimization trajectories) are supported: `frame` picks one (default: the last).
 - XYZ loading never stops on MoleditPy's charge dialog: pass `charge` for an ion, or `skip_chemistry=true` for distance-based bonds only. Without either, a structure whose bonds cannot be assigned at charge 0 loads with distance-based bonds and the result says so. The camera is re-fitted to each new structure unless `keep_camera=true` (for stepping through frames).
 - `apply_reaction_smarts`, `add_hydrogens`, `remove_hydrogens`, `set_atom_charge`, `delete_atoms`: Edit the current molecule directly; each re-sanitizes and rejects a result that is not a valid structure.
+- `edit_bonds`: Add or remove bonds by atom index pairs, the way the Bond Editor plugin does: the 3D coordinates are kept and one undo step is recorded. Useful for long or partial contacts that distance-based bonding leaves out; an edit above normal valence is kept and reported rather than refused.
 - `trigger_3d_conversion`: Generate 3D coordinates (ETKDG embedding + force-field optimization).
 - `optimize_geometry`: Refine the **existing** 3D conformer with MMFF94 or UFF.
 - `run_python`: Execute Python / RDKit code on MoleditPy's main thread with full access to the plugin context (`ctx`).
@@ -51,13 +52,15 @@ AI assistants connecting to the server gain access to 58 structured tools:
 ### 3D visualization and camera
 - `set_cpk_color_override` / `set_bond_color_override`: Color-code specific atoms or bonds in the 3D viewer; the override survives redraws, and `reset_cpk_color_override` clears it.
 - `reset_3d_camera`, `fit_2d_view`, `refresh_3d_view`, `enter_3d_mode` / `exit_3d_mode`: Frame the molecule and switch between the 2D editor and the 3D viewer.
-- `set_3d_camera` / `get_3d_camera`: Point the camera exactly (a position, or the side to look from, plus the screen-up direction and zoom) and read it back, so a view can be reproduced.
-- `save_molecule_image`: Write the 2D or 3D view as a PNG into the base folder, for reports and notes.
+- `set_3d_camera` / `get_3d_camera`: Point the camera exactly (a position, or the side to look from, plus the screen-up direction and zoom) and read it back, so a view can be reproduced. The view can also be set from atoms: along an atom-atom axis (`direction_atoms`), straight at the best plane of a ring (`plane_atoms`), centered on a group (`focal_atoms`); `parallel_projection` switches to an orthographic view.
+- `set_3d_style`: Switch the 3D style (ball and stick, CPK, wireframe, stick); color overrides are kept.
+- `save_molecule_image`: Write the 2D or 3D view as a PNG into the base folder, for reports and notes, on the viewer's background, white, or transparent.
 
 ### Files and input generation
 - `write_file_with_xyz_block`: The preferred way to write a quantum-chemistry input file (ORCA, Gaussian, GAMESS, xTB, ...): the coordinate block comes straight from the live molecule between your header and footer, so coordinates are never retyped.
 - `write_text_file`, `read_text_file`, `list_directory`, `delete_file`: Plain file access.
-- `get_file_io_config` / `set_file_io_config`: The base folder and extension allowlist every file tool is confined to. With no base folder set, the file tools are disabled.
+- `get_file_io_config` / `set_file_io_config`: The base folder and extension allowlist every file tool is confined to. With no base folder set, the file tools are disabled. A change requested by an AI is applied only after you press **Yes** in a MoleditPy dialog.
+- `request_read_folder`: Ask for **read-only** access to another folder; MoleditPy shows a Yes/No dialog (default No). Read-only folders can also be added or cleared in `Status & Settings...`. Inside them the reading tools accept absolute paths; writing and deleting stay in the base folder.
 - `find_files`, `grep_files`: Search by file name or by content in that base folder, the installed MoleditPy source, or the user's plugin folder.
 
 ### Plugin authoring and discovery
@@ -68,7 +71,7 @@ AI assistants connecting to the server gain access to 58 structured tools:
 
 ### Safety and Undo integration
 - The molecule-editing tools push an entry to MoleditPy's native Undo stack, so the user can revert an AI edit with **Ctrl+Z**; `push_undo_checkpoint` records one on demand (for example after `run_python`).
-- File tools never leave the configured base folder, refuse to overwrite without `overwrite=true`, and `delete_file` requires `confirm=true`.
+- File tools never leave the configured base folder (reads: or a read-only folder you approved), an AI cannot widen file access without your Yes in the app, refuse to overwrite without `overwrite=true`, and `delete_file` requires `confirm=true`.
 
 -----
 
@@ -107,4 +110,4 @@ Start the server from `Plugins ▸ MCP Server ▸ Start Server`, or enable auto-
 
 -----
 
-*This page documents **MCP Server v1.7.1**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v1.8.1**, and was last updated on 2026-09-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
