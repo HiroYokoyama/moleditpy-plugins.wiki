@@ -60,6 +60,13 @@
 - **最大反復回数**: `electron_maxstep`
 - **対角化手法**: Davidson 法または共役勾配法
 
+### その他のキーワードとカード（Advanced タブ）
+
+- **ネームリストごとの自由入力**: `&CONTROL`・`&SYSTEM`・`&ELECTRONS`・`&IONS`・`&CELL` それぞれのエディタに `keyword = value` を 1 行ずつ入力できます（カンマで複数指定、`!` 以降はコメント）。値は入力したとおりに書き出されるため、文字列は引用符で囲みます（例: `mixing_mode = 'local-TF'`、`Hubbard_U(1) = 4.0`）。
+- **重複しない**: 他のタブが書き出すキーワード（`conv_thr` など）を入力すると、その場で値が置き換えられます。pw.x は同じキーワードが 2 回あると停止するためです。大文字・小文字やインデックス内の空白は区別しません。
+- **追加カード**: `HUBBARD`・`CONSTRAINTS`・`OCCUPATIONS`・`ADDITIONAL_K_POINTS`・`SOLVENTS` などは生成されたカードの後に追加されます。プラグインが生成するカードと同名のものは置き換えられます。`bands` 計算で必要な `K_POINTS crystal_b` の経路をここに書くと、メッシュの代わりに使われます。
+- **チェック**: 読み取れない行、`&IONS`・`&CELL` を持たない計算タイプへのそれらのキーワード、どのカードにも属さないテキスト、構造カードの置き換えは警告欄に表示されます。
+
 -----
 
 ## 4. 擬ポテンシャルと ATOMIC_SPECIES
@@ -90,4 +97,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Input Generator v0.9.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Input Generator v0.10.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

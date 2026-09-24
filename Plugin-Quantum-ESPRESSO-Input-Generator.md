@@ -60,6 +60,13 @@ Namelists `&IONS` and `&CELL` are dynamically included only when required by the
 - **Iteration limit**: `electron_maxstep`.
 - **Diagonalization method**: Davidson or conjugate gradient.
 
+### Any other keyword or card (Advanced tab)
+
+- **Free keywords per namelist**: one editor each for `&CONTROL`, `&SYSTEM`, `&ELECTRONS`, `&IONS` and `&CELL` takes `keyword = value` lines (commas also separate pairs, `!` starts a comment). Values are written exactly as typed, so quote strings: `mixing_mode = 'local-TF'`, `Hubbard_U(1) = 4.0`.
+- **No duplicates**: a keyword the other tabs already write (for example `conv_thr`) is replaced in place, since pw.x stops when a keyword appears twice. Case and spaces in indices do not matter.
+- **Extra cards**: `HUBBARD`, `CONSTRAINTS`, `OCCUPATIONS`, `ADDITIONAL_K_POINTS`, `SOLVENTS` and the rest are appended after the generated cards. A card the plugin writes itself is replaced: a `K_POINTS crystal_b` path typed here takes the place of the mesh, which is what a `bands` run needs.
+- **Checks**: unreadable lines, `&IONS` or `&CELL` keywords for a run type that has no such namelist, text outside any card, and a replaced structure card are all flagged in the warning strip.
+
 -----
 
 ## 4. Pseudopotentials and ATOMIC_SPECIES
@@ -90,4 +97,4 @@ The plugin provides smart pseudopotential handling:
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v0.9.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Input Generator v0.10.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
