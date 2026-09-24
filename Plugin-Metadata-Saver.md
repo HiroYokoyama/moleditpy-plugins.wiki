@@ -62,4 +62,4 @@ The settings dialog allows you to select which fields are collected upon saving:
 
 -----
 
-*This page documents **Metadata Saver v2026.07.31**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Metadata Saver v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -8,7 +8,7 @@
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
-| メニュー位置 | 選択可能な最適化手法 **PMEFF (v1.4.0)** + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
+| メニュー位置 | 選択可能な最適化手法 **PMEFF (v1.4.1)** + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
 | 追加の依存関係 | NumPy, RDKit |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を、MoleditPy 標準の最適化手法との比較については [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization-JP) を参照してください。
@@ -17,7 +17,7 @@
 
 ## 1. 概要
 
-PMEFF は独自の最適化ダイアログを開くのではなく、メインアプリ組み込みの **Optimize 3D** アクションで選択できる手法の1つとして登録されます — MMFF94 や UFF を選ぶのと同じ要領で "PMEFF (v1.4.0)" を選びます。それに加えてプラグインは3つの追加ツールを提供します：オプションの物理項を切り替える設定ダイアログ、原子ごとの金属配位ジオメトリを上書きするテーブル、2つの解析アクション（一点エネルギーの内訳と、振動による極小点チェック）です。
+PMEFF は独自の最適化ダイアログを開くのではなく、メインアプリ組み込みの **Optimize 3D** アクションで選択できる手法の1つとして登録されます — MMFF94 や UFF を選ぶのと同じ要領で "PMEFF (v1.4.1)" を選びます。それに加えてプラグインは3つの追加ツールを提供します：オプションの物理項を切り替える設定ダイアログ、原子ごとの金属配位ジオメトリを上書きするテーブル、2つの解析アクション（一点エネルギーの内訳と、振動による極小点チェック）です。
 
 -----
 
@@ -76,7 +76,7 @@ PMEFF は独自の最適化ダイアログを開くのではなく、メイン�
 
 1. 特に金属配位が特殊な、大まかな3D構造を描画または読み込む。
 2. 必要であれば **PMEFF Metal Geometry Override...** を開き、最適化前に曖昧な金属中心の正しい配位ジオメトリを設定する。
-3. Optimize 3D の手法として "PMEFF (v1.4.0)" を選択して実行する。
+3. Optimize 3D の手法として "PMEFF (v1.4.1)" を選択して実行する。
 4. **PMEFF Minimum Check (Vibrational)** を実行し、虚数モードが無いことを確認する。
 5. 必要に応じて **PMEFF Single-Point Energy** を実行し、項ごとのエネルギー内訳を確認する。
 6. クリーンアップした構造を ORCA、PySCF、Gaussian のプラグインに渡し、本格的な DFT 計算を行う。
@@ -90,4 +90,4 @@ PMEFF は独自の最適化ダイアログを開くのではなく、メイン�
 
 -----
 
-*このページは **PMEFF v1.4.0** を対象に、2026-08-05 に作成されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PMEFF v1.4.1** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -49,4 +49,4 @@ The plugin orchestrates the classic molecular electrostatic potential (MEP) mapp
 
 -----
 
-*This page documents **Mapped Cube Viewer v2026.09.02**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Mapped Cube Viewer v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -64,4 +64,4 @@ NICS は、分子内の仮想ゴースト原子位置における磁気遮蔽テ
 
 -----
 
-*このページは **NICS Placer v2.3.1** を対象に、2026-09-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NICS Placer v2.3.2** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

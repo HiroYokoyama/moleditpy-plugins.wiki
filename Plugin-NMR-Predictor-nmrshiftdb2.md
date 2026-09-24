@@ -47,4 +47,4 @@ The prediction engine is based on the nmrshiftdb2 Java library (`predictorh.jar`
 
 -----
 
-*This page documents **NMR Predictor (nmrshiftdb2) v2.4.0**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NMR Predictor (nmrshiftdb2) v2.4.1**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

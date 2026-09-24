@@ -46,4 +46,4 @@ Access the plugin configuration via `Settings ▸ Structural Updater...`:
 
 -----
 
-*This page documents **Structural Updater v2026.07.31**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Structural Updater v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

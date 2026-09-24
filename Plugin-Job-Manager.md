@@ -375,4 +375,4 @@ decide what comes back; there is no `sacct`, no `sinfo`, no quota lookup.
 
 -----
 
-*This page documents **Job Manager v1.7.0**, and was last updated on 2026-09-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v1.7.1**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

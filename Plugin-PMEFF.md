@@ -8,7 +8,7 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
-| Menu location | selectable optimization method **PMEFF (v1.4.0)** + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
+| Menu location | selectable optimization method **PMEFF (v1.4.1)** + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
 | Extra dependencies | NumPy, RDKit |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue, and [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization) for how MoleditPy's built-in optimization methods compare.
@@ -17,7 +17,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue, and [Tips for
 
 ## 1. Overview
 
-PMEFF registers itself as one of the selectable methods for the main app's built-in **Optimize 3D** action rather than opening its own optimization dialog — pick "PMEFF (v1.4.0)" the same way you'd pick MMFF94 or UFF. Around that, the plugin adds three extra tools: a settings dialog for toggling optional physics terms, a per-atom metal-coordination-geometry override table, and two analysis actions (single-point energy decomposition, and a vibrational minimum check).
+PMEFF registers itself as one of the selectable methods for the main app's built-in **Optimize 3D** action rather than opening its own optimization dialog — pick "PMEFF (v1.4.1)" the same way you'd pick MMFF94 or UFF. Around that, the plugin adds three extra tools: a settings dialog for toggling optional physics terms, a per-atom metal-coordination-geometry override table, and two analysis actions (single-point energy decomposition, and a vibrational minimum check).
 
 -----
 
@@ -76,7 +76,7 @@ The optimizer runs a FIRE 2.0 minimizer far from the minimum, handing off to an 
 
 1. Draw or load a rough 3D structure, especially one with unusual metal coordination.
 2. If needed, open **PMEFF Metal Geometry Override...** to set the correct coordination geometry for ambiguous metal centers before optimizing.
-3. Select "PMEFF (v1.4.0)" as the Optimize 3D method and run it.
+3. Select "PMEFF (v1.4.1)" as the Optimize 3D method and run it.
 4. Run **PMEFF Minimum Check (Vibrational)** to confirm there are no imaginary modes.
 5. Optionally run **PMEFF Single-Point Energy** for a term-by-term energy breakdown.
 6. Hand the cleaned-up geometry to the ORCA, PySCF, or Gaussian plugins for a real DFT calculation.
@@ -90,4 +90,4 @@ The optimizer runs a FIRE 2.0 minimizer far from the minimum, handing off to an 
 
 -----
 
-*This page documents **PMEFF v1.4.0**, and was written on 2026-08-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PMEFF v1.4.1**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
