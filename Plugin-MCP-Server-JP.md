@@ -26,30 +26,43 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 
 ## 2. AI に提供される主なツール（Capabilities）
 
-接続した AI アシスタントは、以下の構造化ツール群を実行できます：
+接続した AI アシスタントは、以下の 51 個の構造化ツールを実行できます：
 
-### 分子の照会と探索
-- `get_current_molecule`: 現在の分子の SMILES、組成式、分子量、原子・結合テーブル、3D 直交座標を取得。
+### 分子の照会
+- `get_current_molecule`: 現在の分子の SMILES、組成式、分子量、原子数・結合数、3D 座標の有無を取得。
 - `get_molecule_xyz`, `get_atom_properties`, `get_bond_info`: XYZ ブロック、原子ごとのプロパティ、結合テーブルを取得。
-- `get_selected_atoms`: ユーザーが選択中の原子番号と元素種を取得。
+- `get_selected_atoms`: ユーザーが 2D エディタで選択中の原子番号と元素種を取得。
 - `get_mapped_smiles`, `substructure_search`, `get_molecule_descriptors`, `compute_partial_charges`: 原子番号付き SMILES、SMARTS 一致、RDKit 標準の記述子一式、Gasteiger 電荷。
 - `get_molecule_image`: 2D キャンバスまたは 3D ビューアを画像（PNG）として返し、AI が実際に「見る」ことができます。
-- `find_files`, `grep_files`, `read_text_file`, `list_directory`: ワークスペース内の化学ファイル（`.mol`, `.xyz`, `.cif`, `.inp`, `.out` など）の検索と読み取り。
 
 ### 分子構造の編集
 - `load_molecule_by_name`: PubChem をオンライン検索（例: 「イブプロフェンを読み込んで」）し、即座にキャンバスへ展開。
 - `load_molecule_from_smiles`, `load_from_mol_block`, `show_xyz_in_viewer`: SMILES・MOL/SDF ブロック・XYZ ブロックからの読み込み。
 - `apply_reaction_smarts`, `add_hydrogens`, `remove_hydrogens`, `set_atom_charge`, `delete_atoms`: 現在の分子を直接編集。いずれも再サニタイズを行い、不正な構造になる場合は変更を拒否します。
-- `run_python`: RDKit の `rdkit.Chem.Mol` オブジェクトに対して任意の Python / RDKit スクリプトを実行。
-- `trigger_3d_conversion`: 力場による立体構造生成と 3D 最適化を実行。
+- `trigger_3d_conversion`: 3D 座標を生成（ETKDG による埋め込み＋力場最適化）。
 - `optimize_geometry`: 既存の 3D 配座を MMFF94 / UFF で再最適化。
+- `run_python`: MoleditPy のメインスレッド上で、プラグインコンテキスト（`ctx`）に完全にアクセスできる Python / RDKit コードを実行。
+- `clear_canvas`, `check_chemistry`, `refresh_ui`: エディタの消去、原子価チェック、直接編集後の UI 再同期。
 
 ### 3D 可視化とカメラ制御
 - `set_cpk_color_override` / `set_bond_color_override`: 3D ビューア上で特定の原子・結合を着色。再描画後も保持され、`reset_cpk_color_override` で解除できます。
 - `reset_3d_camera`, `fit_2d_view`, `refresh_3d_view`, `enter_3d_mode` / `exit_3d_mode`: 表示範囲の調整と 2D/3D モードの切り替え。
 
+### ファイルと入力ファイル生成
+- `write_file_with_xyz_block`: 量子化学計算の入力ファイル（ORCA, Gaussian, GAMESS, xTB など）を書き出す推奨ツール。座標ブロックは現在の分子からヘッダーとフッターの間に直接挿入されるため、座標を手で書き写すことはありません。
+- `write_text_file`, `read_text_file`, `list_directory`, `delete_file`: 通常のファイル操作。
+- `get_file_io_config` / `set_file_io_config`: すべてのファイルツールが制限されるベースフォルダと拡張子の許可リスト。ベースフォルダが未設定の間、ファイルツールは無効です。
+- `find_files`, `grep_files`: ベースフォルダ、インストール済みの MoleditPy ソース、またはユーザーのプラグインフォルダを、ファイル名または内容で検索。
+
+### プラグイン開発と検索
+- `get_plugin_dev_manual`, `list_app_source_tree`, `get_app_source`: プラグイン開発マニュアルとインストール済みの MoleditPy ソースを参照。
+- `get_plugin_dir`, `reload_plugins`: プラグインフォルダにプラグインを書き込み、再起動せずに読み込み。
+- `list_available_plugins`, `open_plugin_installer`: 公式プラグインレジストリを検索し、ユーザーのために Plugin Installer を開く。
+- `get_app_info`: MoleditPy と MCP Server のバージョン。
+
 ### 安全性と Undo 統合
-- AI によるすべての分子変更操作は、MoleditPy 本体の Undo スタックに自動登録されます。AI の提案や修正が意図と異なった場合でも、**Ctrl+Z** でいつでも安全に元に戻せます。
+- 分子を編集するツールは MoleditPy 本体の Undo スタックに登録されるため、AI による変更は **Ctrl+Z** で元に戻せます。`push_undo_checkpoint` で任意の時点（例: `run_python` の後）を記録することもできます。
+- ファイルツールは設定したベースフォルダの外には出ず、`overwrite=true` がない限り既存ファイルを上書きせず、`delete_file` には `confirm=true` が必要です。
 
 -----
 
