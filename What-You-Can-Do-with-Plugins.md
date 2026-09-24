@@ -167,7 +167,7 @@ This guide is organized into two parts:
 | What I want to do | Suggested Plugin | Plugin ID | Key Features & Implementation | Requirements / Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Edit Cartesian coordinates $(x, y, z)$ in a spreadsheet table | [**XYZ Editor**](./Plugin-XYZ-Editor) | `xyz_editor` | Table-based editor for atom coordinates, symbols, ghost atoms, with 3D click picking and H-adjust. | Built-in |
-| Modify bond lengths, orders, or create bonds by clicking in 3D | [**Bond Editor**](./Plugin-Bond-Editor) | `bond_editor` | Table-based bond editor: adjust bond lengths, change orders, kekulize, and click atoms in 3D to bind. | Built-in |
+| Modify bond lengths, orders, or create bonds by clicking in 3D | [**Bond Editor**](./Plugin-Bond-Editor) | `bond_editor` | Table-based bond editor: adjust bond lengths, change orders, kekulize; in 3D, click a bond to cycle its order and drag between atoms to bond them. | Built-in |
 | Set per-atom formal charges and radical electrons | [**Charge Editor**](./Plugin-Charge-Editor) | `charge_editor` | Table editor with 3D click picking: set formal charge ($-4..+4$) and radical $e^-$ ($0..4$), tallies net charge & multiplicity ($2S+1$). | Built-in |
 | Replace a selected atom with a functional group in 3D | [**3D Functional Group Replacer**](./Plugin-3D-Functional-Group-Replacer) | `functional_group_replacer_3d` | Click an atom in the 3D viewport to substitute it with a functional group while preserving neighbor positions. | Built-in |
 | Detect rings and position NICS(0)/NICS(1) ghost probes | [**NICS Placer**](./Plugin-NICS-Placer) | `nics_placer` | Automatically finds aromatic ring centers and inserts Bq ghost atoms at $0\,\text{\AA}$ and $\pm 1.0\,\text{\AA}$ probe positions. | Built-in |

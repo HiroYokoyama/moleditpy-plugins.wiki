@@ -385,7 +385,7 @@ POSCAR/INCAR/KPOINTS を出力します。タスクプリセット（一点計�
 
 ### Bond Editor
 
-テーブルベースの結合エディタです：結合の追加/削除、結合次数の変更、結合の片側をドラッグすることによる結合長の設定に加え、クリックで既存の結合を選択する、または2つの原子を順番にクリックして新しい結合を作成する3Dピックモードも備えています。`3D Edit ▸ Bond Editor...`。依存関係：RDKit、PyQt6、PyVista、NumPy。
+テーブルベースの結合エディタです：結合の追加/削除、結合次数の変更、結合の片側を移動させる数値指定による結合長の設定ができます。既定の Interactive モードでは3Dビュー上で直接編集でき、結合をクリックすると単結合・二重結合・三重結合が順に切り替わり、右クリックで削除、原子から原子へのドラッグで結合を生成します。芳香環は編集前にケクレ化され、編集後に芳香族性が再認識されます。Interactive モードを無効にすると、クリックで結合を選択するモードと、2つの原子をクリックして結合を作成するモードを使えます。**Adjust H** で結合次数変更後の水素数を整え、**Estimate Bonds** で3D座標から結合と結合次数を推定し直し、**Kekulize** / **Aromatize** で芳香族表記を切り替えます。`3D Edit ▸ Bond Editor...`。依存関係：RDKit、PyQt6、PyVista、NumPy。**[詳細ページ](./Plugin-Bond-Editor-JP)**
 
 ### Charge Editor
 
@@ -451,7 +451,7 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 
 ### 3D Functional Group Replacer
 
-3D空間上で選択した任意の原子（水素原子や末端基など）を60種類以上の厳選官能基へと置換できる対話型ツールです。元の結合ベクトルに沿って自動整列し、親分子の座標を完全固定した力場最適化（MMFF94 / UFF）を実行します。黄色いラベル追従を伴うデフォルト3Dピッキング、名称・SMILESによるリアルタイム検索、および完全な Undo/Redo に対応しています。`3D Edit ▸ 3D Functional Group Replacer...`。依存関係：RDKit、PyQt6。**[詳細ページ](./Plugin-3D-Functional-Group-Replacer-JP)**
+3D空間上で選択した任意の原子（水素原子や末端基など）を60種類以上の厳選官能基へと置換できる対話型ツールです。元の結合ベクトルに沿って自動整列し、親分子の座標を完全固定した力場最適化（MMFF94 / UFF）を実行します。メチル基の炭素のような重原子を選択すると、結合した水素ごと置換されます。黄色いラベル追従を伴うデフォルト3Dピッキング、名称・略号（`CF3`, `COOH`, `OMe`, `tBu`）・SMILESによるリアルタイム検索、および完全な Undo/Redo に対応しています。`3D Edit ▸ 3D Functional Group Replacer...`。依存関係：RDKit、PyQt6。**[詳細ページ](./Plugin-3D-Functional-Group-Replacer-JP)**
 
 ### 3D Molecule on 2D
 

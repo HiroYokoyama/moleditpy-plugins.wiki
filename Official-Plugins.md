@@ -385,7 +385,7 @@ A table-based editor for atom coordinates and element symbols, supporting ghost 
 
 ### Bond Editor
 
-A table-based bond editor: add/delete bonds, change bond order, and set bond length by dragging one side of the bond — plus a 3D pick mode to select an existing bond by clicking it, or create a new one by clicking two atoms in sequence. `3D Edit ▸ Bond Editor...`. Dependencies: RDKit, PyQt6, PyVista, NumPy.
+A table-based bond editor: add/delete bonds, change bond order, and set a bond length numerically by moving one side of the bond. In the default interactive mode you edit straight in the 3D view — click a bond to cycle single/double/triple, right-click it to delete it, drag from one atom to another to bond them — with aromatic rings kekulized before each edit and re-aromatized afterwards. With interactive mode off, click modes select a bond or create one from two clicked atoms. **Adjust H** fixes hydrogen counts after an order change, **Estimate Bonds** re-derives bonds and orders from the 3D coordinates, and **Kekulize** / **Aromatize** switches the aromatic representation. `3D Edit ▸ Bond Editor...`. Dependencies: RDKit, PyQt6, PyVista, NumPy. **[Full page](./Plugin-Bond-Editor)**
 
 ### Charge Editor
 
@@ -451,7 +451,7 @@ Numeric control panel for the 3D camera: type the position, focal point, view-up
 
 ### 3D Functional Group Replacer
 
-Substitutes any selected atom (such as a hydrogen or terminal group) with one of 60+ curated functional groups in 3D space, automatically aligning the attachment bond along the original vector and performing constrained MMFF94 / UFF force field minimization while holding the parent molecule rigid. Features default interactive 3D picking with yellow atom point labels, real-time name and SMILES search, and full undo/redo integration. `3D Edit ▸ 3D Functional Group Replacer...`. Dependencies: RDKit, PyQt6. **[Full page](./Plugin-3D-Functional-Group-Replacer)**
+Substitutes any selected atom (such as a hydrogen or terminal group) with one of 60+ curated functional groups in 3D space, automatically aligning the attachment bond along the original vector and performing constrained MMFF94 / UFF force field minimization while holding the parent molecule rigid. Picking a heavy atom, such as a methyl carbon, replaces it together with its hydrogens. Features default interactive 3D picking with yellow atom point labels, real-time search by name, abbreviation (`CF3`, `COOH`, `OMe`, `tBu`) or SMILES, and full undo/redo integration. `3D Edit ▸ 3D Functional Group Replacer...`. Dependencies: RDKit, PyQt6. **[Full page](./Plugin-3D-Functional-Group-Replacer)**
 
 ### 3D Molecule on 2D
 
