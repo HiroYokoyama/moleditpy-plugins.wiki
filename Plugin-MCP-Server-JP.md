@@ -26,18 +26,22 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 
 ## 2. AI に提供される主なツール（Capabilities）
 
-接続した AI アシスタントは、以下の 51 個の構造化ツールを実行できます：
+接続した AI アシスタントは、以下の 58 個の構造化ツールを実行できます：
 
 ### 分子の照会
 - `get_current_molecule`: 現在の分子の SMILES、組成式、分子量、原子数・結合数、3D 座標の有無を取得。
 - `get_molecule_xyz`, `get_atom_properties`, `get_bond_info`: XYZ ブロック、原子ごとのプロパティ、結合テーブルを取得。
 - `get_selected_atoms`: ユーザーが 2D エディタで選択中の原子番号と元素種を取得。
 - `get_mapped_smiles`, `substructure_search`, `get_molecule_descriptors`, `compute_partial_charges`: 原子番号付き SMILES、SMARTS 一致、RDKit 標準の記述子一式、Gasteiger 電荷。
-- `get_molecule_image`: 2D キャンバスまたは 3D ビューアを画像（PNG）として返し、AI が実際に「見る」ことができます。
+- `get_molecule_image`: 2D キャンバスまたは 3D ビューアを画像（PNG）として返し、AI が実際に「見る」ことができます。`atom_labels=true` でその 1 枚だけ原子番号を重ねて表示します。
+- `measure_geometry`: 原子番号を指定して距離・角度・二面角を測定（1 回の呼び出しで複数可）。
+- `compare_structures`: 同じ原子順の別構造（貼り付けた XYZ またはファイル、軌跡の任意のフレーム）との RMSD を Kabsch 法で重ね合わせて計算。重原子のみでの比較も可能。`overlay=true` で表示を Stick モデルに切り替えて両方の構造を描画し、炭素の色で見分けます（他の元素は CPK 色のまま）。`clear_overlay` で表示スタイルと色を元に戻します。
 
 ### 分子構造の編集
 - `load_molecule_by_name`: PubChem をオンライン検索（例: 「イブプロフェンを読み込んで」）し、即座にキャンバスへ展開。
 - `load_molecule_from_smiles`, `load_from_mol_block`, `show_xyz_in_viewer`: SMILES・MOL/SDF ブロック・XYZ ブロックからの読み込み。
+- `load_xyz_file`: ベースフォルダ内の `.xyz` ファイルを、座標を貼り付けずに読み込み。複数フレームのファイル（構造最適化の軌跡）にも対応し、`frame` で 1 つを選べます（既定は最後のフレーム）。
+- XYZ の読み込みが MoleditPy の電荷ダイアログで止まることはありません。イオンには `charge` を、距離に基づく結合だけでよい場合は `skip_chemistry=true` を渡します。どちらも無く電荷 0 で結合を決められない構造は、距離に基づく結合で読み込まれ、その旨が結果に示されます。読み込むたびにカメラを新しい構造に合わせ直します（フレームを順に送るときは `keep_camera=true` で維持）。
 - `apply_reaction_smarts`, `add_hydrogens`, `remove_hydrogens`, `set_atom_charge`, `delete_atoms`: 現在の分子を直接編集。いずれも再サニタイズを行い、不正な構造になる場合は変更を拒否します。
 - `trigger_3d_conversion`: 3D 座標を生成（ETKDG による埋め込み＋力場最適化）。
 - `optimize_geometry`: 既存の 3D 配座を MMFF94 / UFF で再最適化。
@@ -47,6 +51,8 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 ### 3D 可視化とカメラ制御
 - `set_cpk_color_override` / `set_bond_color_override`: 3D ビューア上で特定の原子・結合を着色。再描画後も保持され、`reset_cpk_color_override` で解除できます。
 - `reset_3d_camera`, `fit_2d_view`, `refresh_3d_view`, `enter_3d_mode` / `exit_3d_mode`: 表示範囲の調整と 2D/3D モードの切り替え。
+- `set_3d_camera` / `get_3d_camera`: カメラを数値で指定（位置、または見る方向と画面の上方向・ズーム）し、読み出すこともできるので、同じ視点を再現できます。
+- `save_molecule_image`: 2D / 3D の表示を PNG としてベースフォルダに保存（レポートやノート用）。
 
 ### ファイルと入力ファイル生成
 - `write_file_with_xyz_block`: 量子化学計算の入力ファイル（ORCA, Gaussian, GAMESS, xTB など）を書き出す推奨ツール。座標ブロックは現在の分子からヘッダーとフッターの間に直接挿入されるため、座標を手で書き写すことはありません。
@@ -68,7 +74,15 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 
 ## 3. 各種 AI クライアントの設定
 
-Claude Desktop などの設定ファイル（例: `claude_desktop_config.json`）に以下の設定を追加します：
+**Claude Code** では、次のコマンド 1 つで全プロジェクトに登録できます：
+
+```bash
+claude mcp add --transport http -s user moleditpy http://127.0.0.1:7891/mcp
+```
+
+現在のプロジェクトだけで使う場合は `-s project` とすると `.mcp.json` が書き出されます（次回起動時に Claude Code が承認を求めます）。接続状態は `claude mcp get moleditpy` で確認できます。
+
+その他のクライアントでは、設定ファイル（例: `claude_desktop_config.json`）に以下の設定を追加します：
 
 ```json
 {
@@ -93,4 +107,4 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 -----
 
-*このページは **MCP Server v1.6.3** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v1.7.1** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

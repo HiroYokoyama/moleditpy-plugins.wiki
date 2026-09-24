@@ -415,7 +415,7 @@ Three variants of the same tool — chat with an LLM about the currently loaded 
 
 ### MCP Server
 
-Exposes MoleditPy over the [Model Context Protocol](https://modelcontextprotocol.io/) so AI assistants (Claude Desktop and others) can drive the application directly — file/plugin discovery, molecule inspection, and editing tools. Ships from its own repository ([`moleditpy-mcp_server`](https://github.com/HiroYokoyama/moleditpy-mcp_server)) as a background service rather than a dialog-based plugin. No Python dependencies beyond the host app itself.
+Exposes MoleditPy over the [Model Context Protocol](https://modelcontextprotocol.io/) so AI assistants (Claude Desktop and others) can drive the application directly — file/plugin discovery, molecule inspection and editing, XYZ and trajectory loading, geometry measurement, structure comparison, and reproducible 3D figures. Ships from its own repository ([`moleditpy-mcp_server`](https://github.com/HiroYokoyama/moleditpy-mcp_server)) as a background service rather than a dialog-based plugin. No Python dependencies beyond the host app itself.
 
 -----
 

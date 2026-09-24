@@ -26,18 +26,22 @@ The Model Context Protocol (MCP) provides an open standard for connecting AI mod
 
 ## 2. Capabilities and AI tools exposed
 
-AI assistants connecting to the server gain access to 51 structured tools:
+AI assistants connecting to the server gain access to 58 structured tools:
 
 ### Molecular inspection
 - `get_current_molecule`: SMILES, molecular formula, molecular weight, atom and bond counts, and whether 3D coordinates exist.
 - `get_molecule_xyz`, `get_atom_properties`, `get_bond_info`: Geometry as an XYZ block, per-atom properties, and the full bond table.
 - `get_selected_atoms`: Indices and elements of the atoms the user has selected in the 2D editor.
 - `get_mapped_smiles`, `substructure_search`, `get_molecule_descriptors`, `compute_partial_charges`: Atom-mapped SMILES for targeting, SMARTS matches, RDKit's standard descriptor set, and Gasteiger charges.
-- `get_molecule_image`: Render the 2D canvas or the 3D viewer and return it as a real image the assistant can look at, not text.
+- `get_molecule_image`: Render the 2D canvas or the 3D viewer and return it as a real image the assistant can look at, not text. `atom_labels=true` overlays the atom indices for that one capture.
+- `measure_geometry`: Distances, angles and dihedrals by atom index, several in one call.
+- `compare_structures`: RMSD against another structure with the same atom order (pasted XYZ or a file, any frame of a trajectory), Kabsch-aligned, optionally over heavy atoms only. `overlay=true` switches the viewer to the stick style and draws both structures, told apart by carbon color while every other element keeps its CPK color; `clear_overlay` restores the style and colors.
 
 ### Molecular manipulation
 - `load_molecule_by_name`: Query PubChem online (e.g. "Load ibuprofen") and render the structure directly onto the canvas.
 - `load_molecule_from_smiles`, `load_from_mol_block`, `show_xyz_in_viewer`: Load structures from SMILES, a MOL/SDF block, or an XYZ block.
+- `load_xyz_file`: Load an `.xyz` file from the base folder without pasting coordinates. Multi-frame files (optimization trajectories) are supported: `frame` picks one (default: the last).
+- XYZ loading never stops on MoleditPy's charge dialog: pass `charge` for an ion, or `skip_chemistry=true` for distance-based bonds only. Without either, a structure whose bonds cannot be assigned at charge 0 loads with distance-based bonds and the result says so. The camera is re-fitted to each new structure unless `keep_camera=true` (for stepping through frames).
 - `apply_reaction_smarts`, `add_hydrogens`, `remove_hydrogens`, `set_atom_charge`, `delete_atoms`: Edit the current molecule directly; each re-sanitizes and rejects a result that is not a valid structure.
 - `trigger_3d_conversion`: Generate 3D coordinates (ETKDG embedding + force-field optimization).
 - `optimize_geometry`: Refine the **existing** 3D conformer with MMFF94 or UFF.
@@ -47,6 +51,8 @@ AI assistants connecting to the server gain access to 51 structured tools:
 ### 3D visualization and camera
 - `set_cpk_color_override` / `set_bond_color_override`: Color-code specific atoms or bonds in the 3D viewer; the override survives redraws, and `reset_cpk_color_override` clears it.
 - `reset_3d_camera`, `fit_2d_view`, `refresh_3d_view`, `enter_3d_mode` / `exit_3d_mode`: Frame the molecule and switch between the 2D editor and the 3D viewer.
+- `set_3d_camera` / `get_3d_camera`: Point the camera exactly (a position, or the side to look from, plus the screen-up direction and zoom) and read it back, so a view can be reproduced.
+- `save_molecule_image`: Write the 2D or 3D view as a PNG into the base folder, for reports and notes.
 
 ### Files and input generation
 - `write_file_with_xyz_block`: The preferred way to write a quantum-chemistry input file (ORCA, Gaussian, GAMESS, xTB, ...): the coordinate block comes straight from the live molecule between your header and footer, so coordinates are never retyped.
@@ -68,7 +74,15 @@ AI assistants connecting to the server gain access to 51 structured tools:
 
 ## 3. Connecting AI clients
 
-Add the following to your AI tool's MCP configuration file (e.g. `claude_desktop_config.json`):
+For **Claude Code**, one command registers the server for all your projects:
+
+```bash
+claude mcp add --transport http -s user moleditpy http://127.0.0.1:7891/mcp
+```
+
+Use `-s project` instead to write a `.mcp.json` into the current project only (Claude Code asks you to approve it on the next start). `claude mcp get moleditpy` shows whether it is connected.
+
+For other clients, add the following to the MCP configuration file (e.g. `claude_desktop_config.json`):
 
 ```json
 {
@@ -93,4 +107,4 @@ Start the server from `Plugins ▸ MCP Server ▸ Start Server`, or enable auto-
 
 -----
 
-*This page documents **MCP Server v1.6.3**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v1.7.1**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

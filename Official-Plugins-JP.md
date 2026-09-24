@@ -415,7 +415,7 @@ PubChem PUG REST API 経由で、化学物質名や識別子を構造に解決�
 
 ### MCP Server
 
-MoleditPy を [Model Context Protocol](https://modelcontextprotocol.io/) 経由で公開し、AI アシスタント（Claude Desktop など）がアプリケーションを直接操作できるようにします — ファイル/プラグインの検出、分子の検査、編集ツールなど。ダイアログベースのプラグインではなく、独自のリポジトリ（[`moleditpy-mcp_server`](https://github.com/HiroYokoyama/moleditpy-mcp_server)）から配布されるバックグラウンドサービスです。ホストアプリ自体を超える Python の依存関係はありません。
+MoleditPy を [Model Context Protocol](https://modelcontextprotocol.io/) 経由で公開し、AI アシスタント（Claude Desktop など）がアプリケーションを直接操作できるようにします — ファイル/プラグインの検出、分子の検査と編集、XYZ・軌跡の読み込み、構造の測定と比較、再現可能な 3D 図の作成など。ダイアログベースのプラグインではなく、独自のリポジトリ（[`moleditpy-mcp_server`](https://github.com/HiroYokoyama/moleditpy-mcp_server)）から配布されるバックグラウンドサービスです。ホストアプリ自体を超える Python の依存関係はありません。
 
 -----
 
