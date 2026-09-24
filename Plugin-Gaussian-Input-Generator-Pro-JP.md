@@ -17,7 +17,7 @@
 
 ## 1. 概要
 
-メインダイアログのタイトルは "Gaussian Input Generator Pro v1.4.0" で、上から下まで1つの連続したフォームとして構成されています。実際の `#` ルートラインは、独立した **Route Builder** サブダイアログを通じて対話的に組み立てます。
+メインダイアログのタイトルは "Gaussian Input Generator Pro" にバージョン番号が続く形で、上から下まで1つの連続したフォームとして構成されています。実際の `#` ルートラインは、独立した **Route Builder** サブダイアログを通じて対話的に組み立てます。
 
 -----
 
@@ -32,7 +32,7 @@
 | **Molecular Specification** | 電荷と多重度。 |
 | **Coordinate Format** | 直交座標（XYZ）、Gaussian Z-マトリックス、または `Variables:` セクション付きの Z-マトリックス。 |
 | **Tail / Additional Input** | 座標ブロックの後に続く任意の内容を書く自由記述エリアと、**Insert** テンプレートピッカー：ModRedundant Freeze/Scan、Basis Set（`Gen`）、ECP（`GenECP`）、NBO Analysis（`$NBO`）、Link1 のスタブ、Connectivity。 |
-| **Additional Job (`--Link1--`)** | 「Enable additional Link1 job」チェックボックス。チェックすると2つ目の Route Section と Tail グループが表示され、2つ目のジョブのジオメトリソース — チェックポイントから読む（`Geom=Check Guess=Read`）か現在のジオメトリをコピーするか — を選べます。`%chk`/`%oldchk` の配線は自動的に処理されます。 |
+| **Additional Job (`--Link1--`)** | 「Enable additional Link1 job」チェックボックス。チェックすると2つ目の Route Section と Tail グループが表示され、2つ目のジョブのジオメトリソース — チェックポイントから読む（`Geom=Check Guess=Read`）か現在のジオメトリをコピーするか — を選べます。`%chk`/`%oldchk` の配線は自動的に処理されます。選択がルートと合わない場合 — ジョブ1が `Opt` なのに座標をコピーする（ジョブ2は初期構造を使うことになる）、または Checkpoint を選んだのにジョブ2のルートに `Geom=Check` がない — は警告が表示されます。 |
 | **Input Preview** | 完全な `.gjf` を直接編集可能な形でライブ表示します。**Reset/Refresh Preview** ボタンとグローバルな **Auto Suffix** チェックボックスがあります。 |
 
 下部のボタンバー：**Close** と **Save Gaussian Input File...**（選んだファイル名に合わせて `%chk=` を書き換えます）。3つ目の **Submit to Cluster...** ボタンは [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインが入っているときだけ表示され、必要なら入力を保存した上で Job Manager の送信ウィザードにファイルを渡します。
@@ -41,7 +41,7 @@
 
 ## 3. Route Builder
 
-**Builder...** をクリックすると "Gaussian Route Builder" というタブ付きダイアログが開き、下部にライブの **Route Preview** ストリップがあります。既存のルートに対してビルダーを再度開くと、その内容が各タブのコントロールに再度パースされます。
+**Builder...** をクリックすると "Gaussian Route Builder" というタブ付きダイアログが開き、下部にライブの **Route Preview** ストリップがあります。既存のルートに対してビルダーを再度開くと、その内容が各タブのコントロールに再度パースされます。対応するコントロールがないキーワードやオプション（`Temperature=`、`Counterpoise=`、`Pseudo=Read`、`Opt=(QST2)`、`SCF=(MaxCycle=...)` など）はそのまま引き継がれ、ジョブキーワードのないルートは一点計算のまま保たれます。
 
 ### 3.1 Job Type
 
@@ -92,4 +92,4 @@ MoleditPy の3Dビューアで2、3、または4個の原子をクリックし�
 
 -----
 
-*このページは **Gaussian Input Generator Pro v1.4.3** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Input Generator Pro v1.5.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

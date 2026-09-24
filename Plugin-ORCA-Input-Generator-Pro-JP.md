@@ -34,7 +34,7 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 | **Molecular Specification** | 電荷とスピン多重度のフィールド。 |
 | **Coordinate Format** | 座標ブロックの書式（例：プレーンな xyz）を選択します。「XYZ File (xyzfile)」を選ぶと **Use Job Manager relay tag** チェックボックスが現れ、ファイル名にリテラルな名前の代わりに編集可能なタグ（既定値 `[prevfile:.xyz]`）を入れられます — 入力を提出する際に [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインがこれを、選択したジョブの実際の座標ファイルに解決します。**Save as Default** でタグ文字列を新規ドキュメント用の既定値として保存できます。 |
 | **Advanced Blocks** | ブロックテンプレートのドロップダウンと **Insert** ボタン — 22 種類の ORCA ブロック（`%output`、`%eprnmr`、`%scf`、`%geom`、`%elprop`、`%plots`、`%tddft`、`%cis`、`%rocis`、`%mrci`、`%casscf`、`%mdci`、`%neb`、`%md`、`%compound`、`%basis`、`%cpcm`、`%rel`、`%mp2`、`%dft`、`%frag`、`%freq`、`%loc`、`%esd`）のうち1つについて、注釈付きの `%block ... end` スタブを挿入します。一部のブロックは座標ブロックより前に、それ以外は後に置く必要があるため、サブタブで生のブロックエディタが **Pre-Coord** と **Post-Coord** の2つのタブに分かれています。 |
-| **Second Job (`$new_job`)** | ORCA の複合マルチジョブ構文用の、完全に独立したミニフォーム — 独自のリソース/`%maxcore`、独自の Simple Input Line、独自の Coordinates グループ、独自の任意 `%` ブロックを持ちます。 |
+| **Second Job (`$new_job`)** | ORCA の複合マルチジョブ構文用の、完全に独立したミニフォーム — 独自のリソース/`%maxcore`、独自の Simple Input Line、独自の Coordinates グループ、独自の任意 `%` ブロックを持ちます。ジョブ2が `* xyzfile` でジョブ1の構造を読み、ファイル名が空欄の場合は、ORCA がその構造を書き出す名前（保存した `.inp` の名前に `.xyz`）を使います。 |
 | **Input Preview** | 完全な `.inp` テキストを読み取り専用でライブ表示します。**Reset/Refresh Preview** ボタンで、表示がずれた場合に強制的に再構築できます。 |
 
 下部のボタンバーには **Close** と **Save ORCA Input File...** があります。さらに **Submit to Cluster...** ボタンがあり、[Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインが入っているときだけ表示され、保存した入力をその送信ウィザードに渡します。また、既存の `.inp` ファイルをラウンドトリップする **Open...** アクションもあり、Constraints/Scan テーブルの再構築や、ファイルにスキャンブロックが含まれる場合の Job Type の "Scan (Relaxed Surface)" への再選択を含め、すべてのフィールドを再構成します。
@@ -43,7 +43,7 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 
 ## 3. キーワードビルダー
 
-Simple Input Line の **Builder...** をクリックすると、`!` ルートラインを部品ごとに組み立てるタブ付きサブダイアログが開きます。下部には組み立て中の行を表示する **Keyword Preview** ストリップがあります。ビルダーを閉じると、結果はメインダイアログに書き戻されます。
+Simple Input Line の **Builder...** をクリックすると、`!` ルートラインを部品ごとに組み立てるタブ付きサブダイアログが開きます。下部には組み立て中の行を表示する **Keyword Preview** ストリップがあります。ビルダーを閉じると、結果はメインダイアログに書き戻されます。既存のルートのうちビルダーに対応するコントロールがないもの — `D3`、`UKS`、`DefGrid3` などのキーワードや、`MaxIter 500` などの `%` ブロック行 — は削除されずにそのまま引き継がれます。
 
 ### 3.1 Job Type
 
@@ -121,4 +121,4 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 
 -----
 
-*このページは **ORCA Input Generator Pro v3.9.2** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v3.10.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

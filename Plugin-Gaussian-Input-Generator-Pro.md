@@ -17,7 +17,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Overview
 
-The main dialog is titled "Gaussian Input Generator Pro v1.4.0" and is organized top-to-bottom as one continuous form, with the actual `#` route line assembled interactively through a separate **Route Builder** sub-dialog.
+The main dialog is titled "Gaussian Input Generator Pro" followed by its version, and is organized top-to-bottom as one continuous form, with the actual `#` route line assembled interactively through a separate **Route Builder** sub-dialog.
 
 -----
 
@@ -32,7 +32,7 @@ The main dialog is titled "Gaussian Input Generator Pro v1.4.0" and is organized
 | **Molecular Specification** | Charge and Multiplicity. |
 | **Coordinate Format** | Cartesian (XYZ), Gaussian Z-matrix, or Z-matrix with a `Variables:` section. |
 | **Tail / Additional Input** | Free-text area for anything after the coordinate block, plus an **Insert** template picker: ModRedundant Freeze/Scan, Basis Set (`Gen`), ECP (`GenECP`), NBO Analysis (`$NBO`), a Link1 stub, or Connectivity. |
-| **Additional Job (`--Link1--`)** | "Enable additional Link1 job" checkbox. When checked, a second Route Section and a second Tail group appear, with a choice of geometry source for the second job — read from the checkpoint (`Geom=Check Guess=Read`) or copy the current geometry — and `%chk`/`%oldchk` wiring handled automatically. |
+| **Additional Job (`--Link1--`)** | "Enable additional Link1 job" checkbox. When checked, a second Route Section and a second Tail group appear, with a choice of geometry source for the second job — read from the checkpoint (`Geom=Check Guess=Read`) or copy the current geometry — and `%chk`/`%oldchk` wiring handled automatically. A warning appears when the choice does not fit the routes: copied coordinates after an `Opt` in job 1 (job 2 would use the starting geometry), or Checkpoint chosen without `Geom=Check` in the job 2 route. |
 | **Input Preview** | Live, directly-editable preview of the full `.gjf`; a **Reset/Refresh Preview** button and a global **Auto Suffix** checkbox. |
 
 Bottom bar: **Close** and **Save Gaussian Input File...** (which rewrites `%chk=` to match the chosen filename). A third button, **Submit to Cluster...**, appears only when the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin is installed; it saves the input if needed and hands the file to Job Manager's submit wizard.
@@ -41,7 +41,7 @@ Bottom bar: **Close** and **Save Gaussian Input File...** (which rewrites `%chk=
 
 ## 3. The Route Builder
 
-Clicking **Builder...** opens "Gaussian Route Builder", a tabbed dialog with a live **Route Preview** strip at the bottom. Reopening the builder on an existing route re-parses it back into every tab's controls.
+Clicking **Builder...** opens "Gaussian Route Builder", a tabbed dialog with a live **Route Preview** strip at the bottom. Reopening the builder on an existing route re-parses it back into every tab's controls. Keywords and options it has no control for (`Temperature=`, `Counterpoise=`, `Pseudo=Read`, `Opt=(QST2)`, `SCF=(MaxCycle=...)`, ...) are carried through unchanged, and a route with no job keyword stays a single point.
 
 ### 3.1 Job Type
 
@@ -92,4 +92,4 @@ A table of ModRedundant freeze/scan rows built by clicking 2, 3, or 4 atoms in t
 
 -----
 
-*This page documents **Gaussian Input Generator Pro v1.4.3**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Input Generator Pro v1.5.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

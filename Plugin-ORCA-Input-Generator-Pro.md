@@ -34,7 +34,7 @@ Opening `Export ▸ ORCA Input...` shows a single window with these sections, to
 | **Molecular Specification** | Charge and multiplicity fields. |
 | **Coordinate Format** | Selects how the geometry block is written (e.g. plain xyz). Choosing "XYZ File (xyzfile)" reveals a **Use Job Manager relay tag** checkbox that fills the filename with an editable tag (`[prevfile:.xyz]` by default) instead of a literal name — the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin resolves it to the real geometry from whichever job you pick when the input is submitted, and **Save as Default** remembers the tag text for new documents. |
 | **Advanced Blocks** | A block-template dropdown + **Insert** button that appends an annotated `%block ... end` stub for one of 22 ORCA blocks: `%output`, `%eprnmr`, `%scf`, `%geom`, `%elprop`, `%plots`, `%tddft`, `%cis`, `%rocis`, `%mrci`, `%casscf`, `%mdci`, `%neb`, `%md`, `%compound`, `%basis`, `%cpcm`, `%rel`, `%mp2`, `%dft`, `%frag`, `%freq`, `%loc`, `%esd`. A sub-tab widget splits the raw block editor into **Pre-Coord** and **Post-Coord** tabs, since some blocks must appear before the coordinate block and others after. |
-| **Second Job (`$new_job`)** | A full parallel mini-form — its own resources/`%maxcore`, its own Simple Input Line, its own Coordinates group, and its own optional `%` blocks — for ORCA's compound multi-job syntax. |
+| **Second Job (`$new_job`)** | A full parallel mini-form — its own resources/`%maxcore`, its own Simple Input Line, its own Coordinates group, and its own optional `%` blocks — for ORCA's compound multi-job syntax. When Job 2 reads Job 1's geometry through `* xyzfile` and no filename is given, it uses the name ORCA writes that geometry to: the saved `.inp` name with `.xyz`. |
 | **Input Preview** | Read-only, live-updating view of the complete `.inp` text; a **Reset/Refresh Preview** button forces a rebuild if it ever falls out of sync. |
 
 The bottom bar has **Close** and **Save ORCA Input File...**, plus a **Submit to Cluster...** button that appears only when the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin is installed and hands the saved input to its submit wizard. There is also an **Open...** action that round-trips an existing `.inp` file: it re-populates every field, including reconstructing the Constraints/Scan table and re-selecting "Scan (Relaxed Surface)" as the job type if the file contains a scan block.
@@ -43,7 +43,7 @@ The bottom bar has **Close** and **Save ORCA Input File...**, plus a **Submit to
 
 ## 3. The Keyword Builder
 
-Clicking **Builder...** on the Simple Input Line opens a tabbed sub-dialog that assembles the `!` route line piece by piece, with a **Keyword Preview** strip at the bottom showing the line as it's built. Closing the builder writes the result back into the main dialog.
+Clicking **Builder...** on the Simple Input Line opens a tabbed sub-dialog that assembles the `!` route line piece by piece, with a **Keyword Preview** strip at the bottom showing the line as it's built. Closing the builder writes the result back into the main dialog. Anything in the existing route that the builder has no control for — a keyword such as `D3`, `UKS` or `DefGrid3`, or a `%`-block line such as `MaxIter 500` — is carried through unchanged rather than dropped.
 
 ### 3.1 Job Type
 
@@ -121,4 +121,4 @@ To revisit a previous job, use **Open...** to load an existing `.inp` — includ
 
 -----
 
-*This page documents **ORCA Input Generator Pro v3.9.2**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v3.10.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
