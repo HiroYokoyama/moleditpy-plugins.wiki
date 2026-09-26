@@ -29,6 +29,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Cube File Viewer](./Plugin-Cube-File-Viewer) — [JP](./Plugin-Cube-File-Viewer-JP)
 - [DECIMER Image Importer](./Plugin-DECIMER-Image-Importer) — [JP](./Plugin-DECIMER-Image-Importer-JP)
 - [Dummy Atom Mode](./Plugin-Dummy-Atom-Mode) — [JP](./Plugin-Dummy-Atom-Mode-JP)
+- [Elemental Analysis](./Plugin-Elemental-Analysis) — [JP](./Plugin-Elemental-Analysis-JP)
 - [Encrypted Project](./Plugin-Encrypted-Project) — [JP](./Plugin-Encrypted-Project-JP)
 - [GAMESS Input Generator](./Plugin-GAMESS-Input-Generator) — [JP](./Plugin-GAMESS-Input-Generator-JP)
 - [Gaussian FCHK Loader](./Plugin-Gaussian-FCHK-Loader) — [JP](./Plugin-Gaussian-FCHK-Loader-JP)
@@ -83,7 +84,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (77 plugins)
+## Summary table (78 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -110,6 +111,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Symmetry Analyzer](#symmetry-analyzer) | Analysis | `3D Edit ▸ Symmetrize...` | point group + symmetrization |
 | [Compound Info Report](#compound-info-report) | Analysis | `Analysis ▸ Compound Info Report...` | |
 | [MS Spectrum Simulation Neo](#ms-spectrum-simulation-neo) | Analysis | Analysis menu (`add_analysis_tool`) | |
+| [Elemental Analysis](#elemental-analysis) | Analysis | Analysis menu (`add_analysis_tool`) | theoretical values only |
 | [Molecule Comparator](#molecule-comparator) | Analysis, Visualization | Plugins menu (legacy) | multi-molecule RMSD/align |
 | [Atom Colorizer](#atom-colorizer) | Utility, Visualization | Plugins menu (legacy) | |
 | [Bond Colorizer](#bond-colorizer) | Utility, Visualization | Plugins menu (legacy) | |
@@ -271,7 +273,11 @@ Generates a compound information report (properties, adducts, structure) — use
 
 ### MS Spectrum Simulation Neo
 
-Simulates the molecular ion peak and isotopic pattern of the current molecule using RDKit descriptors, with Gaussian peak broadening and interactive zoom/pan (does not simulate fragmentation). Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, NumPy, PyQt6.
+Simulates the isotope pattern of the molecular ion (or an adduct ion such as [M+H]+) of the current molecule, with Gaussian peak broadening and interactive zoom/pan (does not simulate fragmentation). Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, NumPy, PyQt6.
+
+### Elemental Analysis
+
+Calculates the theoretical elemental composition (mass %) of the current molecule, with optional solvate, and formats the "Anal. Calcd for" line for publications; the results can be copied as text or as a table. Calculated values only — it does not compare against measured values. Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, PyQt6. See [Plugin: Elemental Analysis](./Plugin-Elemental-Analysis).
 
 ### Molecule Comparator
 

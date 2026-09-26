@@ -29,6 +29,7 @@
 - [Cube File Viewer (日本語)](./Plugin-Cube-File-Viewer-JP) — [EN](./Plugin-Cube-File-Viewer)
 - [DECIMER Image Importer (日本語)](./Plugin-DECIMER-Image-Importer-JP) — [EN](./Plugin-DECIMER-Image-Importer)
 - [Dummy Atom Mode (日本語)](./Plugin-Dummy-Atom-Mode-JP) — [EN](./Plugin-Dummy-Atom-Mode)
+- [Elemental Analysis (日本語)](./Plugin-Elemental-Analysis-JP) — [EN](./Plugin-Elemental-Analysis)
 - [Encrypted Project (日本語)](./Plugin-Encrypted-Project-JP) — [EN](./Plugin-Encrypted-Project)
 - [GAMESS Input Generator (日本語)](./Plugin-GAMESS-Input-Generator-JP) — [EN](./Plugin-GAMESS-Input-Generator)
 - [Gaussian FCHK Loader (日本語)](./Plugin-Gaussian-FCHK-Loader-JP) — [EN](./Plugin-Gaussian-FCHK-Loader)
@@ -83,7 +84,7 @@
 
 -----
 
-## 一覧表（77件）
+## 一覧表（78件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -110,6 +111,7 @@
 | [Symmetry Analyzer](#symmetry-analyzer) | Analysis | `3D Edit ▸ Symmetrize...` | 点群 + 対称化 |
 | [Compound Info Report](#compound-info-report) | Analysis | `Analysis ▸ Compound Info Report...` | |
 | [MS Spectrum Simulation Neo](#ms-spectrum-simulation-neo) | Analysis | Analysis メニュー（`add_analysis_tool`） | |
+| [Elemental Analysis](#elemental-analysis) | Analysis | Analysis メニュー（`add_analysis_tool`） | 理論値のみ |
 | [Molecule Comparator](#molecule-comparator) | Analysis, Visualization | Plugins メニュー（レガシー） | 複数分子の RMSD/アラインメント |
 | [Atom Colorizer](#atom-colorizer) | Utility, Visualization | Plugins メニュー（レガシー） | |
 | [Bond Colorizer](#bond-colorizer) | Utility, Visualization | Plugins メニュー（レガシー） | |
@@ -271,7 +273,11 @@ RDKit の ETKDG ベースのコンフォメーションサンプリングとエ�
 
 ### MS Spectrum Simulation Neo
 
-RDKit の記述子を使って現在の分子の分子イオンピークと同位体パターンをシミュレートし、ガウス関数によるピークのブロードニングと、インタラクティブなズーム/パンに対応します（開裂・フラグメンテーションはシミュレーションしません）。`add_analysis_tool` 経由で登録されるため、**Analysis** メニューに置かれます。依存関係：RDKit、NumPy、PyQt6。
+現在の分子の分子イオン（または [M+H]+ などのアダクトイオン）の同位体パターンをシミュレートし、ガウス関数によるピークのブロードニングと、インタラクティブなズーム/パンに対応します（開裂・フラグメンテーションはシミュレーションしません）。`add_analysis_tool` 経由で登録されるため、**Analysis** メニューに置かれます。依存関係：RDKit、NumPy、PyQt6。
+
+### Elemental Analysis
+
+現在の分子の理論元素組成（質量 %）を計算し（溶媒和物にも対応）、論文用の「Anal. Calcd for」の一文を作成します。結果はテキストまたは表としてコピーできます。計算値のみを扱い、実測値との比較は行いません。`add_analysis_tool` 経由で登録されるため、**Analysis** メニューに置かれます。依存関係：RDKit、PyQt6。詳しくは [プラグイン: Elemental Analysis](./Plugin-Elemental-Analysis-JP) を参照してください。
 
 ### Molecule Comparator
 
