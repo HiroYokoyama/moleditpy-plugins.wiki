@@ -85,7 +85,7 @@
 
 -----
 
-## 一覧表（79件）
+## 一覧表（80件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -154,6 +154,7 @@
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | カメラのライブ回転 |
 | [Camera Position Setter](./Plugin-Camera-Position-Setter-JP) | Visualization, Utility | `View ▸ Camera Position Setter...` | カメラの数値制御＋視点ブックマーク — **[詳細ページ](./Plugin-Camera-Position-Setter-JP)** |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | 2D キャンバス上の奥行き表現 |
+| [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer-JP) | Utility | `3D Edit ▸ 3D Functional Group Replacer...` | 原子を 60 種以上の官能基に 3D で置換 — **[詳細ページ](./Plugin-3D-Functional-Group-Replacer-JP)** |
 | [Reaction Sketcher](#reaction-sketcher) | File, Utility, Visualization | 2D キャンバスのツールバー | 反応式描画ツール |
 | [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
 | [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36種類のスタイライズプリセット |

@@ -85,7 +85,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (79 plugins)
+## Summary table (80 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -154,6 +154,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | live camera spin |
 | [Camera Position Setter](./Plugin-Camera-Position-Setter) | Visualization, Utility | `View ▸ Camera Position Setter...` | numeric camera control + viewpoint bookmarks — **[full page](./Plugin-Camera-Position-Setter)** |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | depth cues on the 2D canvas |
+| [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer) | Utility | `3D Edit ▸ 3D Functional Group Replacer...` | swap an atom for one of 60+ groups in 3D — **[full page](./Plugin-3D-Functional-Group-Replacer)** |
 | [Reaction Sketcher](#reaction-sketcher) | File, Utility, Visualization | 2D-canvas toolbar | reaction drawing tools |
 | [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
 | [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36 stylized presets |
