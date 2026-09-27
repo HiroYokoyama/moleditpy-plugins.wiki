@@ -1,0 +1,58 @@
+# プラグイン: ReShiki Importer
+
+**ReShiki Importer** は、[ReShiki](https://reshiki.com/) の図面ファイル（`.rsk`）を MoleditPy の 2D エディタで開き、ReShiki でコピーした構造を貼り付けるプラグインです。原子・結合・電荷・ラジカル・くさび/破線の立体表記を保持します。ReShiki で構造を描き、MoleditPy に取り込んで、そのまま 3D 変換や入力ファイル作成に進めます。
+
+> [!NOTE]
+> **ReShiki は別の作者による独立したアプリケーションです。** 開発者は Ameyanagi 氏で（[reshiki.com](https://reshiki.com/)、ソースは [Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki)）、ライセンスは MIT OR Apache-2.0 です。本プラグインは ReShiki の一部ではなく、ReShiki のファイル形式とクリップボード形式を読み取るだけで、ReShiki のコードは一切含みません。インポーターの不具合は ReShiki ではなく、本プラグインのリポジトリへ報告してください。
+
+| | |
+| :--- | :--- |
+| リポジトリ | [`moleditpy_reshiki_importer`](https://github.com/HiroYokoyama/moleditpy_reshiki_importer) |
+| 作者（プラグイン） | HiroYokoyama |
+| 元のアプリケーション | [ReShiki](https://reshiki.com/)（Ameyanagi 氏） |
+| 対応OS | Windows, macOS, Linux, WSL |
+| 対応Python | `>=3.9, <3.15` |
+| メニュー位置 | `File ▸ Import ▸ Import .rsk (ReShiki Importer)...` および `Edit ▸ Paste from ReShiki`（Ctrl+Alt+V） |
+| 追加依存関係 | なし（MoleditPy 環境の RDKit, PyQt6 を使用） |
+
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
+
+-----
+
+## 1. 開く・貼り付ける
+
+- **`.rsk` ファイルを開く**: `File ▸ Import ▸ Import .rsk (ReShiki Importer)...`、MoleditPy のウィンドウへのドラッグ＆ドロップ、またはコマンドライン（`moleditpy drawing.rsk`）で開けます。図面は現在の 2D 構造を置き換え（1回の Undo で戻せます）、取り込んだ内容と除外した内容がステータスバーに表示されます。
+- **ReShiki から貼り付け**: ReShiki でコピー（Ctrl+C）し、`Edit ▸ Paste from ReShiki` を選ぶか **Ctrl+Alt+V**（macOS では **Cmd+Option+V**）を押します。構造は現在の図面のビュー中央に追加されます（1回の Undo で戻せます）。ReShiki 独自のクリップボードデータを読み取ります（Windows と macOS ではネイティブ形式、Linux ではテキスト形式）。
+
+-----
+
+## 2. 取り込まれる内容
+
+| ReShiki | MoleditPy |
+| :--- | :--- |
+| 原子、電荷、ラジカル | そのまま |
+| 単結合・二重結合・三重結合 | そのまま |
+| 芳香族結合（円で描いた環を含む） | RDKit で割り当てたケクレ構造 |
+| くさび、中抜きくさび、太線単結合 | くさび（Wedge） |
+| 破線、破線単結合 | 破線（Dash） |
+| 略号（Ph、OMe など） | 展開した構造 |
+| 配位結合、部分結合 | 単結合（報告あり） |
+| 四重結合 | 三重結合（報告あり） |
+
+座標は MoleditPy の結合長に合わせてスケーリングされ、ビューの中央に配置されます。
+
+**除外される内容（報告あり）:** 反応矢印、テキスト、図形、反応スキーム、同位体ラベル、π 錯体の重心原子とその結合、水素相互作用の結合。エディタが扱うのは分子であり、図ではないためです。
+
+**対応フォーマット:** ReShiki ドキュメント形式バージョン 15（ReShiki 0.8）に基づいて作成されています。より新しいファイルも、インポーターが知るバージョンより新しい旨の注記付きで取り込めます。
+
+-----
+
+## 3. 関連ページ
+
+- [Official Plugins (JP)](./Official-Plugins-JP) — 全プラグインのカタログ
+- [プラグイン: Paste from ChemDraw](./Plugin-Paste-from-ChemDraw-JP) — ChemDraw でコピーした構造の貼り付け
+- [ReShiki](https://reshiki.com/) — 描画アプリケーション本体と、その[ビジュアルマニュアル](https://reshiki.com/guide/first-molecule/)
+
+-----
+
+*このページは **ReShiki Importer v0.2.1** を対象に、2026-09-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

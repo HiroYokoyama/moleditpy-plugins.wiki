@@ -1,0 +1,58 @@
+# Plugin: ReShiki Importer
+
+**ReShiki Importer** opens [ReShiki](https://reshiki.com/) drawings (`.rsk`) in MoleditPy's 2D editor, and pastes structures copied in ReShiki, keeping their atoms, bonds, charges, radicals and wedge/hash stereo. Draw a structure in ReShiki, bring it into MoleditPy, and carry on to 3D conversion and input generation.
+
+> [!NOTE]
+> **ReShiki is a separate application by another author.** It is developed by Ameyanagi ([reshiki.com](https://reshiki.com/), source at [Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki)) and licensed MIT OR Apache-2.0. This plugin is not part of ReShiki: it only reads ReShiki's file and clipboard formats and contains none of its code. Please report problems with the importer to the plugin's repository, not to ReShiki.
+
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_reshiki_importer`](https://github.com/HiroYokoyama/moleditpy_reshiki_importer) |
+| Author (plugin) | HiroYokoyama |
+| Original application | [ReShiki](https://reshiki.com/) by Ameyanagi |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Menu location | `File ▸ Import ▸ Import .rsk (ReShiki Importer)...` and `Edit ▸ Paste from ReShiki` (Ctrl+Alt+V) |
+| Extra dependencies | None (uses RDKit and PyQt6 from the MoleditPy environment) |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+-----
+
+## 1. Opening and pasting
+
+- **Open a `.rsk` file**: `File ▸ Import ▸ Import .rsk (ReShiki Importer)...`, drag the file onto the MoleditPy window, or open it from the command line (`moleditpy drawing.rsk`). The drawing replaces the current 2D structure as one undo step, and the status bar says what was imported and what was left out.
+- **Paste from ReShiki**: copy in ReShiki (Ctrl+C), then choose `Edit ▸ Paste from ReShiki` or press **Ctrl+Alt+V** (**Cmd+Option+V** on macOS). The structure is added to the current drawing at the centre of the view, as one undo step. It reads ReShiki's own clipboard data: its native format on Windows and macOS, and its text copy on Linux.
+
+-----
+
+## 2. What is imported
+
+| ReShiki | MoleditPy |
+| :--- | :--- |
+| Atoms, charges, radicals | Same |
+| Single, double, triple bonds | Same |
+| Aromatic bonds (including circle rings) | Kekulé structure, assigned with RDKit |
+| Wedge, hollow wedge, bold single bond | Wedge |
+| Hash, hashed single bond | Dash |
+| Abbreviations (Ph, OMe, …) | Their full structures |
+| Dative, partial bonds | Single bond (reported) |
+| Quadruple bonds | Triple bond (reported) |
+
+Coordinates are scaled to MoleditPy's bond length and centred in the view.
+
+**Left out, and reported:** reaction arrows, text, shapes, reaction schemes, isotope labels, centroid atoms of π-complexes and their bonds, and hydrogen-interaction bonds. The editor holds molecules, not figures.
+
+**Format support:** written against ReShiki document format version 15 (ReShiki 0.8). A newer file still imports, with a note that its version is newer than the importer knows.
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Plugin: Paste from ChemDraw](./Plugin-Paste-from-ChemDraw) — paste structures copied in ChemDraw
+- [ReShiki](https://reshiki.com/) — the drawing application itself, with its own [visual manual](https://reshiki.com/guide/first-molecule/)
+
+-----
+
+*This page documents **ReShiki Importer v0.2.1**, and was last updated on 2026-09-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

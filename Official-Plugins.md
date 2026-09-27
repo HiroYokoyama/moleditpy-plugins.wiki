@@ -67,6 +67,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [PySCF Input Generator](./Plugin-PySCF-Input-Generator) — [JP](./Plugin-PySCF-Input-Generator-JP)
 - [Python Console](./Plugin-Python-Console) — [JP](./Plugin-Python-Console-JP)
 - [Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator) — [JP](./Plugin-Quantum-ESPRESSO-Input-Generator-JP)
+- [ReShiki Importer](./Plugin-ReShiki-Importer) — [JP](./Plugin-ReShiki-Importer-JP)
 - [Reaction Sketcher](./Plugin-Reaction-Sketcher) — [JP](./Plugin-Reaction-Sketcher-JP)
 - [Rotation Giffer](./Plugin-Rotation-Giffer) — [JP](./Plugin-Rotation-Giffer-JP)
 - [Settings Saver](./Plugin-Settings-Saver) — [JP](./Plugin-Settings-Saver-JP)
@@ -84,7 +85,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (78 plugins)
+## Summary table (79 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -166,6 +167,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis menu (`add_analysis_tool`) | |
 | [Group Template](#group-template) | Editing | Plugin Toolbar (**Groups**) + `Plugins ▸ Group Template...` | 310-substituent palette |
 | [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) | Import | `Plugins ▸ OPSIN Name to Structure...` | offline IUPAC name → structure; requires a JRE — **[full page](./Plugin-OPSIN-Name-to-Structure)** |
+| [ReShiki Importer](./Plugin-ReShiki-Importer) | Import | `.rsk` opener + `Edit ▸ Paste from ReShiki` | ReShiki is a separate app by Ameyanagi — **[full page](./Plugin-ReShiki-Importer)** |
 
 -----
 
@@ -474,6 +476,10 @@ A searchable palette of 310 substituent abbreviations for the 2D editor — Me, 
 ### OPSIN Name to Structure
 
 Turns systematic IUPAC names into structures on your own computer with [OPSIN](https://github.com/dan2097/opsin), and loads them into the 2D editor — no network call and no database lookup, so it handles names no database has ever indexed. Paste a whole list, one name per line, and the batch is parsed in a single JVM start off the GUI thread. Every name gets a row, successes and failures alike, and a failed row carries **the reason OPSIN itself gave** — `pyridin-2-yl` reports that the name is just a substituent, `acetic` reports `"acid" not found after ic` — which usually names the option to tick. Results sort by any column (the first column is the input line, so there is always a way back to the order you typed), copy as SMILES/InChI/InChIKey across every selected row, and export to CSV. **OPSIN is a Java program: a Java runtime is required and cannot be installed with pip** — the plugin ships no jar of its own (it comes from `py2opsin`), and without Java the window opens with Convert disabled and an explanation rather than failing mid-batch. Ships from its own repository ([`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)). `Plugins ▸ OPSIN Name to Structure...`. Dependency: `py2opsin`, plus a JRE. Compatible back to MoleditPy 3.0.0. **[full page](./Plugin-OPSIN-Name-to-Structure)**
+
+### ReShiki Importer
+
+Opens [ReShiki](https://reshiki.com/) drawings (`.rsk`) in the 2D editor, and pastes structures copied in ReShiki (`Edit ▸ Paste from ReShiki`, Ctrl+Alt+V), keeping atoms, bonds, charges, radicals and wedge/hash stereo; aromatic rings become Kekulé structures and abbreviations are expanded. Arrows, text and shapes are left out and reported. **ReShiki itself is a separate application by another author** — developed by Ameyanagi ([Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki), MIT OR Apache-2.0); this plugin only reads its file and clipboard formats and contains none of its code. Ships from its own repository ([`moleditpy_reshiki_importer`](https://github.com/HiroYokoyama/moleditpy_reshiki_importer)). `File ▸ Import ▸ Import .rsk (ReShiki Importer)...`, drag and drop, or `Edit ▸ Paste from ReShiki`. Dependencies: RDKit, PyQt6. **[full page](./Plugin-ReShiki-Importer)**
 
 ### DECIMER Image Importer
 

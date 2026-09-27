@@ -67,6 +67,7 @@
 - [PySCF Input Generator (日本語)](./Plugin-PySCF-Input-Generator-JP) — [EN](./Plugin-PySCF-Input-Generator)
 - [Python Console (日本語)](./Plugin-Python-Console-JP) — [EN](./Plugin-Python-Console)
 - [Quantum ESPRESSO Input Generator (日本語)](./Plugin-Quantum-ESPRESSO-Input-Generator-JP) — [EN](./Plugin-Quantum-ESPRESSO-Input-Generator)
+- [ReShiki Importer (日本語)](./Plugin-ReShiki-Importer-JP) — [EN](./Plugin-ReShiki-Importer)
 - [Reaction Sketcher (日本語)](./Plugin-Reaction-Sketcher-JP) — [EN](./Plugin-Reaction-Sketcher)
 - [Rotation Giffer (日本語)](./Plugin-Rotation-Giffer-JP) — [EN](./Plugin-Rotation-Giffer)
 - [Settings Saver (日本語)](./Plugin-Settings-Saver-JP) — [EN](./Plugin-Settings-Saver)
@@ -84,7 +85,7 @@
 
 -----
 
-## 一覧表（78件）
+## 一覧表（79件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -166,6 +167,7 @@
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis メニュー（`add_analysis_tool`） | |
 | [Group Template](#group-template) | Editing | プラグインツールバー（**Groups**）＋ `Plugins ▸ Group Template...` | 310種の置換基パレット |
 | [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP) | Import | `Plugins ▸ OPSIN Name to Structure...` | オフラインの IUPAC 名 → 構造変換。JRE が必要 — **[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)** |
+| [ReShiki Importer](./Plugin-ReShiki-Importer-JP) | Import | `.rsk` オープナー + `Edit ▸ Paste from ReShiki` | ReShiki は Ameyanagi 氏による別アプリ — **[専用ページ](./Plugin-ReShiki-Importer-JP)** |
 
 -----
 
@@ -474,6 +476,10 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 ### OPSIN Name to Structure
 
 [OPSIN](https://github.com/dan2097/opsin) を用いて、IUPAC 系統名をお使いのコンピュータ上で構造に変換し、2Dエディタに読み込みます。ネットワーク通信もデータベース検索も行わないため、どのデータベースにも収録されていない名前でも扱えます。1行に1つずつ名前をペーストすれば、バッチ全体が JVM の1回の起動で、GUI スレッドの外で解析されます。成功・失敗を問わずすべての名前が1行として表示され、失敗した行には **OPSIN 自身が示した理由**が入ります（`pyridin-2-yl` なら「置換基のみの名前である」、`acetic` なら `"acid" not found after ic`）。多くの場合、有効にすべきオプションがそのまま分かります。結果は任意の列で並び替えでき（先頭列は入力行番号なので、いつでも入力順に戻せます）、選択したすべての行の SMILES / InChI / InChIKey をコピーでき、CSV にエクスポートできます。**OPSIN は Java プログラムであり、Java ランタイムが必須で、pip ではインストールできません** — プラグイン自体は jar を同梱せず（`py2opsin` から取得します）、Java が無い場合はバッチ途中で失敗する代わりに、Convert を無効化して説明を表示します。独自リポジトリ（[`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)）から配布されます。`Plugins ▸ OPSIN Name to Structure...`。依存関係：`py2opsin` と JRE。MoleditPy 3.0.0 まで対応。**[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)**
+
+### ReShiki Importer
+
+[ReShiki](https://reshiki.com/) の図面ファイル（`.rsk`）を 2D エディタで開き、ReShiki でコピーした構造を貼り付けます（`Edit ▸ Paste from ReShiki`、Ctrl+Alt+V）。原子・結合・電荷・ラジカル・くさび/破線の立体表記を保持し、芳香環はケクレ構造に、略号は展開した構造になります。矢印・テキスト・図形は除外され、その旨が表示されます。**ReShiki 自体は別の作者による独立したアプリケーションです** — 開発者は Ameyanagi 氏（[Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki)、MIT OR Apache-2.0）で、本プラグインはそのファイル形式とクリップボード形式を読み取るだけで、ReShiki のコードは一切含みません。独自リポジトリ（[`moleditpy_reshiki_importer`](https://github.com/HiroYokoyama/moleditpy_reshiki_importer)）から配布されます。`File ▸ Import ▸ Import .rsk (ReShiki Importer)...`、ドラッグ＆ドロップ、または `Edit ▸ Paste from ReShiki`。依存関係：RDKit、PyQt6。**[専用ページ](./Plugin-ReShiki-Importer-JP)**
 
 ### DECIMER Image Importer
 
