@@ -100,6 +100,8 @@ claude mcp add --transport http -s user moleditpy http://127.0.0.1:7891/mcp
 
 MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選ぶか、`Plugins ▸ MCP Server ▸ Status & Settings...` で起動時の自動開始を設定できます。この画面には Claude Code・Cursor・Windsurf・Zed・VS Code・Codex CLI・Antigravity 向けの設定例も表示され、そのままコピーできます。
 
+設定したポートを別の MoleditPy インスタンスがすでに提供している場合、手動でも起動時でもサーバーの開始はスキップされ、Status 画面には別インスタンスで稼働中であることが表示されます。
+
 -----
 
 ## 4. 関連ページ
@@ -110,4 +112,4 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 -----
 
-*このページは **MCP Server v1.8.1** を対象に、2026-09-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v1.8.2** を対象に、2026-09-30 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

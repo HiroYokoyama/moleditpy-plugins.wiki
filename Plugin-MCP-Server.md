@@ -100,6 +100,8 @@ For other clients, add the following to the MCP configuration file (e.g. `claude
 
 Start the server from `Plugins ▸ MCP Server ▸ Start Server`, or enable auto-start on launch via `Plugins ▸ MCP Server ▸ Status & Settings...`, which also shows ready-to-copy snippets for Claude Code, Cursor, Windsurf, Zed, VS Code, Codex CLI and Antigravity.
 
+If another MoleditPy instance is already serving the configured port, starting the server (manually or on launch) is skipped and the Status dialog shows that it is running in another instance.
+
 -----
 
 ## 4. See also
@@ -110,4 +112,4 @@ Start the server from `Plugins ▸ MCP Server ▸ Start Server`, or enable auto-
 
 -----
 
-*This page documents **MCP Server v1.8.1**, and was last updated on 2026-09-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v1.8.2**, and was last updated on 2026-09-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
