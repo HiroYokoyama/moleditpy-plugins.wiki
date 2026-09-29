@@ -62,7 +62,15 @@ would run — with input files translated and copied across via `wslpath`.
 
 `Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average.
 
-**Checking on it from a phone.** **Web…** in the Host Monitor's top bar serves the same cards, meters and job lists as a web page. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg 8770`, which the dialog can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The page follows the browser's light/dark scheme, has its own theme button, and lets you choose how often it polls. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing.
+**Checking on it from a phone.** **Web…** in the Host Monitor's top bar serves the same cards, meters and job lists as a web page. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg 8770`, which the dialog can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The theme button cycles **Auto → Light → Dark**; Auto (the default) follows the device's own light/dark setting, including a switch made while the tab is open. You can also choose how often the page polls. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing.
+
+### Shared login nodes
+
+A supercomputer's login node is shared by hundreds of people. Its load is theirs, not yours, and a probe every few seconds is traffic its admins ask users not to make. Three per-host settings in `Hosts… ▸ Monitoring` keep the plugin polite:
+
+- untick **Sample load and memory in the Host Monitor** — the host's card stays and still lists your jobs, but the host is never probed;
+- or keep sampling less often with **Monitor every**;
+- and set **Poll jobs every** to something unhurried (say 600 s). It overrides the global job-poll interval for that host only, so a busy cluster can be asked every ten minutes while your workstation is still checked every thirty seconds.
 
 ### About
 
@@ -85,6 +93,17 @@ ORCA, Gaussian, Psi4, NWChem, Q-Chem and GAMESS inputs are read for their own
 memory and core requests, so the wizard fills those fields in on its own —
 ORCA's `%maxcore` is *per core* and gets multiplied out — without overwriting
 anything already typed by hand.
+
+### Submit options
+
+Some sites need arguments on the submit command itself rather than as `#PBS` / `#SBATCH` lines in the script — a billing group, a resource group, a PBS Pro `select`. **Submit options** go between the verb and the script (`qsub <these> moleditpy_run.sh`):
+
+- on the **host** (`Hosts… ▸ Advanced`) for what every job there needs, such as `-W group_list=mygroup`;
+- on the **preset** (`New Job… ▸ Resources`) for one kind of job, such as `-l select=1:ncpus={cpus}:mem={memory}` — the same placeholders as the command work here.
+
+The host's come first. They are split the way a shell would split them and every word is quoted, so a `;` is an argument and never a second command. The **Script preview** tab shows the exact submit line. Hosts with no queue ignore submit options.
+
+The scheduler scripts follow each queue's own conventions: PBS runs the script under `bash` whatever the account's login shell, honours the task count for MPI jobs, and accepts molecule names such as `2-butanol` as job names; memory is written in the form each queue accepts (a bare number means bytes to PBS and SGE, and SLURM and SGE refuse `8GB`); Torque's kept-finished `C` entries are resolved from the job's own exit code rather than left at `COMPLETING`.
 
 ### Reusing another job's file
 
@@ -145,7 +164,7 @@ memory**, not by a job count: eight single-core jobs run together on an
 eight-core box, two 90 GB jobs never share 120 GB, and the rest wait. It
 needs nothing installed, holds the queue in plain numbered shell scripts
 readable over `ssh`, keeps moving with MoleditPy closed, and exits by itself
-once the queue is empty. A chained-lane mode is available too, for hosts
+once the queue is empty. A slot is released the moment a job writes its exit code, not when its process is finally reaped, so the next job starts at once even in a container whose init never reaps. A chained-lane mode is available too, for hosts
 where nothing at all may be left running unattended.
 
 The helper's own runner script is named after the plugin's own version
@@ -193,7 +212,7 @@ host about it.
 
 A counter appears in MoleditPy's own status bar while anything is running,
 queued or blocked, and opens the monitor when clicked; nothing is shown, and
-nothing is polled, when there are no jobs. A desktop notification names the
+nothing is polled, when there are no jobs. Each host can override the poll interval (see *Shared login nodes* above). A desktop notification names the
 job and host when one finishes, fails, or vanishes from the queue — on by
 default, one checkbox away from off.
 
@@ -266,7 +285,7 @@ untick it.
 With several MoleditPy windows open, they share one API: if another running
 instance is already serving it, this one does not start a second listener and
 the dialog says so. Reloading the plugins closes the API the previous load was
-serving before the new one starts.
+serving before the new one starts. A file left behind by a crashed instance is ignored.
 
 ```bash
 python -m job_manager.api_client submit h2o.inp \
@@ -308,8 +327,8 @@ could — this is a convenience for programs you run, not a sandbox around
 them. *New token* invalidates every client using the old one.
 
 The port defaults to 8765, which does not collide with the MCP Server
-plugin's 7891; a port already in use is not an error either way, since the API takes a free one and records it where
-clients look. Every route, every field and the full security model are in
+plugin's 7891; a port already in use by something else is not an error, since the API takes a free one and records it where
+clients look. A request may carry `submit_options` (see above), which are applied after the host's own. Every route, every field and the full security model are in
 [`docs/API.md`](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/docs/API.md).
 
 -----
@@ -362,6 +381,8 @@ hand, which Job Manager passes through and then tracks normally.
 and one-predecessor dependencies — no priorities, no backfill, no fair
 share, no reservations, no accounting.
 
+**Not yet tested on a real queue.** SLURM, PBS/Torque and SGE/UGE support is written against their documentation and held by unit tests of the exact text each one is sent, but the author has no access to a cluster running them. The no-queue modes (this machine, WSL, SSH to a plain machine, Windows) are what is used day to day. If something is refused or misread on your cluster, please open an issue with the scheduler, its version and the error text.
+
 **The local API is local.** It binds the loopback address and there is no
 setting that puts it on a network, so it cannot be used to drive MoleditPy on
 one machine from another.
@@ -380,4 +401,4 @@ decide what comes back; there is no `sacct`, no `sinfo`, no quota lookup.
 
 -----
 
-*This page documents **Job Manager v1.7.1**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v1.8.2**, and was last updated on 2026-09-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
