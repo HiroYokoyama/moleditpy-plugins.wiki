@@ -263,6 +263,11 @@ where the plugin is merely installed. Ticking the box shows the URL and the
 token a client needs, and starts the API again at every launch until you
 untick it.
 
+With several MoleditPy windows open, they share one API: if another running
+instance is already serving it, this one does not start a second listener and
+the dialog says so. Reloading the plugins closes the API the previous load was
+serving before the new one starts.
+
 ```bash
 python -m job_manager.api_client submit h2o.inp \
     --host mycluster \

@@ -102,6 +102,8 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 設定したポートを別の MoleditPy インスタンスがすでに提供している場合、手動でも起動時でもサーバーの開始はスキップされ、Status 画面には別インスタンスで稼働中であることが表示されます。
 
+プラグインを再読み込みすると、稼働中のサーバーを停止して再読み込み後のコードで起動し直すため、古いコピーがポートを保持したままになることはありません。
+
 -----
 
 ## 4. 関連ページ
@@ -112,4 +114,4 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 -----
 
-*このページは **MCP Server v1.8.2** を対象に、2026-09-30 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v1.8.3** を対象に、2026-09-30 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

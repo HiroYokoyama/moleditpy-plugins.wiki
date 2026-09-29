@@ -102,6 +102,8 @@ Start the server from `Plugins ▸ MCP Server ▸ Start Server`, or enable auto-
 
 If another MoleditPy instance is already serving the configured port, starting the server (manually or on launch) is skipped and the Status dialog shows that it is running in another instance.
 
+Reloading plugins stops the running server and starts it again with the reloaded code, so the port is never left held by the old copy.
+
 -----
 
 ## 4. See also
@@ -112,4 +114,4 @@ If another MoleditPy instance is already serving the configured port, starting t
 
 -----
 
-*This page documents **MCP Server v1.8.2**, and was last updated on 2026-09-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v1.8.3**, and was last updated on 2026-09-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
