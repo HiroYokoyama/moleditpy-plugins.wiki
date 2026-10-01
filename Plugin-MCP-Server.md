@@ -44,7 +44,7 @@ AI assistants connecting to the server gain access to 61 structured tools:
 - XYZ loading never stops on MoleditPy's charge dialog: pass `charge` for an ion, or `skip_chemistry=true` for distance-based bonds only. Without either, a structure whose bonds cannot be assigned at charge 0 loads with distance-based bonds and the result says so. The camera is re-fitted to each new structure unless `keep_camera=true` (for stepping through frames).
 - `apply_reaction_smarts`, `add_hydrogens`, `remove_hydrogens`, `set_atom_charge`, `delete_atoms`: Edit the current molecule directly; each re-sanitizes and rejects a result that is not a valid structure.
 - `edit_bonds`: Add or remove bonds by atom index pairs, the way the Bond Editor plugin does: the 3D coordinates are kept and one undo step is recorded. Useful for long or partial contacts that distance-based bonding leaves out; an edit above normal valence is kept and reported rather than refused.
-- `trigger_3d_conversion`: Generate 3D coordinates (ETKDG embedding + force-field optimization).
+- `trigger_3d_conversion`: Generate 3D coordinates (ETKDG embedding + force-field optimization). Waits until the conversion has finished (or reports why it failed); pass `wait: false` to return immediately.
 - `optimize_geometry`: Refine the **existing** 3D conformer with MMFF94 or UFF.
 - `run_python`: Execute Python / RDKit code on MoleditPy's main thread with full access to the plugin context (`ctx`).
 - `clear_canvas`, `check_chemistry`, `refresh_ui`: Clear the editor, run the valence check, and resync the UI after direct edits.
@@ -114,4 +114,4 @@ Reloading plugins stops the running server and starts it again with the reloaded
 
 -----
 
-*This page documents **MCP Server v1.8.4**, and was last updated on 2026-10-01. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v1.8.5**, and was last updated on 2026-10-01. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

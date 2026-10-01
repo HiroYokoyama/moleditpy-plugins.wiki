@@ -44,7 +44,7 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 - XYZ の読み込みが MoleditPy の電荷ダイアログで止まることはありません。イオンには `charge` を、距離に基づく結合だけでよい場合は `skip_chemistry=true` を渡します。どちらも無く電荷 0 で結合を決められない構造は、距離に基づく結合で読み込まれ、その旨が結果に示されます。読み込むたびにカメラを新しい構造に合わせ直します（フレームを順に送るときは `keep_camera=true` で維持）。
 - `apply_reaction_smarts`, `add_hydrogens`, `remove_hydrogens`, `set_atom_charge`, `delete_atoms`: 現在の分子を直接編集。いずれも再サニタイズを行い、不正な構造になる場合は変更を拒否します。
 - `edit_bonds`: 原子番号の組で結合を追加・削除。Bond Editor プラグインと同じ方法で、3D 座標は保たれ、Undo 1 回分として記録されます。距離に基づく結合で拾われない長い接触や部分結合に便利です。通常の原子価を超える編集も拒否せずに保持し、その旨を返します。
-- `trigger_3d_conversion`: 3D 座標を生成（ETKDG による埋め込み＋力場最適化）。
+- `trigger_3d_conversion`: 3D 座標を生成（ETKDG による埋め込み＋力場最適化）。変換が終わるまで待って結果（失敗時はその理由）を返します。`wait: false` ですぐに戻ります。
 - `optimize_geometry`: 既存の 3D 配座を MMFF94 / UFF で再最適化。
 - `run_python`: MoleditPy のメインスレッド上で、プラグインコンテキスト（`ctx`）に完全にアクセスできる Python / RDKit コードを実行。
 - `clear_canvas`, `check_chemistry`, `refresh_ui`: エディタの消去、原子価チェック、直接編集後の UI 再同期。
@@ -114,4 +114,4 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 -----
 
-*このページは **MCP Server v1.8.4** を対象に、2026-10-01 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v1.8.5** を対象に、2026-10-01 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
