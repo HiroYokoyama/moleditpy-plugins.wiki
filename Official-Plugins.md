@@ -45,6 +45,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer) — [JP](./Plugin-Mapped-Cube-Viewer-JP)
 - [Metadata Saver](./Plugin-Metadata-Saver) — [JP](./Plugin-Metadata-Saver-JP)
 - [Molecule Comparator](./Plugin-Molecule-Comparator) — [JP](./Plugin-Molecule-Comparator-JP)
+- [Molecule Styler](./Plugin-Molecule-Styler) — [JP](./Plugin-Molecule-Styler-JP)
 - [NICS Placer](./Plugin-NICS-Placer) — [JP](./Plugin-NICS-Placer-JP)
 - [NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2) — [JP](./Plugin-NMR-Predictor-nmrshiftdb2-JP)
 - [NWChem Input Generator](./Plugin-NWChem-Input-Generator) — [JP](./Plugin-NWChem-Input-Generator-JP)
@@ -85,7 +86,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (80 plugins)
+## Summary table (81 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -152,6 +153,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins menu (legacy) | multi-frame XYZ player + GIF recording |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | live camera spin |
+| [Molecule Styler](./Plugin-Molecule-Styler) | Visualization | `View ▸ Molecule Styler Panel` + 3D style selector | per-molecule / per-atom styles |
 | [Camera Position Setter](./Plugin-Camera-Position-Setter) | Visualization, Utility | `View ▸ Camera Position Setter...` | numeric camera control + viewpoint bookmarks — **[full page](./Plugin-Camera-Position-Setter)** |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | depth cues on the 2D canvas |
 | [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer) | Utility | `3D Edit ▸ 3D Functional Group Replacer...` | swap an atom for one of 60+ groups in 3D — **[full page](./Plugin-3D-Functional-Group-Replacer)** |
@@ -453,6 +455,10 @@ Exports a rotating GIF by orbiting the camera around either global (X/Y/Z) or lo
 ### Auto Rotator
 
 Continuously spins the 3D viewer by orbiting the camera around a chosen axis — Global X/Y/Z or view-relative Roll/Elevation/Azimuth — at an adjustable, sign-reversible °/s speed, for live presentation (a non-recording companion to Rotation Giffer). `View ▸ Auto Rotator...`. Dependencies: PyVista, PyQt6, NumPy.
+
+### Molecule Styler
+
+A right-hand dock panel listing every disconnected molecule, with a style (CPK, Ball & Stick, Stick, Wireframe, Hidden) selectable per molecule or per atom. Selected rows are highlighted in yellow in 3D, styles are saved with the project against each atom's unique id, and the panel opens itself when the style is chosen. `View ▸ Molecule Styler Panel` and the 3D style selector. Dependencies: PyVista, PyQt6, NumPy.
 
 ### Camera Position Setter
 

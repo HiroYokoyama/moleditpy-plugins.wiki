@@ -16,7 +16,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Official Plugins](./Official-Plugins) — [JP](./Official-Plugins-JP) — every plugin in the registry, with menu location, features and requirements
   * [What You Can Do with Plugins](./What-You-Can-Do-with-Plugins) — [JP](./What-You-Can-Do-with-Plugins-JP) — typical use cases, recommended toolchains, and comprehensive problem-solution guide
 
-* **Detailed guides (74 plugins)**
+* **Detailed guides (75 plugins)**
   * [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer) — [JP](./Plugin-3D-Functional-Group-Replacer-JP)
   * [3D Molecule on 2D](./Plugin-3D-Molecule-on-2D) — [JP](./Plugin-3D-Molecule-on-2D-JP)
   * [Advanced Rendering](./Plugin-Advanced-Rendering) — [JP](./Plugin-Advanced-Rendering-JP)
@@ -57,6 +57,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer) — [JP](./Plugin-Mapped-Cube-Viewer-JP)
   * [Metadata Saver](./Plugin-Metadata-Saver) — [JP](./Plugin-Metadata-Saver-JP)
   * [Molecule Comparator](./Plugin-Molecule-Comparator) — [JP](./Plugin-Molecule-Comparator-JP)
+  * [Molecule Styler](./Plugin-Molecule-Styler) — [JP](./Plugin-Molecule-Styler-JP)
   * [NICS Placer](./Plugin-NICS-Placer) — [JP](./Plugin-NICS-Placer-JP)
   * [NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2) — [JP](./Plugin-NMR-Predictor-nmrshiftdb2-JP)
   * [NWChem Input Generator](./Plugin-NWChem-Input-Generator) — [JP](./Plugin-NWChem-Input-Generator-JP)

@@ -45,6 +45,7 @@
 - [Mapped Cube Viewer (日本語)](./Plugin-Mapped-Cube-Viewer-JP) — [EN](./Plugin-Mapped-Cube-Viewer)
 - [Metadata Saver (日本語)](./Plugin-Metadata-Saver-JP) — [EN](./Plugin-Metadata-Saver)
 - [Molecule Comparator (日本語)](./Plugin-Molecule-Comparator-JP) — [EN](./Plugin-Molecule-Comparator)
+- [Molecule Styler (日本語)](./Plugin-Molecule-Styler-JP) — [EN](./Plugin-Molecule-Styler)
 - [NICS Placer (日本語)](./Plugin-NICS-Placer-JP) — [EN](./Plugin-NICS-Placer)
 - [NMR Predictor (nmrshiftdb2) (日本語)](./Plugin-NMR-Predictor-nmrshiftdb2-JP) — [EN](./Plugin-NMR-Predictor-nmrshiftdb2)
 - [NWChem Input Generator (日本語)](./Plugin-NWChem-Input-Generator-JP) — [EN](./Plugin-NWChem-Input-Generator)
@@ -85,7 +86,7 @@
 
 -----
 
-## 一覧表（80件）
+## 一覧表（81件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -152,6 +153,7 @@
 | [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins メニュー（レガシー） | マルチフレーム XYZ の再生と GIF 録画 |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | カメラのライブ回転 |
+| [Molecule Styler](./Plugin-Molecule-Styler-JP) | Visualization | `View ▸ Molecule Styler Panel` + 3D スタイルセレクタ | 分子ごと・原子ごとのスタイル |
 | [Camera Position Setter](./Plugin-Camera-Position-Setter-JP) | Visualization, Utility | `View ▸ Camera Position Setter...` | カメラの数値制御＋視点ブックマーク — **[詳細ページ](./Plugin-Camera-Position-Setter-JP)** |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | 2D キャンバス上の奥行き表現 |
 | [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer-JP) | Utility | `3D Edit ▸ 3D Functional Group Replacer...` | 原子を 60 種以上の官能基に 3D で置換 — **[詳細ページ](./Plugin-3D-Functional-Group-Replacer-JP)** |
@@ -453,6 +455,10 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 ### Auto Rotator
 
 選択した軸 — グローバル X/Y/Z、またはビュー相対の Roll/Elevation/Azimuth — を中心にカメラを周回させ続けることで、3Dビューアを連続的に回転させます。調整可能で符号反転もできる °/s 単位の速度で、ライブプレゼンテーション向けです（Rotation Giffer の、記録を行わない対になるツールです）。`View ▸ Auto Rotator...`。依存関係：PyVista、PyQt6、NumPy。
+
+### Molecule Styler
+
+右側のドックパネルに、結合していない分子を一覧表示し、分子ごと・原子ごとにスタイル（CPK・Ball & Stick・Stick・Wireframe・Hidden）を選べます。選択した行は 3D 上で黄色にハイライトされ、スタイルは原子の unique ID に紐づけてプロジェクトに保存されます。スタイルを選ぶとパネルが自動で開きます。`View ▸ Molecule Styler Panel` と 3D スタイルセレクタ。依存関係：PyVista、PyQt6、NumPy。
 
 ### Camera Position Setter
 
