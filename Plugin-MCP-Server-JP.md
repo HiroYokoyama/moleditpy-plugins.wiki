@@ -65,7 +65,7 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 
 ### プラグイン開発と検索
 - `get_plugin_dev_manual`, `list_app_source_tree`, `get_app_source`: プラグイン開発マニュアルとインストール済みの MoleditPy ソースを参照。
-- `get_plugin_dir`, `reload_plugins`: プラグインフォルダにプラグインを書き込み、再起動せずに読み込み。
+- `get_plugin_dir`, `reload_plugins`: プラグインフォルダにプラグインを書き込み、再起動せずに読み込み（プラグインメニューも再構築され、再読み込み後のコードが呼ばれます）。
 - `list_available_plugins`, `open_plugin_installer`: 公式プラグインレジストリを検索し、ユーザーのために Plugin Installer を開く。
 - `get_app_info`: MoleditPy と MCP Server のバージョン。
 
@@ -114,4 +114,4 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 -----
 
-*このページは **MCP Server v1.8.3** を対象に、2026-09-30 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v1.8.4** を対象に、2026-10-01 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -65,7 +65,7 @@ AI assistants connecting to the server gain access to 61 structured tools:
 
 ### Plugin authoring and discovery
 - `get_plugin_dev_manual`, `list_app_source_tree`, `get_app_source`: Read the plugin development manual and the installed MoleditPy source.
-- `get_plugin_dir`, `reload_plugins`: Write a plugin into the plugin folder and load it without restarting.
+- `get_plugin_dir`, `reload_plugins`: Write a plugin into the plugin folder and load it without restarting; the plugin menus are rebuilt so they call the reloaded code.
 - `list_available_plugins`, `open_plugin_installer`: Search the official plugin registry and open the Plugin Installer for the user.
 - `get_app_info`: MoleditPy and MCP Server versions.
 
@@ -114,4 +114,4 @@ Reloading plugins stops the running server and starts it again with the reloaded
 
 -----
 
-*This page documents **MCP Server v1.8.3**, and was last updated on 2026-09-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v1.8.4**, and was last updated on 2026-10-01. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
