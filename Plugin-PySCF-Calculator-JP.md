@@ -13,6 +13,8 @@
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
 
+動画: [PySCF Calculator for MoleditPy – DFT, Orbitals & Scans in One Editor](https://www.youtube.com/watch?v=Iwm9JFXpXE4)
+
 -----
 
 ## 1. 概要

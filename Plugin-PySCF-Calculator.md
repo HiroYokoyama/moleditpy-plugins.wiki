@@ -13,6 +13,8 @@
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
+Video: [PySCF Calculator for MoleditPy – DFT, Orbitals & Scans in One Editor](https://www.youtube.com/watch?v=Iwm9JFXpXE4)
+
 -----
 
 ## 1. Overview

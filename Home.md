@@ -93,6 +93,11 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [XYZ Editor](./Plugin-XYZ-Editor) — [JP](./Plugin-XYZ-Editor-JP)
   * [xTB Optimizer](./Plugin-xTB-Optimizer) — [JP](./Plugin-xTB-Optimizer-JP)
 
+## Videos
+
+* [PySCF Calculator for MoleditPy – DFT, Orbitals & Scans in One Editor](https://www.youtube.com/watch?v=Iwm9JFXpXE4) — the PySCF Calculator plugin in action
+* [MoleditPy: introduction](https://www.youtube.com/watch?v=ccWn9psgBlM) — a short tour of the main application
+
 ## Writing your own plugin
 
 Start from the [plugin template repository](https://github.com/HiroYokoyama/moleditpy-plugin-template)
