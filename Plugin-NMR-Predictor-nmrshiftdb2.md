@@ -1,6 +1,6 @@
 # Plugin: NMR Predictor (nmrshiftdb2)
 
-**NMR Predictor (nmrshiftdb2)** predicts $^{1}\mathrm{H}$ and $^{13}\mathrm{C}$ NMR chemical shifts directly from 2D or 3D molecular structures using the [nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) statistical models, pairing an interactive stick spectrum with synchronized 3D atom highlighting.
+**NMR Predictor (nmrshiftdb2)** predicts $^{1}\mathrm{H}$ and $^{13}\mathrm{C}$ NMR chemical shifts directly from 2D or 3D molecular structures using the [nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) statistical models, estimates the **coupling pattern** of every signal (s, d, t, q, dd, dq, … with J in Hz), and pairs an interactive spectrum with synchronized 3D atom highlighting. Everything runs locally; nothing is sent over the network.
 
 | | |
 | :--- | :--- |
@@ -33,18 +33,27 @@ The prediction engine is based on the nmrshiftdb2 Java library (`predictorh.jar`
 
 ## 3. Interactive spectrum and 3D atom synchronization
 
-- **Interactive stick spectrum**: Visualized using Matplotlib with zoom, pan, and peak-picking tools.
+- **Interactive spectrum**: Visualized using Matplotlib with zoom, pan, and peak-picking tools. **Auto Fit** frames all peaks (±1 ppm for $^{1}\mathrm{H}$, ±10 ppm for $^{13}\mathrm{C}$).
+- **Line broadening** (on by default, since 2.5.0): Lorentzian lines, 1 Hz wide for $^{1}\mathrm{H}$ and 2 Hz for $^{13}\mathrm{C}$; adjustable, or switch it off for plain sticks.
+- **Multiplets** (since 2.5.0): **Show multiplets** splits each signal by its estimated couplings at the chosen spectrometer frequency (on by default for $^{1}\mathrm{H}$).
 - **Hover cross-highlighting**: Hovering the cursor over any peak in the spectrum or over a row in the numerical results table dynamically highlights the corresponding atom in MoleditPy's 3D PyVista viewport.
-- **Table view**: Detailed list showing assigned atom index, chemical element, predicted chemical shift ($\delta$ in ppm), and confidence intervals.
+- **Table view**: Detailed list showing assigned atom index, chemical element, predicted chemical shift ($\delta$ in ppm), its min/max range, and the estimated multiplicity and J. Exports to CSV.
 
 -----
 
-## 4. See also
+## 4. Coupling estimates
+
+nmrshiftdb2 predicts shifts only. The multiplicities and J values come from `coupling.py`, a small rule-based module shared with [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) (its version is shown in the About box): geminal 12 Hz (=CH2 2 Hz), vicinal 7 Hz across a freely rotating bond, a Karplus curve on the 3D dihedral across ring bonds, alkene cis 10 / trans 17 Hz, aromatic ortho 7.5 / meta 1.5 Hz, aldehyde 2.5 Hz, and for $^{13}\mathrm{C}$ the $^{1}\mathrm{H}$-coupled multiplicity with $^{1}J_{\mathrm{CH}}$ (125 / 157 / 159 / 249 Hz by hybridisation, plus heteroatom increments). OH/NH/SH protons are treated as exchanging. These are typical values for orientation, drawn first-order — not a fit to a measured spectrum. See the [CASCADE page](./Plugin-NMR-Predictor-CASCADE#3-coupling-estimates) for the full table.
+
+-----
+
+## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Plugin: NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) — $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ prediction with a graph neural network on a web server (no Java; sends the SMILES externally)
 - [Plugin: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — mass spectrometry molecular ion isotopic pattern simulation
 - [Plugin: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — quantum-chemical NMR shielding tensor analysis
 
 -----
 
-*This page documents **NMR Predictor (nmrshiftdb2) v2.4.1**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NMR Predictor (nmrshiftdb2) v2.5.1**, and was last updated on 2026-10-07. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

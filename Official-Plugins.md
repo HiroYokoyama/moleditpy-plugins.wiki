@@ -47,6 +47,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Molecule Comparator](./Plugin-Molecule-Comparator) — [JP](./Plugin-Molecule-Comparator-JP)
 - [Molecule Styler](./Plugin-Molecule-Styler) — [JP](./Plugin-Molecule-Styler-JP)
 - [NICS Placer](./Plugin-NICS-Placer) — [JP](./Plugin-NICS-Placer-JP)
+- [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) — [JP](./Plugin-NMR-Predictor-CASCADE-JP)
 - [NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2) — [JP](./Plugin-NMR-Predictor-nmrshiftdb2-JP)
 - [NWChem Input Generator](./Plugin-NWChem-Input-Generator) — [JP](./Plugin-NWChem-Input-Generator-JP)
 - [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) — [JP](./Plugin-OPSIN-Name-to-Structure-JP)
@@ -86,7 +87,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (81 plugins)
+## Summary table (82 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -160,6 +161,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Reaction Sketcher](#reaction-sketcher) | File, Utility, Visualization | 2D-canvas toolbar | reaction drawing tools |
 | [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
 | [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36 stylized presets |
+| [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) | Analysis | `Analysis ▸ NMR Prediction (CASCADE)...` | **sends the SMILES to an external server** — **[full page](./Plugin-NMR-Predictor-CASCADE)** |
 | [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | requires a JRE |
 | [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | periodic |
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | periodic |
@@ -496,9 +498,13 @@ Predicts a SMILES structure from a PNG/JPG/JPEG chemical-structure drawing using
 
 A stylized/deformed Blender exporter with a live 3D preview: a tabbed dialog (Presets, Atoms, Bonds, Deformation, Material, Scene, Export) with 36 bundled presets (Classic Ball-and-Stick, CPK, Cute Cartoon, Glass Sculpture, Claymation, Neon Glow, Chrome Showroom, and more), custom JSON preset save/load, ring-panel and ring-outline rendering (filled hexagon plates or perimeter tubes with per-ring styling), and one-click `bpy` script generation whose preview mirrors what the generated script will produce. `Extensions ▸ Blender Export Pro...`, and also registers a "Blender Export Pro (Preview)" 3D style. No extra Python dependencies — Blender itself is not required on the MoleditPy machine. Distinct from the simpler, bundled **Blender Export** plugin above.
 
+### NMR Predictor (CASCADE)
+
+Predicts 1H and 13C NMR shifts with [CASCADE](https://nova.chem.colostate.edu/v2/cascade/), the Paton group's 3D graph neural network, run on its web server over an MMFF conformer ensemble, with a per-atom confidence. **The structure is sent as SMILES to `nova.chem.colostate.edu`**: every prediction shows the SMILES and the server first and sends nothing until **Send & Predict**, and an internet connection is required. The result window adds estimated multiplicities and J values (shared `coupling.py`, see below), Lorentzian line broadening (on by default), a multiplet view at a chosen spectrometer frequency, 3D atom highlighting and CSV export. Ships from its own repository ([`moleditpy_nmr_predictor_cascade`](https://github.com/HiroYokoyama/moleditpy_nmr_predictor_cascade)). `Analysis ▸ NMR Prediction (CASCADE)...`. Dependency: matplotlib. **[full page](./Plugin-NMR-Predictor-CASCADE)**
+
 ### NMR Predictor (nmrshiftdb2)
 
-Predicts 1H and 13C NMR shifts using the [nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) prediction engine, shown as an interactive stick spectrum where hovering a peak or a table row highlights the corresponding atom in the 3D view. `Analysis ▸ NMR Prediction (nmrshiftdb2)`. Dependencies: RDKit, PyVista, NumPy, matplotlib, PyQt6 — **plus a Java Runtime Environment (JRE 8+) on `PATH`**, since the prediction engine itself is the nmrshiftdb2 Java library (bundled `.jar` files), not a Python package. This is the only official plugin with a non-Python runtime requirement.
+Predicts 1H and 13C NMR shifts using the [nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) prediction engine, shown as an interactive spectrum where hovering a peak or a table row highlights the corresponding atom in the 3D view. Since 2.5.0 it also estimates each signal's multiplicity and J (the `coupling.py` module shared with NMR Predictor (CASCADE)), draws Lorentzian-broadened lines by default and can show the multiplets split; everything runs locally. `Analysis ▸ NMR Prediction (nmrshiftdb2)`. Dependencies: RDKit, PyVista, NumPy, matplotlib, PyQt6 — **plus a Java Runtime Environment (JRE 8+) on `PATH`**, since the prediction engine itself is the nmrshiftdb2 Java library (bundled `.jar` files), not a Python package. Like OPSIN Name to Structure, it needs a non-Python runtime.
 
 ### Strain Homodesmotic Reaction Generator
 

@@ -47,6 +47,7 @@
 - [Molecule Comparator (日本語)](./Plugin-Molecule-Comparator-JP) — [EN](./Plugin-Molecule-Comparator)
 - [Molecule Styler (日本語)](./Plugin-Molecule-Styler-JP) — [EN](./Plugin-Molecule-Styler)
 - [NICS Placer (日本語)](./Plugin-NICS-Placer-JP) — [EN](./Plugin-NICS-Placer)
+- [NMR Predictor (CASCADE) (日本語)](./Plugin-NMR-Predictor-CASCADE-JP) — [EN](./Plugin-NMR-Predictor-CASCADE)
 - [NMR Predictor (nmrshiftdb2) (日本語)](./Plugin-NMR-Predictor-nmrshiftdb2-JP) — [EN](./Plugin-NMR-Predictor-nmrshiftdb2)
 - [NWChem Input Generator (日本語)](./Plugin-NWChem-Input-Generator-JP) — [EN](./Plugin-NWChem-Input-Generator)
 - [OPSIN Name to Structure (日本語)](./Plugin-OPSIN-Name-to-Structure-JP) — [EN](./Plugin-OPSIN-Name-to-Structure)
@@ -86,7 +87,7 @@
 
 -----
 
-## 一覧表（81件）
+## 一覧表（82件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -160,6 +161,7 @@
 | [Reaction Sketcher](#reaction-sketcher) | File, Utility, Visualization | 2D キャンバスのツールバー | 反応式描画ツール |
 | [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
 | [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36種類のスタイライズプリセット |
+| [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE-JP) | Analysis | `Analysis ▸ NMR Prediction (CASCADE)...` | **SMILES を外部サーバーに送信** — **[詳細ページ](./Plugin-NMR-Predictor-CASCADE-JP)** |
 | [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | JRE が必要 |
 | [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | 周期系 |
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | 周期系 |
@@ -496,9 +498,13 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 
 ライブ3Dプレビュー付きの、スタイライズ/デフォルメされた Blender エクスポーターです：タブ形式のダイアログ（Presets、Atoms、Bonds、Deformation、Material、Scene、Export）、36種類の同梱プリセット（Classic Ball-and-Stick、CPK、Cute Cartoon、Glass Sculpture、Claymation、Neon Glow、Chrome Showroom など）、カスタム JSON プリセットの保存/読み込み、環パネル・環アウトラインのレンダリング（塗りつぶされた六角形プレート、または個別スタイル設定可能な外周チューブ）、そしてプレビューが生成されるスクリプトの結果をそのまま反映する、ワンクリックの `bpy` スクリプト生成に対応しています。`Extensions ▸ Blender Export Pro...` に加え、「Blender Export Pro (Preview)」という3Dスタイルも登録します。追加の Python 依存関係はなく、MoleditPy 側のマシンに Blender 自体は不要です。上記のよりシンプルな同梱プラグイン **Blender Export** とは別物です。
 
+### NMR Predictor (CASCADE)
+
+Paton グループの 3D グラフニューラルネットワーク [CASCADE](https://nova.chem.colostate.edu/v2/cascade/) を同グループの Web サーバー上で MMFF 配座集団に対して実行し、1H と 13C の NMR シフトを原子ごとの信頼度付きで予測します。**構造は SMILES として `nova.chem.colostate.edu` に送信されます**。予測のたびに SMILES とサーバーを先に表示し、**Send & Predict** を押すまでは何も送りません。インターネット接続が必要です。結果ウィンドウには、推定した多重度と J 値（共有モジュール `coupling.py`、下記参照）、Lorentz 線形のブロードニング（既定で有効）、指定した分光計周波数での多重線表示、3D 原子ハイライト、CSV 書き出しがあります。独自のリポジトリ（[`moleditpy_nmr_predictor_cascade`](https://github.com/HiroYokoyama/moleditpy_nmr_predictor_cascade)）から配布されます。`Analysis ▸ NMR Prediction (CASCADE)...`。依存関係：matplotlib。**[詳細ページ](./Plugin-NMR-Predictor-CASCADE-JP)**
+
 ### NMR Predictor (nmrshiftdb2)
 
-[nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) 予測エンジンを使って 1H と 13C の NMR シフトを予測し、インタラクティブなスティックスペクトルとして表示します。ピークやテーブル行にホバーすると、3Dビューの対応する原子がハイライトされます。`Analysis ▸ NMR Prediction (nmrshiftdb2)`。依存関係：RDKit、PyVista、NumPy、matplotlib、PyQt6 — **さらに `PATH` 上に Java 実行環境（JRE 8+）** が必要です。予測エンジン自体が Python パッケージではなく nmrshiftdb2 の Java ライブラリ（同梱の `.jar` ファイル）だからです。これは Python 以外のランタイム要件を持つ唯一の公式プラグインです。
+[nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) 予測エンジンを使って 1H と 13C の NMR シフトを予測し、インタラクティブなスペクトルとして表示します。2.5.0 以降は各シグナルの多重度と J 値も推定し（NMR Predictor (CASCADE) と共有の `coupling.py`）、既定で Lorentz 線形のブロードニングを描き、多重線の分裂も表示できます。処理はすべてローカルです。ピークやテーブル行にホバーすると、3Dビューの対応する原子がハイライトされます。`Analysis ▸ NMR Prediction (nmrshiftdb2)`。依存関係：RDKit、PyVista、NumPy、matplotlib、PyQt6 — **さらに `PATH` 上に Java 実行環境（JRE 8+）** が必要です。予測エンジン自体が Python パッケージではなく nmrshiftdb2 の Java ライブラリ（同梱の `.jar` ファイル）だからです。OPSIN Name to Structure と同じく、Python 以外のランタイムが必要です。
 
 ### Strain Homodesmotic Reaction Generator
 
