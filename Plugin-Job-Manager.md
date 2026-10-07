@@ -12,7 +12,7 @@ watch, fetch, open.
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
-| Menu location | `Extensions ▸ Job Manager ▸ Job Monitor` / `▸ Host Monitor` / `▸ Submit Job...` / `▸ Local API...` |
+| Menu location | `Extensions ▸ Job Manager ▸ Job Monitor` / `▸ Host Monitor` / `▸ Submit Job...` / `▸ Settings...` / `▸ Local API...` |
 | Extra dependencies | None — uses the system `ssh`/`scp`. `pip install paramiko` only if a host needs password auth |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -62,7 +62,7 @@ would run — with input files translated and copied across via `wslpath`.
 
 `Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average.
 
-**Checking on it from a phone.** **Web…** in the Host Monitor's top bar serves the same cards, meters and job lists as a web page. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg 8770`, which the dialog can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The theme button cycles **Auto → Light → Dark**; Auto (the default) follows the device's own light/dark setting, including a switch made while the tab is open. You can also choose how often the page polls. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing.
+**Checking on it from a phone.** Tick **Serve the Host Monitor to a browser** under **Web Monitor** in **Settings…** and the same cards, meters and job lists are served as a web page — with or without the Host Monitor window open, and from the tray process too once MoleditPy has closed. Hosts are sampled only while someone is looking, and sampling stops six minutes after the last request. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg 8770`, which **Links and Tailscale…** can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The theme button cycles **Auto → Light → Dark**; Auto (the default) follows the device's own light/dark setting, including a switch made while the tab is open. You can also choose how often the page polls. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing.
 
 ### Shared login nodes
 
@@ -146,6 +146,18 @@ queue at all — a wrapper that waits for the previous process. Ask for
 stranded behind a failure under a dependency the queue can never satisfy is
 shown as `BLOCKED`, not a permanently misleading `PENDING`.
 
+### Starting a small job now
+
+On a host with no queue system, **Force run: start now, ahead of the queue**
+in the wizard starts the job the moment it reaches the host — past the job
+limit, the core and memory budgets, and every job waiting there. It is for a
+quick check that should not sit behind hours of work. A job already waiting
+can be started the same way with **Force Run Now** in the job table's
+right-click menu. It runs beside what is already running, and the helper
+queue counts its cores until it ends. A job chained behind one that has not
+finished cannot be forced. On a cluster the scheduler decides the order, so
+the option is not offered there.
+
 ### Batch drag-and-drop
 
 Drop several input files on the Job Monitor and each becomes its own job by
@@ -167,6 +179,10 @@ readable over `ssh`, keeps moving with MoleditPy closed, and exits by itself
 once the queue is empty. A slot is released the moment a job writes its exit code, not when its process is finally reaped, so the next job starts at once even in a container whose init never reaps. A chained-lane mode is available too, for hosts
 where nothing at all may be left running unattended.
 
+On a native Windows host, submitting returns at once even while the queue —
+or the job itself — runs for hours. (Before 2.4.0 a Windows submission
+waited for the helper's queue, or for the job, to finish.)
+
 The helper's own runner script is named after the plugin's own version
 (`moleditpy_runner_v<version>.sh` / `.ps1`), not a content hash — a stale
 copy is superseded by uploading a new one under a new name the next time a
@@ -178,9 +194,10 @@ queue is readable over plain `ssh` precisely so that is possible.
 
 ## 5. Tracking and results
 
-The job table shows queue id, state, elapsed time, and what a job is queued
-behind; a double click opens the log while a job runs and the result once it
-has finished. Status survives closing the window, closing the project, and
+The job table shows queue id, state, what a job is queued behind, elapsed
+time, and when it was submitted and last updated — newest submission first by
+default, an order that does not shuffle as jobs are polled. A double click
+opens the log while a job runs and the result once it has finished. Status survives closing the window, closing the project, and
 restarting MoleditPy — tracking resumes by itself at launch. Click a column
 header to sort (by the real elapsed seconds and real timestamp, not the
 formatted text) and type to filter across every column at once.
@@ -203,12 +220,42 @@ at all — a hard kill, an OOM, a node falling over — and the remote directory
 is still listed in the tooltip, with **Download** and **Tail Log** both still
 working.
 
+A job can also read `LOST` when it *did* finish: its exit-code file was not
+visible yet when the poll looked, which a networked filesystem can do for a
+moment. **Re-check State** in the right-click menu asks the host again — the
+queue, the exit-code file, and on a helper queue the exit code the helper
+recorded itself — and corrects a job found finished, downloading its results
+as usual. On a helper queue the routine poll already does that second read
+before calling a job `LOST`.
+
 Two MoleditPy windows share one job list, and each keeps its own view of it
 in memory. **Reload List** re-reads the file and says what the other instance
 changed — jobs added, removed, or moved on — rather than leaving one window
 quietly showing a list that stopped being true. A job that arrives that way is
 picked up by the poller immediately, since nothing here had been asking its
 host about it.
+
+### Settings, the tray and the task bar
+
+Every standing preference — the poll interval, where results go and whether
+they open, notifications and chat alerts, the task bar and the tray, the web
+monitor, the local API — is in one **Settings…** window, reached from the
+monitor's toolbar, the tray menu, or `Extensions ▸ Job Manager`.
+
+While anything is tracked, a **tray icon** shows the list's state at a glance:
+green while jobs run, amber while they wait, red for a failure you have not
+looked at yet. Its right-click menu opens the monitor, starts a new job,
+refreshes, lists the active jobs (pick one to jump to it), opens Settings and
+quits MoleditPy. On Windows the monitor's task bar button carries a progress
+bar for the current batch, and the button flashes when a job ends.
+
+**Keep the Job Manager running after MoleditPy closes** (Settings ▸ Desktop,
+off by default) lets MoleditPy quit for real while the Job Manager carries on
+alone in the tray — polling, notifying, downloading and serving the web monitor.
+Opening MoleditPy again takes the jobs back. By default this applies only when
+the Job Manager was opened in that session.
+
+### Notifications
 
 A counter appears in MoleditPy's own status bar while anything is running,
 queued or blocked, and opens the monitor when clicked; nothing is shown, and
@@ -250,6 +297,13 @@ submitted does not stay on the 2D canvas beside a 3D view of what came back;
 you are asked about unsaved work exactly as **File > New** would ask.
 **Resubmit** repeats a job with one click: same host, same inputs, same
 resources.
+
+A `.txt` result opens in the plugin's own text window instead of MoleditPy,
+and **Open in Text Viewer** in the result chooser shows *any* file as text,
+whether or not MoleditPy can load it. **Ctrl+F** searches it — Enter or F3 for
+the next match, Shift for the one before. The file is read once and closed, so
+the window never holds it locked. The same window shows **Tail Log** and
+**Details**.
 
 -----
 
@@ -310,7 +364,22 @@ chained, downloaded and announced exactly like one you typed in — and it
 appears in the job table beside the others. The client is standard library
 only and imports nothing else from the plugin, so it can be copied next to
 whatever program needs it. Routes cover submitting, listing, cancelling,
-downloading, tailing a log and listing a job's remote files.
+downloading, tailing a log and listing a job's remote files, and also:
+
+- **how busy a host is** — cores, load and memory, and on a helper queue what
+  is running, what is waiting in the order it will start, and how many jobs are
+  ahead of each (`GET /hosts/{id}/status`);
+- **files anywhere on the host** — list a directory, a file's size and sha256,
+  and download files by path (`/hosts/{id}/files`, `/file`, `/download`);
+- **force run** — `"force_run": true` on submit, or `POST /jobs/{id}/force`
+  for one already waiting;
+- **re-check** a `LOST` job (`POST /jobs/{id}/recheck`), with what was found.
+
+```bash
+python -m job_manager.api_client host-status mybox
+python -m job_manager.api_client host-get mybox /scratch/me/run042/mol.out --into .
+python -m job_manager.api_client force <job id>
+```
 
 A plugin running *inside* MoleditPy should not go out over a socket to reach
 the process it is already in: `job_manager.submit_job(request)` is the same
@@ -343,7 +412,9 @@ python -m job_manager --host-monitor     # Host Monitor
 ```
 
 A `.bat` wrapping `pythonw -m job_manager` (so no console window stays open)
-makes either one a double-click desktop shortcut on Windows.
+makes either one a double-click desktop shortcut on Windows. Only one
+standalone Job Manager runs at a time: starting another brings the running
+one's monitor forward instead.
 
 -----
 
@@ -378,8 +449,8 @@ and no retry on failure; anything branching goes into *Extra directives* by
 hand, which Job Manager passes through and then tracks normally.
 
 **The helper queue is not a batch system.** FIFO with two resource budgets
-and one-predecessor dependencies — no priorities, no backfill, no fair
-share, no reservations, no accounting.
+and one-predecessor dependencies — no priorities beyond **Force run**, no
+backfill, no fair share, no reservations, no accounting.
 
 **Not yet tested on a real queue.** SLURM, PBS/Torque and SGE/UGE support is written against their documentation and held by unit tests of the exact text each one is sent, but the author has no access to a cluster running them. The no-queue modes (this machine, WSL, SSH to a plain machine, Windows) are what is used day to day. If something is refused or misread on your cluster, please open an issue with the scheduler, its version and the error text.
 
@@ -387,8 +458,9 @@ share, no reservations, no accounting.
 setting that puts it on a network, so it cannot be used to drive MoleditPy on
 one machine from another.
 
-**No file browser and no allocation/accounting queries** — fetch patterns
-decide what comes back; there is no `sacct`, no `sinfo`, no quota lookup.
+**No allocation or accounting queries** — there is no `sacct`, no `sinfo`,
+no quota lookup. Files outside a job's directory are reachable through the
+local API only, not from a browser window in the plugin.
 
 -----
 
@@ -401,4 +473,4 @@ decide what comes back; there is no `sacct`, no `sinfo`, no quota lookup.
 
 -----
 
-*This page documents **Job Manager v1.8.2**, and was last updated on 2026-09-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v2.4.0**, and was last updated on 2026-10-07. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
