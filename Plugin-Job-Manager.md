@@ -229,7 +229,7 @@ as usual. On a helper queue the routine poll already does that second read
 before calling a job `LOST`.
 
 Two MoleditPy windows share one job list, and each keeps its own view of it
-in memory. **Reload List** re-reads the file and says what the other instance
+in memory. **View ▸ Reload List** (`Ctrl+R`) re-reads the file and says what the other instance
 changed — jobs added, removed, or moved on — rather than leaving one window
 quietly showing a list that stopped being true. A job that arrives that way is
 picked up by the poller immediately, since nothing here had been asking its
@@ -240,7 +240,7 @@ host about it.
 Every standing preference — the poll interval, where results go and whether
 they open, notifications and chat alerts, the task bar and the tray, the web
 monitor, the local API — is in one **Settings…** window, reached from the
-monitor's toolbar, the tray menu, or `Extensions ▸ Job Manager`.
+monitor's **Tools** menu, the tray menu, or `Extensions ▸ Job Manager`.
 
 While anything is tracked, a **tray icon** shows the list's state at a glance:
 green while jobs run, amber while they wait, red for a failure you have not
@@ -295,8 +295,8 @@ finished ORCA run opens straight in the
 configuration. Opening a result clears the editor first, so the molecule you
 submitted does not stay on the 2D canvas beside a 3D view of what came back;
 you are asked about unsaved work exactly as **File > New** would ask.
-**Resubmit** repeats a job with one click: same host, same inputs, same
-resources.
+**Job ▸ Resubmit** opens the submit wizard with the job's host, inputs and
+resources already filled in.
 
 A `.txt` result opens in the plugin's own text window instead of MoleditPy,
 and **Open in Text Viewer** in the result chooser shows *any* file as text,
@@ -428,14 +428,14 @@ run for days.
 | :--- | :--- |
 | `settings.json` | host profiles, submit presets, preferences, saved command templates — no password is ever written here |
 | `jobs.pmejbs` | the tracked job list, plain JSON |
-| `archived/jobs_<date>.pmejbs` | lists written by **Clear List** — clearing never deletes |
+| `archived/jobs_<date>.pmejbs` | lists written by **File ▸ Clear List...** — clearing never deletes |
 | `downloads/` | fetched results, one directory per job |
 | `api_token` | the local API's shared secret — written on first use only if you switched that API on, and readable only by you |
 | `api.json` | where the local API is listening, written while it runs and deleted when it stops; this is how a client finds it |
 
 A folder of results nobody tracked — fetched by hand, copied off a cluster,
 or run before this plugin existed — can be rebuilt into a read-only job
-record with **Rebuild list from folder**: one entry per directory that holds
+record with **File ▸ Rebuild from Folder...**: one entry per directory that holds
 outputs, saved beside them. Nothing in a rebuilt list can be submitted,
 cancelled or polled, since there is no host behind any of it.
 
@@ -473,4 +473,4 @@ local API only, not from a browser window in the plugin.
 
 -----
 
-*This page documents **Job Manager v2.4.0**, and was last updated on 2026-10-07. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v2.5.0**, and was last updated on 2026-10-08. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
