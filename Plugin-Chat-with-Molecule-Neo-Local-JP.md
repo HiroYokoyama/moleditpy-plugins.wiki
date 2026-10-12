@@ -53,4 +53,10 @@
 
 -----
 
-*このページは **Chat with Molecule Neo (Local) v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+ローカル／外部の表示は、解析した宛先ホストに基づきます。localhost とループバック IP アドレスをローカルとして扱い、それ以外のカスタムエンドポイントは外部として扱います。応答中のリンクは HTTP(S) の宛先だけを開きます。
+
+-----
+
+*このページは **Chat with Molecule Neo (Local) v2026.10.09** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

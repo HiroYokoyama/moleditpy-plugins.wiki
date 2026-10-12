@@ -51,4 +51,10 @@
 
 -----
 
-*このページは **Orbital Comparator v2026.07.31** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+上部のスロット選択で、どの Cube の分子構造を使うか選びます。**Load Structure** は比較画面を開いたまま、その Cube の構造をインポートします。**Refresh** はローブを描き直し、カメラを合わせ直します。各スロットはヘッダーから読んだグリッド、原子数、単位を表示します。不正な Cube への置き換え時は以前のスロットデータを保持し、有限性の検証と256 MiB／2,000,000点の読み込み制限を使用します。
+
+-----
+
+*このページは **Orbital Comparator v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

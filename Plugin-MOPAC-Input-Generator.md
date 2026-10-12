@@ -45,4 +45,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **MOPAC Input Generator v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+The thermochemistry template writes `PM7 FORCE THERMO`. Charge and spin controls supply the state keywords without conflicting duplicates in free-text keywords. Conflicting UHF/RHF/C.I. choices are rejected; high-spin RHF needs explicitly configured C.I./open-shell input.
+
+-----
+
+*This page documents **MOPAC Input Generator v2026.10.12**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -48,4 +48,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **OpenBabel Conversion Tool v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Conversions run in an isolated helper process with a progress dialog. Cancel stops the helper, and a conversion times out after 30 seconds. Inputs/outputs are limited to 32 MiB, with at most 500 molecules and 10,000 atoms per molecule; split larger files before converting.
+
+-----
+
+*This page documents **OpenBabel Conversion Tool v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -44,4 +44,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **MS Spectrum Simulation Neo v2026.09.27**, and was last updated on 2026-09-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Explicit isotope composition is preserved when generating ion masses and isotope patterns. Ion charge is reflected in m/z, with the loaded molecule's formal charge used when available. Simulations reject formulas or ions above 10,000 atoms and profiles above 500,000 grid points rather than allocating an unbounded spectrum.
+
+-----
+
+*This page documents **MS Spectrum Simulation Neo v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

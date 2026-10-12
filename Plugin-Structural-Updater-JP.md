@@ -46,4 +46,10 @@
 
 -----
 
-*このページは **Structural Updater v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+プラグインの終了・再読み込み時には監視タイマーを停止し、メインアプリの変換ボタンの接続を復元します。再読み込みを繰り返しても、古いボタンやタイマーへ接続したままにはしません。
+
+-----
+
+*このページは **Structural Updater v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

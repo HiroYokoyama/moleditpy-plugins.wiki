@@ -45,4 +45,10 @@
 
 -----
 
-*このページは **MOPAC Input Generator v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+熱化学テンプレートは `PM7 FORCE THERMO` を出力します。電荷とスピンのコントロールから状態キーワードを生成し、自由入力欄との矛盾した重複を防ぎます。矛盾する UHF/RHF/C.I. の指定は拒否し、高スピン RHF には明示的な C.I.／開殻設定が必要です。
+
+-----
+
+*このページは **MOPAC Input Generator v2026.10.12** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

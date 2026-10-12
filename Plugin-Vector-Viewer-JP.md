@@ -45,4 +45,10 @@
 
 -----
 
-*このページは **Vector Viewer v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+ベクトルは有限の3成分が必要です。矢印の中心は分子の質量で重みづけした重心に置き、不正な座標や原子質量は通知します。分子を置き換えた場合は表示対象を更新し、古い構造に矢印を残しません。
+
+-----
+
+*このページは **Vector Viewer v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

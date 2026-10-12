@@ -41,4 +41,10 @@
 
 -----
 
-*このページは **Cube File Viewer v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+Cube の読み込みでは、座標の有限性、独立したボクセル軸、原子・データブロックの完全性、宣言されたデータセットを検証します。ファイルは256 MiB、グリッドは2,000,000点までで、不正または過大なデータは拒否されます。単位とグリッド形状は Cube ヘッダーから読み取ります。ビューアーを閉じる、または再読み込みすると、シーンのコールバックと保留中の処理を整理します。
+
+-----
+
+*このページは **Cube File Viewer v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

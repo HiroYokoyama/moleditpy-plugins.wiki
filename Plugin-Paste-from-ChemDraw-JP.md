@@ -41,4 +41,10 @@
 
 -----
 
-*このページは **Paste from ChemDraw v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+ChemDraw のクリップボードデータにあるくさび結合・破線くさび結合の立体情報を、MoleditPy の描画への変換時に保持します。
+
+-----
+
+*このページは **Paste from ChemDraw v2026.09.29** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

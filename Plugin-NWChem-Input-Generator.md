@@ -51,4 +51,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **NWChem Input Generator v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+DFT functional choices produce the corresponding NWChem XC keywords. Correlated methods obtain their spin reference from the SCF block. The `start` name must be a nonempty filename token without whitespace; export reports invalid choices before writing.
+
+-----
+
+*This page documents **NWChem Input Generator v2026.10.12**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

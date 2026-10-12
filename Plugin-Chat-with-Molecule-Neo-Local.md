@@ -53,4 +53,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Chat with Molecule Neo (Local) v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+The local/external privacy indication is based on the parsed destination host: localhost and loopback IP addresses are treated as local, while other custom endpoints are external. Links in responses launch only HTTP(S) destinations.
+
+-----
+
+*This page documents **Chat with Molecule Neo (Local) v2026.10.09**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

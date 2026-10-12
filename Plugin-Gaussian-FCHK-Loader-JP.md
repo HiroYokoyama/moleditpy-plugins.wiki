@@ -43,4 +43,10 @@
 
 -----
 
-*このページは **Gaussian FCHK Loader v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+解析画面を開く前に、解析処理と分子データを利用できることを確認します。以前の解析ドックを閉じてから置き換え、計算が停止待ちの場合は完了後に再試行します。起動に失敗した場合は通知し、不完全に初期化したドックを残しません。
+
+-----
+
+*このページは **Gaussian FCHK Loader v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

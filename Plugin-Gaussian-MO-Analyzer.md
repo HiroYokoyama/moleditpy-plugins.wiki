@@ -47,4 +47,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Gaussian MO Analyzer v2026.09.02**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Cube data is validated before rendering and uses the same 256 MiB / 2,000,000-point loading bounds as the Cube viewers. The grid control is capped at 125 points per axis. Calculation caches identify the source contents and grid settings so different FCHK inputs do not reuse another calculation's cubes.
+
+-----
+
+*This page documents **Gaussian MO Analyzer v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

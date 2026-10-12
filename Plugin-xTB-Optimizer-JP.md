@@ -55,4 +55,10 @@ pip install tblite ase
 
 -----
 
-*このページは **xTB Optimizer v2026.09.02** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+キャンセルは協調的に行われるため、ネイティブバックエンドの呼び出しが終わるまで停止できない場合があります。実行中のワーカーは破棄せず保持し、ダイアログにキャンセル待ちの表示を出します。結果の座標が有限の3成分ベクトルであることを確認してから反映します。
+
+-----
+
+*このページは **xTB Optimizer v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

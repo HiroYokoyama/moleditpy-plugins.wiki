@@ -39,4 +39,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Symmetry Analyzer v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Analysis requires real elements and finite coordinates. Symmetrized coordinates must match the submitted atom count and remain finite before application. Scan cancellation retains workers through native completion, and symmetry rotation orders account for repeated powers of each rotation.
+
+-----
+
+*This page documents **Symmetry Analyzer v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

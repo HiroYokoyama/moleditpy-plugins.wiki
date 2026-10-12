@@ -49,4 +49,10 @@
 
 -----
 
-*このページは **ORCA Freq Analyzer v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+振動数と基準振動の表は、対応する計算データの範囲で読み取り、無関係な出力セクションを混ぜません。モード番号の重複、不完全なベクトル、有限でない値は拒否します。振動アニメーションが置き換え後の別の分子へ座標を書き続けることはありません。
+
+-----
+
+*このページは **ORCA Freq Analyzer v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

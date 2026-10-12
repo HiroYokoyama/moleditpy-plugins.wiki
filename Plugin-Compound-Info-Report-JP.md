@@ -46,4 +46,10 @@
 
 -----
 
-*このページは **Compound Info Report v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+識別子と電荷・同位体を含む質量を検証してからレポートへ反映します。外部プロパティは文字列としてエスケープし、リクエストにはタイムアウトを設け、8 MiB を超える PubChem 応答は拒否します。保留中のレポートをキャンセルすると、結果を反映しません。
+
+-----
+
+*このページは **Compound Info Report v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

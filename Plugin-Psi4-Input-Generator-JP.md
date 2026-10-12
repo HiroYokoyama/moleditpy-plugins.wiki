@@ -55,4 +55,10 @@
 
 -----
 
-*このページは **Psi4 Input Generator v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+開殻計算では RHF/RKS の参照状態を拒否します。HF と電子相関法には、RKS/UKS ではなく HF の参照状態が必要です。生成する出力ファイルは選択した保存先に従い、不正な参照状態と計算法の組み合わせはエクスポート前に通知します。
+
+-----
+
+*このページは **Psi4 Input Generator v2026.10.12** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

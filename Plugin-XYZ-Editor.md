@@ -55,4 +55,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **XYZ Editor v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Coordinate edits require finite values and stable atom indices. Editing coordinates in the existing molecule preserves its chemistry-related atom properties instead of rebuilding the molecule from coordinates alone; if atom indices change, reload before continuing edits.
+
+-----
+
+*This page documents **XYZ Editor v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

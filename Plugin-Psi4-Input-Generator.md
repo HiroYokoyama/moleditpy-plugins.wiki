@@ -55,4 +55,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Psi4 Input Generator v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Open-shell jobs reject RHF/RKS references. HF and correlated methods require an HF reference rather than an RKS/UKS reference. Generated output-file handling follows the selected destination, and invalid reference/method combinations are reported before export.
+
+-----
+
+*This page documents **Psi4 Input Generator v2026.10.12**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

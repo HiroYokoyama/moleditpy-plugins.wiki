@@ -49,4 +49,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **ORCA Freq Analyzer v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Frequency and normal-mode tables are scoped to matching calculation data rather than combined across unrelated output sections. Duplicate mode IDs, incomplete vectors and nonfinite values are rejected. Animation cannot continue writing coordinates into a replacement molecule.
+
+-----
+
+*This page documents **ORCA Freq Analyzer v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

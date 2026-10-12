@@ -39,4 +39,10 @@
 
 -----
 
-*このページは **Symmetry Analyzer v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+解析には実在元素と有限の座標が必要です。対称化した座標は、開始時の原子数と一致し、有限であることを確認してから反映します。スキャンをキャンセルしてもネイティブ処理が完了するまでワーカーを保持し、回転の次数は各回転を繰り返した場合も含めて求めます。
+
+-----
+
+*このページは **Symmetry Analyzer v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

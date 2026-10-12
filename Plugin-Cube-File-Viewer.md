@@ -41,4 +41,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Cube File Viewer v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Cube loading validates finite coordinates, independent voxel axes, complete atom/data blocks and declared datasets. Files are limited to 256 MiB and grids to 2,000,000 points; malformed or oversized data is rejected. Units and grid geometry are read from the cube header. Closing or reloading a viewer cleans up its scene callbacks and pending work.
+
+-----
+
+*This page documents **Cube File Viewer v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

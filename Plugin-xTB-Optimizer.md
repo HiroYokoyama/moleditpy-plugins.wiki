@@ -55,4 +55,10 @@ pip install tblite ase
 
 -----
 
-*This page documents **xTB Optimizer v2026.09.02**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Cancellation is cooperative: a native backend call may need to finish before the worker can stop. The dialog retains the running worker and can show a cancelling message instead of destroying it. Returned coordinates must be finite three-component vectors before they can be applied.
+
+-----
+
+*This page documents **xTB Optimizer v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

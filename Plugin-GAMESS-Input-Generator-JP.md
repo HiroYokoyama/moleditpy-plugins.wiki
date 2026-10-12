@@ -60,4 +60,10 @@ GAMESS 内蔵の各種基底関数をサポートしています：
 
 -----
 
-*このページは **GAMESS Input Generator v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+RHF は一重項に限り、開殻には UHF または ROHF を選びます。必要な追加波動関数ブロックがない GVB/MCSCF は拒否します。基底と NGAUSS の組み合わせ、分極関数の数を検証し、プリセットは対応する計算法のコントロールも一貫して復元します。
+
+-----
+
+*このページは **GAMESS Input Generator v2026.10.12** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

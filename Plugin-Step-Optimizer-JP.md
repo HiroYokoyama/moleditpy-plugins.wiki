@@ -45,4 +45,10 @@
 
 -----
 
-*このページは **Step Optimizer v2026.07.30** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+最適化ステップは開始時の分子に結び付けます。その分子を置き換えたり消去したりした場合は処理を停止し、新しい構造の変更を続けません。ダイアログを閉じると更新コールバックも終了します。
+
+-----
+
+*このページは **Step Optimizer v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

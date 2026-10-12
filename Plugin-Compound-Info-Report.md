@@ -46,4 +46,10 @@ Compiles comprehensive chemical information for synthesized or studied compounds
 
 -----
 
-*This page documents **Compound Info Report v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Identifiers and charged/isotopic masses are validated before inclusion in the report. External properties are escaped as text, requests have timeouts, and PubChem responses above 8 MiB are rejected. Cancelling a pending report stops result application.
+
+-----
+
+*This page documents **Compound Info Report v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

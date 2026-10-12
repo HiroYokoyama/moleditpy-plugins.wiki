@@ -51,4 +51,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Orbital Comparator v2026.07.31**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+A top-level slot selector chooses which loaded cube supplies the molecular structure; **Load Structure** imports that cube's geometry while keeping the comparator open. **Refresh** redraws the lobes and reframes the camera. Slots report header-derived grid, atom count and units. Invalid cube replacements preserve the previous slot's data, and cube loading uses finite-data checks plus the 256 MiB / 2,000,000-point bounds.
+
+-----
+
+*This page documents **Orbital Comparator v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

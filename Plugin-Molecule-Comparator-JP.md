@@ -54,4 +54,10 @@
 
 -----
 
-*このページは **Molecule Comparator v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+XYZ の読み込みでは有限でない座標を拒否します。重ね合わせ結果は、開始時の比較対象が現在も有効で、操作がキャンセルされていない場合だけ反映し、遅れて届いた結果で新しく読み込んだ構造を動かすことを防ぎます。
+
+-----
+
+*このページは **Molecule Comparator v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

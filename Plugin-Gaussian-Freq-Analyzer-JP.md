@@ -49,4 +49,10 @@
 
 -----
 
-*このページは **Gaussian Freq Analyzer v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+FCHK のレコード型と宣言数を、座標、質量、振動特性、基準振動ベクトルと照合します。不完全または有限でない値を含むレコードは拒否します。振動アニメーションは対象構造に結び付け、構造の置き換えや解析画面の終了時に停止します。
+
+-----
+
+*このページは **Gaussian Freq Analyzer v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

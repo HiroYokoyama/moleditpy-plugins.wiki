@@ -53,4 +53,10 @@
 
 -----
 
-*このページは **Bond Editor v2026.09.25** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+指定する結合長は有限の正数が必要です。不正な長さや方向を定義できない原子間ベクトルは、原子を動かす前に拒否します。不正な数値編集で既存の座標を変更しません。
+
+-----
+
+*このページは **Bond Editor v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

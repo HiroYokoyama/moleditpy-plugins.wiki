@@ -55,4 +55,10 @@
 
 -----
 
-*このページは **XYZ Editor v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+座標編集には有限の値と安定した原子インデックスが必要です。既存の分子の座標を変更するため、座標だけから分子を作り直す場合と異なり、化学的な原子プロパティを保持します。原子インデックスが変わった場合は、再読み込みしてから編集を続けてください。
+
+-----
+
+*このページは **XYZ Editor v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

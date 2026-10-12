@@ -51,4 +51,10 @@
 
 -----
 
-*このページは **NWChem Input Generator v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+DFT の汎関数選択から、対応する NWChem の XC キーワードを生成します。電子相関法のスピン参照状態は SCF ブロックで指定します。`start` 名は空でなく空白を含まないファイル名トークンが必要で、不正な選択は書き込み前に通知します。
+
+-----
+
+*このページは **NWChem Input Generator v2026.10.12** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

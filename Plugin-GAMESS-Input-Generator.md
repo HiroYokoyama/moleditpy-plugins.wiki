@@ -60,4 +60,10 @@ Supports standard GAMESS internal basis sets:
 
 -----
 
-*This page documents **GAMESS Input Generator v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+RHF requires singlet multiplicity; choose UHF or ROHF for an open shell. GVB/MCSCF are rejected without their required extra wavefunction blocks. Basis/NGAUSS combinations and polarization counts are validated, and presets restore the associated method controls consistently.
+
+-----
+
+*This page documents **GAMESS Input Generator v2026.10.12**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -44,4 +44,10 @@ By managing file association priorities systematically:
 
 -----
 
-*This page documents **Gaussian FCHK Loader v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Opening an analyzer validates that its implementation and molecule data are available. Previous analyzer docks are closed before replacement; if a calculation is still stopping, retry after it finishes. A failed launch is reported rather than leaving a partially initialized dock.
+
+-----
+
+*This page documents **Gaussian FCHK Loader v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

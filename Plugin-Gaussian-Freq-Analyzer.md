@@ -50,4 +50,10 @@ The analyzer loads Gaussian frequency calculations:
 
 -----
 
-*This page documents **Gaussian Freq Analyzer v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+FCHK record types and declared counts are checked against the coordinates, masses, frequency properties and normal-mode vectors. Incomplete or nonfinite records are rejected. Animation is bound to the loaded structure and stops when that structure is replaced or the analyzer is closed.
+
+-----
+
+*This page documents **Gaussian Freq Analyzer v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

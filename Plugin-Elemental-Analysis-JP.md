@@ -45,4 +45,10 @@
 
 -----
 
-*このページは **Elemental Analysis v2026.09.26** を対象に、2026-09-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+分子式と溶媒和物の計算では、明示された同位体組成を保持します。溶媒和係数は有限の正数が必要です。不正な分子式、未知の同位体、不正な組成数は、結果を黙って返さずエラーとして通知します。
+
+-----
+
+*このページは **Elemental Analysis v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

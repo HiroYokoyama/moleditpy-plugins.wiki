@@ -53,4 +53,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Plugin Installer v2026.09.02**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Disabled plugins remain visible in the installed-plugin list. A project-page button opens the plugin's HTTP(S) project URL, and ZIP download URLs may include query strings or fragments. Failed folder-plugin updates restore the previous installation and settings; dependency entries cannot inject pip command options. Downloads are limited to 100 MiB, and extracted archives to 256 MiB and 10,000 members, with unsafe paths and symbolic links rejected.
+
+-----
+
+*This page documents **Plugin Installer v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

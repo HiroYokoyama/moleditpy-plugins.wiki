@@ -54,4 +54,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Bond Editor v2026.09.25**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+A requested bond length must be finite and positive. Invalid lengths and degenerate interatomic directions are rejected before moving atoms, so a bad numeric edit leaves the existing coordinates intact.
+
+-----
+
+*This page documents **Bond Editor v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

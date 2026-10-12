@@ -48,4 +48,10 @@
 
 -----
 
-*このページは **OpenBabel Conversion Tool v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+変換は独立したヘルパープロセスで実行し、進捗ダイアログを表示します。Cancel はヘルパーを停止し、変換は30秒でタイムアウトします。入出力は32 MiB、分子数は500、1分子あたりの原子数は10,000までです。大きなファイルは分割してから変換してください。
+
+-----
+
+*このページは **OpenBabel Conversion Tool v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

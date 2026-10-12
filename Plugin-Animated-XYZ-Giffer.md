@@ -51,4 +51,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Animated XYZ Giffer v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Multi-frame XYZ playback now passes a single frame's coordinates to the 3D renderer at a time. Loading and switching among trajectory frames no longer feeds the complete coordinate stack into the molecule drawing routine.
+
+-----
+
+*This page documents **Animated XYZ Giffer v2026.10.08**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

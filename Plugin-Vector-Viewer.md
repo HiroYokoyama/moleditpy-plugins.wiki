@@ -45,4 +45,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Vector Viewer v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Vectors require exactly three finite components. The arrow is centered at the molecule's mass-weighted center of mass; invalid coordinates or atomic masses are reported. Replacing the molecule updates the viewer's ownership instead of leaving an arrow attached to a stale structure.
+
+-----
+
+*This page documents **Vector Viewer v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

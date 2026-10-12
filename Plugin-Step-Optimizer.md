@@ -45,4 +45,10 @@ Standard 3D optimization algorithms run behind the scenes and update the display
 
 -----
 
-*This page documents **Step Optimizer v2026.07.30**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Optimization steps are tied to the molecule that started the operation. Replacing or clearing that molecule stops the step lifecycle instead of continuing to modify a new structure; closing the dialog also retires its update callbacks.
+
+-----
+
+*This page documents **Step Optimizer v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

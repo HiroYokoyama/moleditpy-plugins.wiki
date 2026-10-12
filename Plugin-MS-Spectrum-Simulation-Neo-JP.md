@@ -44,4 +44,10 @@
 
 -----
 
-*このページは **MS Spectrum Simulation Neo v2026.09.27** を対象に、2026-09-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+イオン質量と同位体パターンの生成では、明示された同位体組成を保持します。m/z にはイオン電荷を反映し、取得できる場合は読み込んだ分子の形式電荷を使用します。式またはイオンが10,000原子を超える場合や、プロファイルが500,000グリッド点を超える場合は、無制限に配列を確保せず拒否します。
+
+-----
+
+*このページは **MS Spectrum Simulation Neo v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

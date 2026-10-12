@@ -54,4 +54,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Molecule Comparator v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+XYZ imports reject nonfinite coordinates. Alignment results are applied only if the submitted comparison entries are still the active entries and the operation was not cancelled, preventing late alignment from moving newly loaded structures.
+
+-----
+
+*This page documents **Molecule Comparator v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

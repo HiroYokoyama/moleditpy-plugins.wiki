@@ -42,4 +42,10 @@
 
 -----
 
-*このページは **Paste XYZ v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+クリップボードの XYZ が複数フレームを含む場合は、最初のフレームだけを貼り付けます。インポート前に原子数の宣言とデカルト座標の有限性を検証し、不正または負の原子数で現在の構造を置き換えることはありません。
+
+-----
+
+*このページは **Paste XYZ v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

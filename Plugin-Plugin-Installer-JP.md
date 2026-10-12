@@ -51,4 +51,10 @@
 
 -----
 
-*このページは **Plugin Installer v2026.09.02** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+無効化したプラグインもインストール済み一覧に表示します。プロジェクトページのボタンは HTTP(S) の project URL を開き、クエリやフラグメント付きの ZIP URL も認識します。フォルダ型プラグインの更新に失敗した場合は以前のインストールと設定を復元し、依存パッケージの指定から pip のコマンドオプションを注入することはできません。ダウンロードは100 MiB、展開後のアーカイブは256 MiB・10,000項目までで、不正なパスとシンボリックリンクを拒否します。
+
+-----
+
+*このページは **Plugin Installer v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

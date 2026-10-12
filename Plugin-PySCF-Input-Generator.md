@@ -53,4 +53,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **PySCF Input Generator v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+The HF/DFT reference selector offers RHF, UHF, ROHF, RKS, UKS and ROKS. Memory, thread count, SCF cycles, grid level and convergence tolerance are editable. Method/functionals are aligned with the PySCF Calculator choices; generated scripts validate charge/spin compatibility and safely quote output text.
+
+-----
+
+*This page documents **PySCF Input Generator v2026.10.12**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

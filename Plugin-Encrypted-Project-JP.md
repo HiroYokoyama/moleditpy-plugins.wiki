@@ -56,4 +56,10 @@
 
 -----
 
-*このページは **Encrypted Project v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+保存には段階的な置き換えを使い、書き込み失敗で既存の暗号化プロジェクトを壊しません。途切れた暗号文、不正な復号後 JSON、過大なプロジェクトはインポート前に拒否します。平文・復号後のプロジェクトデータは64 MiBまでです。
+
+-----
+
+*このページは **Encrypted Project v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

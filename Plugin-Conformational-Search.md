@@ -48,4 +48,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Conformational Search v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+The search owns a snapshot of the submitted molecule. Cancellation waits for native embedding to return, and late results cannot overwrite a different molecule loaded while the search was running. Nonfinite energies are not accepted as valid conformer rankings.
+
+-----
+
+*This page documents **Conformational Search v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

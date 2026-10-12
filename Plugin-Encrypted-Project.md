@@ -56,4 +56,10 @@ The exported `.pmeenc` file is encoded in JSON format with base64 components:
 
 -----
 
-*This page documents **Encrypted Project v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Saving uses staged replacement so a failed write does not destroy an existing encrypted project. Truncated ciphertext, invalid decrypted JSON and excessive project sizes are rejected before import. Plain/decrypted project data is limited to 64 MiB.
+
+-----
+
+*This page documents **Encrypted Project v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

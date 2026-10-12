@@ -45,4 +45,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Elemental Analysis v2026.09.26**, and was last updated on 2026-09-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Formula and solvate calculations preserve explicit isotope composition. Solvate coefficients must be finite and positive; malformed formulas, unknown isotopes and invalid composition counts are reported instead of silently producing a result.
+
+-----
+
+*This page documents **Elemental Analysis v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

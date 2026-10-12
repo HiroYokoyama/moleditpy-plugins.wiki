@@ -42,4 +42,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Paste XYZ v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+For a multi-frame XYZ clipboard entry, only the first frame is pasted. Atom-count declarations and finite Cartesian coordinates are validated before importing; malformed or negative counts do not replace the current structure.
+
+-----
+
+*This page documents **Paste XYZ v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

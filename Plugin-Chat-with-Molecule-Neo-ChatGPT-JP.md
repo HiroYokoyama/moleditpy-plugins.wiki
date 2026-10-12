@@ -51,4 +51,10 @@
 
 -----
 
-*このページは **Chat with Molecule Neo (ChatGPT) v2026.09.02** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+チャット出力中の外部リンクは、HTTP または HTTPS の宛先だけを開きます。生成されたチャット内容からその他の URI スキームを起動しません。
+
+-----
+
+*このページは **Chat with Molecule Neo (ChatGPT) v2026.10.09** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

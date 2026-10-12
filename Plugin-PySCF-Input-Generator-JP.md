@@ -53,4 +53,10 @@
 
 -----
 
-*このページは **PySCF Input Generator v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+HF/DFT の参照状態は RHF、UHF、ROHF、RKS、UKS、ROKS から選べます。メモリ、スレッド数、SCF サイクル、グリッドレベル、収束閾値を編集できます。計算法・汎関数の選択肢は PySCF Calculator と揃え、生成スクリプトでは電荷とスピンの整合性を検証し、出力文字列を安全に引用します。
+
+-----
+
+*このページは **PySCF Input Generator v2026.10.12** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -50,4 +50,10 @@
 
 -----
 
-*このページは **Animated XYZ Giffer v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+複数フレームの XYZ を再生するときは、各時点の1フレーム分の座標だけを3D描画に渡します。軌跡を読み込んだりフレームを切り替えたりしても、全フレームの座標配列を分子描画処理へ渡すことはありません。
+
+-----
+
+*このページは **Animated XYZ Giffer v2026.10.08** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

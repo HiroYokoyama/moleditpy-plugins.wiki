@@ -48,4 +48,10 @@
 
 -----
 
-*このページは **Conformational Search v2026.09.24** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+探索は開始時の分子のスナップショットを使います。キャンセル時はネイティブの埋め込み処理が戻るまで待ち、探索中に別の分子を読み込んだ場合、遅れて届いた結果で上書きしません。有限でないエネルギーは配座の順位づけに使用しません。
+
+-----
+
+*このページは **Conformational Search v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
