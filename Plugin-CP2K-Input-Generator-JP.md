@@ -89,4 +89,10 @@
 
 -----
 
-*このページは **CP2K Input Generator v0.8.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+低次元周期性では、選択した `PERIODIC` に合わせて、`NONE` と `XY` に `MT`、それ以外の低次元周期性に `ANALYTIC` の Poisson solver を生成します。スメアリングには0以外の `ADDED_MOS` が必要です。不正な静電境界条件や SCF・状態の組み合わせは、入力を書き込む前に通知します。
+
+-----
+
+*このページは **CP2K Input Generator v0.9.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

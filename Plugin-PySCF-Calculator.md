@@ -93,4 +93,10 @@ A separate window (enabled after Frequency-type jobs) showing a table of thermoc
 
 -----
 
-*This page documents **PySCF Calculator v4.0.3**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Calculation and scan workers remain alive until native routines finish; cancellation and dialog closure are cooperative. Results and delayed geometry loads are tied to their submitted molecule, and failed jobs clear stale result controls. Broken-symmetry initialization and TDDFT state counts are preserved. Scan imports respect the chosen geometry-import policy; cube data is validated and separate calculation folders are allocated atomically.
+
+-----
+
+*This page documents **PySCF Calculator v4.0.4**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -97,4 +97,10 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Input Generator v0.10.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+追加 namelist／card のテキストは、そのまま追記せずエクスポート前に解析・検証します。四面体法の占有には自動の一様 k 点メッシュが必要です。対応する対角化法は `david`、`cg`、`paro`、`rmm-davidson`、`rmm-paro` で、旧 PPCG は拒否します。
+
+-----
+
+*このページは **Quantum ESPRESSO Input Generator v0.11.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

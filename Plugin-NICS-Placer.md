@@ -72,4 +72,10 @@ The label is shared by both windows and saved with the project. Changing it in e
 
 -----
 
-*This page documents **NICS Placer v2.4.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Placement validates finite probe coordinates, supported ghost symbols and a nondegenerate ring plane; coincident or collinear atoms cannot define that plane. Grid spacing and extents are validated before adding probes. A changed molecule/selection cannot receive stale placement, and probe insertion preserves existing conformers.
+
+-----
+
+*This page documents **NICS Placer v2.5.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

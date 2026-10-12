@@ -55,4 +55,10 @@ Coordinates are scaled to MoleditPy's bond length and centred in the view.
 
 -----
 
-*This page documents **ReShiki Importer v0.2.1**, and was last updated on 2026-09-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+The importer is written against ReShiki document format 17 (ReShiki 0.10). Newer documents are still read on a best-effort basis and report unsupported content, rather than treating the format number alone as proof that all features can be imported.
+
+-----
+
+*This page documents **ReShiki Importer v0.2.4**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

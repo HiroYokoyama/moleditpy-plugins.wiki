@@ -93,4 +93,10 @@ Frequency 系ジョブの後にのみ有効になる独立したウィンドウ�
 
 -----
 
-*このページは **PySCF Calculator v4.0.3** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+計算・スキャンのワーカーはネイティブ処理が完了するまで保持し、キャンセルとダイアログ終了は協調的に行います。結果と遅延した構造読み込みは開始時の分子に結び付け、計算失敗時は古い結果のコントロールを整理します。Broken-symmetry の初期化と TDDFT の状態数を保持します。スキャンの構造読み込みは指定したポリシーに従い、Cube データを検証し、計算ごとのフォルダを原子的に確保します。
+
+-----
+
+*このページは **PySCF Calculator v4.0.4** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

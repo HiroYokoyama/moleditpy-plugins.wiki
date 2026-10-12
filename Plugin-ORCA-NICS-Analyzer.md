@@ -65,4 +65,10 @@ When **ORCA Result Analyzer** opens a finished calculation that contains `Bq` gh
 
 -----
 
-*This page documents **ORCA NICS Analyzer v0.5.3**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Shielding tensors and NICS data are scoped to their calculation so separate ORCA jobs are not combined accidentally. Cube import/export checks finite fields, independent axes, matching atom coordinates and exact value counts; absent values are not silently replaced by zero. Multi-field cubes are rejected when unsupported.
+
+-----
+
+*This page documents **ORCA NICS Analyzer v0.6.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

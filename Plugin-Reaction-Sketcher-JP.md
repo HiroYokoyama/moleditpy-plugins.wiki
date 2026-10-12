@@ -64,4 +64,10 @@
 
 -----
 
-*このページは **Reaction Sketcher v3.4.3** を対象に、2026-09-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+構造を選択して **Ctrl+Shift+→** を押すと、選択の右に反応矢印を追加し、矢印の右へ選択した構造をコピーします。この反応ステップの追加は通常の Undo/Redo に統合されます。
+
+-----
+
+*このページは **Reaction Sketcher v3.4.4** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

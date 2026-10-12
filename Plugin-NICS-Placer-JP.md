@@ -72,4 +72,10 @@ NICS は、分子内の仮想ゴースト原子位置における磁気遮蔽テ
 
 -----
 
-*このページは **NICS Placer v2.4.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+配置前にプローブ座標の有限性、対応するゴースト記号、環平面が定義できることを検証します。同一点や一直線上の原子から平面は定義できません。プローブの追加前にグリッド間隔と範囲も検証します。分子や選択が変わった場合は古い配置を反映せず、プローブ挿入時に既存の配座を保持します。
+
+-----
+
+*このページは **NICS Placer v2.5.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

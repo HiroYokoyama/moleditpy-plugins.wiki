@@ -38,8 +38,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 3. Molecule definition and options
 
 - **Charge and spin**: Automatic deduction of molecular charge and spin multiplicity from RDKit.
-- **Solvation models**: Optional inclusion of ddCOSMO or PCM implicit solvent blocks.
-- **Geometry optimization**: Optional integration of `geometric` or `pyberny` optimization loops within the output script.
+- **Solvation models**: Optional inclusion of ddCOSMO implicit solvent blocks.
+- **Geometry optimization**: Optional geometry-optimization integration within the output script.
 - **Presets and preview**: Real-time syntax preview of the generated Python script and user preset storage.
 
 -----

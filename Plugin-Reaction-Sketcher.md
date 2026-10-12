@@ -64,4 +64,10 @@ The sketcher provides specialized reaction arrows:
 
 -----
 
-*This page documents **Reaction Sketcher v3.4.3**, and was last updated on 2026-09-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Select structures and press **Ctrl+Shift+→** to add a reaction arrow to their right and copy the selected structures to the right of that arrow. This quick-step operation joins the normal undo/redo history.
+
+-----
+
+*This page documents **Reaction Sketcher v3.4.4**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -262,4 +262,12 @@ python -m job_manager --host-monitor     # Host Monitor
 
 -----
 
-*このページは **Job Manager v2.5.0** を対象に、2026-10-08 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+New Job の入力パスは **File**、**Folder**、**Status** の列に分けて表示します。行を選ぶと完全なパスを確認・コピーでき、ファイル選択、ドラッグ＆ドロップ、行ごとのパス貼り付けで追加できます。**Move up/down** で最初の `{input}` を決めます。アップロード名が同じファイルは改名するか別々に送信してください。Job Details は **Files and folders** と **Full record and script** に分かれます。
+
+ダウンロードでは保存先の外へ抜けるリンクを拒否し、専用の一時領域から置き換えます。終了時はホストの監視を止めてからワーカーを待ち、プラグインの再読み込みでは以前のトレイアイコンを終了して重複を防ぎます。
+
+-----
+
+*このページは **Job Manager v2.5.3** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

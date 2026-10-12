@@ -1,6 +1,6 @@
 # Plugin: Molecule Styler
 
-**Molecule Styler** adds a dock panel to the right of the MoleditPy window that lists every disconnected molecule in the 3D scene and lets you give each molecule, or each individual atom, its own display style: CPK, Ball & Stick, Stick, Wireframe or Hidden.
+**Molecule Styler** adds a dock panel to the right of the MoleditPy window that lists every disconnected molecule in the 3D scene and lets you give each molecule, or each individual atom, its own display style: CPK, Custom CPK, Ball & Stick, Stick, Wireframe or Hidden.
 
 | | |
 | :--- | :--- |
@@ -31,6 +31,7 @@ Open it from `View ▸ Molecule Styler Panel`, or simply choose **Molecule Style
 | Style | Atoms | Bonds |
 | :--- | :--- | :--- |
 | CPK | van der Waals spheres | hidden inside the spheres |
+| Custom CPK | 10–300% of the VDW radius (Size %) | thin sticks where shrunken spheres leave a gap |
 | Ball & Stick | small spheres | cylinders (uniform grey between two Ball & Stick atoms) |
 | Stick | spheres as thick as the bond | thick cylinders in the atom colours |
 | Wireframe | none | thin lines in the atom colours |
@@ -44,7 +45,7 @@ New molecules start at Ball & Stick: when a different molecule replaces the curr
 
 ## 3. Selecting rows highlights atoms
 
-Selecting a molecule or atom row marks its atoms in the 3D view with a yellow translucent shell, the same look as the 3D Edit selection. The highlight is redrawn after every render. **Unselect** clears the selection and the highlight.
+Selecting a molecule or atom row marks its atoms in the 3D view with a yellow translucent shell, the same look as the 3D Edit selection. The highlight is redrawn after every render. Clicking empty panel space or **Unselect** clears the selection and the highlight.
 
 -----
 
@@ -63,4 +64,10 @@ Styles are stored in the project file against each atom's unique id, so they sta
 
 -----
 
-*This page documents **Molecule Styler v0.4.0**, and was last updated on 2026-10-01. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+**Custom CPK** adds a per-molecule/per-atom **Size %** value, from 10–300% of the van der Waals radius (100% = CPK). Where smaller spheres leave a gap, a thin stick connects the atoms. Clicking empty panel space clears the selection; the selection shell is more transparent. Reloading deduplicates the panel on the main window and stops stale watchers.
+
+-----
+
+*This page documents **Molecule Styler v0.5.1**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

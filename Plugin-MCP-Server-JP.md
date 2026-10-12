@@ -77,10 +77,12 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 
 ## 3. 各種 AI クライアントの設定
 
+まず **Status & Settings ▸ Client configuration** で設定をコピーしてください。以下の `YOUR_TOKEN` は、自分のサーバーのトークンに置き換えます。新しいクライアント設定にはこの認証ヘッダーが必要で、トークンなしの古い設定では接続できません。
+
 **Claude Code** では、次のコマンド 1 つで全プロジェクトに登録できます：
 
 ```bash
-claude mcp add --transport http -s user moleditpy http://127.0.0.1:7891/mcp
+claude mcp add --transport http -s user moleditpy http://127.0.0.1:7891/mcp --header "Authorization: Bearer YOUR_TOKEN"
 ```
 
 現在のプロジェクトだけで使う場合は `-s project` とすると `.mcp.json` が書き出されます（次回起動時に Claude Code が承認を求めます）。接続状態は `claude mcp get moleditpy` で確認できます。
@@ -92,7 +94,8 @@ claude mcp add --transport http -s user moleditpy http://127.0.0.1:7891/mcp
   "mcpServers": {
     "moleditpy": {
       "type": "streamable-http",
-      "url": "http://127.0.0.1:7891/mcp"
+      "url": "http://127.0.0.1:7891/mcp",
+      "headers": {"Authorization": "Bearer YOUR_TOKEN"}
     }
   }
 }
@@ -114,4 +117,12 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 -----
 
-*このページは **MCP Server v1.8.5** を対象に、2026-10-01 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+初期化とツール一覧の取得を含むすべての MCP POST に、`Authorization: Bearer <token>` が必要です。更新後は **Status & Settings** からクライアント設定をコピーし直してください。トークンが含まれるため、設定は非公開にしてください。ループバック／Origin／Host の検証も継続しますが、認証の代わりにはなりません。
+
+Status の画面は **Server**、**File access**、**Client configuration** に分かれます。読み取り専用フォルダを利用可否付きの表に表示し、行を選ぶと編集可能なパス欄で確認・コピーできます。**Add…**、**Remove selected**、**Clear all…** で権限を管理し、全解除時は確認します。存在しないフォルダも権限を削除できます。読み書き可能なフォルダ内のパスは、読み取り専用一覧にも登録されていても書き込み可能です。クライアントで承認したフォルダはダイアログを開いている間も反映されます。
+
+-----
+
+*このページは **MCP Server v1.8.7** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

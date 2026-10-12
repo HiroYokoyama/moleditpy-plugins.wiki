@@ -112,4 +112,10 @@ The plugin includes an active warning banner that alerts you to common pitfalls:
 
 -----
 
-*This page documents **VASP Input Generator v0.7.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+The density-of-states task respects the selected smearing. Additional INCAR tags are parsed with comment/quote/block handling, and malformed or duplicate top-level definitions are rejected. Valid extra tags can override generated choices; validation uses the effective `ISMEAR`, so Gamma-only tetrahedron settings are rejected unless an appropriate override is provided.
+
+-----
+
+*This page documents **VASP Input Generator v0.8.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

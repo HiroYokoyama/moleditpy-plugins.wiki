@@ -89,4 +89,10 @@ The plugin provides tailored SCF approaches depending on the electronic characte
 
 -----
 
-*This page documents **CP2K Input Generator v0.8.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+For reduced periodicity, the generated Poisson solver uses `MT` for `NONE` or `XY`, and `ANALYTIC` for the other reduced-periodicity choices, matching the selected `PERIODIC` setting. Smearing requires nonzero `ADDED_MOS`; invalid electrostatic boundary or SCF/state combinations are reported before writing the input.
+
+-----
+
+*This page documents **CP2K Input Generator v0.9.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

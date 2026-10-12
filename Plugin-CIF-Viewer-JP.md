@@ -97,4 +97,10 @@ Thermal Ellipsoids スタイルが選択されている状態で CIF 以外の�
 
 -----
 
-*このページは **CIF Viewer v1.4.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+単位胞の長さは正数、角度は0～180度の範囲内の有限値が必要です。CIF 入力は64 MiB、対称性展開・スーパーセルは100,000原子までです。周期的結合の解析は5,000サイトまでで、それより大きい場合は **Keep connected** をオフにして Packing を使用します。水素同位体も水素の表示制御の対象にし、描画をキャンセルしても完了までワーカーを保持します。
+
+-----
+
+*このページは **CIF Viewer v1.5.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

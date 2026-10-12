@@ -73,4 +73,4 @@ If you use CASCADE's predictions, please cite: Y. Guan, S. V. Shree Sowndarya, L
 
 -----
 
-*This page documents **NMR Predictor (CASCADE) v0.2.1**, and was last updated on 2026-10-07. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NMR Predictor (CASCADE) v1.0.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

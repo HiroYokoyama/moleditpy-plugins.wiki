@@ -112,4 +112,10 @@ cat /path/to/potcar/PAW_PBE/C/POTCAR \
 
 -----
 
-*このページは **VASP Input Generator v0.7.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+DOS 計算でも選択したスメアリングを反映します。追加 INCAR タグはコメント・引用符・ブロックを考慮して解析し、不正な指定やトップレベルの重複定義を拒否します。有効な追加タグは自動生成値を上書きでき、検証は実際に適用される `ISMEAR` を使います。適切な上書きがない Gamma-only の四面体法設定は拒否します。
+
+-----
+
+*このページは **VASP Input Generator v0.8.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

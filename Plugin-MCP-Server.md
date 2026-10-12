@@ -77,10 +77,12 @@ AI assistants connecting to the server gain access to 61 structured tools:
 
 ## 3. Connecting AI clients
 
+Copy fresh configuration from **Status & Settings ▸ Client configuration** first. Replace `YOUR_TOKEN` below with your own server token. New client configurations require this authentication header; old token-free configurations will not connect.
+
 For **Claude Code**, one command registers the server for all your projects:
 
 ```bash
-claude mcp add --transport http -s user moleditpy http://127.0.0.1:7891/mcp
+claude mcp add --transport http -s user moleditpy http://127.0.0.1:7891/mcp --header "Authorization: Bearer YOUR_TOKEN"
 ```
 
 Use `-s project` instead to write a `.mcp.json` into the current project only (Claude Code asks you to approve it on the next start). `claude mcp get moleditpy` shows whether it is connected.
@@ -92,7 +94,8 @@ For other clients, add the following to the MCP configuration file (e.g. `claude
   "mcpServers": {
     "moleditpy": {
       "type": "streamable-http",
-      "url": "http://127.0.0.1:7891/mcp"
+      "url": "http://127.0.0.1:7891/mcp",
+      "headers": {"Authorization": "Bearer YOUR_TOKEN"}
     }
   }
 }
@@ -114,4 +117,12 @@ Reloading plugins stops the running server and starts it again with the reloaded
 
 -----
 
-*This page documents **MCP Server v1.8.5**, and was last updated on 2026-10-01. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Every MCP POST, including initialization and tool discovery, requires `Authorization: Bearer <token>`. After upgrading, copy fresh client configuration from **Status & Settings**; it includes the token, which should remain private. Loopback/Origin/Host checks remain active but do not replace authentication.
+
+The Status monitor separates **Server**, **File access** and **Client configuration**. Read-only folders are listed with availability status; select a row to read/copy its path in the editable path box. **Add…**, **Remove selected** and **Clear all…** manage permissions, with confirmation for clearing all. Missing folders remain removable. A path within the read/write folder remains writable even if listed as read-only, and client-approved folders appear while the dialog is open.
+
+-----
+
+*This page documents **MCP Server v1.8.7**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

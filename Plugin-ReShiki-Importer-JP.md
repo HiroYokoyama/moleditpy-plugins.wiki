@@ -55,4 +55,10 @@
 
 -----
 
-*このページは **ReShiki Importer v0.2.1** を対象に、2026-09-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+インポーターは ReShiki 文書形式17（ReShiki 0.10）を対象にしています。より新しい文書も可能な範囲で読み取り、未対応の内容を通知します。形式番号だけで全機能をインポートできると判断しません。
+
+-----
+
+*このページは **ReShiki Importer v0.2.4** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -57,4 +57,10 @@ The plugin accepts bulk crystal inputs from two sources:
 
 -----
 
-*This page documents **Slab Builder v0.5.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+The oriented surface basis avoids multiplying equivalent sites unnecessarily, and supercell repeats are applied after building the slab. Miller indices must be finite integers, layer count positive, and vacuum/termination shift finite. Termination previews use the current slab choices; supercells above 100,000 atoms are rejected.
+
+-----
+
+*This page documents **Slab Builder v0.6.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

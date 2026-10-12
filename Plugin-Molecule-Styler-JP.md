@@ -1,6 +1,6 @@
 # プラグイン: Molecule Styler
 
-**Molecule Styler** は、MoleditPy ウィンドウの右側にドックパネルを追加し、3D シーン内の結合していない分子を一覧表示します。分子ごと、または原子ごとに、CPK・Ball & Stick・Stick・Wireframe・Hidden の表示スタイルを切り替えられます。
+**Molecule Styler** は、MoleditPy ウィンドウの右側にドックパネルを追加し、3D シーン内の結合していない分子を一覧表示します。分子ごと、または原子ごとに、CPK・Custom CPK・Ball & Stick・Stick・Wireframe・Hidden の表示スタイルを切り替えられます。
 
 | | |
 | :--- | :--- |
@@ -31,6 +31,7 @@
 | スタイル | 原子 | 結合 |
 | :--- | :--- | :--- |
 | CPK | ファンデルワールス球 | 球の内側に隠れるため描画しない |
+| Custom CPK | VDW半径の10～300%の球（Size %） | 球の間に隙間がある場合は細いスティック |
 | Ball & Stick | 小さな球 | 円柱（Ball & Stick 同士は均一なグレー） |
 | Stick | 結合と同じ太さの球 | 原子の色で塗り分けた太い円柱 |
 | Wireframe | なし | 原子の色で塗り分けた細い線 |
@@ -44,7 +45,7 @@
 
 ## 3. 行を選ぶと原子をハイライト
 
-分子行または原子行を選択すると、3D ビュー上でその原子に黄色の半透明の殻が表示されます（3D Edit の選択表示と同じ見た目）。ハイライトは再描画のたびに描き直されます。**Unselect** で選択とハイライトを解除します。
+分子行または原子行を選択すると、3D ビュー上でその原子に黄色の半透明の殻が表示されます（3D Edit の選択表示と同じ見た目）。ハイライトは再描画のたびに描き直されます。パネルの行以外の空白をクリックするか、**Unselect** で選択とハイライトを解除します。
 
 -----
 
@@ -63,4 +64,10 @@
 
 -----
 
-*このページは **Molecule Styler v0.4.0** を対象に、2026-10-01 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+**Custom CPK** では、分子・原子ごとに **Size %** を指定できます。ファンデルワールス半径の10～300%で、100%が CPK です。小さい球の間に隙間がある場合は細いスティックで結びます。パネルの空白をクリックすると選択を解除し、選択の殻はより透過的に表示します。再読み込み時はメインウィンドウのパネルの重複を防ぎ、古い監視処理を停止します。
+
+-----
+
+*このページは **Molecule Styler v0.5.1** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

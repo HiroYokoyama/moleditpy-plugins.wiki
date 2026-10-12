@@ -103,4 +103,10 @@ A separate panel for reference/correlation (MP2, CCSD) / triples (CCSD(T)) energ
 
 -----
 
-*This page documents **ORCA Result Analyzer v4.0.2**, and was last updated on 2026-09-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+For concatenated outputs, final properties, orbital bases and trajectories are scoped to the corresponding calculation rather than mixed with preceding jobs. Missing cycle energies are shown as unavailable. Automatic orbital-cube lookup stays within the current job; CSV spectrum exports use the displayed stick values and units. NMR coupling simulation is off by default, runs in a cancellable background operation, and keeps a completed result if a later simulation is cancelled. Custom-reference deletion recalculates shifts.
+
+-----
+
+*This page documents **ORCA Result Analyzer v4.1.3**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

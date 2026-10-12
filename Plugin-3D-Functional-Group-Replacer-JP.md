@@ -1,6 +1,6 @@
 # Plugin: 3D Functional Group Replacer (日本語)
 
-**3D Functional Group Replacer** は、3Dビュー上で選択した任意の原子（水素原子や末端基など）を、結合配向の自動整列および親分子を固定した力場構造緩和（MMFF94 / UFF）を行いながら官能基へと置換できる対話型の高精度3D分子編集プラグインです。
+**3D Functional Group Replacer** は、3Dビュー上で選択した任意の原子（水素原子や末端基など）を、結合配向の自動整列および親分子を固定した力場構造緩和（MMFF94 / UFF）を行いながら官能基へと置換できる対話型の3D分子編集プラグインです。
 
 | | |
 | :--- | :--- |
@@ -26,7 +26,7 @@
   - アタッチメント原子 `[*:1]` を用いて隣接原子の結合角を保持したまま置換を適用します。
 - **名称・略号・SMILES によるリアルタイム検索**:
   - カテゴリ絞り込みに加え、検索欄への入力（`phenyl`, `amino`, `nitrile`、`CF3`, `COOH`, `OMe`, `tBu` 等の略号、`c1ccccc1`, `C(=O)O`, `C#N` 等の SMILES）で即座に絞り込みが可能。
-- **物理的に妥当な3D配座の自動生成**:
+- **親分子を固定した力場緩和**:
   - 元の結合ベクトルに沿って官能基固有の結合長でアライメントし、周囲との距離が最大となる向きに回転させたうえで、親分子の座標を完全固定した状態で **MMFF94 / UFF 力場最適化** を実行します。
 - **Undo/Redo および状態保持への完全対応**:
   - MoleditPy のアンドゥスタック（`Ctrl+Z`）に自動登録され、前回使用したカテゴリや選択設定はセッション間で保持されます。
@@ -35,12 +35,12 @@
 
 ## 2. 基本的な操作手順
 
-1. MoleditPy で分子を開き、**3D View** を表示します。
-2. `3D Edit ▸ 3D Functional Group Replacer...` を開きます。
-3. 3Dビューポート上の置換したい原子（水素など）をクリックします。メチル基の炭素のような重原子を選択した場合は、その原子に結合した水素ごと置換されます。
-4. カテゴリを選択するか、検索入力欄を使って置換先の官能基を選択します。
-5. **Relax group 3D geometry (MMFF/UFF)** が有効になっていることを確認します。
-6. **Replace Selected Atom** をクリックします。
+1. MoleditPy で分子を開き、`3D Edit ▸ 3D Functional Group Replacer...` を開きます。
+2. カテゴリや検索欄で置換先の官能基を選びます。
+3. **Replace terminal hydrogen** は既定でオンです。水素をクリックして結合方向を選ぶか、重原子をクリックして付属する末端水素を対象にします。明示的な末端水素がない場合は、その旨が表示されます。
+4. 原子自体を置換したい場合は、このチェックを外します。重原子を置換すると付属する末端水素も削除します。
+5. **Click to select** では対象を選び、**Replace Selected Atom** を押します。**Click to replace** では選んだ官能基をクリックごとに即時適用します。
+6. **Relax group 3D geometry (MMFF/UFF)** で親分子を固定した緩和を行います。各置換は **Ctrl+Z** で戻せます。
 
 -----
 
@@ -53,4 +53,12 @@
 
 -----
 
-*このページは **3D Functional Group Replacer v0.9.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+**Replace terminal hydrogen** は既定でオンです。重原子をクリックすると、結合している末端水素のうち原子インデックスが最小のものを対象にし、重原子はその場に残します。結合方向を選びたい場合は明示的な水素をクリックし、クリックした原子自体を置換したい場合はチェックを外します。
+
+**Click to select** は対象を選んで **Replace Selected Atom** で適用し、**Click to replace** はビューポートのクリックごとに選んだ官能基へ即時置換します。モードや水素オプションを変えると選択を解除します。カテゴリ・官能基、クリックモード、水素の扱い、緩和設定は付属の `settings.json` に保存し、プラグイン更新時に保持します。プロジェクト読み込みや File > New では上書きしません。
+
+-----
+
+*このページは **3D Functional Group Replacer v1.0.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

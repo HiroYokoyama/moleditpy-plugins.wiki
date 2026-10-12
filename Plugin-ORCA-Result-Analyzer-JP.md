@@ -103,4 +103,10 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 
 -----
 
-*このページは **ORCA Result Analyzer v4.0.2** を対象に、2026-09-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+複数計算を連結した出力では、最終特性、軌道基底、軌跡を対応する計算の範囲で読み取り、前の計算と混ぜません。取得できないサイクルのエネルギーは欠測として表示します。軌道 Cube の自動検索は現在の計算に限定し、スペクトル CSV は表示中のスティック値と単位を出力します。NMR の結合シミュレーションは既定でオフで、キャンセル可能なバックグラウンド処理として実行し、後の計算をキャンセルしても完了済みの結果を保持します。カスタム参照値を削除するとシフトを再計算します。
+
+-----
+
+*このページは **ORCA Result Analyzer v4.1.3** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

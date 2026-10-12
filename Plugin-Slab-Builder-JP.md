@@ -57,4 +57,10 @@
 
 -----
 
-*このページは **Slab Builder v0.5.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+配向した表面基底では等価サイトを不必要に重複させず、スラブを作成した後にスーパーセルの繰り返しを適用します。Miller 指数は有限の整数、層数は正数、真空幅と終端シフトは有限値が必要です。終端プレビューは現在の設定を使い、100,000原子を超えるスーパーセルは拒否します。
+
+-----
+
+*このページは **Slab Builder v0.6.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

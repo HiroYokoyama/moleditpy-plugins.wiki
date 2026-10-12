@@ -97,4 +97,10 @@ If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selec
 
 -----
 
-*This page documents **CIF Viewer v1.4.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Unit-cell lengths must be positive and angles finite within 0–180 degrees. CIF input is limited to 64 MiB and symmetry/supercell expansion to 100,000 atoms. Periodic connectivity is limited to 5,000 sites; use Packing with **Keep connected** disabled for larger cases. Isotopic hydrogen participates in hydrogen visibility handling, and cancelled rendering retains its worker until completion.
+
+-----
+
+*This page documents **CIF Viewer v1.5.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

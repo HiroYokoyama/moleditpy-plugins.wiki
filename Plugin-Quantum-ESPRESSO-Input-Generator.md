@@ -97,4 +97,10 @@ The plugin provides smart pseudopotential handling:
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v0.10.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+Additional namelist/card text is parsed and validated before export rather than blindly appended. Tetrahedron occupations require an automatic uniform k-point mesh. Supported diagonalization choices are `david`, `cg`, `paro`, `rmm-davidson` and `rmm-paro`; obsolete PPCG is rejected.
+
+-----
+
+*This page documents **Quantum ESPRESSO Input Generator v0.11.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

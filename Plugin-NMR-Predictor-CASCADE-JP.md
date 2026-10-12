@@ -73,4 +73,4 @@ CASCADE の予測を利用する場合は次を引用してください：Y. Gua
 
 -----
 
-*このページは **NMR Predictor (CASCADE) v0.2.1** を対象に、2026-10-07 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NMR Predictor (CASCADE) v1.0.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

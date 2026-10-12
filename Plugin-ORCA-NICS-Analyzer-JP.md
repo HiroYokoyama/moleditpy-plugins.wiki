@@ -65,4 +65,10 @@
 
 -----
 
-*このページは **ORCA NICS Analyzer v0.5.3** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+## 現在の動作とデータの扱い
+
+遮蔽テンソルと NICS データを計算単位で扱い、別々の ORCA 計算を誤って混ぜません。Cube の入出力では、値の有限性、独立した軸、対応する原子座標、正しいデータ数を確認し、欠測値を黙ってゼロで置き換えません。未対応の複数フィールド Cube は拒否します。
+
+-----
+
+*このページは **ORCA NICS Analyzer v0.6.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -473,4 +473,12 @@ local API only, not from a browser window in the plugin.
 
 -----
 
-*This page documents **Job Manager v2.5.0**, and was last updated on 2026-10-08. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+## Current behavior and data handling
+
+New Job input paths are shown in separate **File**, **Folder** and **Status** columns. Select rows to read/copy full paths; add files by picker, drag-and-drop or pasted lines. **Move up/down** determines the first `{input}`. Duplicate upload filenames must be renamed or submitted separately. Job Details separates **Files and folders** from **Full record and script**.
+
+Downloads reject links escaping the chosen destination and use private staging before replacement. Shutdown stops host sampling before draining worker pools, and plugin reload retires the previous tray icon instead of adding a duplicate.
+
+-----
+
+*This page documents **Job Manager v2.5.3**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
