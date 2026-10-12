@@ -61,6 +61,7 @@
 - [POV-Ray Export (日本語)](./Plugin-POV-Ray-Export-JP) — [EN](./Plugin-POV-Ray-Export)
 - [Paste XYZ (日本語)](./Plugin-Paste-XYZ-JP) — [EN](./Plugin-Paste-XYZ)
 - [Paste from ChemDraw (日本語)](./Plugin-Paste-from-ChemDraw-JP) — [EN](./Plugin-Paste-from-ChemDraw)
+- [Pets in Editor (日本語)](./Plugin-Pets-in-Editor-JP) — [EN](./Plugin-Pets-in-Editor)
 - [Plugin Installer (日本語)](./Plugin-Plugin-Installer-JP) — [EN](./Plugin-Plugin-Installer)
 - [Psi4 Input Generator (日本語)](./Plugin-Psi4-Input-Generator-JP) — [EN](./Plugin-Psi4-Input-Generator)
 - [PubChem Name Resolver (日本語)](./Plugin-PubChem-Name-Resolver-JP) — [EN](./Plugin-PubChem-Name-Resolver)
@@ -87,7 +88,7 @@
 
 -----
 
-## 一覧表（82件）
+## 一覧表（83件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -154,6 +155,7 @@
 | [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins メニュー（レガシー） | マルチフレーム XYZ の再生と GIF 録画 |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | カメラのライブ回転 |
+| [Pets in Editor](./Plugin-Pets-in-Editor-JP) | Utility | `Plugins ▸ Pets in Editor` | マウス操作を妨げないアニメーションペット |
 | [Molecule Styler](./Plugin-Molecule-Styler-JP) | Visualization | `View ▸ Molecule Styler Panel` + 3D スタイルセレクタ | 分子ごと・原子ごとのスタイル |
 | [Camera Position Setter](./Plugin-Camera-Position-Setter-JP) | Visualization, Utility | `View ▸ Camera Position Setter...` | カメラの数値制御＋視点ブックマーク — **[詳細ページ](./Plugin-Camera-Position-Setter-JP)** |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | 2D キャンバス上の奥行き表現 |
@@ -264,7 +266,7 @@ RDKit の ETKDG ベースのコンフォメーションサンプリングとエ�
 
 ### PMEFF
 
-全周期表（Z=1〜118）をカバーする、自己完結型の汎用フォースフィールドです — 全項目の詳細な内訳、Metal Geometry Override ツール、2つの Analysis メニュー診断機能については、専用の **[PMEFF プラグインページ](./Plugin-PMEFF-JP)** を参照してください。
+全周期表（Z=1〜118）に対応する、DFT 計算前の初期構造準備用の近似力場です。最適化・単一点・虚振動チェックはバックグラウンドで実行し、進捗と Cancel、最小点チェックのみ簡潔な結果ダイアログと **Details…** を表示します。最適化・単一点はステータスバーに結果を表示し、未収束の最適化でも構造を適用します。形状・エネルギーは定量的な DFT の代用にならず、チェックの単位質量曲率モードは物理的な波数や正確な IR/Raman スペクトルではありません。pip の `pmeff` は GUI 非依存です。**[詳細ページ](./Plugin-PMEFF-JP)**
 
 -----
 
@@ -434,6 +436,8 @@ MoleditPy を [Model Context Protocol](https://modelcontextprotocol.io/) 経由�
 
 ## NICS / 芳香族性ツール
 
+すべての MCP POST は Bearer トークン認証が必要です。更新後は **Status & Settings** から新しいクライアント設定をコピーしてください。読み取り専用フォルダーの追加・削除と現在の利用可否も同画面で確認できます。
+
 ### NICS Placer
 
 現在の3D構造中の環（芳香族・非芳香族の両方）を検出し、NICS(0)/NICS(1)± のプローブ位置に `Bq` ゴースト原子を配置します — NICS(1)± は SVD による最良適合環平面を使用し、NICS(0.5)/NICS(2) のようなバリアント用にプローブの高さを調整可能です。`custom_symbol` プロパティを通じて ORCA Input Generator Pro と互換性があり、プローブが生成される `.inp` にそのまま引き継がれます。付随する **Grid** モードでは、2D/3D スキャン用に矩形の平面/ボックス状のプローブを配置できます。`3D Edit ▸ NICS Placer...` と `3D Edit ▸ NICS Grid (2D, 3D)...`。依存関係：RDKit、PyQt6。
@@ -458,9 +462,15 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 
 選択した軸 — グローバル X/Y/Z、またはビュー相対の Roll/Elevation/Azimuth — を中心にカメラを周回させ続けることで、3Dビューアを連続的に回転させます。調整可能で符号反転もできる °/s 単位の速度で、ライブプレゼンテーション向けです（Rotation Giffer の、記録を行わない対になるツールです）。`View ▸ Auto Rotator...`。依存関係：PyVista、PyQt6、NumPy。
 
+### Pets in Editor
+
+アプリ全体にマウス操作を妨げない Qt ペットオーバーレイを表示します。`Plugins ▸ Pets in Editor` の Toggle Pet Visibility、Import Pet、Settings から操作します。`pet.json` と PNG/WebP スプライト、または ZIP を取り込み、サイズ・速度・活動レベルを設定できます。分子データは変更しません。MoleditPy 4.x 向けで、追加の Python 依存関係はありません。**[詳細ページ](./Plugin-Pets-in-Editor-JP)**
+
 ### Molecule Styler
 
-右側のドックパネルに、結合していない分子を一覧表示し、分子ごと・原子ごとにスタイル（CPK・Ball & Stick・Stick・Wireframe・Hidden）を選べます。選択した行は 3D 上で黄色にハイライトされ、スタイルは原子の unique ID に紐づけてプロジェクトに保存されます。スタイルを選ぶとパネルが自動で開きます。`View ▸ Molecule Styler Panel` と 3D スタイルセレクタ。依存関係：PyVista、PyQt6、NumPy。
+右側のドックパネルに、結合していない分子を一覧表示し、分子ごと・原子ごとにスタイル（CPK・Custom CPK・Ball & Stick・Stick・Wireframe・Hidden）を選べます。選択した行は 3D 上で黄色にハイライトされ、スタイルは原子の unique ID に紐づけてプロジェクトに保存されます。スタイルを選ぶとパネルが自動で開きます。`View ▸ Molecule Styler Panel` と 3D スタイルセレクタ。依存関係：PyVista、PyQt6、NumPy。
+
+Custom CPK の **Size %** は 10〜300% に設定できます。3D の空白をクリックすると選択が解除されます。
 
 ### Camera Position Setter
 
@@ -468,7 +478,7 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 
 ### 3D Functional Group Replacer
 
-3D空間上で選択した任意の原子（水素原子や末端基など）を60種類以上の厳選官能基へと置換できる対話型ツールです。元の結合ベクトルに沿って自動整列し、親分子の座標を完全固定した力場最適化（MMFF94 / UFF）を実行します。メチル基の炭素のような重原子を選択すると、結合した水素ごと置換されます。黄色いラベル追従を伴うデフォルト3Dピッキング、名称・略号（`CF3`, `COOH`, `OMe`, `tBu`）・SMILESによるリアルタイム検索、および完全な Undo/Redo に対応しています。`3D Edit ▸ 3D Functional Group Replacer...`。依存関係：RDKit、PyQt6。**[詳細ページ](./Plugin-3D-Functional-Group-Replacer-JP)**
+60 種以上の官能基を、元の結合方向に合わせて配置し、親分子を固定した MMFF94/UFF 緩和を行います。既定の **Replace terminal hydrogen** では重原子をクリックしても、その原子に付いた末端水素を置換して重原子は保持します。この設定をオフにした場合は選択原子とその水素を置換します。クリックで選択するモードとクリックで直ちに置換するモードを切り替えられます。名称・略号・SMILES 検索と Undo/Redo に対応。`3D Edit ▸ 3D Functional Group Replacer...`。依存関係：RDKit、PyQt6。**[詳細ページ](./Plugin-3D-Functional-Group-Replacer-JP)**
 
 ### 3D Molecule on 2D
 

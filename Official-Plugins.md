@@ -61,6 +61,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [POV-Ray Export](./Plugin-POV-Ray-Export) — [JP](./Plugin-POV-Ray-Export-JP)
 - [Paste XYZ](./Plugin-Paste-XYZ) — [JP](./Plugin-Paste-XYZ-JP)
 - [Paste from ChemDraw](./Plugin-Paste-from-ChemDraw) — [JP](./Plugin-Paste-from-ChemDraw-JP)
+- [Pets in Editor](./Plugin-Pets-in-Editor) — [JP](./Plugin-Pets-in-Editor-JP)
 - [Plugin Installer](./Plugin-Plugin-Installer) — [JP](./Plugin-Plugin-Installer-JP)
 - [Psi4 Input Generator](./Plugin-Psi4-Input-Generator) — [JP](./Plugin-Psi4-Input-Generator-JP)
 - [PubChem Name Resolver](./Plugin-PubChem-Name-Resolver) — [JP](./Plugin-PubChem-Name-Resolver-JP)
@@ -87,7 +88,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (82 plugins)
+## Summary table (83 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -154,6 +155,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins menu (legacy) | multi-frame XYZ player + GIF recording |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | live camera spin |
+| [Pets in Editor](./Plugin-Pets-in-Editor) | Utility | `Plugins ▸ Pets in Editor` | Animated pet overlay transparent to mouse input |
 | [Molecule Styler](./Plugin-Molecule-Styler) | Visualization | `View ▸ Molecule Styler Panel` + 3D style selector | per-molecule / per-atom styles |
 | [Camera Position Setter](./Plugin-Camera-Position-Setter) | Visualization, Utility | `View ▸ Camera Position Setter...` | numeric camera control + viewpoint bookmarks — **[full page](./Plugin-Camera-Position-Setter)** |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | depth cues on the 2D canvas |
@@ -264,7 +266,7 @@ An interactive, step-by-step force-field optimizer with live 3D animation of eac
 
 ### PMEFF
 
-A self-contained universal force field covering the entire periodic table (Z=1–118) — see the dedicated **[PMEFF plugin page](./Plugin-PMEFF)** for the full term-by-term breakdown, the Metal Geometry Override tool, and its two Analysis-menu diagnostics.
+An approximate force field covering Z=1–118 for initial structure preparation before DFT. Optimization, single-point energy and imaginary-mode checks run in a background worker with progress and Cancel; only the minimum check opens a result dialog with **Details…**. Optimization/single-point results use the status bar, and unconverged optimization still applies its geometry. Geometries and energies are not quantitatively accurate substitutes for DFT, and unit-mass curvature modes are not physical wavenumbers or accurate IR/Raman spectra. The standalone pip package `pmeff` is GUI-free. **[Full page](./Plugin-PMEFF)**
 
 -----
 
@@ -434,6 +436,8 @@ Exposes MoleditPy over the [Model Context Protocol](https://modelcontextprotocol
 
 ## NICS / aromaticity tools
 
+Every MCP POST requires Bearer token authentication. After upgrading, copy fresh client configuration from **Status & Settings**. That dialog also manages read-only folders and shows their availability.
+
 ### NICS Placer
 
 Detects rings in the current 3D structure (aromatic and non-aromatic) and places `Bq` ghost atoms at NICS(0)/NICS(1)± probe positions — NICS(1)± uses an SVD best-fit ring plane, with an adjustable probe height for variants like NICS(0.5)/NICS(2). Compatible with ORCA Input Generator Pro via the `custom_symbol` property, so probes carry through into the generated `.inp`. A companion **Grid** mode places a rectangular plane/box of probes for 2D/3D scans. `3D Edit ▸ NICS Placer...` and `3D Edit ▸ NICS Grid (2D, 3D)...`. Dependencies: RDKit, PyQt6.
@@ -458,9 +462,15 @@ Exports a rotating GIF by orbiting the camera around either global (X/Y/Z) or lo
 
 Continuously spins the 3D viewer by orbiting the camera around a chosen axis — Global X/Y/Z or view-relative Roll/Elevation/Azimuth — at an adjustable, sign-reversible °/s speed, for live presentation (a non-recording companion to Rotation Giffer). `View ▸ Auto Rotator...`. Dependencies: PyVista, PyQt6, NumPy.
 
+### Pets in Editor
+
+Displays a mouse-transparent animated Qt pet across the application window. Use `Plugins ▸ Pets in Editor` for Toggle Pet Visibility, Import Pet and Settings. Import `pet.json` plus a PNG/WebP sprite sheet, or a ZIP, and configure size, speed and activity. It does not modify molecular data. Requires MoleditPy 4.x; no additional Python dependencies. **[Full page](./Plugin-Pets-in-Editor)**
+
 ### Molecule Styler
 
-A right-hand dock panel listing every disconnected molecule, with a style (CPK, Ball & Stick, Stick, Wireframe, Hidden) selectable per molecule or per atom. Selected rows are highlighted in yellow in 3D, styles are saved with the project against each atom's unique id, and the panel opens itself when the style is chosen. `View ▸ Molecule Styler Panel` and the 3D style selector. Dependencies: PyVista, PyQt6, NumPy.
+A right-hand dock panel listing every disconnected molecule, with a style (CPK, Custom CPK, Ball & Stick, Stick, Wireframe, Hidden) selectable per molecule or per atom. Selected rows are highlighted in yellow in 3D, styles are saved with the project against each atom's unique id, and the panel opens itself when the style is chosen. `View ▸ Molecule Styler Panel` and the 3D style selector. Dependencies: PyVista, PyQt6, NumPy.
+
+Custom CPK has a **Size %** control from 10–300%. Clicking blank 3D space clears the selection.
 
 ### Camera Position Setter
 
@@ -468,7 +478,7 @@ Numeric control panel for the 3D camera: type the position, focal point, view-up
 
 ### 3D Functional Group Replacer
 
-Substitutes any selected atom (such as a hydrogen or terminal group) with one of 60+ curated functional groups in 3D space, automatically aligning the attachment bond along the original vector and performing constrained MMFF94 / UFF force field minimization while holding the parent molecule rigid. Picking a heavy atom, such as a methyl carbon, replaces it together with its hydrogens. Features default interactive 3D picking with yellow atom point labels, real-time search by name, abbreviation (`CF3`, `COOH`, `OMe`, `tBu`) or SMILES, and full undo/redo integration. `3D Edit ▸ 3D Functional Group Replacer...`. Dependencies: RDKit, PyQt6. **[Full page](./Plugin-3D-Functional-Group-Replacer)**
+Places one of 60+ functional groups along the original bond direction and relaxes it with MMFF94/UFF while holding the parent molecule fixed. With **Replace terminal hydrogen** enabled by default, clicking a heavy atom replaces an attached terminal hydrogen and keeps the heavy atom. Disable it to replace the selected atom together with its hydrogens. Choose click-to-select or click-to-replace, search by name/abbreviation/SMILES, and undo/redo edits. `3D Edit ▸ 3D Functional Group Replacer...`. Dependencies: RDKit, PyQt6. **[Full page](./Plugin-3D-Functional-Group-Replacer)**
 
 ### 3D Molecule on 2D
 

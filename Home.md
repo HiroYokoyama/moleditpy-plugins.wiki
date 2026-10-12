@@ -16,7 +16,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Official Plugins](./Official-Plugins) — [JP](./Official-Plugins-JP) — every plugin in the registry, with menu location, features and requirements
   * [What You Can Do with Plugins](./What-You-Can-Do-with-Plugins) — [JP](./What-You-Can-Do-with-Plugins-JP) — typical use cases, recommended toolchains, and comprehensive problem-solution guide
 
-* **Detailed guides (76 plugins)**
+* **Detailed guides (77 plugins)**
   * [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer) — [JP](./Plugin-3D-Functional-Group-Replacer-JP)
   * [3D Molecule on 2D](./Plugin-3D-Molecule-on-2D) — [JP](./Plugin-3D-Molecule-on-2D-JP)
   * [Advanced Rendering](./Plugin-Advanced-Rendering) — [JP](./Plugin-Advanced-Rendering-JP)
@@ -73,6 +73,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [POV-Ray Export](./Plugin-POV-Ray-Export) — [JP](./Plugin-POV-Ray-Export-JP)
   * [Paste XYZ](./Plugin-Paste-XYZ) — [JP](./Plugin-Paste-XYZ-JP)
   * [Paste from ChemDraw](./Plugin-Paste-from-ChemDraw) — [JP](./Plugin-Paste-from-ChemDraw-JP)
+  * [Pets in Editor](./Plugin-Pets-in-Editor) — [JP](./Plugin-Pets-in-Editor-JP)
   * [Plugin Installer](./Plugin-Plugin-Installer) — [JP](./Plugin-Plugin-Installer-JP)
   * [Psi4 Input Generator](./Plugin-Psi4-Input-Generator) — [JP](./Plugin-Psi4-Input-Generator-JP)
   * [PubChem Name Resolver](./Plugin-PubChem-Name-Resolver) — [JP](./Plugin-PubChem-Name-Resolver-JP)
