@@ -95,4 +95,4 @@ For reduced periodicity, the generated Poisson solver uses `MT` for `NONE` or `X
 
 -----
 
-*This page documents **CP2K Input Generator v0.9.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CP2K Input Generator v0.10.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

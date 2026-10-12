@@ -118,4 +118,4 @@ The density-of-states task respects the selected smearing. Additional INCAR tags
 
 -----
 
-*This page documents **VASP Input Generator v0.8.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **VASP Input Generator v0.9.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
