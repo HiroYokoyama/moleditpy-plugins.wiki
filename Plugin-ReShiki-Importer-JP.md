@@ -47,17 +47,17 @@
 
 -----
 
+## 利用上の注意
+
+ReShiki 文書形式17（ReShiki 0.10）に対応します。新しい形式は可能な範囲で読み込み、未対応の内容をメッセージに表示します。
+
+-----
+
 ## 3. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — 全プラグインのカタログ
 - [プラグイン: Paste from ChemDraw](./Plugin-Paste-from-ChemDraw-JP) — ChemDraw でコピーした構造の貼り付け
 - [ReShiki](https://reshiki.com/) — 描画アプリケーション本体と、その[ビジュアルマニュアル](https://reshiki.com/guide/first-molecule/)
-
------
-
-## 現在の動作とデータの扱い
-
-インポーターは ReShiki 文書形式17（ReShiki 0.10）を対象にしています。より新しい文書も可能な範囲で読み取り、未対応の内容を通知します。形式番号だけで全機能をインポートできると判断しません。
 
 -----
 

@@ -51,18 +51,18 @@ GAMESS 内蔵の各種基底関数をサポートしています：
 
 -----
 
+## 利用上の注意
+
+一重項には RHF、開殻には UHF または ROHF を使います。GVB/MCSCF には追加の波動関数ブロックが必要です。出力時に基底と NGAUSS の組み合わせ、分極関数の数を確認します。
+
+-----
+
 ## 4. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: MOPAC Input Generator](./Plugin-MOPAC-Input-Generator-JP) — 半経験的計算入力作成
 - [プラグイン: NWChem Input Generator](./Plugin-NWChem-Input-Generator-JP) — NWChem 入力作成
 - [プラグイン: Job Manager](./Plugin-Job-Manager-JP) — クラスタへの計算ジョブ投入
-
------
-
-## 現在の動作とデータの扱い
-
-RHF は一重項に限り、開殻には UHF または ROHF を選びます。必要な追加波動関数ブロックがない GVB/MCSCF は拒否します。基底と NGAUSS の組み合わせ、分極関数の数を検証し、プリセットは対応する計算法のコントロールも一貫して復元します。
 
 -----
 

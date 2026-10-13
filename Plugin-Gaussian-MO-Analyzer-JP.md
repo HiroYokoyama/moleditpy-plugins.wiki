@@ -38,18 +38,18 @@
 
 -----
 
+## 利用上の注意
+
+Cube の読み込みは256 MiB、2,000,000グリッド点まで対応します。グリッド生成は各軸125点まで指定できます。キャッシュした Cube は入力内容とグリッド設定に対応します。
+
+-----
+
 ## 4. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Gaussian Freq Analyzer](./Plugin-Gaussian-Freq-Analyzer-JP) — `.fchk` ファイルからの振動数解析
 - [プラグイン: Gaussian FCHK Loader](./Plugin-Gaussian-FCHK-Loader-JP) — `.fchk` ファイルの自動判別ディスパッチャー
 - [プラグイン: Cube File Viewer](./Plugin-Cube-File-Viewer-JP) — 事前生成された Gaussian `.cube` ファイルの描画
-
------
-
-## 現在の動作とデータの扱い
-
-Cube データを描画前に検証し、Cube ビューアーと同じ256 MiB／2,000,000点の読み込み制限を使用します。グリッドのコントロールは各軸125点までです。計算キャッシュは入力内容とグリッド設定を識別し、異なる FCHK 入力が別の計算の Cube を使い回さないようにします。
 
 -----
 

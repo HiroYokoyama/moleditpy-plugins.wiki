@@ -44,18 +44,18 @@
 
 -----
 
+## 利用上の注意
+
+結合長は有限の正数を指定します。原子を移動するには結合方向が定義されている必要があります。
+
+-----
+
 ## 3. 関連項目
 
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: XYZ Editor (日本語)](./Plugin-XYZ-Editor-JP) — 原子座標テーブルエディタ
 - [Plugin: Charge Editor (日本語)](./Plugin-Charge-Editor-JP) — 形式電荷・ラジカル電子エディタ
 - [Plugin: Structural Updater (日本語)](./Plugin-Structural-Updater-JP) — 2D編集内容の3D構造への部分的反映
-
------
-
-## 現在の動作とデータの扱い
-
-指定する結合長は有限の正数が必要です。不正な長さや方向を定義できない原子間ベクトルは、原子を動かす前に拒否します。不正な数値編集で既存の座標を変更しません。
 
 -----
 

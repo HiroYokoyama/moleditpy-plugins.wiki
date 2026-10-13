@@ -32,18 +32,18 @@
 
 -----
 
+## 利用上の注意
+
+貼り付け時に ChemDraw のくさび結合・破線くさび結合の立体情報を保持します。
+
+-----
+
 ## 3. 関連項目
 
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: Paste XYZ (日本語)](./Plugin-Paste-XYZ-JP) — クリップボードからの直交座標貼り付け
 - [Plugin: DECIMER Image Importer (日本語)](./Plugin-DECIMER-Image-Importer-JP) — 画像からの化学構造自動認識
 - [Plugin: OPSIN Name to Structure (日本語)](./Plugin-OPSIN-Name-to-Structure-JP) — IUPAC名等からの構造生成
-
------
-
-## 現在の動作とデータの扱い
-
-ChemDraw のクリップボードデータにあるくさび結合・破線くさび結合の立体情報を、MoleditPy の描画への変換時に保持します。
 
 -----
 

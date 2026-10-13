@@ -36,18 +36,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+The thermochemistry template uses `PM7 FORCE THERMO`. Set charge and spin through their controls. UHF/RHF/C.I. keywords must be compatible; high-spin RHF requires explicit C.I./open-shell settings.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: GAMESS Input Generator](./Plugin-GAMESS-Input-Generator) — GAMESS input generation
 - [Plugin: PySCF Input Generator](./Plugin-PySCF-Input-Generator) — PySCF script generator
 - [Plugin: Job Manager](./Plugin-Job-Manager) — submit MOPAC calculations to local queues or HPC clusters
-
------
-
-## Current behavior and data handling
-
-The thermochemistry template writes `PM7 FORCE THERMO`. Charge and spin controls supply the state keywords without conflicting duplicates in free-text keywords. Conflicting UHF/RHF/C.I. choices are rejected; high-spin RHF needs explicitly configured C.I./open-shell input.
 
 -----
 

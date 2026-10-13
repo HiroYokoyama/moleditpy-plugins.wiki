@@ -102,6 +102,12 @@ cat /path/to/potcar/PAW_PBE/C/POTCAR \
 
 -----
 
+## 利用上の注意
+
+DOS 計算は選択したスメアリングを使用します。有効な追加 INCAR タグは生成値を上書きし、実際に適用される `ISMEAR` で検証します。四面体法には適切な k 点メッシュが必要です。追加タグのトップレベル定義は一意で有効なものを指定します。
+
+-----
+
 ## 8. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
@@ -109,12 +115,6 @@ cat /path/to/potcar/PAW_PBE/C/POTCAR \
 - [プラグイン: CP2K Input Generator](./Plugin-CP2K-Input-Generator-JP) — ガウス基底＋平面波（GPW）法 DFT
 - [プラグイン: Slab Builder](./Plugin-Slab-Builder-JP) — バルク結晶から表面スラブを切り出し
 - [プラグイン: CIF Viewer](./Plugin-CIF-Viewer-JP) — 結晶構造の可視化と確認
-
------
-
-## 現在の動作とデータの扱い
-
-DOS 計算でも選択したスメアリングを反映します。追加 INCAR タグはコメント・引用符・ブロックを考慮して解析し、不正な指定やトップレベルの重複定義を拒否します。有効な追加タグは自動生成値を上書きでき、検証は実際に適用される `ISMEAR` を使います。適切な上書きがない Gamma-only の四面体法設定は拒否します。
 
 -----
 

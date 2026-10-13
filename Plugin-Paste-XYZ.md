@@ -33,18 +33,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+For multi-frame XYZ clipboard text, the first frame is pasted. The declared atom count must match the coordinate records, and coordinates must be finite.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: XYZ Editor](./Plugin-XYZ-Editor) — direct in-app tabular and raw XYZ editing
 - [Plugin: Paste from ChemDraw](./Plugin-Paste-from-ChemDraw) — paste 2D/3D chemical drawings from ChemDraw
 - [Plugin: OpenBabel Conversion Tool](./Plugin-OpenBabel-Conversion-Tool) — convert and import various molecular formats
-
------
-
-## Current behavior and data handling
-
-For a multi-frame XYZ clipboard entry, only the first frame is pasted. Atom-count declarations and finite Cartesian coordinates are validated before importing; malformed or negative counts do not replace the current structure.
 
 -----
 

@@ -266,7 +266,7 @@ RDKit の ETKDG ベースのコンフォメーションサンプリングとエ�
 
 ### PMEFF
 
-全周期表（Z=1〜118）に対応する、DFT 計算前の初期構造準備用の近似力場です。最適化・単一点・虚振動チェックはバックグラウンドで実行し、進捗と Cancel、最小点チェックのみ簡潔な結果ダイアログと **Details…** を表示します。最適化・単一点はステータスバーに結果を表示し、未収束の最適化でも構造を適用します。形状・エネルギーは定量的な DFT の代用にならず、チェックの単位質量曲率モードは物理的な波数や正確な IR/Raman スペクトルではありません。pip の `pmeff` は GUI 非依存です。**[詳細ページ](./Plugin-PMEFF-JP)**
+全周期表（Z=1〜118）に対応する、DFT 計算前の初期構造準備用の近似力場です。最適化・単一点・虚振動チェックはバックグラウンドで実行し、進捗と Cancel、最小点チェックのみ簡潔な結果ダイアログと **Details…** を表示します。最適化・単一点はステータスバーに結果を表示し、未収束の最適化でも構造を適用します。定量的な構造・エネルギー、物理的な波数、正確な IR/Raman スペクトルには DFT を使用してください。チェックは単位質量の曲率モードを示します。pip の `pmeff` は GUI 非依存です。**[詳細ページ](./Plugin-PMEFF-JP)**
 
 -----
 
@@ -436,7 +436,7 @@ MoleditPy を [Model Context Protocol](https://modelcontextprotocol.io/) 経由�
 
 ## NICS / 芳香族性ツール
 
-すべての MCP POST は Bearer トークン認証が必要です。更新後は **Status & Settings** から新しいクライアント設定をコピーしてください。読み取り専用フォルダーの追加・削除と現在の利用可否も同画面で確認できます。
+すべての MCP POST は Bearer トークン認証が必要です。**Status & Settings** からクライアント設定をコピーしてください。読み取り専用フォルダーの追加・削除と現在の利用可否も同画面で確認できます。
 
 ### NICS Placer
 
@@ -464,7 +464,7 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 
 ### Pets in Editor
 
-アプリ全体にマウス操作を妨げない Qt ペットオーバーレイを表示します。`Plugins ▸ Pets in Editor` の Toggle Pet Visibility、Import Pet、Settings から操作します。`pet.json` と PNG/WebP スプライト、または ZIP を取り込み、サイズ・速度・活動レベルを設定できます。分子データは変更しません。MoleditPy 4.x 向けで、追加の Python 依存関係はありません。**[詳細ページ](./Plugin-Pets-in-Editor-JP)**
+アプリ全体にマウス操作を妨げない Qt ペットオーバーレイを表示します。`Plugins ▸ Pets in Editor` の Toggle Pet Visibility、Import Pet、Settings から操作します。`pet.json` と PNG/WebP スプライト、または ZIP を取り込み、サイズ・速度・活動レベルを設定できます。MoleditPy 4.x 向けで、追加の Python 依存関係はありません。**[詳細ページ](./Plugin-Pets-in-Editor-JP)**
 
 ### Molecule Styler
 
@@ -514,11 +514,11 @@ Paton グループの 3D グラフニューラルネットワーク [CASCADE](ht
 
 ### NMR Predictor (nmrshiftdb2)
 
-[nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) 予測エンジンを使って 1H と 13C の NMR シフトを予測し、インタラクティブなスペクトルとして表示します。2.5.0 以降は各シグナルの多重度と J 値も推定し（NMR Predictor (CASCADE) と共有の `coupling.py`）、既定で Lorentz 線形のブロードニングを描き、多重線の分裂も表示できます。処理はすべてローカルです。ピークやテーブル行にホバーすると、3Dビューの対応する原子がハイライトされます。`Analysis ▸ NMR Prediction (nmrshiftdb2)`。依存関係：RDKit、PyVista、NumPy、matplotlib、PyQt6 — **さらに `PATH` 上に Java 実行環境（JRE 8+）** が必要です。予測エンジン自体が Python パッケージではなく nmrshiftdb2 の Java ライブラリ（同梱の `.jar` ファイル）だからです。OPSIN Name to Structure と同じく、Python 以外のランタイムが必要です。
+[nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) 予測エンジンを使って 1H と 13C の NMR シフトを予測し、インタラクティブなスペクトルとして表示します。各シグナルの多重度と J 値も推定し（NMR Predictor (CASCADE) と共有の `coupling.py`）、既定で Lorentz 線形のブロードニングを描き、多重線の分裂も表示できます。処理はすべてローカルです。ピークやテーブル行にホバーすると、3Dビューの対応する原子がハイライトされます。`Analysis ▸ NMR Prediction (nmrshiftdb2)`。依存関係：RDKit、PyVista、NumPy、matplotlib、PyQt6 — **さらに `PATH` 上に Java 実行環境（JRE 8+）** が必要です。予測エンジン自体が Python パッケージではなく nmrshiftdb2 の Java ライブラリ（同梱の `.jar` ファイル）だからです。OPSIN Name to Structure と同じく、Python 以外のランタイムが必要です。
 
 ### Strain Homodesmotic Reaction Generator
 
-歪んだ、あるいは束縛された分子に典型的な結合環境（ケトン、アルデヒド、第一/第二/第三アミン、伸長したアルカン）を検出し、MILP ソルブによってホモデスモティック/等デスミック反応のバランスの草案を構築します（SciPy が利用できない場合は単純な元素バランスにフォールバック）。インタラクティブな色分けされた反応式表示、参照種を MoleditPy に直接読み込み直す機能、CSV/HTML/TXT エクスポートに対応しています。生のメニューパスではなく `add_analysis_tool` 経由で登録されるため、**Analysis** メニューに「Homodesmotic Reaction」として表示されます。v0.8.0 以降、提案された反応を操作できます：検出された環境の参照分子を置き換える、独自のバランス種を追加する（必須指定や、矢印の左右どちらに置くかの指定も可能）、計算できない種を除外する、といった操作です。変更のたびに反応種別が式から再導出されるため、バランスを壊す置換はそのまま受理されず「壊れている」と報告され、静かに失敗する二通り――どのバランスも使えない必須種、ソルバーが自分自身と相殺せざるを得なかった参照分子――も明示されます。**Test Equation** ツールは、入力または貼り付けた反応式（レポートからコピーした行を含む）を同じ分類器で判定し、結果をエクスポートできます。v0.10.0 以降、種は入力された文字列ではなく分子として比較されるため、書き方の異なる同一分子（`CCOC` と `COCC`）は矢印の両側で相殺され、除外や必須指定も表記に関係なく一致します。また原子に加えて正味の電荷も保存される必要があり、`[Na+] -> [Na]` は不均衡と判定されます。指定内容はプロジェクトファイルに保存されます。依存関係：NumPy、SciPy。MoleditPy 3.0.0 まで互換性があります（他のほとんどのプラグインが要求する 4.0.0 より古いフロアです）。
+結合環境からホモデスモティック／等デスミック反応の草案を作成します。参照分子の置換、バランス種の追加・必須指定・左右指定・除外に対応し、分子の同一性、原子数、電荷を使って反応を検証します。**Test Equation** で入力した反応式を判定できます。指定内容はプロジェクトに保存し、結果は CSV/HTML/TXT に出力できます。`Analysis ▸ Homodesmotic Reaction`。依存関係：NumPy、SciPy（SciPy が利用できない場合は元素バランスを使用）。MoleditPy 3.0.0 以降に対応します。
 
 ### Job Manager
 

@@ -34,18 +34,18 @@
 
 -----
 
+## 利用上の注意
+
+解析画面を開くと既存の解析ドックを置き換えます。計算が停止待ちの場合は完了後に再試行してください。起動エラーはメッセージに表示します。
+
+-----
+
 ## 3. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Gaussian Freq Analyzer](./Plugin-Gaussian-Freq-Analyzer-JP) — `.fchk` からの振動数・IR 解析
 - [プラグイン: Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer-JP) — `.fchk` からの分子軌道アイソサーフェス描画
 - [プラグイン: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) — Gaussian 計算入力の作成
-
------
-
-## 現在の動作とデータの扱い
-
-解析画面を開く前に、解析処理と分子データを利用できることを確認します。以前の解析ドックを閉じてから置き換え、計算が停止待ちの場合は完了後に再試行します。起動に失敗した場合は通知し、不完全に初期化したドックを残しません。
 
 -----
 

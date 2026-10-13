@@ -40,18 +40,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Frequency and normal-mode tables use the corresponding calculation in the output. Each mode requires a unique ID and a complete finite vector. Animation stops when its molecule is replaced.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Gaussian Freq Analyzer](./Plugin-Gaussian-Freq-Analyzer) — analyze Gaussian frequency calculations
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — comprehensive ORCA geometry, energy, and orbital analysis
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — configure ORCA frequency calculations
-
------
-
-## Current behavior and data handling
-
-Frequency and normal-mode tables are scoped to matching calculation data rather than combined across unrelated output sections. Duplicate mode IDs, incomplete vectors and nonfinite values are rejected. Animation cannot continue writing coordinates into a replacement molecule.
 
 -----
 

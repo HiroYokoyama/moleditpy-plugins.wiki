@@ -56,17 +56,17 @@
 
 -----
 
+## 利用上の注意
+
+構造を選択して **Ctrl+Shift+→** を押すと、右に反応矢印を追加し、その先へ選択した構造をコピーします。Undo/Redo に対応します。
+
+-----
+
 ## 5. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Group Template](./Plugin-Group-Template-JP) — 2D エディタ用置換基パレット
 - [プラグイン: 3D Molecule on 2D](./Plugin-3D-Molecule-on-2D-JP) — 2D キャンバス上への 3D 分子配置
-
------
-
-## 現在の動作とデータの扱い
-
-構造を選択して **Ctrl+Shift+→** を押すと、選択の右に反応矢印を追加し、矢印の右へ選択した構造をコピーします。この反応ステップの追加は通常の Undo/Redo に統合されます。
 
 -----
 

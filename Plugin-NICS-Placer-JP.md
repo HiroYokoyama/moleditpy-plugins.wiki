@@ -63,18 +63,18 @@ NICS は、分子内の仮想ゴースト原子位置における磁気遮蔽テ
 
 -----
 
+## 利用上の注意
+
+環平面の配置には平面を定義できる3点以上が必要です。プローブ座標、グリッド間隔、範囲は適切な有限値を指定します。プローブ挿入時に既存の配座を保持します。
+
+-----
+
 ## 5. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer-JP) — ORCA の NMR 出力から NICS 曲線・2Dマップ・3D ICSS を解析・可視化
 - [プラグイン: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) — Bq プローブを含む ORCA NMR 入力作成
 - [プラグイン: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) — Gaussian NMR 入力作成
-
------
-
-## 現在の動作とデータの扱い
-
-配置前にプローブ座標の有限性、対応するゴースト記号、環平面が定義できることを検証します。同一点や一直線上の原子から平面は定義できません。プローブの追加前にグリッド間隔と範囲も検証します。分子や選択が変わった場合は古い配置を反映せず、プローブ挿入時に既存の配座を保持します。
 
 -----
 

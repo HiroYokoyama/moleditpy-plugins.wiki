@@ -46,18 +46,18 @@ pip install tblite ase
 
 -----
 
+## Usage notes
+
+Use **Cancel** to request a stop. A backend calculation may finish before cancellation takes effect; the dialog shows the cancellation status while waiting.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: PMEFF](./Plugin-PMEFF) — universal force-field covering Z=1–118
 - [Plugin: Conformational Search](./Plugin-Conformational-Search) — ETKDG conformer generation
 - [Plugin: Step Optimizer](./Plugin-Step-Optimizer) — interactive frame-by-frame minimization
-
------
-
-## Current behavior and data handling
-
-Cancellation is cooperative: a native backend call may need to finish before the worker can stop. The dialog retains the running worker and can show a cancelling message instead of destroying it. Returned coordinates must be finite three-component vectors before they can be applied.
 
 -----
 

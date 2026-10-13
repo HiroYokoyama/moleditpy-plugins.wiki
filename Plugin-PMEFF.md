@@ -1,6 +1,6 @@
 # Plugin: PMEFF
 
-**PMEFF** ("Python Molecular Editor Force Field") is a self-contained, dependency-light universal force field covering the entire periodic table (Z=1–118). It's positioned explicitly as a **pre-DFT geometry-cleanup tool** — every parameter derives from the Pyykkö covalent radius, so no element is ever left unparameterized, but it is not a substitute for a real thermochemistry engine.
+**PMEFF** ("Python Molecular Editor Force Field") is a self-contained, dependency-light universal force field covering the entire periodic table (Z=1–118). Use it as a **pre-DFT geometry-cleanup tool**. Its parameters are based on Pyykkö covalent radii and other element properties.
 
 | | |
 | :--- | :--- |
@@ -69,7 +69,7 @@ A modeless window (also reachable directly from `3D Edit ▸ PMEFF Metal Geometr
 The optimizer runs a FIRE 2.0 minimizer far from the minimum, handing off to an L-BFGS finisher near convergence, with analytical gradients throughout (including the dihedral and Coulomb terms). It uses an O(N) cell-list pair search with a Verlet list (rebuilt when any atom drifts past half the list skin), a 12&nbsp;Å van der Waals cutoff with a CHARMM-style switching function over the last 2&nbsp;Å, and a per-atom displacement clamp (default 0.20&nbsp;Å per step) to keep FIRE stable on badly strained starting geometries.
 
 - **PMEFF Single-Point Energy** (`Analysis` menu) reports a 9-term energy decomposition (bond/angle/torsion/out-of-plane/vdW/electrostatic/H-bond/dispersion/total) without moving any atoms.
-- **PMEFF Minimum Check (Vibrational)** (`Analysis` menu) computes a finite-difference Hessian over the analytical gradient and runs a unit-mass normal-mode analysis, reporting the number of imaginary and zero modes and whether the PMEFF curvature is consistent with a minimum; residual force must also be checked for stationarity. The reported frequencies are for classifying stationary points only — they are not in cm⁻¹ and are not a substitute for a real vibrational analysis from ORCA/Gaussian/PySCF.
+- **PMEFF Minimum Check (Vibrational)** (`Analysis` menu) computes a finite-difference Hessian over the analytical gradient and runs a unit-mass normal-mode analysis, reporting the number of imaginary and zero modes and whether the PMEFF curvature is consistent with a minimum; residual force must also be checked for stationarity. The reported modes classify curvature within PMEFF. Use ORCA/Gaussian/PySCF for physical vibrational frequencies.
 
 -----
 
@@ -78,9 +78,19 @@ The optimizer runs a FIRE 2.0 minimizer far from the minimum, handing off to an 
 1. Draw or load a rough 3D structure, especially one with unusual metal coordination.
 2. If needed, open **PMEFF Metal Geometry Override...** to set the correct coordination geometry for ambiguous metal centers before optimizing.
 3. Select "PMEFF (v1.5.2)" as the Optimize 3D method and run it.
-4. Run **PMEFF Minimum Check (Vibrational)** to inspect imaginary modes and residual force. No imaginary modes alone does not confirm stationarity.
+4. Run **PMEFF Minimum Check (Vibrational)** to inspect imaginary modes and residual force. Assess stationarity using both modes and residual force.
 5. Optionally run **PMEFF Single-Point Energy** for a term-by-term energy breakdown.
 6. Hand the cleaned-up geometry to the ORCA, PySCF, or Gaussian plugins for a real DFT calculation.
+
+-----
+
+## Usage notes
+
+Optimization, single-point energy and minimum checks run in the background with **Calculating…** and **Cancel**. Cancellation preserves the original geometry. Optimization and single-point results appear in the status bar; the minimum check opens a result dialog with **Details…** for full data and copying. Optimization applies completed coordinates, including unconverged results marked `stopped (max iterations)`. Set the maximum steps in Settings (default 1,000).
+
+**Accuracy:** PMEFF provides approximate initial structures for DFT preparation. Use DFT for quantitative geometries, energies and spectra. The checker reports unit-mass curvature modes; assess imaginary modes together with residual force. Physical wavenumbers and accurate IR/Raman spectra require a quantum-chemical vibrational calculation.
+
+The GUI-free standalone **`pmeff`** package requires NumPy and offers optional RDKit support (`pip install "pmeff[rdkit]"`). Its optimization APIs provide progress and cancellation callbacks.
 
 -----
 
@@ -88,16 +98,6 @@ The optimizer runs a FIRE 2.0 minimizer far from the minimum, handing off to an 
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization)
-
------
-
-## Current behavior and data handling
-
-Optimization, single-point energy and the imaginary-mode check now calculate on a background worker using a molecule copy. **Calculating…** provides progress and **Cancel**; cancelled optimization preserves the original coordinates. Only the minimum check opens a compact result dialog with **Details…** for complete data and copying. Optimization and single-point results/errors use the status bar. Optimization applies the geometry even when unconverged, reporting `stopped (max iterations)`; there is no unconverged-geometry review dialog. Maximum steps are configurable in Settings (default 1,000). Final-coordinate QEq refresh checks the actual residual force; hydrogen bonds use `min(cos(∠DHA), 0)²`, favoring 180° without reverse-facing attraction.
-
-**Accuracy:** PMEFF is only for initial structure preparation before DFT. Geometries, energies and modes are approximate, not quantitatively accurate substitutes for DFT. The checker reports unit-mass internal curvature modes, not physical wavenumbers in cm⁻¹ or an accurate IR/Raman spectrum; it also shows residual force, so no imaginary modes alone is not sufficient to confirm stationarity.
-
-The standalone **`pmeff`** pip package is GUI-free: NumPy is required, RDKit is optional (`pip install "pmeff[rdkit]"`), and it has no MoleditPy/PyQt dependency. Progress/cancellation callbacks are available in both standalone optimization APIs.
 
 -----
 

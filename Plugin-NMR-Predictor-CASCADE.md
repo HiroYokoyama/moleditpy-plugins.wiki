@@ -22,7 +22,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 1. Draw or load a molecule. A 3D structure is recommended: E/Z and R/S are read from the 3D geometry and written into the SMILES.
 2. `Analysis ▸ NMR Prediction (CASCADE)...` opens a dialog with the nucleus ($^{1}\mathrm{H}$ or $^{13}\mathrm{C}$), the spectrometer frequency, the averaging option, and **the SMILES that will be sent**.
 3. **Send & Predict** submits the job. The server embeds the molecule, runs an MMFF conformer search, and predicts the shifts on the Boltzmann-weighted ensemble. A small molecule takes about half a minute. The job runs on a background thread, so MoleditPy stays usable, and **Cancel** stops waiting.
-4. The result is mapped back onto your atoms by substructure matching, so the server's own atom order does not matter.
+4. The result is mapped onto your atoms by substructure matching.
 
 Before anything is sent, the plugin refuses structures with more than one fragment (salts, solvent), structures that cannot be sanitized, and requests for a nucleus the molecule does not contain.
 

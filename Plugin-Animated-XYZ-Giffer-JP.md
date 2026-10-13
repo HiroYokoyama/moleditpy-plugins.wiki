@@ -41,18 +41,18 @@
 
 -----
 
+## 利用上の注意
+
+XYZ 軌跡は3Dビューアーで1フレームずつ再生します。
+
+-----
+
 ## 3. 関連項目
 
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: Rotation Giffer (日本語)](./Plugin-Rotation-Giffer-JP) — 分子の360度回転アニメーションGIF出力
 - [Plugin: XYZ Editor (日本語)](./Plugin-XYZ-Editor-JP) — 生のXYZ座標の閲覧と手動編集
 - [Plugin: High Resolution Imager (日本語)](./Plugin-High-Resolution-Imager-JP) — 静止画の高解像度キャプチャ
-
------
-
-## 現在の動作とデータの扱い
-
-複数フレームの XYZ を再生するときは、各時点の1フレーム分の座標だけを3D描画に渡します。軌跡を読み込んだりフレームを切り替えたりしても、全フレームの座標配列を分子描画処理へ渡すことはありません。
 
 -----
 

@@ -56,17 +56,17 @@ The sketcher provides specialized reaction arrows:
 
 -----
 
+## Usage notes
+
+Select structures and press **Ctrl+Shift+→** to add a reaction arrow to their right and copy the selection beyond it. The operation supports Undo/Redo.
+
+-----
+
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Group Template](./Plugin-Group-Template) — substituent palette for the 2D editor
 - [Plugin: 3D Molecule on 2D](./Plugin-3D-Molecule-on-2D) — overlay 3D models onto 2D canvas
-
------
-
-## Current behavior and data handling
-
-Select structures and press **Ctrl+Shift+→** to add a reaction arrow to their right and copy the selected structures to the right of that arrow. This quick-step operation joins the normal undo/redo history.
 
 -----
 

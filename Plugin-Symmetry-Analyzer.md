@@ -31,17 +31,17 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Analysis requires real elements and finite coordinates. Rotation orders include repeated applications of each symmetry rotation. Scan cancellation may wait for the backend to finish.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Molecule Comparator](./Plugin-Molecule-Comparator) — structural alignment and RMSD calculation
 - [Plugin: Camera Position Setter](./Plugin-Camera-Position-Setter) — align viewing angles to principal axes
-
------
-
-## Current behavior and data handling
-
-Analysis requires real elements and finite coordinates. Symmetrized coordinates must match the submitted atom count and remain finite before application. Scan cancellation retains workers through native completion, and symmetry rotation orders account for repeated powers of each rotation.
 
 -----
 

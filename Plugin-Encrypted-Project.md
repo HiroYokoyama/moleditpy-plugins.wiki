@@ -48,17 +48,17 @@ The exported `.pmeenc` file is encoded in JSON format with base64 components:
 
 -----
 
+## Usage notes
+
+Encrypted project saves preserve the existing file if writing fails. Loading checks decrypted project data and supports up to 64 MiB of plaintext.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Metadata Saver](./Plugin-Metadata-Saver) — attach notes and metadata to projects
 - [Plugin: Settings Saver](./Plugin-Settings-Saver) — persistent application configuration
-
------
-
-## Current behavior and data handling
-
-Saving uses staged replacement so a failed write does not destroy an existing encrypted project. Truncated ciphertext, invalid decrypted JSON and excessive project sizes are rejected before import. Plain/decrypted project data is limited to 64 MiB.
 
 -----
 

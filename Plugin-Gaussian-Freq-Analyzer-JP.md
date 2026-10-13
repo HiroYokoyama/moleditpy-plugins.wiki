@@ -40,18 +40,18 @@
 
 -----
 
+## 利用上の注意
+
+FCHK 入力には、宣言数と一致する完全で有限の座標・質量・振動特性・モードベクトルが必要です。構造を置き換える、または解析画面を閉じるとアニメーションは停止します。
+
+-----
+
 ## 4. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: ORCA Freq Analyzer](./Plugin-ORCA-Freq-Analyzer-JP) — ORCA 出力ファイル（`.out`）からの振動数解析
 - [プラグイン: Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer-JP) — `.fchk` ファイルからの分子軌道可視化
 - [プラグイン: Gaussian FCHK Loader](./Plugin-Gaussian-FCHK-Loader-JP) — `.fchk` ファイルの自動判別ディスパッチャー
-
------
-
-## 現在の動作とデータの扱い
-
-FCHK のレコード型と宣言数を、座標、質量、振動特性、基準振動ベクトルと照合します。不完全または有限でない値を含むレコードは拒否します。振動アニメーションは対象構造に結び付け、構造の置き換えや解析画面の終了時に停止します。
 
 -----
 

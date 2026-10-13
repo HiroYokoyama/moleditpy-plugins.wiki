@@ -45,10 +45,4 @@
 
 -----
 
-## 現在の動作とデータの扱い
-
-名前などの外部プロパティは、リッチテキストのダイアログやレポートに含める前にエスケープします。PubChem から取得した文字列が結果表示へ HTML を注入することはありません。
-
------
-
 *このページは **PubChem Structure Identifier v2026.10.09** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

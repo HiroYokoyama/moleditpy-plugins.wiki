@@ -37,17 +37,17 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Enter three finite vector components. The arrow is centered at the molecule’s mass-weighted center of mass and follows the active molecule.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: High Resolution Imager](./Plugin-High-Resolution-Imager) — high-resolution viewport capture
 - [Plugin: Camera Position Setter](./Plugin-Camera-Position-Setter) — align camera angles with vector axes
-
------
-
-## Current behavior and data handling
-
-Vectors require exactly three finite components. The arrow is centered at the molecule's mass-weighted center of mass; invalid coordinates or atomic masses are reported. Replacing the molecule updates the viewer's ownership instead of leaving an arrow attached to a stale structure.
 
 -----
 

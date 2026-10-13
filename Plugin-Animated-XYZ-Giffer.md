@@ -42,18 +42,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+XYZ trajectories play one frame at a time in the 3D viewer.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Rotation Giffer](./Plugin-Rotation-Giffer) — export 360-degree rotation animations as GIF
 - [Plugin: XYZ Editor](./Plugin-XYZ-Editor) — inspect and edit raw XYZ geometry
 - [Plugin: High Resolution Imager](./Plugin-High-Resolution-Imager) — capture still high-res images
-
------
-
-## Current behavior and data handling
-
-Multi-frame XYZ playback now passes a single frame's coordinates to the 3D renderer at a time. Loading and switching among trajectory frames no longer feeds the complete coordinate stack into the molecule drawing routine.
 
 -----
 

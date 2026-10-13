@@ -42,18 +42,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+DFT choices generate the corresponding XC keywords. Correlated methods use the spin reference in the SCF block. Enter a nonempty `start` filename token without whitespace.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: GAMESS Input Generator](./Plugin-GAMESS-Input-Generator) — GAMESS input generator
 - [Plugin: PySCF Input Generator](./Plugin-PySCF-Input-Generator) — PySCF script generator
 - [Plugin: Job Manager](./Plugin-Job-Manager) — submit NWChem calculations to clusters
-
------
-
-## Current behavior and data handling
-
-DFT functional choices produce the corresponding NWChem XC keywords. Correlated methods obtain their spin reference from the SCF block. The `start` name must be a nonempty filename token without whitespace; export reports invalid choices before writing.
 
 -----
 

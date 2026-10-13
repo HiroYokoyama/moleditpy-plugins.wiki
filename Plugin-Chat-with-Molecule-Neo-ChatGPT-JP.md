@@ -42,18 +42,18 @@
 
 -----
 
+## 利用上の注意
+
+チャット応答中の HTTP・HTTPS リンクを開けます。
+
+-----
+
 ## 3. 関連項目
 
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: Chat with Molecule Neo (Gemini) (日本語)](./Plugin-Chat-with-Molecule-Neo-Gemini-JP) — Google Gemini 版
 - [Plugin: Chat with Molecule Neo (Local) (日本語)](./Plugin-Chat-with-Molecule-Neo-Local-JP) — ローカルLLM 版
 - [Plugin: MCP Server (日本語)](./Plugin-MCP-Server-JP) — 外部 Model Context Protocol 連携
-
------
-
-## 現在の動作とデータの扱い
-
-チャット出力中の外部リンクは、HTTP または HTTPS の宛先だけを開きます。生成されたチャット内容からその他の URI スキームを起動しません。
 
 -----
 

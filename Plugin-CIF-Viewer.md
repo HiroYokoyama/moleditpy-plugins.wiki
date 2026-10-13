@@ -25,7 +25,7 @@ Opening or dragging in a `.cif` file docks a control panel with five tabs: **Str
 
 - File loader showing the current filename.
 - A structure-selector table for CIFs containing multiple structures.
-- A summary box: unit-cell atom count, currently-rendered atom count, inferred bond count, and the current supercell repetition. If a view cannot be built, the reason is shown here instead of the old structure staying on screen unexplained.
+- A summary box: unit-cell atom count, currently-rendered atom count, inferred bond count, and the current supercell repetition. View errors appear in the summary box.
 - **Export CIF** — writes the currently rendered supercell (including any duplicated/connectivity-fixed atoms) back out as a new `.cif` file. Occupancies are kept, and a mixed site (e.g. Fe 0.3 / Ni 0.7 on one position) is written as one line per element.
 - **Occupancy and mixed sites** — partial occupancies are read from the file for every atom. When two elements share a position, the one with the higher occupancy is drawn, while the powder pattern and the export use the full composition.
 - **Fallback reader** — if pymatgen cannot read a file, the built-in reader takes over. It follows CIF quoting rules, so primed labels such as `C1'` and `O5''` (nucleotides, sugars) load, and it finds the coordinate loop even when the anisotropic-displacement loop comes first.
@@ -53,7 +53,7 @@ Any field the CIF does not provide reads `N/A`. A **Simulate Powder Pattern (XRD
 - **Show Bonds** and **Show Hydrogen Atoms** toggles.
 - **Reset Supercell** (back to 1×1×1) and one-click **2×2×2** / **3×3×3** presets.
 
-Bond detection uses an uncapped cutoff (base covalent-radius sum + a tolerance, default 0.45&nbsp;Å) rather than a fixed distance ceiling, so heavy-element solids are no longer left unbonded. Sites with different disorder groups (e.g. a mixed Fe/Co occupancy site) are never bonded to each other, since bond inference explicitly checks each atom's `occupancy`/`disorder_group`/`disorder_assembly` before pairing.
+Bond detection uses the sum of covalent radii plus a tolerance (default 0.45&nbsp;Å), including for heavy-element solids. Bond inference accounts for occupancy, disorder group and disorder assembly.
 
 -----
 
@@ -66,7 +66,7 @@ Controls for the **Thermal Ellipsoids** rendering style:
 - **Fix Hydrogen Atom Size** toggle with an **H Scale (%VDW)** spinbox (1–100%, default 20%), since CIF files rarely refine anisotropic displacement parameters for hydrogen. An atom refined isotropically is drawn as a sphere; it never takes another atom's ellipsoid.
 - **Switch to Ellipsoids Style** button, which also updates the main toolbar's style checkmark.
 
-If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selected, the viewer automatically falls back to Ball-and-Stick rather than erroring.
+If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selected, the viewer uses Ball-and-Stick.
 
 -----
 
@@ -90,16 +90,16 @@ If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selec
 
 -----
 
+## Usage notes
+
+Use positive cell lengths and finite angles between 0° and 180°. Limits are 64 MiB per CIF file, 100,000 expanded atoms and 5,000 sites for periodic connectivity. For larger packing views, turn off **Keep connected**. Hydrogen visibility controls include isotopic hydrogen.
+
+-----
+
 ## 8. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)
-
------
-
-## Current behavior and data handling
-
-Unit-cell lengths must be positive and angles finite within 0–180 degrees. CIF input is limited to 64 MiB and symmetry/supercell expansion to 100,000 atoms. Periodic connectivity is limited to 5,000 sites; use Packing with **Keep connected** disabled for larger cases. Isotopic hydrogen participates in hydrogen visibility handling, and cancelled rendering retains its worker until completion.
 
 -----
 

@@ -79,6 +79,12 @@ The plugin provides tailored SCF approaches depending on the electronic characte
 
 -----
 
+## Usage notes
+
+For reduced periodicity, the Poisson solver is `MT` for `NONE` or `XY`, and `ANALYTIC` for other reduced-periodicity choices. Smearing requires nonzero `ADDED_MOS`. Export checks electrostatic boundaries and SCF/state compatibility.
+
+-----
+
 ## 6. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
@@ -86,12 +92,6 @@ The plugin provides tailored SCF approaches depending on the electronic characte
 - [Plugin: Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator) — Quantum ESPRESSO input generator
 - [Plugin: Slab Builder](./Plugin-Slab-Builder) — build slab models for surface DFT
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer) — visual crystal structure viewer
-
------
-
-## Current behavior and data handling
-
-For reduced periodicity, the generated Poisson solver uses `MT` for `NONE` or `XY`, and `ANALYTIC` for the other reduced-periodicity choices, matching the selected `PERIODIC` setting. Smearing requires nonzero `ADDED_MOS`; invalid electrostatic boundary or SCF/state combinations are reported before writing the input.
 
 -----
 

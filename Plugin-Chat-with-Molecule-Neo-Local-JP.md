@@ -44,18 +44,18 @@
 
 -----
 
+## 利用上の注意
+
+宛先の表示では localhost とループバックアドレスをローカル、それ以外のカスタムエンドポイントを外部として扱います。応答中の HTTP(S) リンクを開けます。
+
+-----
+
 ## 3. 関連項目
 
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: Chat with Molecule Neo (Gemini) (日本語)](./Plugin-Chat-with-Molecule-Neo-Gemini-JP) — Google Gemini クラウド版
 - [Plugin: Chat with Molecule Neo (ChatGPT) (日本語)](./Plugin-Chat-with-Molecule-Neo-ChatGPT-JP) — OpenAI ChatGPT クラウド版
 - [Plugin: MCP Server (日本語)](./Plugin-MCP-Server-JP) — 外部AIエージェント連携
-
------
-
-## 現在の動作とデータの扱い
-
-ローカル／外部の表示は、解析した宛先ホストに基づきます。localhost とループバック IP アドレスをローカルとして扱い、それ以外のカスタムエンドポイントは外部として扱います。応答中のリンクは HTTP(S) の宛先だけを開きます。
 
 -----
 

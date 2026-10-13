@@ -45,17 +45,17 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+The installed list includes disabled plugins. The project-page button opens an HTTP(S) project link. A failed folder-plugin update restores the installation and settings. Downloads support up to 100 MiB; extracted archives support up to 256 MiB and 10,000 entries.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Python Console](./Plugin-Python-Console) — embedded interactive scripting
 - [Plugin: Settings Saver](./Plugin-Settings-Saver) — manage configuration presets
-
------
-
-## Current behavior and data handling
-
-Disabled plugins remain visible in the installed-plugin list. A project-page button opens the plugin's HTTP(S) project URL, and ZIP download URLs may include query strings or fragments. Failed folder-plugin updates restore the previous installation and settings; dependency entries cannot inject pip command options. Downloads are limited to 100 MiB, and extracted archives to 256 MiB and 10,000 members, with unsafe paths and symbolic links rejected.
 
 -----
 

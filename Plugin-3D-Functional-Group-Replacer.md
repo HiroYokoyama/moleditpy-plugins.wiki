@@ -44,20 +44,20 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+**Replace terminal hydrogen** is on by default. Clicking a heavy atom targets its attached terminal hydrogen with the lowest atom index. Click an explicit hydrogen to choose its bond direction, or turn off the option to replace the clicked atom.
+
+**Click to select** chooses a target for **Replace Selected Atom**; **Click to replace** applies the selected group immediately. Changing these options clears the selection. Group, click-mode, hydrogen and relaxation preferences are saved in `settings.json`.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Group Template](./Plugin-Group-Template) — 2D substituent abbreviations palette
 - [Plugin: Bond Editor](./Plugin-Bond-Editor) — table-based bond length and order editing
 - [Plugin: XYZ Editor](./Plugin-XYZ-Editor) — Cartesian coordinate table editor
-
------
-
-## Current behavior and data handling
-
-**Replace terminal hydrogen** is checked by default. Clicking a heavy atom targets its attached terminal hydrogen with the lowest atom index; the heavy atom stays in place. Click an explicit hydrogen to choose its bond direction, or uncheck the option to replace the clicked atom itself.
-
-**Click to select** marks the target for **Replace Selected Atom**; **Click to replace** immediately applies the selected group on each viewport click. Changing the mode or hydrogen option clears the selection. Category/group, click mode, hydrogen targeting and relaxation preferences are saved in companion `settings.json`, preserved during plugin updates, and not overwritten by project loading or File > New.
 
 -----
 

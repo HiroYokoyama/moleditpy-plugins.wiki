@@ -94,18 +94,18 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 
 -----
 
+## 利用上の注意
+
+特性、軌道基底、軌跡、Cube の検索は出力内の対応する計算を使用します。取得できないサイクルのエネルギーは欠測として表示します。スペクトル CSV は表示中のスティック値と単位を含めます。NMR の結合シミュレーションは既定でオフで、キャンセルに対応します。カスタム参照値を変更するとシフトを再計算します。
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) — この `.out` ファイルの元になった `.inp` の生成
 - [ORCA NICS Analyzer](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) — `Analysis ▸ NICS Analysis...` から呼び出されるオプションのプラグイン
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export-JP)
-
------
-
-## 現在の動作とデータの扱い
-
-複数計算を連結した出力では、最終特性、軌道基底、軌跡を対応する計算の範囲で読み取り、前の計算と混ぜません。取得できないサイクルのエネルギーは欠測として表示します。軌道 Cube の自動検索は現在の計算に限定し、スペクトル CSV は表示中のスティック値と単位を出力します。NMR の結合シミュレーションは既定でオフで、キャンセル可能なバックグラウンド処理として実行し、後の計算をキャンセルしても完了済みの結果を保持します。カスタム参照値を削除するとシフトを再計算します。
 
 -----
 

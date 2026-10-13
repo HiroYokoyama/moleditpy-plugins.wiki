@@ -87,6 +87,12 @@ The plugin provides smart pseudopotential handling:
 
 -----
 
+## Usage notes
+
+Additional namelist/card text is validated before export. Tetrahedron occupations require an automatic uniform k-point mesh. Diagonalization choices are `david`, `cg`, `paro`, `rmm-davidson` and `rmm-paro`.
+
+-----
+
 ## 6. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
@@ -94,12 +100,6 @@ The plugin provides smart pseudopotential handling:
 - [Plugin: CP2K Input Generator](./Plugin-CP2K-Input-Generator) — Quickstep CP2K input generator
 - [Plugin: Slab Builder](./Plugin-Slab-Builder) — construct surface slabs from bulk crystals
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer) — crystallographic structure viewer
-
------
-
-## Current behavior and data handling
-
-Additional namelist/card text is parsed and validated before export rather than blindly appended. Tetrahedron occupations require an automatic uniform k-point mesh. Supported diagonalization choices are `david`, `cg`, `paro`, `rmm-davidson` and `rmm-paro`; obsolete PPCG is rejected.
 
 -----
 

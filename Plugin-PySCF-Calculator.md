@@ -85,17 +85,17 @@ A separate window (enabled after Frequency-type jobs) showing a table of thermoc
 
 -----
 
+## Usage notes
+
+Calculation and scan cancellation may wait for native routines to finish. Geometry imports use the selected import policy. Broken-symmetry initialization and TDDFT state counts are saved with the settings; each calculation has its own output folder.
+
+-----
+
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — a similar analysis workflow for ORCA output
 - [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization) — for cleaning up a geometry before running an expensive PySCF job
-
------
-
-## Current behavior and data handling
-
-Calculation and scan workers remain alive until native routines finish; cancellation and dialog closure are cooperative. Results and delayed geometry loads are tied to their submitted molecule, and failed jobs clear stale result controls. Broken-symmetry initialization and TDDFT state counts are preserved. Scan imports respect the chosen geometry-import policy; cube data is validated and separate calculation folders are allocated atomically.
 
 -----
 

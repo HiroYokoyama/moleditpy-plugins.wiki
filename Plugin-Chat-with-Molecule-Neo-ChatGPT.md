@@ -42,18 +42,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Chat responses support HTTP and HTTPS links.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Chat with Molecule Neo (Gemini)](./Plugin-Chat-with-Molecule-Neo-Gemini) — Google Gemini variant
 - [Plugin: Chat with Molecule Neo (Local)](./Plugin-Chat-with-Molecule-Neo-Local) — local LLM variant
 - [Plugin: MCP Server](./Plugin-MCP-Server) — external Model Context Protocol server
-
------
-
-## Current behavior and data handling
-
-External links in chat output are opened only for HTTP or HTTPS destinations. Other URI schemes are not launched from generated chat content.
 
 -----
 

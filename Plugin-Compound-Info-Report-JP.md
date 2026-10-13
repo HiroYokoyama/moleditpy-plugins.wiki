@@ -38,17 +38,17 @@
 
 -----
 
+## 利用上の注意
+
+レポートには検証済みの識別子と、電荷・同位体を反映した質量を含めます。PubChem 応答は8 MiBまで対応します。作成待ちのレポートは Cancel で停止できます。
+
+-----
+
 ## 3. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo-JP) — 質量分析分子イオン同位体パターンのシミュレーション
 - [プラグイン: PubChem Structure Identifier](./Plugin-PubChem-Structure-Identifier-JP) — PubChem オンライン構造同定
-
------
-
-## 現在の動作とデータの扱い
-
-識別子と電荷・同位体を含む質量を検証してからレポートへ反映します。外部プロパティは文字列としてエスケープし、リクエストにはタイムアウトを設け、8 MiB を超える PubChem 応答は拒否します。保留中のレポートをキャンセルすると、結果を反映しません。
 
 -----
 

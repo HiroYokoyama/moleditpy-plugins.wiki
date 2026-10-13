@@ -47,6 +47,12 @@ The plugin accepts bulk crystal inputs from two sources:
 
 -----
 
+## Usage notes
+
+Supercell repeats are applied after slab construction. Use integer Miller indices, a positive layer count and finite vacuum/termination-shift values. Termination previews reflect the current settings. Supercells support up to 100,000 atoms.
+
+-----
+
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
@@ -54,12 +60,6 @@ The plugin accepts bulk crystal inputs from two sources:
 - [Plugin: VASP Input Generator](./Plugin-VASP-Input-Generator) — generate VASP POSCAR/INCAR for surface slabs
 - [Plugin: Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator) — generate pw.x inputs for surface slabs
 - [Plugin: CP2K Input Generator](./Plugin-CP2K-Input-Generator) — generate Quickstep inputs for surface slabs
-
------
-
-## Current behavior and data handling
-
-The oriented surface basis avoids multiplying equivalent sites unnecessarily, and supercell repeats are applied after building the slab. Miller indices must be finite integers, layer count positive, and vacuum/termination shift finite. Termination previews use the current slab choices; supercells above 100,000 atoms are rejected.
 
 -----
 

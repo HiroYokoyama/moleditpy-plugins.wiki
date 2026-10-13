@@ -33,18 +33,18 @@
 
 -----
 
+## 利用上の注意
+
+複数フレームの XYZ テキストは最初のフレームを貼り付けます。宣言した原子数と座標レコード数が一致し、座標が有限である必要があります。
+
+-----
+
 ## 3. 関連項目
 
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: XYZ Editor (日本語)](./Plugin-XYZ-Editor-JP) — 座標テーブルの直接編集とXYZ操作
 - [Plugin: Paste from ChemDraw (日本語)](./Plugin-Paste-from-ChemDraw-JP) — ChemDrawからのクリップボード直接貼り付け
 - [Plugin: OpenBabel Conversion Tool (日本語)](./Plugin-OpenBabel-Conversion-Tool-JP) — 多様なファイル形式の変換・読み込み
-
------
-
-## 現在の動作とデータの扱い
-
-クリップボードの XYZ が複数フレームを含む場合は、最初のフレームだけを貼り付けます。インポート前に原子数の宣言とデカルト座標の有限性を検証し、不正または負の原子数で現在の構造を置き換えることはありません。
 
 -----
 

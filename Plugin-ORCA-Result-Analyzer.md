@@ -94,18 +94,18 @@ A separate panel for reference/correlation (MP2, CCSD) / triples (CCSD(T)) energ
 
 -----
 
+## Usage notes
+
+Properties, orbital bases, trajectories and cube lookup use the corresponding calculation in the output. Missing cycle energies appear as unavailable. Spectrum CSV exports contain the displayed stick values and units. NMR coupling simulation is off by default and supports cancellation. Changing custom references recalculates shifts.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — for generating the `.inp` this `.out` file came from
 - [ORCA NICS Analyzer](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) — the optional plugin behind `Analysis ▸ NICS Analysis...`
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)
-
------
-
-## Current behavior and data handling
-
-For concatenated outputs, final properties, orbital bases and trajectories are scoped to the corresponding calculation rather than mixed with preceding jobs. Missing cycle energies are shown as unavailable. Automatic orbital-cube lookup stays within the current job; CSV spectrum exports use the displayed stick values and units. NMR coupling simulation is off by default, runs in a cancellable background operation, and keeps a completed result if a later simulation is cancelled. Custom-reference deletion recalculates shifts.
 
 -----
 

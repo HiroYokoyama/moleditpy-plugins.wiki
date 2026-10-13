@@ -77,7 +77,7 @@ AI assistants connecting to the server gain access to 61 structured tools:
 
 ## 3. Connecting AI clients
 
-Copy fresh configuration from **Status & Settings ▸ Client configuration** first. Replace `YOUR_TOKEN` below with your own server token. New client configurations require this authentication header; old token-free configurations will not connect.
+Copy configuration from **Status & Settings ▸ Client configuration** first. Replace `YOUR_TOKEN` below with your own server token. Include the authentication header in your client configuration.
 
 For **Claude Code**, one command registers the server for all your projects:
 
@@ -109,19 +109,19 @@ Reloading plugins stops the running server and starts it again with the reloaded
 
 -----
 
+## Usage notes
+
+MCP requests use `Authorization: Bearer <token>`. Copy client configuration from **Status & Settings** and keep its token private.
+
+The dialog contains **Server**, **File access** and **Client configuration** sections. Select a folder row to view or copy its path. **Add…**, **Remove selected** and **Clear all…** manage read-only permissions. The read/write folder takes priority when a path belongs to both permission lists.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Job Manager](./Plugin-Job-Manager) — cluster calculation submission with its own local REST API
 - [Plugin: Python Console](./Plugin-Python-Console) — interactive in-app Python interpreter
-
------
-
-## Current behavior and data handling
-
-Every MCP POST, including initialization and tool discovery, requires `Authorization: Bearer <token>`. After upgrading, copy fresh client configuration from **Status & Settings**; it includes the token, which should remain private. Loopback/Origin/Host checks remain active but do not replace authentication.
-
-The Status monitor separates **Server**, **File access** and **Client configuration**. Read-only folders are listed with availability status; select a row to read/copy its path in the editable path box. **Add…**, **Remove selected** and **Clear all…** manage permissions, with confirmation for clearing all. Missing folders remain removable. A path within the read/write folder remains writable even if listed as read-only, and client-approved folders appear while the dialog is open.
 
 -----
 

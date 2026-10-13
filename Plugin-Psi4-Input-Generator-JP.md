@@ -46,18 +46,18 @@
 
 -----
 
+## 利用上の注意
+
+開殻計算には開殻の参照状態を選びます。HF と電子相関法には HF の参照状態が必要です。出力時に計算法と参照状態の整合性を確認し、選択した保存先を使用します。
+
+-----
+
 ## 4. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: PySCF Input Generator](./Plugin-PySCF-Input-Generator-JP) — PySCF 実行スクリプト生成
 - [プラグイン: NWChem Input Generator](./Plugin-NWChem-Input-Generator-JP) — NWChem 入力生成
 - [プラグイン: Job Manager](./Plugin-Job-Manager-JP) — クラスタへの計算投入管理
-
------
-
-## 現在の動作とデータの扱い
-
-開殻計算では RHF/RKS の参照状態を拒否します。HF と電子相関法には、RKS/UKS ではなく HF の参照状態が必要です。生成する出力ファイルは選択した保存先に従い、不正な参照状態と計算法の組み合わせはエクスポート前に通知します。
 
 -----
 

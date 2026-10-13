@@ -39,18 +39,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+The progress dialog provides **Cancel**. Conversion has a 30-second timeout and supports up to 32 MiB of input/output, 500 molecules and 10,000 atoms per molecule. Split larger files before converting.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer) — dedicated crystallographic information viewer
 - [Plugin: Paste XYZ](./Plugin-Paste-XYZ) — quick coordinate pasting from clipboard
 - [Plugin: Paste from ChemDraw](./Plugin-Paste-from-ChemDraw) — direct clipboard paste from ChemDraw
-
------
-
-## Current behavior and data handling
-
-Conversions run in an isolated helper process with a progress dialog. Cancel stops the helper, and a conversion times out after 30 seconds. Inputs/outputs are limited to 32 MiB, with at most 500 molecules and 10,000 atoms per molecule; split larger files before converting.
 
 -----
 

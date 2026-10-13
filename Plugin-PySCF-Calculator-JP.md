@@ -85,17 +85,17 @@ Frequency 系ジョブの後にのみ有効になる独立したウィンドウ�
 
 -----
 
+## 利用上の注意
+
+計算・スキャンのキャンセルはネイティブ処理の完了まで待つ場合があります。構造の取り込みは指定したポリシーに従います。Broken-symmetry の初期化と TDDFT の状態数は設定に保存し、計算ごとに出力フォルダーを用意します。
+
+-----
+
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) — ORCA 出力に対する同様の解析ワークフロー
 - [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization-JP) — 高コストな PySCF ジョブを実行する前の構造クリーンアップ
-
------
-
-## 現在の動作とデータの扱い
-
-計算・スキャンのワーカーはネイティブ処理が完了するまで保持し、キャンセルとダイアログ終了は協調的に行います。結果と遅延した構造読み込みは開始時の分子に結び付け、計算失敗時は古い結果のコントロールを整理します。Broken-symmetry の初期化と TDDFT の状態数を保持します。スキャンの構造読み込みは指定したポリシーに従い、Cube データを検証し、計算ごとのフォルダを原子的に確保します。
 
 -----
 

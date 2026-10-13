@@ -36,18 +36,18 @@ Standard 3D optimization algorithms run behind the scenes and update the display
 
 -----
 
+## Usage notes
+
+Optimization stops when its molecule is replaced or cleared, or when the dialog closes.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Conformational Search](./Plugin-Conformational-Search) — automated conformer search
 - [Plugin: Complex Molecule Untangler](./Plugin-Complex-Molecule-Untangler) — Monte Carlo clash resolution
 - [Plugin: xTB Optimizer](./Plugin-xTB-Optimizer) — semi-empirical quantum optimization
-
------
-
-## Current behavior and data handling
-
-Optimization steps are tied to the molecule that started the operation. Replacing or clearing that molecule stops the step lifecycle instead of continuing to modify a new structure; closing the dialog also retires its update callbacks.
 
 -----
 

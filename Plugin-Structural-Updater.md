@@ -46,10 +46,4 @@ Access the plugin configuration via `Settings ▸ Structural Updater...`:
 
 -----
 
-## Current behavior and data handling
-
-Unloading or reloading the plugin stops its polling timer and restores the main application's conversion-button connections. Repeated reloads do not leave the updater attached to a stale button or timer.
-
------
-
 *This page documents **Structural Updater v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

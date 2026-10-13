@@ -44,18 +44,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+The destination label identifies localhost and loopback addresses as local, and other custom endpoints as external. Responses support HTTP(S) links.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Chat with Molecule Neo (Gemini)](./Plugin-Chat-with-Molecule-Neo-Gemini) — Google Gemini cloud assistant
 - [Plugin: Chat with Molecule Neo (ChatGPT)](./Plugin-Chat-with-Molecule-Neo-ChatGPT) — OpenAI ChatGPT cloud assistant
 - [Plugin: MCP Server](./Plugin-MCP-Server) — Model Context Protocol endpoint for external agents
-
------
-
-## Current behavior and data handling
-
-The local/external privacy indication is based on the parsed destination host: localhost and loopback IP addresses are treated as local, while other custom endpoints are external. Links in responses launch only HTTP(S) destinations.
 
 -----
 

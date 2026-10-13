@@ -441,26 +441,17 @@ cancelled or polled, since there is no host behind any of it.
 
 -----
 
-## 9. What it does not do
+## 9. Queue and connection scope
 
-**No workflow graph.** Chaining is a straight line — each job waits for
-exactly one predecessor. There is no fan-out, no "run C after both A and B",
-and no retry on failure; anything branching goes into *Extra directives* by
-hand, which Job Manager passes through and then tracks normally.
+Each chained job waits for one predecessor. Specify branching scheduler dependencies in *Extra directives*. The helper queue uses FIFO with core and memory budgets and supports **Force run**. The local API uses the same machine’s loopback address.
 
-**The helper queue is not a batch system.** FIFO with two resource budgets
-and one-predecessor dependencies — no priorities beyond **Force run**, no
-backfill, no fair share, no reservations, no accounting.
+SLURM, PBS/Torque and SGE/UGE submission formats are based on documentation and unit tests. Verify behavior on your target cluster and report issues with the scheduler name, version and error text.
 
-**Not yet tested on a real queue.** SLURM, PBS/Torque and SGE/UGE support is written against their documentation and held by unit tests of the exact text each one is sent, but the author has no access to a cluster running them. The no-queue modes (this machine, WSL, SSH to a plain machine, Windows) are what is used day to day. If something is refused or misread on your cluster, please open an issue with the scheduler, its version and the error text.
+-----
 
-**The local API is local.** It binds the loopback address and there is no
-setting that puts it on a network, so it cannot be used to drive MoleditPy on
-one machine from another.
+## Usage notes
 
-**No allocation or accounting queries** — there is no `sacct`, no `sinfo`,
-no quota lookup. Files outside a job's directory are reachable through the
-local API only, not from a browser window in the plugin.
+Input paths appear in **File**, **Folder** and **Status** columns. Select rows to view/copy full paths; add files by picker, drag-and-drop or pasted lines. **Move up/down** sets which file supplies the first `{input}`. Rename duplicate upload filenames or submit them separately. Job Details provides **Files and folders** and **Full record and script** tabs.
 
 -----
 
@@ -470,14 +461,6 @@ local API only, not from a browser window in the plugin.
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — gains a **Submit to Cluster...** button and a relay-tag checkbox with this plugin installed
 - [Plugin: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) — same, for `%oldchk`
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — opens a finished ORCA job's output automatically
-
------
-
-## Current behavior and data handling
-
-New Job input paths are shown in separate **File**, **Folder** and **Status** columns. Select rows to read/copy full paths; add files by picker, drag-and-drop or pasted lines. **Move up/down** determines the first `{input}`. Duplicate upload filenames must be renamed or submitted separately. Job Details separates **Files and folders** from **Full record and script**.
-
-Downloads reject links escaping the chosen destination and use private staging before replacement. Shutdown stops host sampling before draining worker pools, and plugin reload retires the previous tray icon instead of adding a duplicate.
 
 -----
 

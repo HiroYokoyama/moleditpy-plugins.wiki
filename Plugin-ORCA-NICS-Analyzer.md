@@ -56,18 +56,18 @@ When **ORCA Result Analyzer** opens a finished calculation that contains `Bq` gh
 
 -----
 
+## Usage notes
+
+Shielding tensors and NICS data use the corresponding ORCA calculation. Cube input requires finite field values, independent axes, matching atom coordinates and complete data counts. Use supported single-field cubes.
+
+-----
+
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: NICS Placer](./Plugin-NICS-Placer) — place ghost probes at ring centroids and on spatial grids
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — main ORCA output inspection suite
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — configure ORCA NMR calculations
-
------
-
-## Current behavior and data handling
-
-Shielding tensors and NICS data are scoped to their calculation so separate ORCA jobs are not combined accidentally. Cube import/export checks finite fields, independent axes, matching atom coordinates and exact value counts; absent values are not silently replaced by zero. Multi-field cubes are rejected when unsupported.
 
 -----
 

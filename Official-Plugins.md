@@ -222,7 +222,7 @@ Analyzes vibrational frequencies from Gaussian FCHK files: an IR spectrum view, 
 
 ### Gaussian MO Analyzer
 
-Visualizes molecular orbitals from Gaussian FCHK files by generating Cube files on the fly. Supports S, P, D, F, and spherical G shells — and, notably, **rejects** files whose basis functions it cannot render exactly rather than silently showing an incorrect surface. Ships as a multi-file zip package (`gaussian_fchk_mo_analyzer/`), unlike most bundled plugins' single `.py` file. Registers `.fchk`/`.fch`/`.fck` (priority 10) plus a drag-and-drop handler. Dependencies: RDKit, NumPy, PyVista, PyQt6.
+Visualizes molecular orbitals from Gaussian FCHK files by generating Cube files on the fly. Supports S, P, D, F, and spherical G shells. Files with unsupported basis functions produce a message. Ships as a multi-file zip package (`gaussian_fchk_mo_analyzer/`), unlike most bundled plugins' single `.py` file. Registers `.fchk`/`.fch`/`.fck` (priority 10) plus a drag-and-drop handler. Dependencies: RDKit, NumPy, PyVista, PyQt6.
 
 ### ORCA Freq Analyzer
 
@@ -266,7 +266,7 @@ An interactive, step-by-step force-field optimizer with live 3D animation of eac
 
 ### PMEFF
 
-An approximate force field covering Z=1–118 for initial structure preparation before DFT. Optimization, single-point energy and imaginary-mode checks run in a background worker with progress and Cancel; only the minimum check opens a result dialog with **Details…**. Optimization/single-point results use the status bar, and unconverged optimization still applies its geometry. Geometries and energies are not quantitatively accurate substitutes for DFT, and unit-mass curvature modes are not physical wavenumbers or accurate IR/Raman spectra. The standalone pip package `pmeff` is GUI-free. **[Full page](./Plugin-PMEFF)**
+An approximate force field covering Z=1–118 for initial structure preparation before DFT. Optimization, single-point energy and imaginary-mode checks run in a background worker with progress and Cancel; only the minimum check opens a result dialog with **Details…**. Optimization/single-point results use the status bar, and unconverged optimization still applies its geometry. Use DFT for quantitative geometries and energies, physical wavenumbers and accurate IR/Raman spectra. The checker reports unit-mass curvature modes. The standalone pip package `pmeff` is GUI-free. **[Full page](./Plugin-PMEFF)**
 
 -----
 
@@ -282,11 +282,11 @@ Generates a compound information report (properties, adducts, structure) — use
 
 ### MS Spectrum Simulation Neo
 
-Simulates the isotope pattern of the molecular ion (or an adduct ion such as [M+H]+) of the current molecule, with Gaussian peak broadening and interactive zoom/pan (does not simulate fragmentation). Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, NumPy, PyQt6.
+Simulates the isotope pattern of the molecular ion (or an adduct ion such as [M+H]+) of the current molecule, with Gaussian peak broadening and interactive zoom/pan. Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, NumPy, PyQt6.
 
 ### Elemental Analysis
 
-Calculates the theoretical elemental composition (mass %) of the current molecule, with optional solvate, and formats the "Anal. Calcd for" line for publications; the results can be copied as text or as a table. Calculated values only — it does not compare against measured values. Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, PyQt6. See [Plugin: Elemental Analysis](./Plugin-Elemental-Analysis).
+Calculates the theoretical elemental composition (mass %) of the current molecule, with optional solvate, and formats the "Anal. Calcd for" line for publications; the results can be copied as text or as a table. Results are theoretical calculated values. Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, PyQt6. See [Plugin: Elemental Analysis](./Plugin-Elemental-Analysis).
 
 ### Molecule Comparator
 
@@ -306,7 +306,7 @@ The bond equivalent of Atom Colorizer — select bonds by index or atom pair in 
 
 ### VDW Radii Overlay
 
-Visualizes Van der Waals radii as a single merged surface overlay (rather than per-atom spheres) using PyVista. Registered as a selectable **3D rendering style**, with no separate menu entry. Dependencies: PyVista, NumPy, PyQt6.
+Visualizes Van der Waals radii as a single merged surface overlay using PyVista. Registered as a selectable **3D rendering style**, with no separate menu entry. Dependencies: PyVista, NumPy, PyQt6.
 
 ### Vector Viewer
 
@@ -342,7 +342,7 @@ Five plugins share the same design: a legacy `run(mw)` dialog (auto-registered i
 
 ### ORCA xyz2inp GUI
 
-A simpler, older sibling of ORCA Input Generator Pro: generates ORCA input files from XYZ data using templates. Ships from its own repository ([`orca_xyz2inp`](https://github.com/HiroYokoyama/orca_xyz2inp)) rather than `moleditpy-plugins` itself, but its download is listed as a bundled-style plain `.py` file. Legacy `run(mw)` (Plugins menu). Dependencies: RDKit, PyQt6. Compatible back to MoleditPy 3.0.0.
+A simpler, older sibling of ORCA Input Generator Pro: generates ORCA input files from XYZ data using templates. Ships from its own repository ([`orca_xyz2inp`](https://github.com/HiroYokoyama/orca_xyz2inp)) as a plain `.py` file. Legacy `run(mw)` (Plugins menu). Dependencies: RDKit, PyQt6. Compatible back to MoleditPy 3.0.0.
 
 -----
 
@@ -384,7 +384,7 @@ Applies 2D structural edits to the existing 3D conformation without a full re-em
 
 ### Dummy Atom Mode
 
-Adds a dummy-atom (`*`) placement mode to the 2D editor via a toolbar toggle, rather than a menu action. Dependencies: RDKit, PyQt6.
+Adds a dummy-atom (`*`) placement mode to the 2D editor via a toolbar toggle. Dependencies: RDKit, PyQt6.
 
 ### Plugin Installer
 
@@ -430,13 +430,13 @@ Three variants of the same tool — chat with an LLM about the currently loaded 
 
 ### MCP Server
 
-Exposes MoleditPy over the [Model Context Protocol](https://modelcontextprotocol.io/) so AI assistants (Claude Desktop and others) can drive the application directly — file/plugin discovery, molecule inspection and editing, XYZ and trajectory loading, geometry measurement, structure comparison, and reproducible 3D figures. Ships from its own repository ([`moleditpy-mcp_server`](https://github.com/HiroYokoyama/moleditpy-mcp_server)) as a background service rather than a dialog-based plugin. No Python dependencies beyond the host app itself.
+Exposes MoleditPy over the [Model Context Protocol](https://modelcontextprotocol.io/) so AI assistants (Claude Desktop and others) can drive the application directly — file/plugin discovery, molecule inspection and editing, XYZ and trajectory loading, geometry measurement, structure comparison, and reproducible 3D figures. Ships from its own repository ([`moleditpy-mcp_server`](https://github.com/HiroYokoyama/moleditpy-mcp_server)) as a background service. No Python dependencies beyond the host app itself.
 
 -----
 
 ## NICS / aromaticity tools
 
-Every MCP POST requires Bearer token authentication. After upgrading, copy fresh client configuration from **Status & Settings**. That dialog also manages read-only folders and shows their availability.
+Every MCP POST requires Bearer token authentication. Copy client configuration from **Status & Settings**. That dialog also manages read-only folders and shows their availability.
 
 ### NICS Placer
 
@@ -452,7 +452,7 @@ The read side of a NICS study: place ghost probes (with NICS Placer or otherwise
 
 ### Molibrary Browser
 
-Connects MoleditPy to a local **Molibrary** server — a standalone intranet chemistry structure-and-protocol database — for searching and importing structures. Ships from the [`chem_db_web`](https://github.com/HiroYokoyama/chem_db_web) repository rather than a `moleditpy_*`-named one. Dependencies: RDKit, PyQt6.
+Connects MoleditPy to a local **Molibrary** server — a standalone intranet chemistry structure-and-protocol database — for searching and importing structures. Ships from the [`chem_db_web`](https://github.com/HiroYokoyama/chem_db_web) repository. Dependencies: RDKit, PyQt6.
 
 ### Rotation Giffer
 
@@ -464,7 +464,7 @@ Continuously spins the 3D viewer by orbiting the camera around a chosen axis —
 
 ### Pets in Editor
 
-Displays a mouse-transparent animated Qt pet across the application window. Use `Plugins ▸ Pets in Editor` for Toggle Pet Visibility, Import Pet and Settings. Import `pet.json` plus a PNG/WebP sprite sheet, or a ZIP, and configure size, speed and activity. It does not modify molecular data. Requires MoleditPy 4.x; no additional Python dependencies. **[Full page](./Plugin-Pets-in-Editor)**
+Displays a mouse-transparent animated Qt pet across the application window. Use `Plugins ▸ Pets in Editor` for Toggle Pet Visibility, Import Pet and Settings. Import `pet.json` plus a PNG/WebP sprite sheet, or a ZIP, and configure size, speed and activity. Requires MoleditPy 4.x; no additional Python dependencies. **[Full page](./Plugin-Pets-in-Editor)**
 
 ### Molecule Styler
 
@@ -482,7 +482,7 @@ Places one of 60+ functional groups along the original bond direction and relaxe
 
 ### 3D Molecule on 2D
 
-Brings 3D depth cues, rotation, and 3D-aware export into the 2D editor: distance-based depth-fade coloring of 2D atoms/bonds, dragging an atom or bond on the 2D canvas to rotate the whole molecule about its center of gravity, a "Clean Up 3D" smart-sync action (fast realignment if only positions changed, full re-embed if the topology changed), and a `.mol` exporter that preserves the true Z-coordinates instead of flattening them. `Settings ▸ 3D Molecule on 2D...`. Dependencies: RDKit, PyQt6, NumPy.
+Brings 3D depth cues, rotation, and 3D-aware export into the 2D editor: distance-based depth-fade coloring of 2D atoms/bonds, dragging an atom or bond on the 2D canvas to rotate the whole molecule about its center of gravity, a "Clean Up 3D" smart-sync action (fast realignment if only positions changed, full re-embed if the topology changed), and a `.mol` exporter that preserves the 3D coordinates. `Settings ▸ 3D Molecule on 2D...`. Dependencies: RDKit, PyQt6, NumPy.
 
 ### Reaction Sketcher
 
@@ -514,11 +514,11 @@ Predicts 1H and 13C NMR shifts with [CASCADE](https://nova.chem.colostate.edu/v2
 
 ### NMR Predictor (nmrshiftdb2)
 
-Predicts 1H and 13C NMR shifts using the [nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) prediction engine, shown as an interactive spectrum where hovering a peak or a table row highlights the corresponding atom in the 3D view. Since 2.5.0 it also estimates each signal's multiplicity and J (the `coupling.py` module shared with NMR Predictor (CASCADE)), draws Lorentzian-broadened lines by default and can show the multiplets split; everything runs locally. `Analysis ▸ NMR Prediction (nmrshiftdb2)`. Dependencies: RDKit, PyVista, NumPy, matplotlib, PyQt6 — **plus a Java Runtime Environment (JRE 8+) on `PATH`**, since the prediction engine itself is the nmrshiftdb2 Java library (bundled `.jar` files), not a Python package. Like OPSIN Name to Structure, it needs a non-Python runtime.
+Predicts 1H and 13C NMR shifts using the [nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) prediction engine, shown as an interactive spectrum where hovering a peak or a table row highlights the corresponding atom in the 3D view. It also estimates each signal's multiplicity and J (the `coupling.py` module shared with NMR Predictor (CASCADE)), draws Lorentzian-broadened lines by default and can show the multiplets split; everything runs locally. `Analysis ▸ NMR Prediction (nmrshiftdb2)`. Dependencies: RDKit, PyVista, NumPy, matplotlib, PyQt6 — **plus a Java Runtime Environment (JRE 8+) on `PATH`**, since the prediction engine itself is the nmrshiftdb2 Java library (bundled `.jar` files), not a Python package. Like OPSIN Name to Structure, it needs a non-Python runtime.
 
 ### Strain Homodesmotic Reaction Generator
 
-Detects bonding environments typical of strained or constrained molecules (ketones, aldehydes, primary/secondary/tertiary amines, extended alkanes) and builds a draft homodesmotic/isodesmic reaction balance via a MILP solve (falls back to simple elemental balancing if SciPy is unavailable), with an interactive colored reaction-equation display, the ability to load a reference species straight back into MoleditPy, and CSV/HTML/TXT export. Registered via `add_analysis_tool` rather than a raw menu path, so it appears in the **Analysis** menu as "Homodesmotic Reaction". Since v0.8.0 the proposed reaction can be steered: substitute the reference molecule for any detected environment, add balance species of your own (optionally required, and pinned to the left or the right of the arrow), or exclude one whose energy you cannot compute. Every change re-derives the reaction type from the resulting equation, so a substitution that breaks the balance is reported as broken rather than accepted, and the two ways a request can fail quietly -- a required species no balance can use, a reference the solver had to cancel against itself -- are named. A **Test Equation** tool grades a reaction you typed or pasted (including a line copied out of the report) with the same classifier, and exports the verdict. Since v0.10.0 species are compared as molecules rather than as typed strings, so the same molecule written two ways (`CCOC`, `COCC`) cancels across the arrow and an exclusion or requirement matches it however it is spelled; net charge must balance as well as atoms, so `[Na+] -> [Na]` is reported as unbalanced. Your entries are saved into the project file. Dependencies: NumPy, SciPy. Compatible back to MoleditPy 3.0.0 (an older floor than most other plugins here, which require 4.0.0).
+Builds draft homodesmotic/isodesmic reactions from molecular bonding environments. Substitute reference molecules, add balance species, mark them required, choose their side, or exclude them. Validation uses molecular identity, atom counts and net charge. **Test Equation** classifies a typed or pasted reaction. Choices are saved in the project; results export to CSV/HTML/TXT. `Analysis ▸ Homodesmotic Reaction`. Dependencies: NumPy, SciPy (elemental balancing is available when SciPy is absent). Supports MoleditPy 3.0.0 and later.
 
 ### Job Manager
 

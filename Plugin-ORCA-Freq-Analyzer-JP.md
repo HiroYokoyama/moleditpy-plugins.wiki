@@ -40,18 +40,18 @@
 
 -----
 
+## 利用上の注意
+
+出力内の対応する計算から振動数と基準振動の表を読み取ります。各モードには一意の番号と完全で有限のベクトルが必要です。対象分子を置き換えるとアニメーションは停止します。
+
+-----
+
 ## 4. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Gaussian Freq Analyzer](./Plugin-Gaussian-Freq-Analyzer-JP) — Gaussian `.fchk` ファイルからの振動数解析
 - [プラグイン: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) — ORCA 計算結果の総合解析スイート
 - [プラグイン: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) — ORCA 振動数計算の入力作成
-
------
-
-## 現在の動作とデータの扱い
-
-振動数と基準振動の表は、対応する計算データの範囲で読み取り、無関係な出力セクションを混ぜません。モード番号の重複、不完全なベクトル、有限でない値は拒否します。振動アニメーションが置き換え後の別の分子へ座標を書き続けることはありません。
 
 -----
 

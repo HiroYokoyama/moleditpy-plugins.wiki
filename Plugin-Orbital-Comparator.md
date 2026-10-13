@@ -42,18 +42,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Use the slot selector to choose a cube’s molecular structure. **Load Structure** imports its geometry; **Refresh** redraws the lobes and fits the camera. Each slot shows grid, atom count and units. Cube loading supports up to 256 MiB and 2,000,000 points.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Cube File Viewer](./Plugin-Cube-File-Viewer) — standard single-cube visualizer
 - [Plugin: Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer) — map scalar fields onto isosurfaces
 - [Plugin: Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer) — on-the-fly MO visualization from `.fchk`
-
------
-
-## Current behavior and data handling
-
-A top-level slot selector chooses which loaded cube supplies the molecular structure; **Load Structure** imports that cube's geometry while keeping the comparator open. **Refresh** redraws the lobes and reframes the camera. Slots report header-derived grid, atom count and units. Invalid cube replacements preserve the previous slot's data, and cube loading uses finite-data checks plus the 256 MiB / 2,000,000-point bounds.
 
 -----
 

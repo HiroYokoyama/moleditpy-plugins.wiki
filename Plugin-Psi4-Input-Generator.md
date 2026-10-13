@@ -46,18 +46,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Choose an open-shell reference for open-shell jobs. HF and correlated methods require an HF reference. Export checks method/reference compatibility and uses the selected output destination.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: PySCF Input Generator](./Plugin-PySCF-Input-Generator) — PySCF script generator
 - [Plugin: NWChem Input Generator](./Plugin-NWChem-Input-Generator) — NWChem input generator
 - [Plugin: Job Manager](./Plugin-Job-Manager) — submit Psi4 calculations to clusters
-
------
-
-## Current behavior and data handling
-
-Open-shell jobs reject RHF/RKS references. HF and correlated methods require an HF reference rather than an RKS/UKS reference. Generated output-file handling follows the selected destination, and invalid reference/method combinations are reported before export.
 
 -----
 

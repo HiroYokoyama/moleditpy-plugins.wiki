@@ -87,6 +87,12 @@
 
 -----
 
+## 利用上の注意
+
+追加 namelist／card のテキストは出力前に検証します。四面体法の占有には自動の一様 k 点メッシュが必要です。対角化法は `david`、`cg`、`paro`、`rmm-davidson`、`rmm-paro` から選べます。
+
+-----
+
 ## 6. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
@@ -94,12 +100,6 @@
 - [プラグイン: CP2K Input Generator](./Plugin-CP2K-Input-Generator-JP) — CP2K Quickstep 入力生成
 - [プラグイン: Slab Builder](./Plugin-Slab-Builder-JP) — バルク結晶からのスラブ切り出し
 - [プラグイン: CIF Viewer](./Plugin-CIF-Viewer-JP) — 結晶構造ビューア
-
------
-
-## 現在の動作とデータの扱い
-
-追加 namelist／card のテキストは、そのまま追記せずエクスポート前に解析・検証します。四面体法の占有には自動の一様 k 点メッシュが必要です。対応する対角化法は `david`、`cg`、`paro`、`rmm-davidson`、`rmm-paro` で、旧 PPCG は拒否します。
 
 -----
 

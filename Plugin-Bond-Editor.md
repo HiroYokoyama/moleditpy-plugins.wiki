@@ -45,18 +45,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Bond lengths must be finite and positive. Moving atoms requires a defined bond direction.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: XYZ Editor](./Plugin-XYZ-Editor) — atomic coordinate table editor
 - [Plugin: Charge Editor](./Plugin-Charge-Editor) — formal charge and radical electron editor
 - [Plugin: Structural Updater](./Plugin-Structural-Updater) — propagate 2D bond updates into 3D
-
------
-
-## Current behavior and data handling
-
-A requested bond length must be finite and positive. Invalid lengths and degenerate interatomic directions are rejected before moving atoms, so a bad numeric edit leaves the existing coordinates intact.
 
 -----
 

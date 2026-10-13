@@ -102,6 +102,12 @@ The plugin includes an active warning banner that alerts you to common pitfalls:
 
 -----
 
+## Usage notes
+
+DOS tasks use the selected smearing. Valid additional INCAR tags override generated values, and validation uses the effective `ISMEAR`. Tetrahedron settings require a suitable k-point mesh. Additional tags must have unique, valid top-level definitions.
+
+-----
+
 ## 8. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
@@ -109,12 +115,6 @@ The plugin includes an active warning banner that alerts you to common pitfalls:
 - [Plugin: CP2K Input Generator](./Plugin-CP2K-Input-Generator) — mixed Gaussian and plane-wave DFT
 - [Plugin: Slab Builder](./Plugin-Slab-Builder) — construct surface slabs from bulk crystals
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer) — visual inspection of crystallographic structures
-
------
-
-## Current behavior and data handling
-
-The density-of-states task respects the selected smearing. Additional INCAR tags are parsed with comment/quote/block handling, and malformed or duplicate top-level definitions are rejected. Valid extra tags can override generated choices; validation uses the effective `ISMEAR`, so Gamma-only tetrahedron settings are rejected unless an appropriate override is provided.
 
 -----
 

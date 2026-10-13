@@ -51,18 +51,18 @@ Supports standard GAMESS internal basis sets:
 
 -----
 
+## Usage notes
+
+Use RHF for singlets and UHF or ROHF for open shells. GVB/MCSCF require additional wavefunction blocks. Export checks basis/NGAUSS combinations and polarization counts.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: MOPAC Input Generator](./Plugin-MOPAC-Input-Generator) — semi-empirical input generator
 - [Plugin: NWChem Input Generator](./Plugin-NWChem-Input-Generator) — NWChem input generator
 - [Plugin: Job Manager](./Plugin-Job-Manager) — submit GAMESS calculations to HPC clusters
-
------
-
-## Current behavior and data handling
-
-RHF requires singlet multiplicity; choose UHF or ROHF for an open shell. GVB/MCSCF are rejected without their required extra wavefunction blocks. Basis/NGAUSS combinations and polarization counts are validated, and presets restore the associated method controls consistently.
 
 -----
 

@@ -38,18 +38,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Cube loading supports up to 256 MiB and 2,000,000 grid points. Set at most 125 points per axis when generating a grid. Cached cubes are associated with the input contents and grid settings.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Gaussian Freq Analyzer](./Plugin-Gaussian-Freq-Analyzer) — vibrational analysis from `.fchk` files
 - [Plugin: Gaussian FCHK Loader](./Plugin-Gaussian-FCHK-Loader) — smart dispatcher for `.fchk` files
 - [Plugin: Cube File Viewer](./Plugin-Cube-File-Viewer) — load precomputed Gaussian `.cube` files
-
------
-
-## Current behavior and data handling
-
-Cube data is validated before rendering and uses the same 256 MiB / 2,000,000-point loading bounds as the Cube viewers. The grid control is capped at 125 points per axis. Calculation caches identify the source contents and grid settings so different FCHK inputs do not reuse another calculation's cubes.
 
 -----
 

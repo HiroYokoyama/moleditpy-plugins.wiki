@@ -35,18 +35,18 @@ By managing file association priorities systematically:
 
 -----
 
+## Usage notes
+
+Opening an analyzer replaces its existing dock. If a calculation is still stopping, wait for completion and try again. Launch errors appear as a message.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Gaussian Freq Analyzer](./Plugin-Gaussian-Freq-Analyzer) — analyzes vibrational frequencies from `.fchk`
 - [Plugin: Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer) — visualizes molecular orbitals from `.fchk`
 - [Plugin: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) — configure Gaussian calculations
-
------
-
-## Current behavior and data handling
-
-Opening an analyzer validates that its implementation and molecule data are available. Previous analyzer docks are closed before replacement; if a calculation is still stopping, retry after it finishes. A failed launch is reported rather than leaving a partially initialized dock.
 
 -----
 

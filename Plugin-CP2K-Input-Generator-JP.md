@@ -79,6 +79,12 @@
 
 -----
 
+## 利用上の注意
+
+低次元周期性の Poisson solver は `NONE`・`XY` に `MT`、その他の低次元周期性に `ANALYTIC` を使用します。スメアリングには0以外の `ADDED_MOS` が必要です。出力時に静電境界条件と SCF・状態の整合性を確認します。
+
+-----
+
 ## 6. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
@@ -86,12 +92,6 @@
 - [プラグイン: Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator-JP) — Quantum ESPRESSO 入力生成
 - [プラグイン: Slab Builder](./Plugin-Slab-Builder-JP) — 表面スラブモデル構築
 - [プラグイン: CIF Viewer](./Plugin-CIF-Viewer-JP) — 結晶構造ビューア
-
------
-
-## 現在の動作とデータの扱い
-
-低次元周期性では、選択した `PERIODIC` に合わせて、`NONE` と `XY` に `MT`、それ以外の低次元周期性に `ANALYTIC` の Poisson solver を生成します。スメアリングには0以外の `ADDED_MOS` が必要です。不正な静電境界条件や SCF・状態の組み合わせは、入力を書き込む前に通知します。
 
 -----
 

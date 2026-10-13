@@ -63,18 +63,18 @@ The label is shared by both windows and saved with the project. Changing it in e
 
 -----
 
+## Usage notes
+
+Ring-plane placement requires at least three points that define a plane. Probe coordinates, grid spacing and extents must be valid finite values. Probe insertion preserves existing conformers.
+
+-----
+
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — analyze NMR outputs and plot NICS curves/maps/ICSS
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — prepare ORCA NMR calculations with Bq probes
 - [Plugin: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) — prepare Gaussian NMR calculations
-
------
-
-## Current behavior and data handling
-
-Placement validates finite probe coordinates, supported ghost symbols and a nondegenerate ring plane; coincident or collinear atoms cannot define that plane. Grid spacing and extents are validated before adding probes. A changed molecule/selection cannot receive stale placement, and probe insertion preserves existing conformers.
 
 -----
 

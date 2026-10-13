@@ -42,18 +42,18 @@
 
 -----
 
+## 利用上の注意
+
+DFT の選択に対応する XC キーワードを生成します。電子相関法は SCF ブロックのスピン参照状態を使用します。`start` 名には空白を含まないファイル名トークンを入力します。
+
+-----
+
 ## 4. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: GAMESS Input Generator](./Plugin-GAMESS-Input-Generator-JP) — GAMESS 入力作成
 - [プラグイン: PySCF Input Generator](./Plugin-PySCF-Input-Generator-JP) — PySCF スクリプト作成
 - [プラグイン: Job Manager](./Plugin-Job-Manager-JP) — クラスタへの計算投入管理
-
------
-
-## 現在の動作とデータの扱い
-
-DFT の汎関数選択から、対応する NWChem の XC キーワードを生成します。電子相関法のスピン参照状態は SCF ブロックで指定します。`start` 名は空でなく空白を含まないファイル名トークンが必要で、不正な選択は書き込み前に通知します。
 
 -----
 

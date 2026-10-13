@@ -37,17 +37,17 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Formula and solvate calculations include explicit isotopes. Solvate coefficients must be finite and positive. Input errors identify invalid formulas, isotopes or composition counts.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — molecular-ion isotope pattern simulation
 - [Plugin: Compound Info Report](./Plugin-Compound-Info-Report) — comprehensive molecular property reporting
-
------
-
-## Current behavior and data handling
-
-Formula and solvate calculations preserve explicit isotope composition. Solvate coefficients must be finite and positive; malformed formulas, unknown isotopes and invalid composition counts are reported instead of silently producing a result.
 
 -----
 

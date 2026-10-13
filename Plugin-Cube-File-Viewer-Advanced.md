@@ -33,18 +33,18 @@ While the standard Cube File Viewer focuses on basic geometric isosurfaces, the 
 
 -----
 
+## Usage notes
+
+Cube files support up to 256 MiB and 2,000,000 grid points. The header supplies units and grid geometry. Loading requires complete atom and field data, finite coordinates and independent grid axes.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Cube File Viewer](./Plugin-Cube-File-Viewer) — standard fast Cube file viewer
 - [Plugin: Advanced Rendering](./Plugin-Advanced-Rendering) — PBR and SSAO for molecular structures
 - [Plugin: Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer) — scalar mapping across cube isosurfaces
-
------
-
-## Current behavior and data handling
-
-Cube loading validates finite coordinates, independent voxel axes, complete atom/data blocks and declared datasets. Files are limited to 256 MiB and grids to 2,000,000 points; malformed or oversized data is rejected. Units and grid geometry are read from the cube header. Closing or reloading a viewer cleans up its scene callbacks and pending work.
 
 -----
 

@@ -44,20 +44,20 @@
 
 -----
 
+## 利用上の注意
+
+**Replace terminal hydrogen** は既定でオンです。重原子をクリックすると、結合している末端水素のうち原子インデックスが最小のものを対象にします。結合方向を選ぶには明示的な水素をクリックし、クリックした原子を置換するには設定をオフにします。
+
+**Click to select** で対象を選んで **Replace Selected Atom** を押すか、**Click to replace** で官能基を即時適用します。設定を変えると選択を解除します。官能基、クリックモード、水素、緩和の設定は `settings.json` に保存します。
+
+-----
+
 ## 3. 関連項目
 
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: Group Template (日本語)](./Plugin-Group-Template-JP) — 2D構造用置換基パレット
 - [Plugin: Bond Editor (日本語)](./Plugin-Bond-Editor-JP) — テーブル操作による結合次数・結合長編集
 - [Plugin: XYZ Editor (日本語)](./Plugin-XYZ-Editor-JP) — 原子座標テーブルエディタ
-
------
-
-## 現在の動作とデータの扱い
-
-**Replace terminal hydrogen** は既定でオンです。重原子をクリックすると、結合している末端水素のうち原子インデックスが最小のものを対象にし、重原子はその場に残します。結合方向を選びたい場合は明示的な水素をクリックし、クリックした原子自体を置換したい場合はチェックを外します。
-
-**Click to select** は対象を選んで **Replace Selected Atom** で適用し、**Click to replace** はビューポートのクリックごとに選んだ官能基へ即時置換します。モードや水素オプションを変えると選択を解除します。カテゴリ・官能基、クリックモード、水素の扱い、緩和設定は付属の `settings.json` に保存し、プラグイン更新時に保持します。プロジェクト読み込みや File > New では上書きしません。
 
 -----
 

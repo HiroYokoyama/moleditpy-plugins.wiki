@@ -36,18 +36,18 @@
 
 -----
 
+## 利用上の注意
+
+対象分子の置き換え・クリア、またはダイアログの終了で最適化を停止します。
+
+-----
+
 ## 3. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Conformational Search](./Plugin-Conformational-Search-JP) — 自動配座異性体探索
 - [プラグイン: Complex Molecule Untangler](./Plugin-Complex-Molecule-Untangler-JP) — モンテカルロ法による衝突解消
 - [プラグイン: xTB Optimizer](./Plugin-xTB-Optimizer-JP) — 半経験的量子力学による高精度最適化
-
------
-
-## 現在の動作とデータの扱い
-
-最適化ステップは開始時の分子に結び付けます。その分子を置き換えたり消去したりした場合は処理を停止し、新しい構造の変更を続けません。ダイアログを閉じると更新コールバックも終了します。
 
 -----
 

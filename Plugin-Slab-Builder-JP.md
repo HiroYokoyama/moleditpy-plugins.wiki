@@ -47,6 +47,12 @@
 
 -----
 
+## 利用上の注意
+
+スラブを作成した後にスーパーセルの繰り返しを適用します。Miller 指数は整数、層数は正数、真空幅と終端シフトは有限値を指定します。終端プレビューは現在の設定を反映します。スーパーセルは100,000原子まで対応します。
+
+-----
+
 ## 5. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
@@ -54,12 +60,6 @@
 - [プラグイン: VASP Input Generator](./Plugin-VASP-Input-Generator-JP) — 表面スラブの VASP 入力生成
 - [プラグイン: Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator-JP) — 表面スラブの pw.x 入力生成
 - [プラグイン: CP2K Input Generator](./Plugin-CP2K-Input-Generator-JP) — 表面スラブの Quickstep 入力生成
-
------
-
-## 現在の動作とデータの扱い
-
-配向した表面基底では等価サイトを不必要に重複させず、スラブを作成した後にスーパーセルの繰り返しを適用します。Miller 指数は有限の整数、層数は正数、真空幅と終端シフトは有限値が必要です。終端プレビューは現在の設定を使い、100,000原子を超えるスーパーセルは拒否します。
 
 -----
 

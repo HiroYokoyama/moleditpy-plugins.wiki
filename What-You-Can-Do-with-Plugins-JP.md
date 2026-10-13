@@ -107,11 +107,11 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
   4. **歪みエネルギーとホモデスモティック反応**: [**`strain_homodesmotic_reaction_generator`**](./Official-Plugins-JP#strain-homodesmotic-reaction-generator) で原子の結合環境を分類し、環歪みエネルギー評価用の量論バランス反応式を自動構築。
   5. **物性・スペクトル予測**:
      - NMR シフト予測: [**`nmr_predictor_nmrshiftdb2`**](./Plugin-NMR-Predictor-nmrshiftdb2-JP) ($^1\text{H}$ / $^{13}\text{C}$)。
-      - マススペクトル予測: [**`ms_spectrum_simulation_neo`**](./Plugin-MS-Spectrum-Simulation-Neo-JP)（分子イオン同位体パターンシミュレーション；開裂フラグメンテーションは非対応）および [**`compound_info_report`**](./Plugin-Compound-Info-Report-JP)（付加イオン $[M+H]^+$, $[M+Na]^+$ 等の精密質量レポート）。
+      - マススペクトル予測: [**`ms_spectrum_simulation_neo`**](./Plugin-MS-Spectrum-Simulation-Neo-JP)（分子イオン同位体パターンシミュレーション）および [**`compound_info_report`**](./Plugin-Compound-Info-Report-JP)（付加イオン $[M+H]^+$, $[M+Na]^+$ 等の精密質量レポート）。
 
 ---
 
-**PMEFF の精度について:** DFT 前の初期構造準備用の近似力場です。虚振動チェックは単位質量の曲率モードを示し、物理的な波数や正確な IR/Raman スペクトルではありません。虚振動がないだけで停留点とは判断せず、残留力も確認してください。MCP 接続には **Status & Settings** が生成する Bearer トークン付き設定を使用します。
+**PMEFF の精度について:** DFT 前の初期構造準備用の近似力場です。虚振動チェックは単位質量の曲率モードを示します。モードと残留力を合わせて停留点を判断し、物理的な波数や正確な IR/Raman スペクトルには量子化学計算を使用してください。MCP 接続には **Status & Settings** が生成する Bearer トークン付き設定を使用します。
 
 ## 第2部：公式プラグイン対応 課題・解決策一覧表
 

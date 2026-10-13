@@ -45,10 +45,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## Current behavior and data handling
-
-Names and other external properties are escaped before inclusion in rich-text dialogs and reports, so PubChem-provided text cannot inject HTML into the result display.
-
------
-
 *This page documents **PubChem Structure Identifier v2026.10.09**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -44,18 +44,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Choose RHF, UHF, ROHF, RKS, UKS or ROKS as the HF/DFT reference. Memory, thread count, SCF cycles, grid level and convergence tolerance are editable. Generated scripts check charge/spin compatibility.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: PySCF Calculator](./Plugin-PySCF-Calculator) — run PySCF calculations directly inside MoleditPy
 - [Plugin: Psi4 Input Generator](./Plugin-Psi4-Input-Generator) — Psi4 input generator
 - [Plugin: Job Manager](./Plugin-Job-Manager) — submit PySCF Python scripts to remote clusters
-
------
-
-## Current behavior and data handling
-
-The HF/DFT reference selector offers RHF, UHF, ROHF, RKS, UKS and ROKS. Memory, thread count, SCF cycles, grid level and convergence tolerance are editable. Method/functionals are aligned with the PySCF Calculator choices; generated scripts validate charge/spin compatibility and safely quote output text.
 
 -----
 

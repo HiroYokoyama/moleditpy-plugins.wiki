@@ -36,17 +36,17 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Ion masses and isotope patterns use explicit isotope composition. The m/z calculation includes ion charge and uses the molecule’s formal charge when available. Limits are 10,000 atoms per formula or ion and 500,000 profile grid points.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2) — NMR chemical shift prediction
 - [Plugin: Compound Info Report](./Plugin-Compound-Info-Report) — comprehensive molecular property reporting
-
------
-
-## Current behavior and data handling
-
-Explicit isotope composition is preserved when generating ion masses and isotope patterns. Ion charge is reflected in m/z, with the loaded molecule's formal charge used when available. Simulations reject formulas or ions above 10,000 atoms and profiles above 500,000 grid points rather than allocating an unbounded spectrum.
 
 -----
 

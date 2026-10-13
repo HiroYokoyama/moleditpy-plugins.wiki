@@ -56,18 +56,18 @@
 
 -----
 
+## 利用上の注意
+
+遮蔽テンソルと NICS データは対応する ORCA 計算を使用します。Cube 入力には有限の値、独立した軸、対応する原子座標、完全なデータ数が必要です。対応する単一フィールドの Cube を使用してください。
+
+-----
+
 ## 5. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: NICS Placer](./Plugin-NICS-Placer-JP) — 環中心および空間グリッドへのゴーストプローブ配置
 - [プラグイン: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) — ORCA 計算結果の総合解析
 - [プラグイン: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) — ORCA NMR 計算入力の作成
-
------
-
-## 現在の動作とデータの扱い
-
-遮蔽テンソルと NICS データを計算単位で扱い、別々の ORCA 計算を誤って混ぜません。Cube の入出力では、値の有限性、独立した軸、対応する原子座標、正しいデータ数を確認し、欠測値を黙ってゼロで置き換えません。未対応の複数フィールド Cube は拒否します。
 
 -----
 

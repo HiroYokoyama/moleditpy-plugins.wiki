@@ -38,17 +38,17 @@ Compiles comprehensive chemical information for synthesized or studied compounds
 
 -----
 
+## Usage notes
+
+Reports include validated identifiers and charged/isotopic masses. PubChem responses support up to 8 MiB. Use Cancel to stop a pending report.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — mass spectrometry molecular ion isotopic pattern simulation
 - [Plugin: PubChem Structure Identifier](./Plugin-PubChem-Structure-Identifier) — identify compound names online
-
------
-
-## Current behavior and data handling
-
-Identifiers and charged/isotopic masses are validated before inclusion in the report. External properties are escaped as text, requests have timeouts, and PubChem responses above 8 MiB are rejected. Cancelling a pending report stops result application.
 
 -----
 

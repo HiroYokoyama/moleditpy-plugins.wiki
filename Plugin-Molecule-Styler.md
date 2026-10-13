@@ -55,18 +55,18 @@ Styles are stored in the project file against each atom's unique id, so they sta
 
 -----
 
+## Usage notes
+
+**Custom CPK** provides a per-molecule/per-atom **Size %** from 10–300% of the van der Waals radius; 100% matches CPK. Thin sticks connect gaps between smaller spheres. Click empty panel space to clear the selection.
+
+-----
+
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Atom Colorizer](./Plugin-Atom-Colorizer) — per-atom colours
 - [Plugin: Bond Colorizer](./Plugin-Bond-Colorizer) — per-bond colours
 - [Plugin: Advanced Rendering](./Plugin-Advanced-Rendering) — PBR, shadows and other 3D styles
-
------
-
-## Current behavior and data handling
-
-**Custom CPK** adds a per-molecule/per-atom **Size %** value, from 10–300% of the van der Waals radius (100% = CPK). Where smaller spheres leave a gap, a thin stick connects the atoms. Clicking empty panel space clears the selection; the selection shell is more transparent. Reloading deduplicates the panel on the main window and stops stale watchers.
 
 -----
 

@@ -36,18 +36,18 @@
 
 -----
 
+## 利用上の注意
+
+熱化学テンプレートは `PM7 FORCE THERMO` を使用します。電荷とスピンは専用コントロールで指定します。UHF/RHF/C.I. キーワードは整合する必要があり、高スピン RHF には明示的な C.I.／開殻設定が必要です。
+
+-----
+
 ## 3. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: GAMESS Input Generator](./Plugin-GAMESS-Input-Generator-JP) — GAMESS 計算入力の作成
 - [プラグイン: PySCF Input Generator](./Plugin-PySCF-Input-Generator-JP) — PySCF 実行スクリプトの作成
 - [プラグイン: Job Manager](./Plugin-Job-Manager-JP) — MOPAC 計算のクラスタ・ローカルキュー投入管理
-
------
-
-## 現在の動作とデータの扱い
-
-熱化学テンプレートは `PM7 FORCE THERMO` を出力します。電荷とスピンのコントロールから状態キーワードを生成し、自由入力欄との矛盾した重複を防ぎます。矛盾する UHF/RHF/C.I. の指定は拒否し、高スピン RHF には明示的な C.I.／開殻設定が必要です。
 
 -----
 

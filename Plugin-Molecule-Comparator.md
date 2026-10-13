@@ -46,17 +46,17 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+XYZ coordinates must be finite. Alignment applies to the active comparison entries after successful completion.
+
+-----
+
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Symmetry Analyzer](./Plugin-Symmetry-Analyzer) — molecular symmetry analysis
 - [Plugin: Conformational Search](./Plugin-Conformational-Search) — generate conformer ensembles
-
------
-
-## Current behavior and data handling
-
-XYZ imports reject nonfinite coordinates. Alignment results are applied only if the submitted comparison entries are still the active entries and the operation was not cancelled, preventing late alignment from moving newly loaded structures.
 
 -----
 

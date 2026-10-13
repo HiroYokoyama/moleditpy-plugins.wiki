@@ -39,18 +39,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+The search uses the molecule selected at launch and ranks conformers by finite energies. Cancellation may wait for conformer generation to finish.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: All-Trans Optimizer](./Plugin-All-Trans-Optimizer) — straighten aliphatic chains
 - [Plugin: Step Optimizer](./Plugin-Step-Optimizer) — frame-by-frame interactive relaxation
 - [Plugin: xTB Optimizer](./Plugin-xTB-Optimizer) — semi-empirical quantum geometry optimization
-
------
-
-## Current behavior and data handling
-
-The search owns a snapshot of the submitted molecule. Cancellation waits for native embedding to return, and late results cannot overwrite a different molecule loaded while the search was running. Nonfinite energies are not accepted as valid conformer rankings.
 
 -----
 

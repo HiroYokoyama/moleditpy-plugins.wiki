@@ -41,18 +41,18 @@ The analyzer loads Gaussian frequency calculations:
 
 -----
 
+## Usage notes
+
+FCHK input requires complete, finite coordinate, mass, frequency and mode-vector records with matching declared counts. Animation stops when the structure is replaced or the analyzer closes.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Freq Analyzer](./Plugin-ORCA-Freq-Analyzer) — analyze vibrations from ORCA `.out` files
 - [Plugin: Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer) — visualize molecular orbitals from `.fchk` files
 - [Plugin: Gaussian FCHK Loader](./Plugin-Gaussian-FCHK-Loader) — automatic `.fchk` content dispatcher
-
------
-
-## Current behavior and data handling
-
-FCHK record types and declared counts are checked against the coordinates, masses, frequency properties and normal-mode vectors. Incomplete or nonfinite records are rejected. Animation is bound to the loaded structure and stops when that structure is replaced or the analyzer is closed.
 
 -----
 

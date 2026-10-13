@@ -47,17 +47,17 @@ Coordinates are scaled to MoleditPy's bond length and centred in the view.
 
 -----
 
+## Usage notes
+
+Supports ReShiki document format 17 (ReShiki 0.10). Newer formats are imported on a best-effort basis, with messages identifying unsupported content.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Paste from ChemDraw](./Plugin-Paste-from-ChemDraw) — paste structures copied in ChemDraw
 - [ReShiki](https://reshiki.com/) — the drawing application itself, with its own [visual manual](https://reshiki.com/guide/first-molecule/)
-
------
-
-## Current behavior and data handling
-
-The importer is written against ReShiki document format 17 (ReShiki 0.10). Newer documents are still read on a best-effort basis and report unsupported content, rather than treating the format number alone as proof that all features can be imported.
 
 -----
 

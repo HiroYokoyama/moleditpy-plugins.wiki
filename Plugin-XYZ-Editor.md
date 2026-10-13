@@ -46,18 +46,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Coordinate edits preserve the molecule’s atom properties and require finite values. Reload the table if atom indices change.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Paste XYZ](./Plugin-Paste-XYZ) — import Cartesian coordinates from clipboard
 - [Plugin: Bond Editor](./Plugin-Bond-Editor) — table-based bond length and order editing
 - [Plugin: Charge Editor](./Plugin-Charge-Editor) — assign per-atom formal charges and radical states
-
------
-
-## Current behavior and data handling
-
-Coordinate edits require finite values and stable atom indices. Editing coordinates in the existing molecule preserves its chemistry-related atom properties instead of rebuilding the molecule from coordinates alone; if atom indices change, reload before continuing edits.
 
 -----
 

@@ -32,18 +32,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Usage notes
+
+Pasting preserves wedge and hashed-bond stereochemistry from ChemDraw.
+
+-----
+
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Paste XYZ](./Plugin-Paste-XYZ) — paste Cartesian coordinate text from clipboard
 - [Plugin: DECIMER Image Importer](./Plugin-DECIMER-Image-Importer) — recognize chemical structures from bitmap images
 - [Plugin: OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) — resolve chemical names into structures
-
------
-
-## Current behavior and data handling
-
-Wedge and hashed bond stereochemistry from ChemDraw clipboard data is preserved during conversion into the MoleditPy drawing.
 
 -----
 

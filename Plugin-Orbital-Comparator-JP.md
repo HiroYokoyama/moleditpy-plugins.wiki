@@ -42,18 +42,18 @@
 
 -----
 
+## 利用上の注意
+
+スロットを選択して使用する Cube の分子構造を指定します。**Load Structure** で構造を取り込み、**Refresh** でローブとカメラを更新します。各スロットにグリッド、原子数、単位を表示します。Cube は256 MiB、2,000,000点まで読み込めます。
+
+-----
+
 ## 4. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Cube File Viewer](./Plugin-Cube-File-Viewer-JP) — 標準の単一 Cube ビューア
 - [プラグイン: Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer-JP) — 等値面へのスカラー値マッピング
 - [プラグイン: Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer-JP) — `.fchk` からのオンザフライ分子軌道可視化
-
------
-
-## 現在の動作とデータの扱い
-
-上部のスロット選択で、どの Cube の分子構造を使うか選びます。**Load Structure** は比較画面を開いたまま、その Cube の構造をインポートします。**Refresh** はローブを描き直し、カメラを合わせ直します。各スロットはヘッダーから読んだグリッド、原子数、単位を表示します。不正な Cube への置き換え時は以前のスロットデータを保持し、有限性の検証と256 MiB／2,000,000点の読み込み制限を使用します。
 
 -----
 

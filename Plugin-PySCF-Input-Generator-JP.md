@@ -44,18 +44,18 @@
 
 -----
 
+## 利用上の注意
+
+HF/DFT の参照状態は RHF、UHF、ROHF、RKS、UKS、ROKS から選びます。メモリ、スレッド数、SCF サイクル、グリッドレベル、収束閾値を編集できます。生成スクリプトは電荷とスピンの整合性を確認します。
+
+-----
+
 ## 4. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: PySCF Calculator](./Plugin-PySCF-Calculator-JP) — MoleditPy 内で PySCF 計算を直接実行・可視化
 - [プラグイン: Psi4 Input Generator](./Plugin-Psi4-Input-Generator-JP) — Psi4 入力生成
 - [プラグイン: Job Manager](./Plugin-Job-Manager-JP) — 生成した PySCF スクリプトのクラスタ投入管理
-
------
-
-## 現在の動作とデータの扱い
-
-HF/DFT の参照状態は RHF、UHF、ROHF、RKS、UKS、ROKS から選べます。メモリ、スレッド数、SCF サイクル、グリッドレベル、収束閾値を編集できます。計算法・汎関数の選択肢は PySCF Calculator と揃え、生成スクリプトでは電荷とスピンの整合性を検証し、出力文字列を安全に引用します。
 
 -----
 

@@ -77,7 +77,7 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 
 ## 3. 各種 AI クライアントの設定
 
-まず **Status & Settings ▸ Client configuration** で設定をコピーしてください。以下の `YOUR_TOKEN` は、自分のサーバーのトークンに置き換えます。新しいクライアント設定にはこの認証ヘッダーが必要で、トークンなしの古い設定では接続できません。
+まず **Status & Settings ▸ Client configuration** で設定をコピーしてください。以下の `YOUR_TOKEN` は、自分のサーバーのトークンに置き換えます。クライアント設定にはこの認証ヘッダーを含めます。
 
 **Claude Code** では、次のコマンド 1 つで全プロジェクトに登録できます：
 
@@ -109,19 +109,19 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 -----
 
+## 利用上の注意
+
+MCP リクエストには `Authorization: Bearer <token>` を使用します。**Status & Settings** からクライアント設定をコピーし、トークンは非公開にしてください。
+
+画面は **Server**、**File access**、**Client configuration** に分かれます。フォルダーの行を選んでパスを表示・コピーできます。**Add…**、**Remove selected**、**Clear all…** で読み取り専用権限を管理します。両方の一覧に属するパスは読み書き可能フォルダーの権限を優先します。
+
+-----
+
 ## 4. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Job Manager](./Plugin-Job-Manager-JP) — ローカル REST API を備えたクラスタ計算投入管理
 - [プラグイン: Python Console](./Plugin-Python-Console-JP) — アプリ内対話型 Python コンソール
-
------
-
-## 現在の動作とデータの扱い
-
-初期化とツール一覧の取得を含むすべての MCP POST に、`Authorization: Bearer <token>` が必要です。更新後は **Status & Settings** からクライアント設定をコピーし直してください。トークンが含まれるため、設定は非公開にしてください。ループバック／Origin／Host の検証も継続しますが、認証の代わりにはなりません。
-
-Status の画面は **Server**、**File access**、**Client configuration** に分かれます。読み取り専用フォルダを利用可否付きの表に表示し、行を選ぶと編集可能なパス欄で確認・コピーできます。**Add…**、**Remove selected**、**Clear all…** で権限を管理し、全解除時は確認します。存在しないフォルダも権限を削除できます。読み書き可能なフォルダ内のパスは、読み取り専用一覧にも登録されていても書き込み可能です。クライアントで承認したフォルダはダイアログを開いている間も反映されます。
 
 -----
 
