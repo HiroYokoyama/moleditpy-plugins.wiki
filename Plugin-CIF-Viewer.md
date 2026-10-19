@@ -8,8 +8,10 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `View ▸ CIF Viewer Panel` (dock panel) + `.cif` file opener + **Thermal Ellipsoids** 3D style |
-| Extra dependencies | pymatgen, RDKit, PyQt6, PyVista, NumPy |
+| Extra dependencies | pymatgen, RDKit, PySide6, PyVista, NumPy |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -103,4 +105,4 @@ Use positive cell lengths and finite angles between 0° and 180°. Limits are 64
 
 -----
 
-*This page documents **CIF Viewer v1.5.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CIF Viewer v2.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

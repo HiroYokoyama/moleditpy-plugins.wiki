@@ -7,7 +7,9 @@
 | リポジトリ | [`moleditpy_rotation_giffer`](https://github.com/HiroYokoyama/moleditpy_rotation_giffer) |
 | 作者 | HiroYokoyama |
 | 対応OS | Windows, macOS, Linux, WSL |
-| 対応Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `File ▸ Export ▸ Generate Rotation GIF...` |
 | 追加依存関係 | `Pillow`（背景透過マスクおよび高品質カラーパレット減色処理に推奨） |
 
@@ -50,4 +52,4 @@ Auto Rotator と同様に、分子の幾何構造を変更するのではなく 
 
 -----
 
-*このページは **Rotation Giffer v1.3.2** を対象に、2026-09-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Rotation Giffer v2.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -1,5 +1,7 @@
 # Official Plugins
 
+[Compatibility, licensing and security](./Compatibility-and-Security)
+
 This page catalogues every plugin in MoleditPy's official collection — [moleditpy-plugins](https://github.com/HiroYokoyama/moleditpy-plugins), whose REGISTRY/plugins.json is the authoritative index read by both the in-browser [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) and the **Plugin Installer** plugin. See [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) for how to install any of these.
 
 Individual plugins have dedicated documentation pages, linked below and throughout the catalogue:
@@ -45,6 +47,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer) — [JP](./Plugin-Mapped-Cube-Viewer-JP)
 - [Metadata Saver](./Plugin-Metadata-Saver) — [JP](./Plugin-Metadata-Saver-JP)
 - [Molecule Comparator](./Plugin-Molecule-Comparator) — [JP](./Plugin-Molecule-Comparator-JP)
+- [Molibrary Browser](./Plugin-Molibrary-Browser) — [JP](./Plugin-Molibrary-Browser-JP)
 - [Molecule Styler](./Plugin-Molecule-Styler) — [JP](./Plugin-Molecule-Styler-JP)
 - [NICS Placer](./Plugin-NICS-Placer) — [JP](./Plugin-NICS-Placer-JP)
 - [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) — [JP](./Plugin-NMR-Predictor-CASCADE-JP)
@@ -129,7 +132,6 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | Plugins menu (legacy) | |
 | [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
 | [NWChem Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
-| [ORCA xyz2inp GUI](#orca-xyz2inp-gui) | DFT, File, Generator | Plugins menu (legacy) | XYZ + templates |
 | [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) | DFT, Generator | `Export ▸ ORCA Input...` | **[full page](./Plugin-ORCA-Input-Generator-Pro)** |
 | [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) | Analysis, DFT, File | `.out` opener + `Extensions ▸ ORCA Result Analyzer` | **[full page](./Plugin-ORCA-Result-Analyzer)** |
 | [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) | File, Generator | `Export ▸ Gaussian Input...` | **[full page](./Plugin-Gaussian-Input-Generator-Pro)** |
@@ -151,7 +153,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | Plugins menu (legacy) | local OpenAI-compatible server |
 | [MCP Server](#mcp-server) | AI | background service | Model Context Protocol |
 | [NICS Placer](#nics-placer) | Analysis, DFT | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
-| [Molibrary Browser](#molibrary-browser) | File | — | intranet chem database client |
+| [Molibrary Browser](#molibrary-browser) | File | `Database ▸ Molibrary` | intranet chem database client |
 | [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins menu (legacy) | multi-frame XYZ player + GIF recording |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | live camera spin |
@@ -198,15 +200,15 @@ Visualizes Gaussian Cube files (orbitals, densities, and other volumetric data).
 
 ### Cube File Viewer Advanced
 
-The same cube-visualization role as the basic viewer, but rendered with the same PBR/SSAO/other post-processing pipeline as Advanced Rendering. Also a `.cube`/`.cub` file opener. Dependencies: RDKit, PyVista, NumPy, PyQt6.
+The same cube-visualization role as the basic viewer, but rendered with the same PBR/SSAO/other post-processing pipeline as Advanced Rendering. Also a `.cube`/`.cub` file opener. Dependencies: RDKit, PyVista, NumPy, PySide6.
 
 ### Mapped Cube Viewer
 
-Maps a scalar property from one cube file (e.g. ESP) onto an isosurface generated from a second cube file (e.g. electron density) — the classic "ESP-mapped density surface" plot. Legacy `run(mw)` plugin, auto-registered in the **Plugins** menu. Dependencies: NumPy, PyVista, PyQt6, RDKit.
+Maps a scalar property from one cube file (e.g. ESP) onto an isosurface generated from a second cube file (e.g. electron density) — the classic "ESP-mapped density surface" plot. Legacy `run(mw)` plugin, auto-registered in the **Plugins** menu. Dependencies: NumPy, PyVista, PySide6, RDKit.
 
 ### Orbital Comparator
 
-Loads and compares up to four `.cube` files side by side — each with its own colors, isovalue, opacity, and rendering style. Legacy `run(mw)` plugin (Plugins menu) that also conditionally registers a cube file opener. Dependencies: PyQt6, NumPy, PyVista.
+Loads and compares up to four `.cube` files side by side — each with its own colors, isovalue, opacity, and rendering style. Legacy `run(mw)` plugin (Plugins menu) that also conditionally registers a cube file opener. Dependencies: PySide6, NumPy, PyVista.
 
 ### Encrypted Project
 
@@ -214,27 +216,27 @@ Saves molecular/project data with AES-128 password protection into a `.pmeenc` f
 
 ### Gaussian FCHK Loader
 
-A smart dispatcher, not a viewer in its own right: it registers `.fchk`/`.fch`/`.fck` as a file opener at high priority (100) and, based on the file's content, hands off to either the Gaussian Freq Analyzer or the Gaussian MO Analyzer. No menu entry. Dependency: PyQt6.
+A smart dispatcher, not a viewer in its own right: it registers `.fchk`/`.fch`/`.fck` as a file opener at high priority (100) and, based on the file's content, hands off to either the Gaussian Freq Analyzer or the Gaussian MO Analyzer. No menu entry. Dependency: PySide6.
 
 ### Gaussian Freq Analyzer
 
-Analyzes vibrational frequencies from Gaussian FCHK files: an IR spectrum view, animated normal modes, and GIF export of the animation. Opens via the `.fchk` file association (through the FCHK Loader above) or the legacy Plugins-menu entry; its own direct menu action is disabled in favor of that dispatch. Dependencies: RDKit, PyQt6, NumPy, Pillow.
+Analyzes vibrational frequencies from Gaussian FCHK files: an IR spectrum view, animated normal modes, and GIF export of the animation. Opens via the `.fchk` file association (through the FCHK Loader above) or the legacy Plugins-menu entry; its own direct menu action is disabled in favor of that dispatch. Dependencies: RDKit, PySide6, NumPy, Pillow.
 
 ### Gaussian MO Analyzer
 
-Visualizes molecular orbitals from Gaussian FCHK files by generating Cube files on the fly. Supports S, P, D, F, and spherical G shells. Files with unsupported basis functions produce a message. Ships as a multi-file zip package (`gaussian_fchk_mo_analyzer/`), unlike most bundled plugins' single `.py` file. Registers `.fchk`/`.fch`/`.fck` (priority 10) plus a drag-and-drop handler. Dependencies: RDKit, NumPy, PyVista, PyQt6.
+Visualizes molecular orbitals from Gaussian FCHK files by generating Cube files on the fly. Supports S, P, D, F, and spherical G shells. Files with unsupported basis functions produce a message. Ships as a multi-file zip package (`gaussian_fchk_mo_analyzer/`), unlike most bundled plugins' single `.py` file. Registers `.fchk`/`.fch`/`.fck` (priority 10) plus a drag-and-drop handler. Dependencies: RDKit, NumPy, PyVista, PySide6.
 
 ### ORCA Freq Analyzer
 
-The ORCA-output counterpart to Gaussian Freq Analyzer: IR spectrum, animated normal modes, GIF export, from an ORCA `.out`/`.log` file. Dependencies: RDKit, PyQt6, NumPy, Pillow.
+The ORCA-output counterpart to Gaussian Freq Analyzer: IR spectrum, animated normal modes, GIF export, from an ORCA `.out`/`.log` file. Dependencies: RDKit, PySide6, NumPy, Pillow.
 
 ### Blender Export
 
-Exports the current molecule as a plain Blender Python (`bpy`) script that recreates the 3D scene when run inside Blender — no Blender installation needed on the MoleditPy machine itself. `Export ▸ Export to Blender Script...`. Dependencies: RDKit, NumPy, PyQt6. (Distinct from the separate, more elaborate **Blender Export Pro**, §"AI-adjacent standalone plugins" below.)
+Exports the current molecule as a plain Blender Python (`bpy`) script that recreates the 3D scene when run inside Blender — no Blender installation needed on the MoleditPy machine itself. `Export ▸ Export to Blender Script...`. Dependencies: RDKit, NumPy, PySide6. (Distinct from the separate, more elaborate **Blender Export Pro**, §"AI-adjacent standalone plugins" below.)
 
 ### POV-Ray Export
 
-Exports the current scene as a POV-Ray scene file for professional ray-traced rendering outside MoleditPy. `Export ▸ Export to POV-Ray Scene...`. Dependencies: RDKit, NumPy, PyQt6.
+Exports the current scene as a POV-Ray scene file for professional ray-traced rendering outside MoleditPy. `Export ▸ Export to POV-Ray Scene...`. Dependencies: RDKit, NumPy, PySide6.
 
 ### Animated XYZ Giffer
 
@@ -274,23 +276,23 @@ An approximate force field covering Z=1–118 for initial structure preparation 
 
 ### Symmetry Analyzer
 
-Analyzes molecular point-group symmetry and can symmetrize a structure to its ideal geometry. `3D Edit ▸ Symmetrize...`. Dependencies: RDKit, PyQt6, pymatgen.
+Analyzes molecular point-group symmetry and can symmetrize a structure to its ideal geometry. `3D Edit ▸ Symmetrize...`. Dependencies: RDKit, PySide6, pymatgen.
 
 ### Compound Info Report
 
-Generates a compound information report (properties, adducts, structure) — useful for documenting a synthesized compound. `Analysis ▸ Compound Info Report...`. Dependencies: RDKit, PyQt6.
+Generates a compound information report (properties, adducts, structure) — useful for documenting a synthesized compound. `Analysis ▸ Compound Info Report...`. Dependencies: RDKit, PySide6.
 
 ### MS Spectrum Simulation Neo
 
-Simulates the isotope pattern of the molecular ion (or an adduct ion such as [M+H]+) of the current molecule, with Gaussian peak broadening and interactive zoom/pan. Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, NumPy, PyQt6.
+Simulates the isotope pattern of the molecular ion (or an adduct ion such as [M+H]+) of the current molecule, with Gaussian peak broadening and interactive zoom/pan. Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, NumPy, PySide6.
 
 ### Elemental Analysis
 
-Calculates the theoretical elemental composition (mass %) of the current molecule, with optional solvate, and formats the "Anal. Calcd for" line for publications; the results can be copied as text or as a table. Results are theoretical calculated values. Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, PyQt6. See [Plugin: Elemental Analysis](./Plugin-Elemental-Analysis).
+Calculates the theoretical elemental composition (mass %) of the current molecule, with optional solvate, and formats the "Anal. Calcd for" line for publications; the results can be copied as text or as a table. Results are theoretical calculated values. Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, PySide6. See [Plugin: Elemental Analysis](./Plugin-Elemental-Analysis).
 
 ### Molecule Comparator
 
-Compares multiple molecules in 3D, computes RMSD, and aligns them — also adds right-click "Export Coordinates as MOL/XYZ" actions. Legacy `run(mw)` (Plugins menu). Dependencies: RDKit, PyQt6.
+Compares multiple molecules in 3D, computes RMSD, and aligns them — also adds right-click "Export Coordinates as MOL/XYZ" actions. Legacy `run(mw)` (Plugins menu). Dependencies: RDKit, PySide6.
 
 -----
 
@@ -298,31 +300,31 @@ Compares multiple molecules in 3D, computes RMSD, and aligns them — also adds 
 
 ### Atom Colorizer
 
-Select atoms in the 3D viewer and apply a color, persisted with the project. Legacy `run(mw)` (Plugins menu). Dependencies: NumPy, PyVista, PyQt6.
+Select atoms in the 3D viewer and apply a color, persisted with the project. Legacy `run(mw)` (Plugins menu). Dependencies: NumPy, PyVista, PySide6.
 
 ### Bond Colorizer
 
-The bond equivalent of Atom Colorizer — select bonds by index or atom pair in the 3D viewer and color them. Legacy `run(mw)` (Plugins menu). Dependencies: NumPy, PyVista, PyQt6.
+The bond equivalent of Atom Colorizer — select bonds by index or atom pair in the 3D viewer and color them. Legacy `run(mw)` (Plugins menu). Dependencies: NumPy, PyVista, PySide6.
 
 ### VDW Radii Overlay
 
-Visualizes Van der Waals radii as a single merged surface overlay using PyVista. Registered as a selectable **3D rendering style**, with no separate menu entry. Dependencies: PyVista, NumPy, PyQt6.
+Visualizes Van der Waals radii as a single merged surface overlay using PyVista. Registered as a selectable **3D rendering style**, with no separate menu entry. Dependencies: PyVista, NumPy, PySide6.
 
 ### Vector Viewer
 
-Visualizes vectors attached to the molecule — e.g. the dipole moment — in 3D, with PNG export of the view. Legacy `run(mw)` (Plugins menu). Dependencies: NumPy, PyQt6, PyVista.
+Visualizes vectors attached to the molecule — e.g. the dipole moment — in 3D, with PNG export of the view. Legacy `run(mw)` (Plugins menu). Dependencies: NumPy, PySide6, PyVista.
 
 ### Advanced Rendering
 
-Fine-grained control over scene lighting, shadows, post-processing effects (SSAO, Depth Peeling, EDL), and atom/bond rendering (PBR, Silhouette). Registers several selectable 3D styles plus `Settings ▸ Advanced Graphics Settings`. Dependencies: PyVista, PyQt6, NumPy.
+Fine-grained control over scene lighting, shadows, post-processing effects (SSAO, Depth Peeling, EDL), and atom/bond rendering (PBR, Silhouette). Registers several selectable 3D styles plus `Settings ▸ Advanced Graphics Settings`. Dependencies: PyVista, PySide6, NumPy.
 
 ### High Resolution Imager
 
-Captures a high-resolution screenshot of the 3D view at a custom resolution, independent of your monitor's size. `Export ▸ High Resolution Screenshot...`. Dependencies: PyVista, PyQt6.
+Captures a high-resolution screenshot of the 3D view at a custom resolution, independent of your monitor's size. `Export ▸ High Resolution Screenshot...`. Dependencies: PyVista, PySide6.
 
 ### Dark Mode Theme
 
-Automatically applies a dark-mode stylesheet to the whole application on load — an `autorun()` plugin with no menu entry at all; just install it and restart. Dependency: PyQt6.
+Automatically applies a dark-mode stylesheet to the whole application on load — an `autorun()` plugin with no menu entry at all; just install it and restart. Dependency: PySide6.
 
 -----
 
@@ -330,7 +332,7 @@ Automatically applies a dark-mode stylesheet to the whole application on load �
 
 ### Quantum-chemistry input generators
 
-Five plugins share the same design: a legacy `run(mw)` dialog (auto-registered in the **Plugins** menu, no `initialize()`), a common "no molecule loaded" warning guard, and a focus on writing plain input text for one specific QM package. Dependencies: RDKit, PyQt6 for each.
+Five plugins share the same design: a legacy `run(mw)` dialog (auto-registered in the **Plugins** menu, no `initialize()`), a common "no molecule loaded" warning guard, and a focus on writing plain input text for one specific QM package. Dependencies: RDKit, PySide6 for each.
 
 | Plugin | Target package |
 | :--- | :--- |
@@ -342,13 +344,7 @@ Five plugins share the same design: a legacy `run(mw)` dialog (auto-registered i
 
 ### ORCA xyz2inp GUI
 
-A simpler, older sibling of ORCA Input Generator Pro: generates ORCA input files from XYZ data using templates. Ships from its own repository ([`orca_xyz2inp`](https://github.com/HiroYokoyama/orca_xyz2inp)) as a plain `.py` file. Legacy `run(mw)` (Plugins menu). Dependencies: RDKit, PyQt6. Compatible back to MoleditPy 3.0.0.
-
------
-
-## Periodic / solid-state
-
-Four plugins, each in its own repository, cover periodic DFT. The three input generators share the same design: **three structure sources** — the molecule currently open in MoleditPy (wrapped in an orthorhombic vacuum box), a `.cif` read from disk (asymmetric unit expanded with the file's own symmetry operations), or the structure already loaded in the [CIF Viewer](./Plugin-CIF-Viewer) panel — plus independent a/b/c supercell repeats, per-axis vacuum padding for slab setups, and a k-mesh that can be derived from a target reciprocal-space spacing. Dependencies: NumPy, PyVista, RDKit for each.
+This historical PyQt6 plugin is hidden in the current registry. For MoleditPy 5 use the PySide6-based ORCA Input Generator Pro.
 
 ### VASP Input Generator
 
@@ -376,35 +372,35 @@ Saves debug/trace metadata (timestamp, file path, username, OS info, …) into t
 
 ### Settings Saver
 
-Save, load, edit, and manage settings presets in one unified dialog. `Settings ▸ Presets...`. **Edit...** opens a preset key by key: change values, rename it, add or remove keys, and tick which keys are applied on load — unticked ones are kept aside so the current value survives. A key whose value is empty — left that way by an older preset, or cleared here — is greyed out and skipped, and comes back to life as soon as a value is typed. Dependency: PyQt6.
+Save, load, edit, and manage settings presets in one unified dialog. `Settings ▸ Presets...`. **Edit...** opens a preset key by key: change values, rename it, add or remove keys, and tick which keys are applied on load — unticked ones are kept aside so the current value survives. A key whose value is empty — left that way by an older preset, or cleared here — is greyed out and skipped, and comes back to life as soon as a value is typed. Dependency: PySide6.
 
 ### Structural Updater
 
-Applies 2D structural edits to the existing 3D conformation without a full re-embedding — useful for small edits (adding a substituent, say) where you don't want to lose the rest of the optimized geometry. `Settings ▸ Structural Updater...`. Dependencies: RDKit, PyQt6.
+Applies 2D structural edits to the existing 3D conformation without a full re-embedding — useful for small edits (adding a substituent, say) where you don't want to lose the rest of the optimized geometry. `Settings ▸ Structural Updater...`. Dependencies: RDKit, PySide6.
 
 ### Dummy Atom Mode
 
-Adds a dummy-atom (`*`) placement mode to the 2D editor via a toolbar toggle. Dependencies: RDKit, PyQt6.
+Adds a dummy-atom (`*`) placement mode to the 2D editor via a toolbar toggle. Dependencies: RDKit, PySide6.
 
 ### Plugin Installer
 
-Checks for updates against the official registry, installs new plugins, and allows manual reinstallation — all from inside MoleditPy. `Plugin ▸ Plugin Installer...`. See [Using Plugins §7](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins#7-the-official-plugin-collection) for how it fits into the overall install flow. Dependency: PyQt6.
+Checks for updates against the official registry, installs new plugins, and allows manual reinstallation — all from inside MoleditPy. `Plugin ▸ Plugin Installer...`. See [Using Plugins §7](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins#7-the-official-plugin-collection) for how it fits into the overall install flow. Dependency: PySide6.
 
 ### Python Console
 
-An interactive Python interpreter embedded in the application, with `mw` (MainWindow) and `mol` (current molecule) bound in its namespace for runtime scripting. Legacy `run(mw)` (Plugins menu). **Has no sandboxing** — it can execute arbitrary code you type. Dependencies: RDKit, PyQt6.
+An interactive Python interpreter embedded in the application, with `mw` (MainWindow) and `mol` (current molecule) bound in its namespace for runtime scripting. Legacy `run(mw)` (Plugins menu). **Has no sandboxing** — it can execute arbitrary code you type. Dependencies: RDKit, PySide6.
 
 ### XYZ Editor
 
-A table-based editor for atom coordinates and element symbols, supporting ghost atoms and adding/deleting atoms directly in the table. `3D Edit ▸ XYZ Editor...`. Dependencies: RDKit, PyQt6.
+A table-based editor for atom coordinates and element symbols, supporting ghost atoms and adding/deleting atoms directly in the table. `3D Edit ▸ XYZ Editor...`. Dependencies: RDKit, PySide6.
 
 ### Bond Editor
 
-A table-based bond editor: add/delete bonds, change bond order, and set a bond length numerically by moving one side of the bond. In the default interactive mode you edit straight in the 3D view — click a bond to cycle single/double/triple, right-click it to delete it, drag from one atom to another to bond them — with aromatic rings kekulized before each edit and re-aromatized afterwards. With interactive mode off, click modes select a bond or create one from two clicked atoms. **Adjust H** fixes hydrogen counts after an order change, **Estimate Bonds** re-derives bonds and orders from the 3D coordinates, and **Kekulize** / **Aromatize** switches the aromatic representation. `3D Edit ▸ Bond Editor...`. Dependencies: RDKit, PyQt6, PyVista, NumPy. **[Full page](./Plugin-Bond-Editor)**
+A table-based bond editor: add/delete bonds, change bond order, and set a bond length numerically by moving one side of the bond. In the default interactive mode you edit straight in the 3D view — click a bond to cycle single/double/triple, right-click it to delete it, drag from one atom to another to bond them — with aromatic rings kekulized before each edit and re-aromatized afterwards. With interactive mode off, click modes select a bond or create one from two clicked atoms. **Adjust H** fixes hydrogen counts after an order change, **Estimate Bonds** re-derives bonds and orders from the 3D coordinates, and **Kekulize** / **Aromatize** switches the aromatic representation. `3D Edit ▸ Bond Editor...`. Dependencies: RDKit, PySide6, PyVista, NumPy. **[Full page](./Plugin-Bond-Editor)**
 
 ### Charge Editor
 
-A table-based editor for per-atom formal charge and radical electron count. Click atoms in the 3D view to select them, and read off the resulting total charge and spin multiplicity — handy for setting up DFT input correctly. `3D Edit ▸ Charge Editor...`. Dependencies: RDKit, PyQt6, PyVista, NumPy.
+A table-based editor for per-atom formal charge and radical electron count. Click atoms in the 3D view to select them, and read off the resulting total charge and spin multiplicity — handy for setting up DFT input correctly. `3D Edit ▸ Charge Editor...`. Dependencies: RDKit, PySide6, PyVista, NumPy.
 
 ### PubChem Name Resolver
 
@@ -412,7 +408,7 @@ Resolves chemical names and identifiers to structures via the PubChem PUG REST A
 
 ### PubChem Structure Identifier
 
-Resolves a chemical name and fetches its molecular properties (Name, Formula, Weight) from PubChem. Legacy `run(mw)` (Plugins menu). Dependencies: RDKit, PyQt6.
+Resolves a chemical name and fetches its molecular properties (Name, Formula, Weight) from PubChem. Legacy `run(mw)` (Plugins menu). Dependencies: RDKit, PySide6.
 
 -----
 
@@ -420,7 +416,7 @@ Resolves a chemical name and fetches its molecular properties (Name, Formula, We
 
 ### Chat with Molecule Neo family
 
-Three variants of the same tool — chat with an LLM about the currently loaded molecule, with SMILES context automatically injected into the conversation. All three are legacy `run(mw)` plugins (Plugins menu) with no separate menu action, and share dependencies RDKit, PyQt6, `markdown`, `matplotlib`.
+Three variants of the same tool — chat with an LLM about the currently loaded molecule, with SMILES context automatically injected into the conversation. All three are legacy `run(mw)` plugins (Plugins menu) with no separate menu action, and share dependencies RDKit, PySide6, `markdown`, `matplotlib`.
 
 | Variant | Backend | Extra dependency |
 | :--- | :--- | :--- |
@@ -440,11 +436,11 @@ Every MCP POST requires Bearer token authentication. Copy client configuration f
 
 ### NICS Placer
 
-Detects rings in the current 3D structure (aromatic and non-aromatic) and places `Bq` ghost atoms at NICS(0)/NICS(1)± probe positions — NICS(1)± uses an SVD best-fit ring plane, with an adjustable probe height for variants like NICS(0.5)/NICS(2). Compatible with ORCA Input Generator Pro via the `custom_symbol` property, so probes carry through into the generated `.inp`. A companion **Grid** mode places a rectangular plane/box of probes for 2D/3D scans. `3D Edit ▸ NICS Placer...` and `3D Edit ▸ NICS Grid (2D, 3D)...`. Dependencies: RDKit, PyQt6.
+Detects rings in the current 3D structure (aromatic and non-aromatic) and places `Bq` ghost atoms at NICS(0)/NICS(1)± probe positions — NICS(1)± uses an SVD best-fit ring plane, with an adjustable probe height for variants like NICS(0.5)/NICS(2). Compatible with ORCA Input Generator Pro via the `custom_symbol` property, so probes carry through into the generated `.inp`. A companion **Grid** mode places a rectangular plane/box of probes for 2D/3D scans. `3D Edit ▸ NICS Placer...` and `3D Edit ▸ NICS Grid (2D, 3D)...`. Dependencies: RDKit, PySide6.
 
 ### ORCA NICS Analyzer
 
-The read side of a NICS study: place ghost probes (with NICS Placer or otherwise), run the ORCA NMR job, then open the `.out` here. What you get depends on how the probes were laid out — a **Probes** table of NICS(0)/NICS(1), NICS_zz, distance from the ring plane and aromatic/antiaromatic character for one or a few probes; a **1D Scan** profile with the extremum marked for a line of probes; a **2D Map** of filled NICS contours with the molecule projected on top for a plane of probes; and **3D ICSS** ± isosurfaces drawn in MoleditPy's own 3D viewer for a box of probes. Everything exports — probe/scan/grid CSV, plot images (PNG/PDF/SVG), Gaussian `.cube` files and a text summary — per tab or all at once. matplotlib and PyVista are optional at runtime: without them the tabs that need them explain what is missing and the rest keeps working. Ships from its own repository ([`moleditpy_orca_nics_analyzer`](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer)). `Extensions ▸ ORCA NICS Analyzer...`. Dependencies: PyQt6, NumPy, matplotlib, PyVista.
+The read side of a NICS study: place ghost probes (with NICS Placer or otherwise), run the ORCA NMR job, then open the `.out` here. What you get depends on how the probes were laid out — a **Probes** table of NICS(0)/NICS(1), NICS_zz, distance from the ring plane and aromatic/antiaromatic character for one or a few probes; a **1D Scan** profile with the extremum marked for a line of probes; a **2D Map** of filled NICS contours with the molecule projected on top for a plane of probes; and **3D ICSS** ± isosurfaces drawn in MoleditPy's own 3D viewer for a box of probes. Everything exports — probe/scan/grid CSV, plot images (PNG/PDF/SVG), Gaussian `.cube` files and a text summary — per tab or all at once. matplotlib and PyVista are optional at runtime: without them the tabs that need them explain what is missing and the rest keeps working. Ships from its own repository ([`moleditpy_orca_nics_analyzer`](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer)). `Extensions ▸ ORCA NICS Analyzer...`. Dependencies: PySide6, NumPy, matplotlib, PyVista.
 
 -----
 
@@ -452,45 +448,45 @@ The read side of a NICS study: place ghost probes (with NICS Placer or otherwise
 
 ### Molibrary Browser
 
-Connects MoleditPy to a local **Molibrary** server — a standalone intranet chemistry structure-and-protocol database — for searching and importing structures. Ships from the [`chem_db_web`](https://github.com/HiroYokoyama/chem_db_web) repository. Dependencies: RDKit, PyQt6.
+Connects MoleditPy to a local **Molibrary** server — a standalone intranet chemistry structure-and-protocol database — for searching and importing structures. Ships from the [`chem_db_web`](https://github.com/HiroYokoyama/chem_db_web) repository. Dependencies: RDKit, PySide6. **[Full page](./Plugin-Molibrary-Browser)**
 
 ### Rotation Giffer
 
-Exports a rotating GIF by orbiting the camera around either global (X/Y/Z) or local view (Roll/Pitch/Yaw) axes, with an inverse-rotation toggle, configurable total angle (10°–3600°), frame count, and FPS, transparent-background export, and SSAA plus adaptive color quantization to avoid GIF color banding. `Export ▸ Generate Rotation GIF...`. Dependencies: PyVista, PyQt6; Pillow is optional but strongly recommended (needed for transparent export and the quantization pipeline).
+Exports a rotating GIF by orbiting the camera around either global (X/Y/Z) or local view (Roll/Pitch/Yaw) axes, with an inverse-rotation toggle, configurable total angle (10°–3600°), frame count, and FPS, transparent-background export, and SSAA plus adaptive color quantization to avoid GIF color banding. `Export ▸ Generate Rotation GIF...`. Dependencies: PyVista, PySide6; Pillow is optional but strongly recommended (needed for transparent export and the quantization pipeline).
 
 ### Auto Rotator
 
-Continuously spins the 3D viewer by orbiting the camera around a chosen axis — Global X/Y/Z or view-relative Roll/Elevation/Azimuth — at an adjustable, sign-reversible °/s speed, for live presentation (a non-recording companion to Rotation Giffer). `View ▸ Auto Rotator...`. Dependencies: PyVista, PyQt6, NumPy.
+Continuously spins the 3D viewer by orbiting the camera around a chosen axis — Global X/Y/Z or view-relative Roll/Elevation/Azimuth — at an adjustable, sign-reversible °/s speed, for live presentation (a non-recording companion to Rotation Giffer). `View ▸ Auto Rotator...`. Dependencies: PyVista, PySide6, NumPy.
 
 ### Pets in Editor
 
-Displays a mouse-transparent animated Qt pet across the application window. Use `Plugins ▸ Pets in Editor` for Toggle Pet Visibility, Import Pet and Settings. Import `pet.json` plus a PNG/WebP sprite sheet, or a ZIP, and configure size, speed and activity. Requires MoleditPy 4.x; no additional Python dependencies. **[Full page](./Plugin-Pets-in-Editor)**
+Displays a mouse-transparent animated Qt pet across the application window. Use `Plugins ▸ Pets in Editor` for Toggle Pet Visibility, Import Pet and Settings. Import `pet.json` plus a PNG/WebP sprite sheet, or a ZIP, and configure size, speed and activity. Requires MoleditPy 5.x; no additional Python dependencies. **[Full page](./Plugin-Pets-in-Editor)**
 
 ### Molecule Styler
 
-A right-hand dock panel listing every disconnected molecule, with a style (CPK, Custom CPK, Ball & Stick, Stick, Wireframe, Hidden) selectable per molecule or per atom. Selected rows are highlighted in yellow in 3D, styles are saved with the project against each atom's unique id, and the panel opens itself when the style is chosen. `View ▸ Molecule Styler Panel` and the 3D style selector. Dependencies: PyVista, PyQt6, NumPy.
+A right-hand dock panel listing every disconnected molecule, with a style (CPK, Custom CPK, Ball & Stick, Stick, Wireframe, Hidden) selectable per molecule or per atom. Selected rows are highlighted in yellow in 3D, styles are saved with the project against each atom's unique id, and the panel opens itself when the style is chosen. `View ▸ Molecule Styler Panel` and the 3D style selector. Dependencies: PyVista, PySide6, NumPy.
 
 Custom CPK has a **Size %** control from 10–300%. Clicking blank 3D space clears the selection.
 
 ### Camera Position Setter
 
-Numeric control panel for the 3D camera: type the position, focal point, view-up vector, distance, and FOV directly, switch between perspective and parallel (orthographic) projection, jump to any standard Cartesian or isometric view, center the focal point on the molecule or on the atoms selected in the 3D viewport, and nudge by exact 5°/15°/45°/90° yaw/pitch/roll steps. Viewpoints can be bookmarked either globally (all sessions) or into the `.pmeprj` project file, and the camera state copies to and pastes from the clipboard as JSON or a PyVista `[position, focal_point, view_up]` list. `View ▸ Camera Position Setter...`. Dependencies: PyVista, PyQt6, NumPy. **[Full page](./Plugin-Camera-Position-Setter)**
+Numeric control panel for the 3D camera: type the position, focal point, view-up vector, distance, and FOV directly, switch between perspective and parallel (orthographic) projection, jump to any standard Cartesian or isometric view, center the focal point on the molecule or on the atoms selected in the 3D viewport, and nudge by exact 5°/15°/45°/90° yaw/pitch/roll steps. Viewpoints can be bookmarked either globally (all sessions) or into the `.pmeprj` project file, and the camera state copies to and pastes from the clipboard as JSON or a PyVista `[position, focal_point, view_up]` list. `View ▸ Camera Position Setter...`. Dependencies: PyVista, PySide6, NumPy. **[Full page](./Plugin-Camera-Position-Setter)**
 
 ### 3D Functional Group Replacer
 
-Places one of 60+ functional groups along the original bond direction and relaxes it with MMFF94/UFF while holding the parent molecule fixed. With **Replace terminal hydrogen** enabled by default, clicking a heavy atom replaces an attached terminal hydrogen and keeps the heavy atom. Disable it to replace the selected atom together with its hydrogens. Choose click-to-select or click-to-replace, search by name/abbreviation/SMILES, and undo/redo edits. `3D Edit ▸ 3D Functional Group Replacer...`. Dependencies: RDKit, PyQt6. **[Full page](./Plugin-3D-Functional-Group-Replacer)**
+Places one of 60+ functional groups along the original bond direction and relaxes it with MMFF94/UFF while holding the parent molecule fixed. With **Replace terminal hydrogen** enabled by default, clicking a heavy atom replaces an attached terminal hydrogen and keeps the heavy atom. Disable it to replace the selected atom together with its hydrogens. Choose click-to-select or click-to-replace, search by name/abbreviation/SMILES, and undo/redo edits. `3D Edit ▸ 3D Functional Group Replacer...`. Dependencies: RDKit, PySide6. **[Full page](./Plugin-3D-Functional-Group-Replacer)**
 
 ### 3D Molecule on 2D
 
-Brings 3D depth cues, rotation, and 3D-aware export into the 2D editor: distance-based depth-fade coloring of 2D atoms/bonds, dragging an atom or bond on the 2D canvas to rotate the whole molecule about its center of gravity, a "Clean Up 3D" smart-sync action (fast realignment if only positions changed, full re-embed if the topology changed), and a `.mol` exporter that preserves the 3D coordinates. `Settings ▸ 3D Molecule on 2D...`. Dependencies: RDKit, PyQt6, NumPy.
+Brings 3D depth cues, rotation, and 3D-aware export into the 2D editor: distance-based depth-fade coloring of 2D atoms/bonds, dragging an atom or bond on the 2D canvas to rotate the whole molecule about its center of gravity, a "Clean Up 3D" smart-sync action (fast realignment if only positions changed, full re-embed if the topology changed), and a `.mol` exporter that preserves the 3D coordinates. `Settings ▸ 3D Molecule on 2D...`. Dependencies: RDKit, PySide6, NumPy.
 
 ### Reaction Sketcher
 
-Adds a dedicated 2D reaction-drawing toolset directly on the main canvas: reaction arrows (forward, equilibrium, resonance, retrosynthetic, dashed, no-reaction), curved single/double electron-pushing arrows, text/plus/minus annotations, brackets (square/round/curly) and circles/ellipses, grouping (Ctrl+G/Ctrl+U) and alignment/distribution tools, a typography toolbar with chemistry auto-subscripting (typing `H2O` renders as H₂O), full undo/redo integration, a Shift+Right-Click context menu, and 15° angle snapping (hold Alt to bypass). Dependencies: RDKit, PyQt6.
+Adds a dedicated 2D reaction-drawing toolset directly on the main canvas: reaction arrows (forward, equilibrium, resonance, retrosynthetic, dashed, no-reaction), curved single/double electron-pushing arrows, text/plus/minus annotations, brackets (square/round/curly) and circles/ellipses, grouping (Ctrl+G/Ctrl+U) and alignment/distribution tools, a typography toolbar with chemistry auto-subscripting (typing `H2O` renders as H₂O), full undo/redo integration, a Shift+Right-Click context menu, and 15° angle snapping (hold Alt to bypass). Dependencies: RDKit, PySide6.
 
 ### Group Template
 
-A searchable palette of 310 substituent abbreviations for the 2D editor — Me, Ph, Boc, Ts, TBS, Bpin, amino-acid side chains, nucleobases and more — placed through MoleditPy's own user-template mode, so you get the editor's live hover preview and its own undo. Unlike the built-in User Templates, which turn the clicked atom into the template's first atom, every entry here carries a `*` attachment point: click an existing atom and the group is **bonded** to it, keeping that atom's element, so clicking a nitrogen and picking `Ph` gives N–Ph. Click empty space instead and the group lands with its `*` still visible. Search folds case, hyphens and subscripts and takes several words, so `tert butyl` finds `tBu` and `cf3` finds `CF₃`; the abbreviation a query names outright comes first. Picking works from the keyboard (Enter arms the best match, arrows walk the grid), and a **Recently used** filter keeps the last 12 groups — kept between sessions only if you tick **Save history**, which is off by default. Thumbnails are drawn with the editor's own atom and bond items, so a tile looks like what lands on the canvas. Ships from its own repository ([`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)). **Groups** on the Plugin Toolbar, or `Plugins ▸ Group Template...`. Dependencies: PyQt6, RDKit. Compatible back to MoleditPy 3.0.0.
+A searchable palette of 310 substituent abbreviations for the 2D editor — Me, Ph, Boc, Ts, TBS, Bpin, amino-acid side chains, nucleobases and more — placed through MoleditPy's own user-template mode, so you get the editor's live hover preview and its own undo. Unlike the built-in User Templates, which turn the clicked atom into the template's first atom, every entry here carries a `*` attachment point: click an existing atom and the group is **bonded** to it, keeping that atom's element, so clicking a nitrogen and picking `Ph` gives N–Ph. Click empty space instead and the group lands with its `*` still visible. Search folds case, hyphens and subscripts and takes several words, so `tert butyl` finds `tBu` and `cf3` finds `CF₃`; the abbreviation a query names outright comes first. Picking works from the keyboard (Enter arms the best match, arrows walk the grid), and a **Recently used** filter keeps the last 12 groups — kept between sessions only if you tick **Save history**, which is off by default. Thumbnails are drawn with the editor's own atom and bond items, so a tile looks like what lands on the canvas. Ships from its own repository ([`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)). **Groups** on the Plugin Toolbar, or `Plugins ▸ Group Template...`. Dependencies: PySide6, RDKit. Compatible back to MoleditPy 3.0.0.
 
 ### OPSIN Name to Structure
 
@@ -498,11 +494,11 @@ Turns systematic IUPAC names into structures on your own computer with [OPSIN](h
 
 ### ReShiki Importer
 
-Opens [ReShiki](https://reshiki.com/) drawings (`.rsk`) in the 2D editor, and pastes structures copied in ReShiki (`Edit ▸ Paste from ReShiki`, Ctrl+Alt+V), keeping atoms, bonds, charges, radicals and wedge/hash stereo; aromatic rings become Kekulé structures and abbreviations are expanded. Arrows, text and shapes are left out and reported. **ReShiki itself is a separate application by another author** — developed by Ameyanagi ([Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki), MIT OR Apache-2.0); this plugin only reads its file and clipboard formats and contains none of its code. Ships from its own repository ([`moleditpy_reshiki_importer`](https://github.com/HiroYokoyama/moleditpy_reshiki_importer)). `File ▸ Import ▸ Import .rsk (ReShiki Importer)...`, drag and drop, or `Edit ▸ Paste from ReShiki`. Dependencies: RDKit, PyQt6. **[full page](./Plugin-ReShiki-Importer)**
+Opens [ReShiki](https://reshiki.com/) drawings (`.rsk`) in the 2D editor, and pastes structures copied in ReShiki (`Edit ▸ Paste from ReShiki`, Ctrl+Alt+V), keeping atoms, bonds, charges, radicals and wedge/hash stereo; aromatic rings become Kekulé structures and abbreviations are expanded. Arrows, text and shapes are left out and reported. **ReShiki itself is a separate application by another author** — developed by Ameyanagi ([Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki), MIT OR Apache-2.0); this plugin only reads its file and clipboard formats and contains none of its code. Ships from its own repository ([`moleditpy_reshiki_importer`](https://github.com/HiroYokoyama/moleditpy_reshiki_importer)). `File ▸ Import ▸ Import .rsk (ReShiki Importer)...`, drag and drop, or `Edit ▸ Paste from ReShiki`. Dependencies: RDKit, PySide6. **[full page](./Plugin-ReShiki-Importer)**
 
 ### DECIMER Image Importer
 
-Predicts a SMILES structure from a PNG/JPG/JPEG chemical-structure drawing using the [DECIMER](https://github.com/Kohulan/DECIMER-Image_Transformer) deep-learning model, running inference on a background thread (typically 10–30 seconds) so the UI stays responsive; drag-and-dropping an image file onto the main window also triggers prediction. `File ▸ Import from Image (DECIMER)...`. Dependencies: `DECIMER` (pulls in TensorFlow) and Pillow — on Windows, install `tensorflow-cpu` *before* DECIMER, and the plugin runs TensorFlow inference in an isolated subprocess to avoid a DLL conflict with PyQt6/PyVista.
+Predicts a SMILES structure from a PNG/JPG/JPEG chemical-structure drawing using the [DECIMER](https://github.com/Kohulan/DECIMER-Image_Transformer) deep-learning model, running inference on a background thread (typically 10–30 seconds) so the UI stays responsive; drag-and-dropping an image file onto the main window also triggers prediction. `File ▸ Import from Image (DECIMER)...`. Dependencies: `DECIMER` (pulls in TensorFlow) and Pillow — on Windows, install `tensorflow-cpu` *before* DECIMER, and the plugin runs TensorFlow inference in an isolated subprocess to avoid a DLL conflict with PySide6/PyVista.
 
 ### Blender Export Pro
 
@@ -514,7 +510,7 @@ Predicts 1H and 13C NMR shifts with [CASCADE](https://nova.chem.colostate.edu/v2
 
 ### NMR Predictor (nmrshiftdb2)
 
-Predicts 1H and 13C NMR shifts using the [nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) prediction engine, shown as an interactive spectrum where hovering a peak or a table row highlights the corresponding atom in the 3D view. It also estimates each signal's multiplicity and J (the `coupling.py` module shared with NMR Predictor (CASCADE)), draws Lorentzian-broadened lines by default and can show the multiplets split; everything runs locally. `Analysis ▸ NMR Prediction (nmrshiftdb2)`. Dependencies: RDKit, PyVista, NumPy, matplotlib, PyQt6 — **plus a Java Runtime Environment (JRE 8+) on `PATH`**, since the prediction engine itself is the nmrshiftdb2 Java library (bundled `.jar` files), not a Python package. Like OPSIN Name to Structure, it needs a non-Python runtime.
+Predicts 1H and 13C NMR shifts using the [nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) prediction engine, shown as an interactive spectrum where hovering a peak or a table row highlights the corresponding atom in the 3D view. It also estimates each signal's multiplicity and J (the `coupling.py` module shared with NMR Predictor (CASCADE)), draws Lorentzian-broadened lines by default and can show the multiplets split; everything runs locally. `Analysis ▸ NMR Prediction (nmrshiftdb2)`. Dependencies: RDKit, PyVista, NumPy, matplotlib, PySide6 — **plus a Java Runtime Environment (JRE 8+) on `PATH`**, since the prediction engine itself is the nmrshiftdb2 Java library (bundled `.jar` files), not a Python package. Like OPSIN Name to Structure, it needs a non-Python runtime.
 
 ### Strain Homodesmotic Reaction Generator
 
@@ -548,4 +544,4 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 
 -----
 
-*This catalogue was written on 2026-08-27. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
+*This catalogue was written on 2026-10-19. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*

@@ -7,9 +7,11 @@
 | Repository | [`moleditpy_camera_position_setter`](https://github.com/HiroYokoyama/moleditpy_camera_position_setter) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.10, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `View ▸ Camera Position Setter...` |
-| Extra dependencies | none beyond MoleditPy's own PyVista, PyQt6, NumPy |
+| Extra dependencies | none beyond MoleditPy's own PyVista, PySide6, NumPy |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -145,4 +147,4 @@ Two switches at the bottom:
 
 -----
 
-*This page documents **Camera Position Setter v1.2.0**, and was written on 2026-08-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Camera Position Setter v2.0.0**, and was written on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

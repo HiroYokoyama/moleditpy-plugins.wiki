@@ -8,6 +8,8 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | GPLv3 (retained) |
 | Menu location | `File ▸ Export ▸ Export via OpenBabel...` (also hooks drag-and-drop & file open dialogs) |
 | Extra dependencies | `openbabel` (PyPI or Conda `openbabel` package) |
 
@@ -54,4 +56,4 @@ The progress dialog provides **Cancel**. Conversion has a 30-second timeout and 
 
 -----
 
-*This page documents **OpenBabel Conversion Tool v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OpenBabel Conversion Tool v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

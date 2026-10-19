@@ -8,8 +8,10 @@
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `View ▸ CIF Viewer Panel`（ドックパネル）+ `.cif` ファイルオープナー + **Thermal Ellipsoids** 3D スタイル |
-| 追加の依存関係 | pymatgen, RDKit, PyQt6, PyVista, NumPy |
+| 追加の依存関係 | pymatgen, RDKit, PySide6, PyVista, NumPy |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
 
@@ -103,4 +105,4 @@ Thermal Ellipsoids スタイルが選択されている状態で CIF 以外の�
 
 -----
 
-*このページは **CIF Viewer v1.5.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CIF Viewer v2.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

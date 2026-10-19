@@ -1,5 +1,7 @@
 > **Navigation**: [Home](./Home) | [Official Plugins](./Official-Plugins) | [日本語 (Japanese)](./What-You-Can-Do-with-Plugins-JP) | [Main App: Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins)
 
+[Compatibility, licensing and security](./Compatibility-and-Security)
+
 # What You Can Do with Plugins: Typical Use Cases & Solutions
 
 MoleditPy features an official registry of **plugins** spanning quantum chemistry input creation, post-SCF analysis, AI molecular assistants, periodic surface modeling, and publication-grade rendering.

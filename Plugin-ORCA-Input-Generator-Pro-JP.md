@@ -8,8 +8,10 @@
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `Export ▸ ORCA Input...`（`add_export_action` で登録） |
-| 追加の依存関係 | PyQt6, RDKit, NumPy |
+| 追加の依存関係 | PySide6, RDKit, NumPy |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) と [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) を参照してください。
 
@@ -121,4 +123,4 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 
 -----
 
-*このページは **ORCA Input Generator Pro v3.10.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v4.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

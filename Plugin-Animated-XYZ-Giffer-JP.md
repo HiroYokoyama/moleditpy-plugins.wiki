@@ -8,6 +8,8 @@
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー配置 | `File ▸ Animated XYZ Giffer...` |
 | 追加依存パッケージ | `pillow` (アニメーションGIF保存時に必要。ビューポート再生のみなら追加不要) |
 
@@ -56,4 +58,4 @@ XYZ 軌跡は3Dビューアーで1フレームずつ再生します。
 
 -----
 
-*このページは **Animated XYZ Giffer v2026.10.08** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Animated XYZ Giffer v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

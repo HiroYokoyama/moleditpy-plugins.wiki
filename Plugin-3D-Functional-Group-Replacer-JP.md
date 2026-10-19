@@ -7,9 +7,11 @@
 | リポジトリ | [`moleditpy_3d_functional_group_replacer`](https://github.com/HiroYokoyama/moleditpy_3d_functional_group_replacer) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.10, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー配置 | `3D Edit ▸ 3D Functional Group Replacer...` |
-| 追加依存パッケージ | `rdkit`, `PyQt6` |
+| 追加依存パッケージ | `rdkit`, `PySide6` |
 
 全プラグインの一覧は [Official Plugins (日本語)](./Official-Plugins-JP) を参照してください。
 
@@ -61,4 +63,4 @@
 
 -----
 
-*このページは **3D Functional Group Replacer v1.0.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **3D Functional Group Replacer v2.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -8,8 +8,10 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | Selectable via the **3D Rendering Style** dropdown |
-| Extra dependencies | None (uses PyVista, NumPy, PyQt6 from the MoleditPy environment) |
+| Extra dependencies | None (uses PyVista, NumPy, PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -38,4 +40,4 @@ Unlike space-filling CPK displays that draw disconnected, intersecting spheres:
 
 -----
 
-*This page documents **VDW Radii Overlay v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **VDW Radii Overlay v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

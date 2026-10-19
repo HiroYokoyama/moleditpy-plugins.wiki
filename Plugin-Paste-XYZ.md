@@ -8,8 +8,10 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `File ▸ Paste XYZ...` |
-| Extra dependencies | None (uses RDKit and PyQt6 from the base MoleditPy environment) |
+| Extra dependencies | None (uses RDKit and PySide6 from the base MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -48,4 +50,4 @@ For multi-frame XYZ clipboard text, the first frame is pasted. The declared atom
 
 -----
 
-*This page documents **Paste XYZ v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Paste XYZ v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

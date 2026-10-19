@@ -1,0 +1,9 @@
+# 互換性・ライセンス・セキュリティ
+
+保守中のプラグインは MoleditPy `>=5.0.0, <6.0.0` と PySide6 を使用します。PyQt6 のプラグインを同じプロセスへ読み込まないでください。Python の対応範囲は各ページとレジストリで確認してください。
+
+旧 MoleditPy 4 用コレクションは [`2026.10.19-MoleditPy_4`](https://github.com/HiroYokoyama/moleditpy-plugins/tree/2026.10.19-MoleditPy_4)、3 用は [`2026.06.19-MoleditPy_3`](https://github.com/HiroYokoyama/moleditpy-plugins/tree/2026.06.19-MoleditPy_3)、2 用は [`2026.03.31-MoleditPy_2`](https://github.com/HiroYokoyama/moleditpy-plugins/tree/2026.03.31-MoleditPy_2) を参照してください。過去のタグは再現用で、セキュリティ修正の対象ではありません。外部プラグインにはそれぞれ独自のリリースがあります。
+
+独立したプラグインは作者がライセンスを選べます。移行対象の保守中の第一者コードは原則 LGPL-3.0-or-later です。NMRShiftDB2、PySCF Calculator、OpenBabel Conversion Tool は GPLv3 を維持します。Molibrary はプラグインが LGPL、本体の別サーバーが GPLv3 です。第三者ライブラリ・モデル・データの条件は変更されません。[適用範囲](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/LICENSING.md)と各配布物の通知を確認してください。
+
+プラグインはユーザーと同じ権限で動作し、サンドボックス化されていません。レジストリの SHA-256 は取得したバイト列の一致を確認するもので、安全性の監査や配布者の認証ではありません。[Security Policy](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/SECURITY.md)に従って非公開で報告してください。

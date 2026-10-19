@@ -2,7 +2,7 @@
 
 [English](./Plugin-Pets-in-Editor) · [公式プラグイン](./Official-Plugins-JP)
 
-MoleditPy 4.x のアプリ全体にアニメーションペットを表示するプラグインです。オーバーレイはマウス操作を通過させ、分子の編集と並行して動きます。
+MoleditPy 5.x のアプリ全体にアニメーションペットを表示するプラグインです。オーバーレイはマウス操作を通過させ、分子の編集と並行して動きます。
 
 ## インストールと操作
 
@@ -43,6 +43,12 @@ PNG と WebP のシートに対応します。
 - [リリースのダウンロード](https://github.com/HiroYokoyama/moleditpy_pets_in_editor/releases)
 - [プラグインのインストールと管理](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins)
 
+| | |
+| :--- | :--- |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| 対応 Python | `>=3.9, <3.15` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
+
 -----
 
-*このページは **Pets in Editor v0.3.1** について記載し、最終更新日は 2026-10-12 です。現在のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を確認してください。*
+*このページは **Pets in Editor v0.4.0** について記載し、最終更新日は 2026-10-19 です。現在のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を確認してください。*

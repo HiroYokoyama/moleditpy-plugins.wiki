@@ -8,6 +8,8 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `File ▸ Export ▸ Generate Rotation GIF...` |
 | Extra dependencies | `Pillow` (strongly recommended for transparent masking and color quantization) |
 
@@ -50,4 +52,4 @@ Like Auto Rotator, Rotation Giffer mathematically orbits the **camera** around t
 
 -----
 
-*This page documents **Rotation Giffer v1.3.2**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Rotation Giffer v2.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

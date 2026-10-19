@@ -8,8 +8,10 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Settings ▸ Metadata Saver...` (hooks project save/load) |
-| Extra dependencies | None (standard Python library & PyQt6) |
+| Extra dependencies | None (standard Python library & PySide6) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -62,4 +64,4 @@ The settings dialog allows you to select which fields are collected upon saving:
 
 -----
 
-*This page documents **Metadata Saver v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Metadata Saver v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

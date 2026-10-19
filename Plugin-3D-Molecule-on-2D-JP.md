@@ -7,9 +7,11 @@
 | リポジトリ | [`moleditpy_3d-molecule-on-2d`](https://github.com/HiroYokoyama/moleditpy_3d-molecule-on-2d) |
 | 作者 | HiroYokoyama |
 | 対応OS | Windows, macOS, Linux, WSL |
-| 対応Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `Settings ▸ 3D Molecule on 2D...` |
-| 追加依存関係 | なし（MoleditPy 環境の RDKit, PyQt6 を使用） |
+| 追加依存関係 | なし（MoleditPy 環境の RDKit, PySide6 を使用） |
 
 全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
@@ -48,4 +50,4 @@
 
 -----
 
-*このページは **3D Molecule on 2D v3.1.6** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **3D Molecule on 2D v4.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

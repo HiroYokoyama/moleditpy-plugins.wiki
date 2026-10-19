@@ -7,9 +7,11 @@
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/ORCA_Freq_Analyzer`) |
 | 作者 | HiroYokoyama |
 | 対応OS | Windows, macOS, Linux, WSL |
-| 対応Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `.out` / `.log` ファイル関連付けおよび `Plugins ▸ ORCA Freq Analyzer...` |
-| 追加依存関係 | なし（MoleditPy 環境の RDKit, PyQt6, NumPy, Pillow を使用） |
+| 追加依存関係 | なし（MoleditPy 環境の RDKit, PySide6, NumPy, Pillow を使用） |
 
 全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
@@ -55,4 +57,4 @@
 
 -----
 
-*このページは **ORCA Freq Analyzer v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Freq Analyzer v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

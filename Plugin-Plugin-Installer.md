@@ -7,9 +7,11 @@
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Plugin_Installer`) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.10, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Plugin ▸ Plugin Installer...` (pinned above the first menu divider) |
-| Extra dependencies | None (uses PyQt6 and standard Python library) |
+| Extra dependencies | None (uses PySide6 and standard Python library) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -59,4 +61,4 @@ The installed list includes disabled plugins. The project-page button opens an H
 
 -----
 
-*This page documents **Plugin Installer v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Plugin Installer v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

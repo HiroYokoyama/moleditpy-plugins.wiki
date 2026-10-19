@@ -7,9 +7,11 @@
 | リポジトリ | [`moleditpy_molecule_styler`](https://github.com/HiroYokoyama/moleditpy_molecule_styler) |
 | 作者 | HiroYokoyama |
 | 対応OS | Windows, macOS, Linux, WSL |
-| 対応Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.10, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `View ▸ Molecule Styler Panel`、および 3D Style セレクタの **Molecule Styler** 項目 |
-| 追加依存関係 | なし（MoleditPy 環境の PyVista, PyQt6, NumPy を使用） |
+| 追加依存関係 | なし（MoleditPy 環境の PyVista, PySide6, NumPy を使用） |
 
 全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
@@ -70,4 +72,4 @@
 
 -----
 
-*このページは **Molecule Styler v0.5.1** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Molecule Styler v0.6.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

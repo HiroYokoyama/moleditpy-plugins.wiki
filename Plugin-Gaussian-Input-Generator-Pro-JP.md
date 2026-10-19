@@ -8,8 +8,10 @@
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `Export ▸ Gaussian Input...` |
-| 追加の依存関係 | PyQt6, RDKit（いずれもホストアプリから既に提供されています） |
+| 追加の依存関係 | PySide6, RDKit（いずれもホストアプリから既に提供されています） |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
 
@@ -92,4 +94,4 @@ MoleditPy の3Dビューアで2、3、または4個の原子をクリックし�
 
 -----
 
-*このページは **Gaussian Input Generator Pro v1.5.0** を対象に、2026-09-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Input Generator Pro v2.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

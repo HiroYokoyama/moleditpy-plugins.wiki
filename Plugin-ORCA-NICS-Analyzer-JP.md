@@ -7,9 +7,11 @@
 | リポジトリ | [`moleditpy_orca_nics_analyzer`](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) |
 | 作者 | HiroYokoyama |
 | 対応OS | Windows, macOS, Linux, WSL |
-| 対応Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `Extensions ▸ ORCA NICS Analyzer...`（ORCA Result Analyzer 内の `Analysis ▸ NICS Analysis...` からも直接起動可能） |
-| 追加依存関係 | なし（MoleditPy 環境の PyQt6, NumPy, Matplotlib, PyVista を使用） |
+| 追加依存関係 | なし（MoleditPy 環境の PySide6, NumPy, Matplotlib, PyVista を使用） |
 
 全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
@@ -71,4 +73,4 @@
 
 -----
 
-*このページは **ORCA NICS Analyzer v0.6.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA NICS Analyzer v0.7.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

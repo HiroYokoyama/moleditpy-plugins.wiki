@@ -12,11 +12,13 @@ in the main application wiki. This wiki covers what the individual plugins do.
 
 ## Wiki pages
 
+* [Compatibility, licensing and security](./Compatibility-and-Security) — [JP](./Compatibility-and-Security-JP)
+
 * **Catalogue & Solutions**
   * [Official Plugins](./Official-Plugins) — [JP](./Official-Plugins-JP) — every plugin in the registry, with menu location, features and requirements
   * [What You Can Do with Plugins](./What-You-Can-Do-with-Plugins) — [JP](./What-You-Can-Do-with-Plugins-JP) — typical use cases, recommended toolchains, and comprehensive problem-solution guide
 
-* **Detailed guides (77 plugins)**
+* **Detailed guides (80 plugins)**
   * [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer) — [JP](./Plugin-3D-Functional-Group-Replacer-JP)
   * [3D Molecule on 2D](./Plugin-3D-Molecule-on-2D) — [JP](./Plugin-3D-Molecule-on-2D-JP)
   * [Advanced Rendering](./Plugin-Advanced-Rendering) — [JP](./Plugin-Advanced-Rendering-JP)
@@ -57,6 +59,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer) — [JP](./Plugin-Mapped-Cube-Viewer-JP)
   * [Metadata Saver](./Plugin-Metadata-Saver) — [JP](./Plugin-Metadata-Saver-JP)
   * [Molecule Comparator](./Plugin-Molecule-Comparator) — [JP](./Plugin-Molecule-Comparator-JP)
+  * [Molibrary Browser](./Plugin-Molibrary-Browser) — [JP](./Plugin-Molibrary-Browser-JP)
   * [Molecule Styler](./Plugin-Molecule-Styler) — [JP](./Plugin-Molecule-Styler-JP)
   * [NICS Placer](./Plugin-NICS-Placer) — [JP](./Plugin-NICS-Placer-JP)
   * [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) — [JP](./Plugin-NMR-Predictor-CASCADE-JP)
@@ -108,7 +111,7 @@ registry reads, headless tests, a check that validates every host API call
 against the application source, and a release workflow driven by a `v*.*.*` tag.
 
 For the API itself, see the manual in the main repository:
-[PLUGIN_DEVELOPMENT_MANUAL_V4.md](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/docs/PLUGIN_DEVELOPMENT_MANUAL_V4.md).
+[PLUGIN_DEVELOPMENT_MANUAL_V5.md](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/docs/PLUGIN_DEVELOPMENT_MANUAL_V5.md).
 
 Getting a released plugin listed here is a separate, manual step — see
 [CONTRIBUTING.md](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/CONTRIBUTING.md).

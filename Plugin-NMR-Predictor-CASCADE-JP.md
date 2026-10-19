@@ -9,9 +9,11 @@
 | リポジトリ | [`moleditpy_nmr_predictor_cascade`](https://github.com/HiroYokoyama/moleditpy_nmr_predictor_cascade)（README にスクリーンショットあり） |
 | 作者 | HiroYokoyama |
 | 対応OS | Windows, macOS, Linux, WSL |
-| 対応Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `Analysis ▸ NMR Prediction (CASCADE)...` |
-| 追加依存関係 | `matplotlib`（RDKit, PyVista, NumPy, PyQt6 は MoleditPy 同梱） — **さらに `nova.chem.colostate.edu` へのインターネット接続** |
+| 追加依存関係 | `matplotlib`（RDKit, PyVista, NumPy, PySide6 は MoleditPy 同梱） — **さらに `nova.chem.colostate.edu` へのインターネット接続** |
 
 全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
@@ -73,4 +75,4 @@ CASCADE の予測を利用する場合は次を引用してください：Y. Gua
 
 -----
 
-*このページは **NMR Predictor (CASCADE) v1.0.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NMR Predictor (CASCADE) v2.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

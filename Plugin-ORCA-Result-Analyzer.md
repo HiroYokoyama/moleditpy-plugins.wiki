@@ -8,8 +8,10 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `.out` file opener (drag-and-drop or `File ▸ Import`) + `Extensions ▸ ORCA Result Analyzer` |
-| Extra dependencies | RDKit, PyQt6, matplotlib, Pillow, scipy; `nmrsim` optional (J-coupling multiplet simulation in the NMR tool) |
+| Extra dependencies | RDKit, PySide6, matplotlib, Pillow, scipy; `nmrsim` optional (J-coupling multiplet simulation in the NMR tool) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -109,4 +111,4 @@ Properties, orbital bases, trajectories and cube lookup use the corresponding ca
 
 -----
 
-*This page documents **ORCA Result Analyzer v4.1.3**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v5.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

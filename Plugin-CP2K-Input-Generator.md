@@ -8,6 +8,8 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `File ▸ Export ▸ CP2K Input (Quickstep)...` |
 | Extra dependencies | None (uses NumPy, PyVista, RDKit from the MoleditPy environment) |
 
@@ -95,4 +97,4 @@ For reduced periodicity, the Poisson solver is `MT` for `NONE` or `XY`, and `ANA
 
 -----
 
-*This page documents **CP2K Input Generator v0.10.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CP2K Input Generator v0.11.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
