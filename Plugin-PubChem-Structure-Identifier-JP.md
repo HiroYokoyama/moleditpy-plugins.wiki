@@ -8,8 +8,10 @@
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー配置 | `Plugin ▸ PubChem Structure Identifier` |
-| 追加依存パッケージ | なし (Python標準ライブラリおよび MoleditPy の RDKit, PyQt6 を利用) |
+| 追加依存パッケージ | なし (Python標準ライブラリおよび MoleditPy の RDKit, PySide6 を利用) |
 
 プラグイン全体のカタログは [Official Plugins (日本語)](./Official-Plugins-JP) を参照してください。
 
@@ -45,4 +47,4 @@
 
 -----
 
-*このページは **PubChem Structure Identifier v2026.10.09** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PubChem Structure Identifier v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

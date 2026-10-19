@@ -8,8 +8,10 @@
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `.out` ファイルオープナー（ドラッグ&ドロップまたは `File ▸ Import`）+ `Extensions ▸ ORCA Result Analyzer` |
-| 追加の依存関係 | RDKit, PyQt6, matplotlib, Pillow, scipy；`nmrsim` はオプション（NMR ツールの J カップリング多重線シミュレーション用） |
+| 追加の依存関係 | RDKit, PySide6, matplotlib, Pillow, scipy；`nmrsim` はオプション（NMR ツールの J カップリング多重線シミュレーション用） |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
 
@@ -109,4 +111,4 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 
 -----
 
-*このページは **ORCA Result Analyzer v4.1.3** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v5.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

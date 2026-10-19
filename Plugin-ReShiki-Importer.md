@@ -12,8 +12,10 @@
 | Original application | [ReShiki](https://reshiki.com/) by Ameyanagi |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `File ▸ Import ▸ Import .rsk (ReShiki Importer)...` and `Edit ▸ Paste from ReShiki` (Ctrl+Alt+V) |
-| Extra dependencies | None (uses RDKit and PyQt6 from the MoleditPy environment) |
+| Extra dependencies | None (uses RDKit and PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -61,4 +63,4 @@ Supports ReShiki document format 17 (ReShiki 0.10). Newer formats are imported o
 
 -----
 
-*This page documents **ReShiki Importer v0.2.4**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ReShiki Importer v0.3.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

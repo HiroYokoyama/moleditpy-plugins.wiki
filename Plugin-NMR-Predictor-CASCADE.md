@@ -10,8 +10,10 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Analysis ▸ NMR Prediction (CASCADE)...` |
-| Extra dependencies | `matplotlib` (RDKit, PyVista, NumPy, PyQt6 come with MoleditPy) — **plus internet access to `nova.chem.colostate.edu`** |
+| Extra dependencies | `matplotlib` (RDKit, PyVista, NumPy, PySide6 come with MoleditPy) — **plus internet access to `nova.chem.colostate.edu`** |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -73,4 +75,4 @@ If you use CASCADE's predictions, please cite: Y. Guan, S. V. Shree Sowndarya, L
 
 -----
 
-*This page documents **NMR Predictor (CASCADE) v1.0.0**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NMR Predictor (CASCADE) v2.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

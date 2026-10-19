@@ -8,8 +8,10 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Plugins ▸ Molecule Comparator...` |
-| Extra dependencies | None (uses RDKit, PyQt6 from the MoleditPy environment) |
+| Extra dependencies | None (uses RDKit, PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -60,4 +62,4 @@ XYZ coordinates must be finite. Alignment applies to the active comparison entri
 
 -----
 
-*This page documents **Molecule Comparator v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molecule Comparator v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

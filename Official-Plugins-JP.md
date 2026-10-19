@@ -1,5 +1,7 @@
 # 公式プラグイン
 
+[互換性・ライセンス・セキュリティ](./Compatibility-and-Security-JP)
+
 このページは、MoleditPy の公式プラグインコレクション — [moleditpy-plugins](https://github.com/HiroYokoyama/moleditpy-plugins)（REGISTRY/plugins.json が、ブラウザ版 [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) と **Plugin Installer** プラグインの両方が参照する権威あるインデックスです）に含まれるすべてのプラグインをカタログ化したものです。インストール方法は [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) を参照してください。
 
 各プラグインには専用の解説ページが用意されており、以下およびカタログ各項目からリンクされています:
@@ -129,7 +131,6 @@
 | [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | Plugins メニュー（レガシー） | |
 | [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
 | [NWChem Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
-| [ORCA xyz2inp GUI](#orca-xyz2inp-gui) | DFT, File, Generator | Plugins メニュー（レガシー） | XYZ + テンプレート |
 | [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) | DFT, Generator | `Export ▸ ORCA Input...` | **[詳細ページ](./Plugin-ORCA-Input-Generator-Pro-JP)** |
 | [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) | Analysis, DFT, File | `.out` オープナー + `Extensions ▸ ORCA Result Analyzer` | **[詳細ページ](./Plugin-ORCA-Result-Analyzer-JP)** |
 | [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) | File, Generator | `Export ▸ Gaussian Input...` | **[詳細ページ](./Plugin-Gaussian-Input-Generator-Pro-JP)** |
@@ -151,7 +152,7 @@
 | [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | Plugins メニュー（レガシー） | ローカルの OpenAI 互換サーバー |
 | [MCP Server](#mcp-server) | AI | バックグラウンドサービス | Model Context Protocol |
 | [NICS Placer](#nics-placer) | Analysis, DFT | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
-| [Molibrary Browser](#molibrary-browser) | File | — | 社内ネットワーク化学データベースクライアント |
+| [Molibrary Browser](#molibrary-browser) | File | `Database ▸ Molibrary` | 社内ネットワーク化学データベースクライアント |
 | [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins メニュー（レガシー） | マルチフレーム XYZ の再生と GIF 録画 |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | カメラのライブ回転 |
@@ -198,15 +199,15 @@ Gaussian Cube ファイル（軌道、密度、その他の体積データ）を
 
 ### Cube File Viewer Advanced
 
-基本版の Cube Viewer と同じ cube 可視化の役割を持ちますが、Advanced Rendering と同じ PBR/SSAO その他のポストプロセッシングパイプラインで描画します。こちらも `.cube`/`.cub` ファイルオープナーです。依存関係：RDKit、PyVista、NumPy、PyQt6。
+基本版の Cube Viewer と同じ cube 可視化の役割を持ちますが、Advanced Rendering と同じ PBR/SSAO その他のポストプロセッシングパイプラインで描画します。こちらも `.cube`/`.cub` ファイルオープナーです。依存関係：RDKit、PyVista、NumPy、PySide6。
 
 ### Mapped Cube Viewer
 
-あるスカラー特性（例：ESP）を、別の cube ファイル（例：電子密度）から生成した等値面上にマッピングします — いわゆる「ESP マッピング密度サーフェス」プロットの定番手法です。レガシーの `run(mw)` プラグインとして **Plugins** メニューに自動登録されます。依存関係：NumPy、PyVista、PyQt6、RDKit。
+あるスカラー特性（例：ESP）を、別の cube ファイル（例：電子密度）から生成した等値面上にマッピングします — いわゆる「ESP マッピング密度サーフェス」プロットの定番手法です。レガシーの `run(mw)` プラグインとして **Plugins** メニューに自動登録されます。依存関係：NumPy、PyVista、PySide6、RDKit。
 
 ### Orbital Comparator
 
-最大4つの `.cube` ファイルを並べて読み込み・比較します — それぞれに独自の色、等値、不透明度、レンダリングスタイルを設定可能です。レガシーの `run(mw)` プラグイン（Plugins メニュー）で、条件付きで cube ファイルオープナーも登録します。依存関係：PyQt6、NumPy、PyVista。
+最大4つの `.cube` ファイルを並べて読み込み・比較します — それぞれに独自の色、等値、不透明度、レンダリングスタイルを設定可能です。レガシーの `run(mw)` プラグイン（Plugins メニュー）で、条件付きで cube ファイルオープナーも登録します。依存関係：PySide6、NumPy、PyVista。
 
 ### Encrypted Project
 
@@ -214,27 +215,27 @@ Gaussian Cube ファイル（軌道、密度、その他の体積データ）を
 
 ### Gaussian FCHK Loader
 
-ビューアそのものではなく、賢いディスパッチャーです。`.fchk`/`.fch`/`.fck` を高優先度（100）のファイルオープナーとして登録し、ファイルの内容に応じて Gaussian Freq Analyzer か Gaussian MO Analyzer のどちらかに処理を引き渡します。メニュー項目なし。依存関係：PyQt6。
+ビューアそのものではなく、賢いディスパッチャーです。`.fchk`/`.fch`/`.fck` を高優先度（100）のファイルオープナーとして登録し、ファイルの内容に応じて Gaussian Freq Analyzer か Gaussian MO Analyzer のどちらかに処理を引き渡します。メニュー項目なし。依存関係：PySide6。
 
 ### Gaussian Freq Analyzer
 
-Gaussian FCHK ファイルの振動数を解析します：IR スペクトル表示、アニメーション付き基準振動、アニメーションの GIF エクスポート。上記の FCHK Loader を通じた `.fchk` 拡張子の関連付け、またはレガシーの Plugins メニューエントリから開きます。自身の直接的なメニューアクションは、そのディスパッチに一本化するため無効化されています。依存関係：RDKit、PyQt6、NumPy、Pillow。
+Gaussian FCHK ファイルの振動数を解析します：IR スペクトル表示、アニメーション付き基準振動、アニメーションの GIF エクスポート。上記の FCHK Loader を通じた `.fchk` 拡張子の関連付け、またはレガシーの Plugins メニューエントリから開きます。自身の直接的なメニューアクションは、そのディスパッチに一本化するため無効化されています。依存関係：RDKit、PySide6、NumPy、Pillow。
 
 ### Gaussian MO Analyzer
 
-Gaussian FCHK ファイルから分子軌道を可視化するために、その場で Cube ファイルを生成します。S、P、D、F、球面調和の G 殻に対応 — 特筆すべきは、正確にレンダリングできない基底関数を持つファイルは、誤った曲面を黙って表示するのではなく **拒否する** 点です。ほとんどの同梱プラグインが単一の `.py` ファイルであるのに対し、複数ファイルの zip パッケージ（`gaussian_fchk_mo_analyzer/`）として配布されます。`.fchk`/`.fch`/`.fck`（優先度10）とドラッグ&ドロップハンドラーを登録します。依存関係：RDKit、NumPy、PyVista、PyQt6。
+Gaussian FCHK ファイルから分子軌道を可視化するために、その場で Cube ファイルを生成します。S、P、D、F、球面調和の G 殻に対応 — 特筆すべきは、正確にレンダリングできない基底関数を持つファイルは、誤った曲面を黙って表示するのではなく **拒否する** 点です。ほとんどの同梱プラグインが単一の `.py` ファイルであるのに対し、複数ファイルの zip パッケージ（`gaussian_fchk_mo_analyzer/`）として配布されます。`.fchk`/`.fch`/`.fck`（優先度10）とドラッグ&ドロップハンドラーを登録します。依存関係：RDKit、NumPy、PyVista、PySide6。
 
 ### ORCA Freq Analyzer
 
-Gaussian Freq Analyzer の ORCA 出力版です：ORCA の `.out`/`.log` ファイルから IR スペクトル、アニメーション付き基準振動、GIF エクスポートを提供します。依存関係：RDKit、PyQt6、NumPy、Pillow。
+Gaussian Freq Analyzer の ORCA 出力版です：ORCA の `.out`/`.log` ファイルから IR スペクトル、アニメーション付き基準振動、GIF エクスポートを提供します。依存関係：RDKit、PySide6、NumPy、Pillow。
 
 ### Blender Export
 
-現在の分子を、素の Blender Python（`bpy`）スクリプトとしてエクスポートします。Blender 内で実行すると3Dシーンを再現できます — MoleditPy 側のマシンに Blender をインストールする必要はありません。`Export ▸ Export to Blender Script...`。依存関係：RDKit、NumPy、PyQt6。（より高機能な別プラグイン **Blender Export Pro** とは別物です。下記「AI 関連のスタンドアロンプラグイン」の節を参照。）
+現在の分子を、素の Blender Python（`bpy`）スクリプトとしてエクスポートします。Blender 内で実行すると3Dシーンを再現できます — MoleditPy 側のマシンに Blender をインストールする必要はありません。`Export ▸ Export to Blender Script...`。依存関係：RDKit、NumPy、PySide6。（より高機能な別プラグイン **Blender Export Pro** とは別物です。下記「AI 関連のスタンドアロンプラグイン」の節を参照。）
 
 ### POV-Ray Export
 
-現在のシーンを、MoleditPy 外部でのプロフェッショナルなレイトレーシングレンダリング用に POV-Ray シーンファイルとしてエクスポートします。`Export ▸ Export to POV-Ray Scene...`。依存関係：RDKit、NumPy、PyQt6。
+現在のシーンを、MoleditPy 外部でのプロフェッショナルなレイトレーシングレンダリング用に POV-Ray シーンファイルとしてエクスポートします。`Export ▸ Export to POV-Ray Scene...`。依存関係：RDKit、NumPy、PySide6。
 
 ### Animated XYZ Giffer
 
@@ -274,23 +275,23 @@ RDKit の ETKDG ベースのコンフォメーションサンプリングとエ�
 
 ### Symmetry Analyzer
 
-分子の点群対称性を解析し、構造を理想的なジオメトリに対称化できます。`3D Edit ▸ Symmetrize...`。依存関係：RDKit、PyQt6、pymatgen。
+分子の点群対称性を解析し、構造を理想的なジオメトリに対称化できます。`3D Edit ▸ Symmetrize...`。依存関係：RDKit、PySide6、pymatgen。
 
 ### Compound Info Report
 
-化合物情報レポート（物性、アダクト、構造）を生成します — 合成した化合物を記録するのに便利です。`Analysis ▸ Compound Info Report...`。依存関係：RDKit、PyQt6。
+化合物情報レポート（物性、アダクト、構造）を生成します — 合成した化合物を記録するのに便利です。`Analysis ▸ Compound Info Report...`。依存関係：RDKit、PySide6。
 
 ### MS Spectrum Simulation Neo
 
-現在の分子の分子イオン（または [M+H]+ などのアダクトイオン）の同位体パターンをシミュレートし、ガウス関数によるピークのブロードニングと、インタラクティブなズーム/パンに対応します（開裂・フラグメンテーションはシミュレーションしません）。`add_analysis_tool` 経由で登録されるため、**Analysis** メニューに置かれます。依存関係：RDKit、NumPy、PyQt6。
+現在の分子の分子イオン（または [M+H]+ などのアダクトイオン）の同位体パターンをシミュレートし、ガウス関数によるピークのブロードニングと、インタラクティブなズーム/パンに対応します（開裂・フラグメンテーションはシミュレーションしません）。`add_analysis_tool` 経由で登録されるため、**Analysis** メニューに置かれます。依存関係：RDKit、NumPy、PySide6。
 
 ### Elemental Analysis
 
-現在の分子の理論元素組成（質量 %）を計算し（溶媒和物にも対応）、論文用の「Anal. Calcd for」の一文を作成します。結果はテキストまたは表としてコピーできます。計算値のみを扱い、実測値との比較は行いません。`add_analysis_tool` 経由で登録されるため、**Analysis** メニューに置かれます。依存関係：RDKit、PyQt6。詳しくは [プラグイン: Elemental Analysis](./Plugin-Elemental-Analysis-JP) を参照してください。
+現在の分子の理論元素組成（質量 %）を計算し（溶媒和物にも対応）、論文用の「Anal. Calcd for」の一文を作成します。結果はテキストまたは表としてコピーできます。計算値のみを扱い、実測値との比較は行いません。`add_analysis_tool` 経由で登録されるため、**Analysis** メニューに置かれます。依存関係：RDKit、PySide6。詳しくは [プラグイン: Elemental Analysis](./Plugin-Elemental-Analysis-JP) を参照してください。
 
 ### Molecule Comparator
 
-複数の分子を3Dで比較し、RMSD を計算してアラインメントします — 右クリックの「Export Coordinates as MOL/XYZ」アクションも追加します。レガシーの `run(mw)`（Plugins メニュー）。依存関係：RDKit、PyQt6。
+複数の分子を3Dで比較し、RMSD を計算してアラインメントします — 右クリックの「Export Coordinates as MOL/XYZ」アクションも追加します。レガシーの `run(mw)`（Plugins メニュー）。依存関係：RDKit、PySide6。
 
 -----
 
@@ -298,31 +299,31 @@ RDKit の ETKDG ベースのコンフォメーションサンプリングとエ�
 
 ### Atom Colorizer
 
-3Dビューアで原子を選択し、色を適用します。設定はプロジェクトとともに保存されます。レガシーの `run(mw)`（Plugins メニュー）。依存関係：NumPy、PyVista、PyQt6。
+3Dビューアで原子を選択し、色を適用します。設定はプロジェクトとともに保存されます。レガシーの `run(mw)`（Plugins メニュー）。依存関係：NumPy、PyVista、PySide6。
 
 ### Bond Colorizer
 
-Atom Colorizer の結合版です — 3Dビューアでインデックスや原子ペアによって結合を選択し、色付けします。レガシーの `run(mw)`（Plugins メニュー）。依存関係：NumPy、PyVista、PyQt6。
+Atom Colorizer の結合版です — 3Dビューアでインデックスや原子ペアによって結合を選択し、色付けします。レガシーの `run(mw)`（Plugins メニュー）。依存関係：NumPy、PyVista、PySide6。
 
 ### VDW Radii Overlay
 
-ファンデルワールス半径を、原子ごとの球ではなく PyVista を使って1つの結合されたサーフェスとして可視化します。選択可能な **3D レンダリングスタイル** として登録され、独自のメニュー項目はありません。依存関係：PyVista、NumPy、PyQt6。
+ファンデルワールス半径を、原子ごとの球ではなく PyVista を使って1つの結合されたサーフェスとして可視化します。選択可能な **3D レンダリングスタイル** として登録され、独自のメニュー項目はありません。依存関係：PyVista、NumPy、PySide6。
 
 ### Vector Viewer
 
-分子に付随するベクトル（例：双極子モーメント）を3Dで可視化し、その表示を PNG としてエクスポートできます。レガシーの `run(mw)`（Plugins メニュー）。依存関係：NumPy、PyQt6、PyVista。
+分子に付随するベクトル（例：双極子モーメント）を3Dで可視化し、その表示を PNG としてエクスポートできます。レガシーの `run(mw)`（Plugins メニュー）。依存関係：NumPy、PySide6、PyVista。
 
 ### Advanced Rendering
 
-シーンのライティング、影、ポストプロセッシングエフェクト（SSAO、Depth Peeling、EDL）、原子/結合のレンダリング（PBR、シルエット）をきめ細かく制御できます。選択可能な複数の3Dスタイルと `Settings ▸ Advanced Graphics Settings` を登録します。依存関係：PyVista、PyQt6、NumPy。
+シーンのライティング、影、ポストプロセッシングエフェクト（SSAO、Depth Peeling、EDL）、原子/結合のレンダリング（PBR、シルエット）をきめ細かく制御できます。選択可能な複数の3Dスタイルと `Settings ▸ Advanced Graphics Settings` を登録します。依存関係：PyVista、PySide6、NumPy。
 
 ### High Resolution Imager
 
-モニタのサイズに関係なく、任意の解像度で3Dビューの高解像度スクリーンショットを撮影します。`Export ▸ High Resolution Screenshot...`。依存関係：PyVista、PyQt6。
+モニタのサイズに関係なく、任意の解像度で3Dビューの高解像度スクリーンショットを撮影します。`Export ▸ High Resolution Screenshot...`。依存関係：PyVista、PySide6。
 
 ### Dark Mode Theme
 
-読み込み時にアプリケーション全体にダークモードのスタイルシートを自動適用します — メニュー項目のない `autorun()` プラグインで、インストールして再起動するだけです。依存関係：PyQt6。
+読み込み時にアプリケーション全体にダークモードのスタイルシートを自動適用します — メニュー項目のない `autorun()` プラグインで、インストールして再起動するだけです。依存関係：PySide6。
 
 -----
 
@@ -330,7 +331,7 @@ Atom Colorizer の結合版です — 3Dビューアでインデックスや原�
 
 ### 量子化学入力ジェネレーター群
 
-5つのプラグインが同じ設計を共有しています：レガシーの `run(mw)` ダイアログ（**Plugins** メニューに自動登録、`initialize()` なし）、「分子が読み込まれていません」という共通の警告ガード、そして特定の量子化学パッケージ向けのプレーンな入力テキスト作成に特化している点です。それぞれ依存関係は RDKit、PyQt6。
+5つのプラグインが同じ設計を共有しています：レガシーの `run(mw)` ダイアログ（**Plugins** メニューに自動登録、`initialize()` なし）、「分子が読み込まれていません」という共通の警告ガード、そして特定の量子化学パッケージ向けのプレーンな入力テキスト作成に特化している点です。それぞれ依存関係は RDKit、PySide6。
 
 | プラグイン | 対象パッケージ |
 | :--- | :--- |
@@ -342,13 +343,7 @@ Atom Colorizer の結合版です — 3Dビューアでインデックスや原�
 
 ### ORCA xyz2inp GUI
 
-ORCA Input Generator Pro の、よりシンプルで古い兄弟分です：テンプレートを使って XYZ データから ORCA 入力ファイルを生成します。`moleditpy-plugins` 自体ではなく独自のリポジトリ（[`orca_xyz2inp`](https://github.com/HiroYokoyama/orca_xyz2inp)）から配布されていますが、そのダウンロードは同梱スタイルの単一 `.py` ファイルとしてレジストリに登録されています。レガシーの `run(mw)`（Plugins メニュー）。依存関係：RDKit、PyQt6。MoleditPy 3.0.0 まで互換性があります。
-
------
-
-## 周期系／固体
-
-周期系 DFT 向けに、それぞれ独立したリポジトリで配布される 4 つのプラグインがあります。入力ジェネレーター 3 つは共通の設計です：**構造の入力元は 3 種類** — MoleditPy で開いている分子（直方体の真空ボックスに入れる）、ディスク上の `.cif`（非対称単位をファイル自身の対称操作で展開）、または [CIF Viewer](./Plugin-CIF-Viewer-JP) パネルに読み込まれている構造 — に加えて、a/b/c を個別に指定するスーパーセル、スラブ用の軸ごとの真空層、逆格子空間の目標間隔から求める k 点メッシュを備えています。依存関係はいずれも NumPy、PyVista、RDKit。
+この旧 PyQt6 プラグインは現行レジストリで非表示です。MoleditPy 5 には、PySide6 対応の ORCA Input Generator Pro を使用してください。
 
 ### VASP Input Generator
 
@@ -376,35 +371,35 @@ POSCAR/INCAR/KPOINTS を出力します。タスクプリセット（一点計�
 
 ### Settings Saver
 
-1つの統合ダイアログで設定プリセットの保存、読み込み、編集、管理ができます。`Settings ▸ Presets...`。**Edit...** ではプリセットをキー単位で編集でき、値の変更、名前の変更、キーの追加・削除に加えて、読み込み時に適用するキーをチェックボックスで選べます。チェックを外したキーは適用されず、現在の値がそのまま保持されます。値が空のキー（古いプリセット由来のものも、ここで消したものも）はグレー表示でスキップされますが、値を入力すればその場で適用対象に戻ります。依存関係：PyQt6。
+1つの統合ダイアログで設定プリセットの保存、読み込み、編集、管理ができます。`Settings ▸ Presets...`。**Edit...** ではプリセットをキー単位で編集でき、値の変更、名前の変更、キーの追加・削除に加えて、読み込み時に適用するキーをチェックボックスで選べます。チェックを外したキーは適用されず、現在の値がそのまま保持されます。値が空のキー（古いプリセット由来のものも、ここで消したものも）はグレー表示でスキップされますが、値を入力すればその場で適用対象に戻ります。依存関係：PySide6。
 
 ### Structural Updater
 
-完全な再エンベッディングを行わずに、既存の3Dコンフォメーションに2D構造編集を反映させます — 置換基の追加など、最適化済みジオメトリの残りの部分を失いたくない小さな編集に便利です。`Settings ▸ Structural Updater...`。依存関係：RDKit、PyQt6。
+完全な再エンベッディングを行わずに、既存の3Dコンフォメーションに2D構造編集を反映させます — 置換基の追加など、最適化済みジオメトリの残りの部分を失いたくない小さな編集に便利です。`Settings ▸ Structural Updater...`。依存関係：RDKit、PySide6。
 
 ### Dummy Atom Mode
 
-メニューアクションではなくツールバートグルとして、2Dエディタにダミー原子（`*`）配置モードを追加します。依存関係：RDKit、PyQt6。
+メニューアクションではなくツールバートグルとして、2Dエディタにダミー原子（`*`）配置モードを追加します。依存関係：RDKit、PySide6。
 
 ### Plugin Installer
 
-公式レジストリに対する更新確認、新規プラグインのインストール、手動での再インストールを、すべて MoleditPy の中から行えます。`Plugin ▸ Plugin Installer...`。全体のインストールフローの中での位置づけは [Using Plugins §7](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP#7-公式プラグインコレクション) を参照してください。依存関係：PyQt6。
+公式レジストリに対する更新確認、新規プラグインのインストール、手動での再インストールを、すべて MoleditPy の中から行えます。`Plugin ▸ Plugin Installer...`。全体のインストールフローの中での位置づけは [Using Plugins §7](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP#7-公式プラグインコレクション) を参照してください。依存関係：PySide6。
 
 ### Python Console
 
-アプリケーションに組み込まれたインタラクティブな Python インタープリタで、実行時のスクリプティング用に名前空間に `mw`（MainWindow）と `mol`（現在の分子）がバインドされています。レガシーの `run(mw)`（Plugins メニュー）。**サンドボックス化されていません** — 入力した任意のコードを実行できます。依存関係：RDKit、PyQt6。
+アプリケーションに組み込まれたインタラクティブな Python インタープリタで、実行時のスクリプティング用に名前空間に `mw`（MainWindow）と `mol`（現在の分子）がバインドされています。レガシーの `run(mw)`（Plugins メニュー）。**サンドボックス化されていません** — 入力した任意のコードを実行できます。依存関係：RDKit、PySide6。
 
 ### XYZ Editor
 
-原子座標と元素記号のテーブルベースエディタで、ゴースト原子や、テーブル上での原子の直接的な追加/削除に対応しています。`3D Edit ▸ XYZ Editor...`。依存関係：RDKit、PyQt6。
+原子座標と元素記号のテーブルベースエディタで、ゴースト原子や、テーブル上での原子の直接的な追加/削除に対応しています。`3D Edit ▸ XYZ Editor...`。依存関係：RDKit、PySide6。
 
 ### Bond Editor
 
-テーブルベースの結合エディタです：結合の追加/削除、結合次数の変更、結合の片側を移動させる数値指定による結合長の設定ができます。既定の Interactive モードでは3Dビュー上で直接編集でき、結合をクリックすると単結合・二重結合・三重結合が順に切り替わり、右クリックで削除、原子から原子へのドラッグで結合を生成します。芳香環は編集前にケクレ化され、編集後に芳香族性が再認識されます。Interactive モードを無効にすると、クリックで結合を選択するモードと、2つの原子をクリックして結合を作成するモードを使えます。**Adjust H** で結合次数変更後の水素数を整え、**Estimate Bonds** で3D座標から結合と結合次数を推定し直し、**Kekulize** / **Aromatize** で芳香族表記を切り替えます。`3D Edit ▸ Bond Editor...`。依存関係：RDKit、PyQt6、PyVista、NumPy。**[詳細ページ](./Plugin-Bond-Editor-JP)**
+テーブルベースの結合エディタです：結合の追加/削除、結合次数の変更、結合の片側を移動させる数値指定による結合長の設定ができます。既定の Interactive モードでは3Dビュー上で直接編集でき、結合をクリックすると単結合・二重結合・三重結合が順に切り替わり、右クリックで削除、原子から原子へのドラッグで結合を生成します。芳香環は編集前にケクレ化され、編集後に芳香族性が再認識されます。Interactive モードを無効にすると、クリックで結合を選択するモードと、2つの原子をクリックして結合を作成するモードを使えます。**Adjust H** で結合次数変更後の水素数を整え、**Estimate Bonds** で3D座標から結合と結合次数を推定し直し、**Kekulize** / **Aromatize** で芳香族表記を切り替えます。`3D Edit ▸ Bond Editor...`。依存関係：RDKit、PySide6、PyVista、NumPy。**[詳細ページ](./Plugin-Bond-Editor-JP)**
 
 ### Charge Editor
 
-原子ごとの形式電荷とラジカル電子数を編集できるテーブルベースエディタです。3Dビューで原子をクリックして選択し、結果としての全体の電荷とスピン多重度を確認できます — DFT の入力を正しく設定するのに便利です。`3D Edit ▸ Charge Editor...`。依存関係：RDKit、PyQt6、PyVista、NumPy。
+原子ごとの形式電荷とラジカル電子数を編集できるテーブルベースエディタです。3Dビューで原子をクリックして選択し、結果としての全体の電荷とスピン多重度を確認できます — DFT の入力を正しく設定するのに便利です。`3D Edit ▸ Charge Editor...`。依存関係：RDKit、PySide6、PyVista、NumPy。
 
 ### PubChem Name Resolver
 
@@ -412,7 +407,7 @@ PubChem PUG REST API 経由で、化学物質名や識別子を構造に解決�
 
 ### PubChem Structure Identifier
 
-化学物質名を解決し、PubChem から分子特性（名称、分子式、分子量）を取得します。レガシーの `run(mw)`（Plugins メニュー）。依存関係：RDKit、PyQt6。
+化学物質名を解決し、PubChem から分子特性（名称、分子式、分子量）を取得します。レガシーの `run(mw)`（Plugins メニュー）。依存関係：RDKit、PySide6。
 
 -----
 
@@ -420,7 +415,7 @@ PubChem PUG REST API 経由で、化学物質名や識別子を構造に解決�
 
 ### Chat with Molecule Neo ファミリー
 
-同一ツールの3つのバリエーションです — 現在読み込まれている分子について LLM とチャットでき、SMILES のコンテキストが会話に自動的に注入されます。3つとも独自のメニューアクションを持たないレガシーの `run(mw)` プラグイン（Plugins メニュー）で、依存関係として RDKit、PyQt6、`markdown`、`matplotlib` を共有しています。
+同一ツールの3つのバリエーションです — 現在読み込まれている分子について LLM とチャットでき、SMILES のコンテキストが会話に自動的に注入されます。3つとも独自のメニューアクションを持たないレガシーの `run(mw)` プラグイン（Plugins メニュー）で、依存関係として RDKit、PySide6、`markdown`、`matplotlib` を共有しています。
 
 | バリアント | バックエンド | 追加の依存関係 |
 | :--- | :--- | :--- |
@@ -440,11 +435,11 @@ MoleditPy を [Model Context Protocol](https://modelcontextprotocol.io/) 経由�
 
 ### NICS Placer
 
-現在の3D構造中の環（芳香族・非芳香族の両方）を検出し、NICS(0)/NICS(1)± のプローブ位置に `Bq` ゴースト原子を配置します — NICS(1)± は SVD による最良適合環平面を使用し、NICS(0.5)/NICS(2) のようなバリアント用にプローブの高さを調整可能です。`custom_symbol` プロパティを通じて ORCA Input Generator Pro と互換性があり、プローブが生成される `.inp` にそのまま引き継がれます。付随する **Grid** モードでは、2D/3D スキャン用に矩形の平面/ボックス状のプローブを配置できます。`3D Edit ▸ NICS Placer...` と `3D Edit ▸ NICS Grid (2D, 3D)...`。依存関係：RDKit、PyQt6。
+現在の3D構造中の環（芳香族・非芳香族の両方）を検出し、NICS(0)/NICS(1)± のプローブ位置に `Bq` ゴースト原子を配置します — NICS(1)± は SVD による最良適合環平面を使用し、NICS(0.5)/NICS(2) のようなバリアント用にプローブの高さを調整可能です。`custom_symbol` プロパティを通じて ORCA Input Generator Pro と互換性があり、プローブが生成される `.inp` にそのまま引き継がれます。付随する **Grid** モードでは、2D/3D スキャン用に矩形の平面/ボックス状のプローブを配置できます。`3D Edit ▸ NICS Placer...` と `3D Edit ▸ NICS Grid (2D, 3D)...`。依存関係：RDKit、PySide6。
 
 ### ORCA NICS Analyzer
 
-NICS 検討の「読み側」を担うプラグインです：NICS Placer などでゴーストプローブを配置し、ORCA の NMR ジョブを実行したあと、その `.out` をここで開きます。得られるものはプローブの配置に応じて変わります — 少数のプローブなら NICS(0)/NICS(1)、NICS_zz、環平面からの距離、芳香性／反芳香性の判定を並べた **Probes** テーブル、直線状なら極値をマークした **1D Scan** プロファイル、平面状なら分子を重ね描画した **2D Map** の塗り分け等高線、箱状なら MoleditPy の 3D ビューアーに描かれる **3D ICSS** の ± 等値面です。プローブ／スキャン／グリッドの CSV、プロット画像（PNG/PDF/SVG）、Gaussian `.cube`、テキストサマリを、タブごとにも一括でもエクスポートできます。matplotlib と PyVista は実行時オプションで、無い場合はそれを使うタブが不足を説明し、他はそのまま動作します。独自のリポジトリ（[`moleditpy_orca_nics_analyzer`](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer)）から配布されます。`Extensions ▸ ORCA NICS Analyzer...`。依存関係：PyQt6、NumPy、matplotlib、PyVista。
+NICS 検討の「読み側」を担うプラグインです：NICS Placer などでゴーストプローブを配置し、ORCA の NMR ジョブを実行したあと、その `.out` をここで開きます。得られるものはプローブの配置に応じて変わります — 少数のプローブなら NICS(0)/NICS(1)、NICS_zz、環平面からの距離、芳香性／反芳香性の判定を並べた **Probes** テーブル、直線状なら極値をマークした **1D Scan** プロファイル、平面状なら分子を重ね描画した **2D Map** の塗り分け等高線、箱状なら MoleditPy の 3D ビューアーに描かれる **3D ICSS** の ± 等値面です。プローブ／スキャン／グリッドの CSV、プロット画像（PNG/PDF/SVG）、Gaussian `.cube`、テキストサマリを、タブごとにも一括でもエクスポートできます。matplotlib と PyVista は実行時オプションで、無い場合はそれを使うタブが不足を説明し、他はそのまま動作します。独自のリポジトリ（[`moleditpy_orca_nics_analyzer`](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer)）から配布されます。`Extensions ▸ ORCA NICS Analyzer...`。依存関係：PySide6、NumPy、matplotlib、PyVista。
 
 -----
 
@@ -452,45 +447,45 @@ NICS 検討の「読み側」を担うプラグインです：NICS Placer など
 
 ### Molibrary Browser
 
-MoleditPy をローカルの **Molibrary** サーバー — スタンドアロンの社内ネットワーク化学構造・プロトコルデータベース — に接続し、構造の検索とインポートを行います。`moleditpy_*` という名前のリポジトリではなく、[`chem_db_web`](https://github.com/HiroYokoyama/chem_db_web) リポジトリから配布されています。依存関係：RDKit、PyQt6。
+MoleditPy をローカルの **Molibrary** サーバー — スタンドアロンの社内ネットワーク化学構造・プロトコルデータベース — に接続し、構造の検索とインポートを行います。`moleditpy_*` という名前のリポジトリではなく、[`chem_db_web`](https://github.com/HiroYokoyama/chem_db_web) リポジトリから配布されています。依存関係：RDKit、PySide6。 **[専用ページ](./Plugin-Molibrary-Browser-JP)**
 
 ### Rotation Giffer
 
-グローバル軸（X/Y/Z）またはローカルなビュー軸（Roll/Pitch/Yaw）を中心にカメラを周回させて、回転する GIF をエクスポートします。逆回転トグル、設定可能な合計角度（10°〜3600°）、フレーム数、FPS、透過背景でのエクスポート、GIF のカラーバンディングを避けるための SSAA と適応的なカラー量子化に対応しています。`Export ▸ Generate Rotation GIF...`。依存関係：PyVista、PyQt6。Pillow はオプションですが強く推奨されます（透過エクスポートと量子化パイプラインに必要）。
+グローバル軸（X/Y/Z）またはローカルなビュー軸（Roll/Pitch/Yaw）を中心にカメラを周回させて、回転する GIF をエクスポートします。逆回転トグル、設定可能な合計角度（10°〜3600°）、フレーム数、FPS、透過背景でのエクスポート、GIF のカラーバンディングを避けるための SSAA と適応的なカラー量子化に対応しています。`Export ▸ Generate Rotation GIF...`。依存関係：PyVista、PySide6。Pillow はオプションですが強く推奨されます（透過エクスポートと量子化パイプラインに必要）。
 
 ### Auto Rotator
 
-選択した軸 — グローバル X/Y/Z、またはビュー相対の Roll/Elevation/Azimuth — を中心にカメラを周回させ続けることで、3Dビューアを連続的に回転させます。調整可能で符号反転もできる °/s 単位の速度で、ライブプレゼンテーション向けです（Rotation Giffer の、記録を行わない対になるツールです）。`View ▸ Auto Rotator...`。依存関係：PyVista、PyQt6、NumPy。
+選択した軸 — グローバル X/Y/Z、またはビュー相対の Roll/Elevation/Azimuth — を中心にカメラを周回させ続けることで、3Dビューアを連続的に回転させます。調整可能で符号反転もできる °/s 単位の速度で、ライブプレゼンテーション向けです（Rotation Giffer の、記録を行わない対になるツールです）。`View ▸ Auto Rotator...`。依存関係：PyVista、PySide6、NumPy。
 
 ### Pets in Editor
 
-アプリ全体にマウス操作を妨げない Qt ペットオーバーレイを表示します。`Plugins ▸ Pets in Editor` の Toggle Pet Visibility、Import Pet、Settings から操作します。`pet.json` と PNG/WebP スプライト、または ZIP を取り込み、サイズ・速度・活動レベルを設定できます。MoleditPy 4.x 向けで、追加の Python 依存関係はありません。**[詳細ページ](./Plugin-Pets-in-Editor-JP)**
+アプリ全体にマウス操作を妨げない Qt ペットオーバーレイを表示します。`Plugins ▸ Pets in Editor` の Toggle Pet Visibility、Import Pet、Settings から操作します。`pet.json` と PNG/WebP スプライト、または ZIP を取り込み、サイズ・速度・活動レベルを設定できます。MoleditPy 5.x 向けで、追加の Python 依存関係はありません。**[詳細ページ](./Plugin-Pets-in-Editor-JP)**
 
 ### Molecule Styler
 
-右側のドックパネルに、結合していない分子を一覧表示し、分子ごと・原子ごとにスタイル（CPK・Custom CPK・Ball & Stick・Stick・Wireframe・Hidden）を選べます。選択した行は 3D 上で黄色にハイライトされ、スタイルは原子の unique ID に紐づけてプロジェクトに保存されます。スタイルを選ぶとパネルが自動で開きます。`View ▸ Molecule Styler Panel` と 3D スタイルセレクタ。依存関係：PyVista、PyQt6、NumPy。
+右側のドックパネルに、結合していない分子を一覧表示し、分子ごと・原子ごとにスタイル（CPK・Custom CPK・Ball & Stick・Stick・Wireframe・Hidden）を選べます。選択した行は 3D 上で黄色にハイライトされ、スタイルは原子の unique ID に紐づけてプロジェクトに保存されます。スタイルを選ぶとパネルが自動で開きます。`View ▸ Molecule Styler Panel` と 3D スタイルセレクタ。依存関係：PyVista、PySide6、NumPy。
 
 Custom CPK の **Size %** は 10〜300% に設定できます。3D の空白をクリックすると選択が解除されます。
 
 ### Camera Position Setter
 
-3Dカメラのための数値制御パネルです。カメラ位置・注視点・上方向ベクトル・距離・視野角を直接入力でき、透視投影と平行（正射）投影を切り替え、標準的な直交軸ビューや等角ビューへワンクリックで移動し、注視点を分子全体または3Dビューポートで選択した原子に合わせ、5°/15°/45°/90° の厳密な刻みで Yaw/Pitch/Roll を回転させられます。視点はグローバル（全セッション）または `.pmeprj` プロジェクトファイルにブックマークでき、カメラ状態は JSON もしくは PyVista の `[position, focal_point, view_up]` 形式でクリップボードとやり取りできます。`View ▸ Camera Position Setter...`。依存関係：PyVista、PyQt6、NumPy。**[詳細ページ](./Plugin-Camera-Position-Setter-JP)**
+3Dカメラのための数値制御パネルです。カメラ位置・注視点・上方向ベクトル・距離・視野角を直接入力でき、透視投影と平行（正射）投影を切り替え、標準的な直交軸ビューや等角ビューへワンクリックで移動し、注視点を分子全体または3Dビューポートで選択した原子に合わせ、5°/15°/45°/90° の厳密な刻みで Yaw/Pitch/Roll を回転させられます。視点はグローバル（全セッション）または `.pmeprj` プロジェクトファイルにブックマークでき、カメラ状態は JSON もしくは PyVista の `[position, focal_point, view_up]` 形式でクリップボードとやり取りできます。`View ▸ Camera Position Setter...`。依存関係：PyVista、PySide6、NumPy。**[詳細ページ](./Plugin-Camera-Position-Setter-JP)**
 
 ### 3D Functional Group Replacer
 
-60 種以上の官能基を、元の結合方向に合わせて配置し、親分子を固定した MMFF94/UFF 緩和を行います。既定の **Replace terminal hydrogen** では重原子をクリックしても、その原子に付いた末端水素を置換して重原子は保持します。この設定をオフにした場合は選択原子とその水素を置換します。クリックで選択するモードとクリックで直ちに置換するモードを切り替えられます。名称・略号・SMILES 検索と Undo/Redo に対応。`3D Edit ▸ 3D Functional Group Replacer...`。依存関係：RDKit、PyQt6。**[詳細ページ](./Plugin-3D-Functional-Group-Replacer-JP)**
+60 種以上の官能基を、元の結合方向に合わせて配置し、親分子を固定した MMFF94/UFF 緩和を行います。既定の **Replace terminal hydrogen** では重原子をクリックしても、その原子に付いた末端水素を置換して重原子は保持します。この設定をオフにした場合は選択原子とその水素を置換します。クリックで選択するモードとクリックで直ちに置換するモードを切り替えられます。名称・略号・SMILES 検索と Undo/Redo に対応。`3D Edit ▸ 3D Functional Group Replacer...`。依存関係：RDKit、PySide6。**[詳細ページ](./Plugin-3D-Functional-Group-Replacer-JP)**
 
 ### 3D Molecule on 2D
 
-3Dの奥行き表現、回転、3D対応のエクスポートを2Dエディタに持ち込みます：距離に基づく2D原子/結合の奥行きフェード着色、2Dキャンバス上で原子や結合をドラッグして分子全体を重心周りに回転させる機能、「Clean Up 3D」スマート同期アクション（位置のみ変わっていれば高速な再アラインメント、トポロジーが変わっていれば完全な再エンベッディング）、そして実際の Z 座標を平坦化せずに保持する `.mol` エクスポーターです。`Settings ▸ 3D Molecule on 2D...`。依存関係：RDKit、PyQt6、NumPy。
+3Dの奥行き表現、回転、3D対応のエクスポートを2Dエディタに持ち込みます：距離に基づく2D原子/結合の奥行きフェード着色、2Dキャンバス上で原子や結合をドラッグして分子全体を重心周りに回転させる機能、「Clean Up 3D」スマート同期アクション（位置のみ変わっていれば高速な再アラインメント、トポロジーが変わっていれば完全な再エンベッディング）、そして実際の Z 座標を平坦化せずに保持する `.mol` エクスポーターです。`Settings ▸ 3D Molecule on 2D...`。依存関係：RDKit、PySide6、NumPy。
 
 ### Reaction Sketcher
 
-メインキャンバス上に、反応式描画専用の2Dツールセットを直接追加します：反応矢印（順方向、平衡、共鳴、逆合成、破線、反応なし）、単/二電子の巻き矢印、テキスト/プラス/マイナスの注釈、括弧（角括弧/丸括弧/波括弧）と円/楕円、グルーピング（Ctrl+G/Ctrl+U）と整列/分布ツール、化学記法の自動下付き文字対応の書体ツールバー（`H2O` と入力すると H₂O と表示される）、完全な Undo/Redo 統合、Shift+右クリックのコンテキストメニュー、15°角度スナップ（Alt 押下でバイパス可能）に対応しています。依存関係：RDKit、PyQt6。
+メインキャンバス上に、反応式描画専用の2Dツールセットを直接追加します：反応矢印（順方向、平衡、共鳴、逆合成、破線、反応なし）、単/二電子の巻き矢印、テキスト/プラス/マイナスの注釈、括弧（角括弧/丸括弧/波括弧）と円/楕円、グルーピング（Ctrl+G/Ctrl+U）と整列/分布ツール、化学記法の自動下付き文字対応の書体ツールバー（`H2O` と入力すると H₂O と表示される）、完全な Undo/Redo 統合、Shift+右クリックのコンテキストメニュー、15°角度スナップ（Alt 押下でバイパス可能）に対応しています。依存関係：RDKit、PySide6。
 
 ### Group Template
 
-2Dエディタ向けに、310種の置換基略号（Me、Ph、Boc、Ts、TBS、Bpin、アミノ酸側鎖、核酸塩基など）を検索可能なパレットとして提供します。配置は MoleditPy 自身のユーザーテンプレートモードを通して行われるため、ホバープレビューも Undo もエディタ本来のものがそのまま働きます。組み込みの User Templates が「クリックした原子をテンプレートの先頭原子で置き換える」のに対し、本プラグインの各エントリは `*` の結合点を持ち、既存の原子をクリックするとその原子の元素を保ったまま**結合**されます（窒素をクリックして `Ph` を選べば N–Ph になります）。空白をクリックした場合は `*` を残したまま配置されます。検索は大文字小文字・ハイフン・下付き文字を無視し、複数語も扱えるので `tert butyl` で `tBu`、`cf3` で `CF₃` が見つかり、クエリと完全一致する略号が先頭に来ます。キーボード操作にも対応し（Enter で最有力候補を選択、矢印キーでグリッドを移動）、**Recently used** フィルタが直近12件を保持します。この履歴をセッションをまたいで保存するのは **Save history** にチェックを入れたときだけで、既定ではオフです。サムネイルはエディタ自身の原子/結合アイテムで描画されるため、タイルの見た目がそのまま配置結果になります。独自リポジトリ（[`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)）から配布されます。プラグインツールバーの **Groups** ボタン、または `Plugins ▸ Group Template...`。依存関係：PyQt6、RDKit。MoleditPy 3.0.0 まで対応。
+2Dエディタ向けに、310種の置換基略号（Me、Ph、Boc、Ts、TBS、Bpin、アミノ酸側鎖、核酸塩基など）を検索可能なパレットとして提供します。配置は MoleditPy 自身のユーザーテンプレートモードを通して行われるため、ホバープレビューも Undo もエディタ本来のものがそのまま働きます。組み込みの User Templates が「クリックした原子をテンプレートの先頭原子で置き換える」のに対し、本プラグインの各エントリは `*` の結合点を持ち、既存の原子をクリックするとその原子の元素を保ったまま**結合**されます（窒素をクリックして `Ph` を選べば N–Ph になります）。空白をクリックした場合は `*` を残したまま配置されます。検索は大文字小文字・ハイフン・下付き文字を無視し、複数語も扱えるので `tert butyl` で `tBu`、`cf3` で `CF₃` が見つかり、クエリと完全一致する略号が先頭に来ます。キーボード操作にも対応し（Enter で最有力候補を選択、矢印キーでグリッドを移動）、**Recently used** フィルタが直近12件を保持します。この履歴をセッションをまたいで保存するのは **Save history** にチェックを入れたときだけで、既定ではオフです。サムネイルはエディタ自身の原子/結合アイテムで描画されるため、タイルの見た目がそのまま配置結果になります。独自リポジトリ（[`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)）から配布されます。プラグインツールバーの **Groups** ボタン、または `Plugins ▸ Group Template...`。依存関係：PySide6、RDKit。MoleditPy 3.0.0 まで対応。
 
 ### OPSIN Name to Structure
 
@@ -498,11 +493,11 @@ Custom CPK の **Size %** は 10〜300% に設定できます。3D の空白を�
 
 ### ReShiki Importer
 
-[ReShiki](https://reshiki.com/) の図面ファイル（`.rsk`）を 2D エディタで開き、ReShiki でコピーした構造を貼り付けます（`Edit ▸ Paste from ReShiki`、Ctrl+Alt+V）。原子・結合・電荷・ラジカル・くさび/破線の立体表記を保持し、芳香環はケクレ構造に、略号は展開した構造になります。矢印・テキスト・図形は除外され、その旨が表示されます。**ReShiki 自体は別の作者による独立したアプリケーションです** — 開発者は Ameyanagi 氏（[Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki)、MIT OR Apache-2.0）で、本プラグインはそのファイル形式とクリップボード形式を読み取るだけで、ReShiki のコードは一切含みません。独自リポジトリ（[`moleditpy_reshiki_importer`](https://github.com/HiroYokoyama/moleditpy_reshiki_importer)）から配布されます。`File ▸ Import ▸ Import .rsk (ReShiki Importer)...`、ドラッグ＆ドロップ、または `Edit ▸ Paste from ReShiki`。依存関係：RDKit、PyQt6。**[専用ページ](./Plugin-ReShiki-Importer-JP)**
+[ReShiki](https://reshiki.com/) の図面ファイル（`.rsk`）を 2D エディタで開き、ReShiki でコピーした構造を貼り付けます（`Edit ▸ Paste from ReShiki`、Ctrl+Alt+V）。原子・結合・電荷・ラジカル・くさび/破線の立体表記を保持し、芳香環はケクレ構造に、略号は展開した構造になります。矢印・テキスト・図形は除外され、その旨が表示されます。**ReShiki 自体は別の作者による独立したアプリケーションです** — 開発者は Ameyanagi 氏（[Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki)、MIT OR Apache-2.0）で、本プラグインはそのファイル形式とクリップボード形式を読み取るだけで、ReShiki のコードは一切含みません。独自リポジトリ（[`moleditpy_reshiki_importer`](https://github.com/HiroYokoyama/moleditpy_reshiki_importer)）から配布されます。`File ▸ Import ▸ Import .rsk (ReShiki Importer)...`、ドラッグ＆ドロップ、または `Edit ▸ Paste from ReShiki`。依存関係：RDKit、PySide6。**[専用ページ](./Plugin-ReShiki-Importer-JP)**
 
 ### DECIMER Image Importer
 
-化学構造の描画（PNG/JPG/JPEG）から、[DECIMER](https://github.com/Kohulan/DECIMER-Image_Transformer) ディープラーニングモデルを使って SMILES 構造を予測します。推論はバックグラウンドスレッドで実行され（通常10〜30秒）UI の応答性は保たれます。画像ファイルをメインウィンドウにドラッグ&ドロップしても予測がトリガーされます。`File ▸ Import from Image (DECIMER)...`。依存関係：`DECIMER`（TensorFlow を引き込みます）と Pillow — Windows では DECIMER より *先に* `tensorflow-cpu` をインストールしてください。また、このプラグインは PyQt6/PyVista との DLL 競合を避けるため、TensorFlow の推論を隔離されたサブプロセスで実行します。
+化学構造の描画（PNG/JPG/JPEG）から、[DECIMER](https://github.com/Kohulan/DECIMER-Image_Transformer) ディープラーニングモデルを使って SMILES 構造を予測します。推論はバックグラウンドスレッドで実行され（通常10〜30秒）UI の応答性は保たれます。画像ファイルをメインウィンドウにドラッグ&ドロップしても予測がトリガーされます。`File ▸ Import from Image (DECIMER)...`。依存関係：`DECIMER`（TensorFlow を引き込みます）と Pillow — Windows では DECIMER より *先に* `tensorflow-cpu` をインストールしてください。また、このプラグインは PySide6/PyVista との DLL 競合を避けるため、TensorFlow の推論を隔離されたサブプロセスで実行します。
 
 ### Blender Export Pro
 
@@ -514,7 +509,7 @@ Paton グループの 3D グラフニューラルネットワーク [CASCADE](ht
 
 ### NMR Predictor (nmrshiftdb2)
 
-[nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) 予測エンジンを使って 1H と 13C の NMR シフトを予測し、インタラクティブなスペクトルとして表示します。各シグナルの多重度と J 値も推定し（NMR Predictor (CASCADE) と共有の `coupling.py`）、既定で Lorentz 線形のブロードニングを描き、多重線の分裂も表示できます。処理はすべてローカルです。ピークやテーブル行にホバーすると、3Dビューの対応する原子がハイライトされます。`Analysis ▸ NMR Prediction (nmrshiftdb2)`。依存関係：RDKit、PyVista、NumPy、matplotlib、PyQt6 — **さらに `PATH` 上に Java 実行環境（JRE 8+）** が必要です。予測エンジン自体が Python パッケージではなく nmrshiftdb2 の Java ライブラリ（同梱の `.jar` ファイル）だからです。OPSIN Name to Structure と同じく、Python 以外のランタイムが必要です。
+[nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) 予測エンジンを使って 1H と 13C の NMR シフトを予測し、インタラクティブなスペクトルとして表示します。各シグナルの多重度と J 値も推定し（NMR Predictor (CASCADE) と共有の `coupling.py`）、既定で Lorentz 線形のブロードニングを描き、多重線の分裂も表示できます。処理はすべてローカルです。ピークやテーブル行にホバーすると、3Dビューの対応する原子がハイライトされます。`Analysis ▸ NMR Prediction (nmrshiftdb2)`。依存関係：RDKit、PyVista、NumPy、matplotlib、PySide6 — **さらに `PATH` 上に Java 実行環境（JRE 8+）** が必要です。予測エンジン自体が Python パッケージではなく nmrshiftdb2 の Java ライブラリ（同梱の `.jar` ファイル）だからです。OPSIN Name to Structure と同じく、Python 以外のランタイムが必要です。
 
 ### Strain Homodesmotic Reaction Generator
 
@@ -547,4 +542,4 @@ SSH 経由でリモートの HPC クラスタに計算を投入し、キュー�
 
 -----
 
-*このカタログは 2026-08-27 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
+*このカタログは 2026-10-19 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*

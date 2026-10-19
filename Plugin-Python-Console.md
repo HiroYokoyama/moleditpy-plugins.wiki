@@ -8,8 +8,10 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Plugin ▸ Python Console` (or launchable via Plugin Manager) |
-| Extra dependencies | None (uses RDKit, PyQt6 from MoleditPy) |
+| Extra dependencies | None (uses RDKit, PySide6 from MoleditPy) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -75,4 +77,4 @@ context.current_molecule = new_mol  # Automatically updates 2D and 3D views
 
 -----
 
-*This page documents **Python Console v2026.09.24**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Python Console v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

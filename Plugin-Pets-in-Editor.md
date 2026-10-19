@@ -2,7 +2,7 @@
 
 [日本語](./Plugin-Pets-in-Editor-JP) · [Official Plugins](./Official-Plugins)
 
-An animated pet overlay for MoleditPy 4.x. It covers the application window, is transparent to mouse input, and animates alongside your molecular editing.
+An animated pet overlay for MoleditPy 5.x. It covers the application window, is transparent to mouse input, and animates alongside your molecular editing.
 
 ## Installation and controls
 
@@ -43,6 +43,12 @@ Personal settings live in `pets_in_editor/settings.json` inside the plugin direc
 - [Release downloads](https://github.com/HiroYokoyama/moleditpy_pets_in_editor/releases)
 - [Installing and managing plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins)
 
+| | |
+| :--- | :--- |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| Supported Python | `>=3.9, <3.15` |
+| First-party plugin license | LGPL-3.0-or-later |
+
 -----
 
-*This page documents **Pets in Editor v0.3.1**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Pets in Editor v0.4.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

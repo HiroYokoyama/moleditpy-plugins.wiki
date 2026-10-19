@@ -8,8 +8,10 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL (requires ChemDraw on clipboard source) |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Edit ▸ Paste from ChemDraw` (`Ctrl+Shift+V`) |
-| Extra dependencies | None (uses RDKit, PyQt6 from base MoleditPy) |
+| Extra dependencies | None (uses RDKit, PySide6 from base MoleditPy) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -47,4 +49,4 @@ Pasting preserves wedge and hashed-bond stereochemistry from ChemDraw.
 
 -----
 
-*This page documents **Paste from ChemDraw v2026.09.29**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Paste from ChemDraw v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

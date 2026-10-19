@@ -8,6 +8,8 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Plugin ▸ Chat with Molecule Neo (Gemini)` |
 | Extra dependencies | `matplotlib` (optional, for LaTeX equation rendering) |
 
@@ -58,4 +60,4 @@ Chat responses support HTTP and HTTPS links.
 
 -----
 
-*This page documents **Chat with Molecule Neo (Gemini) v2026.10.09**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Chat with Molecule Neo (Gemini) v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -7,9 +7,11 @@
 | Repository | [`moleditpy_molecule_styler`](https://github.com/HiroYokoyama/moleditpy_molecule_styler) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.10, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `View ▸ Molecule Styler Panel`, and the **Molecule Styler** entry of the 3D Style selector |
-| Extra dependencies | None (uses PyVista, PyQt6, NumPy from the MoleditPy environment) |
+| Extra dependencies | None (uses PyVista, PySide6, NumPy from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -70,4 +72,4 @@ Styles are stored in the project file against each atom's unique id, so they sta
 
 -----
 
-*This page documents **Molecule Styler v0.5.1**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molecule Styler v0.6.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

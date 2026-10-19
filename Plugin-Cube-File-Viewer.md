@@ -8,6 +8,8 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | Associated with `.cube` and `.cub` files (drag-and-drop or `File ▸ Open`) |
 | Extra dependencies | None (uses RDKit, PyVista, NumPy from the MoleditPy environment) |
 
@@ -47,4 +49,4 @@ Cube files support up to 256 MiB and 2,000,000 grid points. The header supplies 
 
 -----
 
-*This page documents **Cube File Viewer v2026.10.13**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Cube File Viewer v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

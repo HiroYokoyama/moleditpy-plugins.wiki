@@ -1,0 +1,9 @@
+# Compatibility, licensing and security
+
+Maintained plugins use MoleditPy `>=5.0.0, <6.0.0` and PySide6. Do not load PyQt6 plugins into the same process. Check each page and registry entry for its Python range.
+
+For MoleditPy 4 use [`2026.10.19-MoleditPy_4`](https://github.com/HiroYokoyama/moleditpy-plugins/tree/2026.10.19-MoleditPy_4); for 3 use [`2026.06.19-MoleditPy_3`](https://github.com/HiroYokoyama/moleditpy-plugins/tree/2026.06.19-MoleditPy_3); for 2 use [`2026.03.31-MoleditPy_2`](https://github.com/HiroYokoyama/moleditpy-plugins/tree/2026.03.31-MoleditPy_2). Historical tags support reproducibility and do not receive security fixes. External plugins have their own releases.
+
+Independent plugins may choose their own licenses. Eligible maintained first-party code in this migration uses LGPL-3.0-or-later. NMRShiftDB2, PySCF Calculator and OpenBabel Conversion Tool retain GPLv3. Molibrary's plugin is LGPL while its separate server remains GPLv3. Third-party libraries, models and data retain their own terms. Read the [licensing scope](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/LICENSING.md) and each distribution's notices.
+
+Plugins execute with the user's permissions and are not sandboxed. Registry SHA-256 checks establish a match to the recorded bytes, not a code security audit or publisher authentication. Report privately under the [Security Policy](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/SECURITY.md).

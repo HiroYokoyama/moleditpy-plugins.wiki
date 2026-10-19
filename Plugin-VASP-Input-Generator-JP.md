@@ -7,7 +7,9 @@
 | リポジトリ | [`moleditpy_vasp_input_generator`](https://github.com/HiroYokoyama/moleditpy_vasp_input_generator) |
 | 作者 | HiroYokoyama |
 | 対応OS | Windows, macOS, Linux, WSL |
-| 対応Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `File ▸ Export ▸ VASP Input (POSCAR/INCAR)...` |
 | 追加依存関係 | なし（MoleditPy 環境の NumPy, PyVista, RDKit を使用） |
 
@@ -118,4 +120,4 @@ DOS 計算は選択したスメアリングを使用します。有効な追加 
 
 -----
 
-*このページは **VASP Input Generator v0.9.0** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **VASP Input Generator v0.10.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

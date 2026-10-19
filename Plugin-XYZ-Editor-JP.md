@@ -8,8 +8,10 @@
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー配置 | `3D Edit ▸ XYZ Editor...` |
-| 追加依存パッケージ | なし (MoleditPy環境の RDKit, NumPy, PyVista, PyQt6 を利用) |
+| 追加依存パッケージ | なし (MoleditPy環境の RDKit, NumPy, PyVista, PySide6 を利用) |
 
 プラグイン全体のカタログは [Official Plugins (日本語)](./Official-Plugins-JP) を参照してください。
 
@@ -61,4 +63,4 @@
 
 -----
 
-*このページは **XYZ Editor v2026.10.13** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **XYZ Editor v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

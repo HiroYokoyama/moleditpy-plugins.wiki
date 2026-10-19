@@ -8,6 +8,8 @@
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー配置 | `Plugin ▸ Chat with Molecule Neo (ChatGPT)` |
 | 追加依存パッケージ | `matplotlib` (数式・LaTeX表示用、任意) |
 
@@ -57,4 +59,4 @@
 
 -----
 
-*このページは **Chat with Molecule Neo (ChatGPT) v2026.10.09** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Chat with Molecule Neo (ChatGPT) v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

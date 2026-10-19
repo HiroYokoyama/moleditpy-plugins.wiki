@@ -8,12 +8,16 @@
 | Author | HiroYokoyama |
 | Supported OS | macOS, Linux, WSL only (PySCF has no native Windows build) |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | GPLv3 (retained) |
 | Menu location | `Extensions ▸ PySCF Calculator...` |
-| Extra dependencies | PySCF, GeomeTRIC, NumPy, Matplotlib, PyQt6; optional: pyberny (fallback optimizer), pyscf-dispersion (D3/D4 — not on Apple Silicon Macs, where the only available wheel breaks `import pyscf`) |
+| Extra dependencies | PySCF, GeomeTRIC, NumPy, Matplotlib, PySide6; optional: pyberny (fallback optimizer), pyscf-dispersion (D3/D4 — not on Apple Silicon Macs, where the only available wheel breaks `import pyscf`) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 Video: [PySCF Calculator for MoleditPy – DFT, Orbitals & Scans in One Editor](https://www.youtube.com/watch?v=Iwm9JFXpXE4)
+
+The plugin retains GPLv3 with an additional geomeTRIC combination permission covering only its author's first-party code. geomeTRIC 1.1.1 retains its BSD 3-clause Non-AI terms; no third-party code is relicensed. Read the [permission](https://github.com/HiroYokoyama/moleditpy_pyscf-calculator/blob/main/GEOMETRIC_EXCEPTION) and [scope](https://github.com/HiroYokoyama/moleditpy_pyscf-calculator/blob/main/LICENSING.md).
 
 -----
 
@@ -99,4 +103,4 @@ Calculation and scan cancellation may wait for native routines to finish. Geomet
 
 -----
 
-*This page documents **PySCF Calculator v4.0.4**, and was last updated on 2026-10-12. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PySCF Calculator v5.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

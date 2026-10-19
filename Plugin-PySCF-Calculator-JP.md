@@ -8,12 +8,16 @@
 | 作者 | HiroYokoyama |
 | 対応 OS | macOS, Linux, WSL のみ（PySCF にはネイティブの Windows ビルドがありません） |
 | 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | GPLv3 (retained) |
 | メニュー位置 | `Extensions ▸ PySCF Calculator...` |
-| 追加の依存関係 | PySCF, GeomeTRIC, NumPy, Matplotlib, PyQt6；任意：pyberny（予備の最適化器）、pyscf-dispersion（D3/D4 — Apple Silicon の Mac では入れないこと。入手できる唯一の wheel で `import pyscf` が失敗します） |
+| 追加の依存関係 | PySCF, GeomeTRIC, NumPy, Matplotlib, PySide6；任意：pyberny（予備の最適化器）、pyscf-dispersion（D3/D4 — Apple Silicon の Mac では入れないこと。入手できる唯一の wheel で `import pyscf` が失敗します） |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
 
 動画: [PySCF Calculator for MoleditPy – DFT, Orbitals & Scans in One Editor](https://www.youtube.com/watch?v=Iwm9JFXpXE4)
+
+プラグインの GPLv3 を維持し、作者自身のコードにのみ geomeTRIC との組み合わせの追加許可を付与しています。geomeTRIC 1.1.1 の BSD 3-clause Non-AI 条件は変更されません。独立した第三者コードの再ライセンスではありません。[追加許可](https://github.com/HiroYokoyama/moleditpy_pyscf-calculator/blob/main/GEOMETRIC_EXCEPTION)と[適用範囲](https://github.com/HiroYokoyama/moleditpy_pyscf-calculator/blob/main/LICENSING.md)を確認してください。
 
 -----
 
@@ -99,4 +103,4 @@ Frequency 系ジョブの後にのみ有効になる独立したウィンドウ�
 
 -----
 
-*このページは **PySCF Calculator v4.0.4** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PySCF Calculator v5.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

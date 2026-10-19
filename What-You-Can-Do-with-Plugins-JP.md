@@ -1,5 +1,7 @@
 > **ナビゲーション**: [ホーム (Home)](./Home) | [公式プラグイン一覧](./Official-Plugins-JP) | [English (英語)](./What-You-Can-Do-with-Plugins) | [本体マニュアル: プラグインの使い方](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP)
 
+[互換性・ライセンス・セキュリティ](./Compatibility-and-Security-JP)
+
 # プラグインでできること：代表的なユースケースとおすすめプラグイン
 
 MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分子アシスタント、周期的スラブモデリング、論文用レイトレーシング描画まで、**豊富な公式プラグイン**が揃っています。

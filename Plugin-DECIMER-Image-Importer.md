@@ -7,7 +7,9 @@
 | Repository | [`moleditpy_DECIMER_plugin`](https://github.com/HiroYokoyama/moleditpy_DECIMER_plugin) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.11, <3.15` |
+| Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `File ▸ Import from Image (DECIMER)...` |
 | Extra dependencies | `DECIMER`, `Pillow` (on Windows: `tensorflow-cpu` should be installed first to prevent DLL conflicts) |
 
@@ -29,7 +31,7 @@ Extract structures from publications, patents, slides, and web pages without man
 ## 2. Architecture and responsiveness
 
 - **Non-blocking UI**: Inference (which typically takes 10–30 seconds on CPU) runs in an asynchronous background worker thread. A progress bar indicates status while MoleditPy's user interface remains completely responsive.
-- **Subprocess isolation**: TensorFlow and DECIMER are executed in an isolated child process. This prevents C++ library and DLL symbol conflicts between TensorFlow and PyQt6/PyVista, which is especially critical on Windows.
+- **Subprocess isolation**: TensorFlow and DECIMER are executed in an isolated child process. This prevents C++ library and DLL symbol conflicts between TensorFlow and PySide6/PyVista, which is especially critical on Windows.
 
 -----
 
@@ -50,4 +52,4 @@ Because DECIMER relies on TensorFlow, note the following platform-specific prere
 
 -----
 
-*This page documents **DECIMER Image Importer v1.0.2**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **DECIMER Image Importer v2.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

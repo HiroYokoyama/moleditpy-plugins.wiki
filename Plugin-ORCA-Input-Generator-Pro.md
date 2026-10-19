@@ -8,8 +8,10 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Export ▸ ORCA Input...` (registered with `add_export_action`) |
-| Extra dependencies | PyQt6, RDKit, NumPy |
+| Extra dependencies | PySide6, RDKit, NumPy |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue and [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) for how to install it.
 
@@ -121,4 +123,4 @@ To revisit a previous job, use **Open...** to load an existing `.inp` — includ
 
 -----
 
-*This page documents **ORCA Input Generator Pro v3.10.0**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v4.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -11,9 +11,11 @@
 | 作者（プラグイン） | HiroYokoyama |
 | 元のアプリケーション | [ReShiki](https://reshiki.com/)（Ameyanagi 氏） |
 | 対応OS | Windows, macOS, Linux, WSL |
-| 対応Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `File ▸ Import ▸ Import .rsk (ReShiki Importer)...` および `Edit ▸ Paste from ReShiki`（Ctrl+Alt+V） |
-| 追加依存関係 | なし（MoleditPy 環境の RDKit, PyQt6 を使用） |
+| 追加依存関係 | なし（MoleditPy 環境の RDKit, PySide6 を使用） |
 
 全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
@@ -61,4 +63,4 @@ ReShiki 文書形式17（ReShiki 0.10）に対応します。新しい形式は�
 
 -----
 
-*このページは **ReShiki Importer v0.2.4** を対象に、2026-10-12 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ReShiki Importer v0.3.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

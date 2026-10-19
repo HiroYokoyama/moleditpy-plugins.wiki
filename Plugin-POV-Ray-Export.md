@@ -8,8 +8,10 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `File ▸ Export ▸ Export to POV-Ray Scene...` |
-| Extra dependencies | None for scene export (uses RDKit, NumPy, PyQt6 from MoleditPy). POV-Ray is required only to render the resulting `.pov` file. |
+| Extra dependencies | None for scene export (uses RDKit, NumPy, PySide6 from MoleditPy). POV-Ray is required only to render the resulting `.pov` file. |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -51,4 +53,4 @@ Command-line flags explained:
 
 -----
 
-*This page documents **POV-Ray Export v2026.07.31**, and was last updated on 2026-09-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **POV-Ray Export v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

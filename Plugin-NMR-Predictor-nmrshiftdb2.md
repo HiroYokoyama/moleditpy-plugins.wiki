@@ -8,10 +8,14 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | GPLv3 (retained) |
 | Menu location | `Analysis ▸ NMR Prediction (nmrshiftdb2)` |
-| Extra dependencies | None (uses RDKit, PyVista, NumPy, Matplotlib, PyQt6) — **plus a Java Runtime Environment (JRE 8+) on PATH** |
+| Extra dependencies | None (uses RDKit, PyVista, NumPy, Matplotlib, PySide6) — **plus a Java Runtime Environment (JRE 8+) on PATH** |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+GPLv3 is retained. The bundled predictor JARs match upstream r2333 byte for byte; complete source/build correspondence for the stripped-down Predictor remains unverified. See [provenance and terms](https://github.com/HiroYokoyama/moleditpy_nmr_predicator_nmrshiftdb2/blob/main/nmr_predicator_nmrshiftdb2/THIRD_PARTY_SOURCES.md).
 
 -----
 
@@ -56,4 +60,4 @@ nmrshiftdb2 predicts shifts only. The multiplicities and J values come from `cou
 
 -----
 
-*This page documents **NMR Predictor (nmrshiftdb2) v2.5.1**, and was last updated on 2026-10-07. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NMR Predictor (nmrshiftdb2) v3.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

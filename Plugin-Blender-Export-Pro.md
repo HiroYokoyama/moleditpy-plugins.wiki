@@ -8,6 +8,8 @@
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Extensions ▸ Blender Export Pro...` (and 3D style `Blender Export Pro (Preview)`) |
 | Extra dependencies | None (Blender does not even need to be installed on the machine running MoleditPy) |
 
@@ -61,4 +63,4 @@ The plugin registers a custom 3D rendering style named **Blender Export Pro (Pre
 
 -----
 
-*This page documents **Blender Export Pro v1.1.2**, and was last updated on 2026-09-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Blender Export Pro v2.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
