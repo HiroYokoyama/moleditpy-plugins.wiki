@@ -59,6 +59,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — [JP](./Plugin-ORCA-NICS-Analyzer-JP)
 - [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — [JP](./Plugin-ORCA-Result-Analyzer-JP)
 - [OpenBabel Conversion Tool](./Plugin-OpenBabel-Conversion-Tool) — [JP](./Plugin-OpenBabel-Conversion-Tool-JP)
+- [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer) — [JP](./Plugin-Open-Babel-Optimizer-JP)
 - [Orbital Comparator](./Plugin-Orbital-Comparator) — [JP](./Plugin-Orbital-Comparator-JP)
 - [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)
 - [POV-Ray Export](./Plugin-POV-Ray-Export) — [JP](./Plugin-POV-Ray-Export-JP)
@@ -192,7 +193,7 @@ Parses ChemDraw's clipboard data format (MDLCT/MDLSK) so structures copied from 
 
 ### OpenBabel Conversion Tool
 
-Registers as a low-priority fallback file importer (`register_file_opener(..., priority=-1)`) for any format Open Babel understands, with multi-molecule import support, plus an `Export ▸ Export via OpenBabel...` action. Dependency: `openbabel-wheel`.
+Registers as a low-priority fallback file importer (`register_file_opener(..., priority=-1)`) for any format Open Babel understands, with multi-molecule import support, plus an `Export ▸ Export via OpenBabel...` action. Dependency: `openbabel>=3.2.1,<3.3` (Python 3.10–3.14).
 
 ### Cube File Viewer
 

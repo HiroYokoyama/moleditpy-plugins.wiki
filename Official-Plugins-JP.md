@@ -58,6 +58,7 @@
 - [ORCA NICS Analyzer (日本語)](./Plugin-ORCA-NICS-Analyzer-JP) — [EN](./Plugin-ORCA-NICS-Analyzer)
 - [ORCA Result Analyzer (日本語)](./Plugin-ORCA-Result-Analyzer-JP) — [EN](./Plugin-ORCA-Result-Analyzer)
 - [OpenBabel Conversion Tool (日本語)](./Plugin-OpenBabel-Conversion-Tool-JP) — [EN](./Plugin-OpenBabel-Conversion-Tool)
+- [Open Babel Optimizer (日本語)](./Plugin-Open-Babel-Optimizer-JP) — [EN](./Plugin-Open-Babel-Optimizer)
 - [Orbital Comparator (日本語)](./Plugin-Orbital-Comparator-JP) — [EN](./Plugin-Orbital-Comparator)
 - [PMEFF (日本語)](./Plugin-PMEFF-JP) — [EN](./Plugin-PMEFF)
 - [POV-Ray Export (日本語)](./Plugin-POV-Ray-Export-JP) — [EN](./Plugin-POV-Ray-Export)
@@ -191,7 +192,7 @@ ChemDraw のクリップボードデータ形式（MDLCT/MDLSK）を解析し、
 
 ### OpenBabel Conversion Tool
 
-Open Babel が理解できるあらゆる形式に対応する、優先度の低いフォールバックファイルインポーター（`register_file_opener(..., priority=-1)`）として登録され、複数分子のインポートにも対応します。加えて `Export ▸ Export via OpenBabel...` アクションも提供します。依存関係：`openbabel-wheel`。
+Open Babel が理解できるあらゆる形式に対応する、優先度の低いフォールバックファイルインポーター（`register_file_opener(..., priority=-1)`）として登録され、複数分子のインポートにも対応します。加えて `Export ▸ Export via OpenBabel...` アクションも提供します。依存関係：`openbabel>=3.2.1,<3.3`（Python 3.10–3.14）。
 
 ### Cube File Viewer
 
