@@ -18,7 +18,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Official Plugins](./Official-Plugins) — [JP](./Official-Plugins-JP) — every plugin in the registry, with menu location, features and requirements
   * [What You Can Do with Plugins](./What-You-Can-Do-with-Plugins) — [JP](./What-You-Can-Do-with-Plugins-JP) — typical use cases, recommended toolchains, and comprehensive problem-solution guide
 
-* **Detailed guides (80 plugins)**
+* **Detailed guides (81 plugins)**
   * [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer) — [JP](./Plugin-3D-Functional-Group-Replacer-JP)
   * [3D Molecule on 2D](./Plugin-3D-Molecule-on-2D) — [JP](./Plugin-3D-Molecule-on-2D-JP)
   * [Advanced Rendering](./Plugin-Advanced-Rendering) — [JP](./Plugin-Advanced-Rendering-JP)
@@ -71,6 +71,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — [JP](./Plugin-ORCA-NICS-Analyzer-JP)
   * [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — [JP](./Plugin-ORCA-Result-Analyzer-JP)
   * [OpenBabel Conversion Tool](./Plugin-OpenBabel-Conversion-Tool) — [JP](./Plugin-OpenBabel-Conversion-Tool-JP)
+  - [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer) — [JP](./Plugin-Open-Babel-Optimizer-JP)
   * [Orbital Comparator](./Plugin-Orbital-Comparator) — [JP](./Plugin-Orbital-Comparator-JP)
   * [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)
   * [POV-Ray Export](./Plugin-POV-Ray-Export) — [JP](./Plugin-POV-Ray-Export-JP)
