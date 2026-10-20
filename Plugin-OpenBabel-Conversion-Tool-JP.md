@@ -7,7 +7,7 @@
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/OpenBabel_Conversion_Tool`) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.10, <3.15` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | GPLv3 (retained) |
 | メニュー配置 | `File ▸ Export ▸ Export via OpenBabel...` (ファイルD&Dおよびオープン処理にも自動登録) |
@@ -56,4 +56,4 @@
 
 -----
 
-*このページは **OpenBabel Conversion Tool v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **OpenBabel Conversion Tool v2026.10.20** を対象に、2026-10-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
