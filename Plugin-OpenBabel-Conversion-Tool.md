@@ -15,6 +15,8 @@
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
+Use a Python-installed MoleditPy environment with this plugin. Portable executables and macOS app bundles cannot run its Python conversion workers.
+
 -----
 
 ## 1. Key Features

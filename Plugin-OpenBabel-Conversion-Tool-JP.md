@@ -15,6 +15,8 @@
 
 プラグイン全体のカタログは [Official Plugins (日本語)](./Official-Plugins-JP) を参照してください。
 
+このプラグインは、Python環境にインストールしたMoleditPyで使用してください。Portable版の実行ファイルやmacOSのアプリバンドルでは、Pythonの変換用ワーカーを実行できません。
+
 -----
 
 ## 1. 主な機能
