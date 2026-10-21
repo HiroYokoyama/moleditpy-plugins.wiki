@@ -264,4 +264,4 @@ SLURM、PBS/Torque、SGE/UGE の投入形式はドキュメントと単体テス
 
 -----
 
-*このページは **Job Manager v3.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.0.1** を対象に、2026-10-21 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

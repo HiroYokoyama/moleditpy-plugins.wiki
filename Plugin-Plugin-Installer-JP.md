@@ -26,7 +26,9 @@
   - 各プラグインが要求する必須依存関係およびオプション依存関係を解析。
   - Python の `importlib.metadata` を用いて不足パッケージを自動検出し、**Copy install command** ボタンで安全な `pip install ...` コマンドをクリップボードへコピーできます。
 - **バージョン・OS適合性チェック**:
-  - 対応MoleditPyバージョン指定（例: `>=4.0.0, <5.0.0`）や対応OS（Windows, macOS, Linux, WSL）を判定し、動作しない環境への誤インストールを防止します。
+  - 対応MoleditPyバージョン指定（例: `>=5.0.0, <6.0.0`）や対応OS（Windows, macOS, Linux, WSL）を判定し、動作しない環境への誤インストールを防止します。
+- **ライセンス情報**:
+  - プラグイン詳細と Web の Plugin Explorer に、レジストリのライセンス識別子を表示します。情報がない場合は **Not specified** と表示し、依存ライブラリには別の条件が適用される場合があります。
 - **起動時自動更新チェック**:
   - 起動時にバックグラウンドで最新版をチェックし、アップデートがある場合のみ通知ダイアログを表示する機能を備えています（オン／オフ可能）。
 - **一括更新機能**:
@@ -38,7 +40,7 @@
 
 1. `Plugin ▸ Plugin Installer...` を開きます。
 2. プラグイン一覧テーブルで状態（最新、更新あり、未インストール）を確認します。
-3. 行をクリックして詳細ダイアログを開くと、作者、説明、タグ、依存ライブラリが表示されます。
+3. 行をクリックして詳細ダイアログを開くと、作者、説明、タグ、ライセンス、依存ライブラリが表示されます。
 4. **Install** または **Update** をクリックしてプラグインを導入します。
 5. 不足ライブラリがある場合は、ダイアログの「Copy install command」を押してターミナルで実行します。
 6. インストーラーを閉じると、新しいプラグインが自動検出されメニューへ追加されます。
@@ -59,4 +61,4 @@
 
 -----
 
-*このページは **Plugin Installer v2026.10.20** を対象に、2026-10-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Plugin Installer v2026.10.21** を対象に、2026-10-21 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

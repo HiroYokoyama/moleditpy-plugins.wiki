@@ -27,6 +27,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Complex Molecule Untangler](./Plugin-Complex-Molecule-Untangler) — [JP](./Plugin-Complex-Molecule-Untangler-JP)
 - [Compound Info Report](./Plugin-Compound-Info-Report) — [JP](./Plugin-Compound-Info-Report-JP)
 - [Conformational Search](./Plugin-Conformational-Search) — [JP](./Plugin-Conformational-Search-JP)
+- [Crash Traceback Logger](./Plugin-Crash-Traceback-Logger) — [JP](./Plugin-Crash-Traceback-Logger-JP)
 - [Cube File Viewer Advanced](./Plugin-Cube-File-Viewer-Advanced) — [JP](./Plugin-Cube-File-Viewer-Advanced-JP)
 - [Cube File Viewer](./Plugin-Cube-File-Viewer) — [JP](./Plugin-Cube-File-Viewer-JP)
 - [DECIMER Image Importer](./Plugin-DECIMER-Image-Importer) — [JP](./Plugin-DECIMER-Image-Importer-JP)
@@ -92,7 +93,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (83 plugins)
+## Summary table (84 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -138,6 +139,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) | File, Generator | `Export ▸ Gaussian Input...` | **[full page](./Plugin-Gaussian-Input-Generator-Pro)** |
 | [PySCF Calculator](./Plugin-PySCF-Calculator) | DFT, Optimization, Visualization | `Extensions ▸ PySCF Calculator...` | macOS/Linux/WSL only — **[full page](./Plugin-PySCF-Calculator)** |
 | [CIF Viewer](./Plugin-CIF-Viewer) | File | `View ▸ CIF Viewer Panel` + `.cif` opener | **[full page](./Plugin-CIF-Viewer)** |
+| [Crash Traceback Logger](#crash-traceback-logger) | Utility | automatic at startup (no menu) | local crash traceback log |
 | [Metadata Saver](#metadata-saver) | Utility | `Settings ▸ Metadata Saver...` | debug/trace metadata |
 | [Settings Saver](#settings-saver) | Utility | `Settings ▸ Presets...` | per-key preset editor |
 | [Structural Updater](#structural-updater) | Utility | `Settings ▸ Structural Updater...` | |
@@ -367,6 +369,10 @@ Cuts a surface slab out of a bulk crystal and writes it back as a P1 CIF, which 
 
 ## Utility
 
+### Crash Traceback Logger
+
+Appends Python tracebacks for native crashes to `~/.moleditpy/faulthandler.log`. Starts automatically when loaded, with no menu or extra dependencies. Logs remain local; it does not prevent crashes or recover unsaved work. **[Full page](./Plugin-Crash-Traceback-Logger)**.
+
 ### Metadata Saver
 
 Saves debug/trace metadata (timestamp, file path, username, OS info, …) into the `.pmeprj` project file, for debugging and tracing. The plugin's own description warns: do not share project files containing this data with anonymous users. `Settings ▸ Metadata Saver...`. No dependencies.
@@ -545,4 +551,4 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 
 -----
 
-*This catalogue was written on 2026-10-19. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
+*This catalogue was written on 2026-10-21. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*

@@ -1,6 +1,6 @@
 # Plugin: Plugin Installer
 
-**Plugin Installer** is the built-in package and extension manager for MoleditPy. It checks the online registry for plugin updates, allows one-click installations, provides dependency verification, and monitors host application releases.
+**Plugin Installer** manages plugins for MoleditPy. It checks the online registry for plugin updates, allows one-click installations, provides dependency verification, and monitors host application releases.
 
 | | |
 | :--- | :--- |
@@ -27,8 +27,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
   - Detects missing packages using Python's `importlib.metadata`.
   - Provides a **Copy install command** button generating safe `pip install ...` commands for missing dependencies.
 - **Compatibility protection**:
-  - Evaluates application version specifiers (e.g. `>=4.0.0, <5.0.0`) and operating system constraints (Windows, macOS, Linux, WSL).
+  - Evaluates application version specifiers (e.g. `>=5.0.0, <6.0.0`) and operating system constraints (Windows, macOS, Linux, WSL).
   - Flags incompatible plugins before installation to prevent broken states.
+- **License information**:
+  - Plugin details and the web Plugin Explorer display the registry license identifier. Missing information appears as **Not specified**; dependencies can have separate terms.
 - **Automatic update checks**:
   - Configurable startup check that alerts the user when new plugin versions or MoleditPy core updates are published on PyPI.
 - **Batch updates**:
@@ -40,7 +42,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 1. Open `Plugin ▸ Plugin Installer...`.
 2. Browse the table of available plugins categorized by status: *Up to date*, *Update available*, or *Not installed*.
-3. Click any row to view full metadata: author, description, tags, version, and required dependencies.
+3. Click any row to view full metadata: author, description, tags, version, license, and required dependencies.
 4. Click **Install** or **Update** on any plugin.
 5. If missing dependencies are detected, click **Copy install command** to install them in your terminal.
 6. Newly installed plugins are automatically discovered and loaded when closing the installer dialog.
@@ -61,4 +63,4 @@ The installed list includes disabled plugins. The project-page button opens an H
 
 -----
 
-*This page documents **Plugin Installer v2026.10.20**, and was last updated on 2026-10-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Plugin Installer v2026.10.21**, and was last updated on 2026-10-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

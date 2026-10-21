@@ -18,7 +18,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Official Plugins](./Official-Plugins) — [JP](./Official-Plugins-JP) — every plugin in the registry, with menu location, features and requirements
   * [What You Can Do with Plugins](./What-You-Can-Do-with-Plugins) — [JP](./What-You-Can-Do-with-Plugins-JP) — typical use cases, recommended toolchains, and comprehensive problem-solution guide
 
-* **Detailed guides (81 plugins)**
+* **Detailed guides (82 plugins)**
   * [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer) — [JP](./Plugin-3D-Functional-Group-Replacer-JP)
   * [3D Molecule on 2D](./Plugin-3D-Molecule-on-2D) — [JP](./Plugin-3D-Molecule-on-2D-JP)
   * [Advanced Rendering](./Plugin-Advanced-Rendering) — [JP](./Plugin-Advanced-Rendering-JP)
@@ -40,6 +40,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Complex Molecule Untangler](./Plugin-Complex-Molecule-Untangler) — [JP](./Plugin-Complex-Molecule-Untangler-JP)
   * [Compound Info Report](./Plugin-Compound-Info-Report) — [JP](./Plugin-Compound-Info-Report-JP)
   * [Conformational Search](./Plugin-Conformational-Search) — [JP](./Plugin-Conformational-Search-JP)
+  * [Crash Traceback Logger](./Plugin-Crash-Traceback-Logger) — [JP](./Plugin-Crash-Traceback-Logger-JP)
   * [Cube File Viewer Advanced](./Plugin-Cube-File-Viewer-Advanced) — [JP](./Plugin-Cube-File-Viewer-Advanced-JP)
   * [Cube File Viewer](./Plugin-Cube-File-Viewer) — [JP](./Plugin-Cube-File-Viewer-JP)
   * [DECIMER Image Importer](./Plugin-DECIMER-Image-Importer) — [JP](./Plugin-DECIMER-Image-Importer-JP)

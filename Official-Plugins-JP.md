@@ -27,6 +27,7 @@
 - [Complex Molecule Untangler (日本語)](./Plugin-Complex-Molecule-Untangler-JP) — [EN](./Plugin-Complex-Molecule-Untangler)
 - [Compound Info Report (日本語)](./Plugin-Compound-Info-Report-JP) — [EN](./Plugin-Compound-Info-Report)
 - [Conformational Search (日本語)](./Plugin-Conformational-Search-JP) — [EN](./Plugin-Conformational-Search)
+- [Crash Traceback Logger (日本語)](./Plugin-Crash-Traceback-Logger-JP) — [EN](./Plugin-Crash-Traceback-Logger)
 - [Cube File Viewer Advanced (日本語)](./Plugin-Cube-File-Viewer-Advanced-JP) — [EN](./Plugin-Cube-File-Viewer-Advanced)
 - [Cube File Viewer (日本語)](./Plugin-Cube-File-Viewer-JP) — [EN](./Plugin-Cube-File-Viewer)
 - [DECIMER Image Importer (日本語)](./Plugin-DECIMER-Image-Importer-JP) — [EN](./Plugin-DECIMER-Image-Importer)
@@ -91,7 +92,7 @@
 
 -----
 
-## 一覧表（83件）
+## 一覧表（84件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -137,6 +138,7 @@
 | [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) | File, Generator | `Export ▸ Gaussian Input...` | **[詳細ページ](./Plugin-Gaussian-Input-Generator-Pro-JP)** |
 | [PySCF Calculator](./Plugin-PySCF-Calculator-JP) | DFT, Optimization, Visualization | `Extensions ▸ PySCF Calculator...` | macOS/Linux/WSL のみ — **[詳細ページ](./Plugin-PySCF-Calculator-JP)** |
 | [CIF Viewer](./Plugin-CIF-Viewer-JP) | File | `View ▸ CIF Viewer Panel` + `.cif` オープナー | **[詳細ページ](./Plugin-CIF-Viewer-JP)** |
+| [Crash Traceback Logger](#crash-traceback-logger) | Utility | 起動時に自動実行（メニューなし） | クラッシュ時のローカルログ |
 | [Metadata Saver](#metadata-saver) | Utility | `Settings ▸ Metadata Saver...` | デバッグ/トレース用メタデータ |
 | [Settings Saver](#settings-saver) | Utility | `Settings ▸ Presets...` | キー単位のプリセット編集 |
 | [Structural Updater](#structural-updater) | Utility | `Settings ▸ Structural Updater...` | |
@@ -366,6 +368,10 @@ POSCAR/INCAR/KPOINTS を出力します。タスクプリセット（一点計�
 
 ## Utility
 
+### Crash Traceback Logger
+
+ネイティブコードでのクラッシュ時に Python のトレースバックを `~/.moleditpy/faulthandler.log` へ追記します。プラグイン読み込み時に自動実行され、メニューや追加依存関係はありません。ログは自動送信されません。クラッシュの防止や未保存データの復元は行いません。**[専用ページ](./Plugin-Crash-Traceback-Logger-JP)**。
+
 ### Metadata Saver
 
 デバッグ/トレース用のメタデータ（タイムスタンプ、ファイルパス、ユーザー名、OS 情報など）を `.pmeprj` プロジェクトファイルに保存し、デバッグやトレースに利用します。プラグイン自身の説明文でも警告されている通り、このデータを含むプロジェクトファイルを匿名のユーザーと共有しないでください。`Settings ▸ Metadata Saver...`。依存関係なし。
@@ -543,4 +549,4 @@ SSH 経由でリモートの HPC クラスタに計算を投入し、キュー�
 
 -----
 
-*このカタログは 2026-10-19 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
+*このカタログは 2026-10-21 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
