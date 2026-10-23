@@ -249,6 +249,14 @@ SLURM、PBS/Torque、SGE/UGE の投入形式はドキュメントと単体テス
 
 -----
 
+### File Browser・SSH Terminal・ジョブ番号
+
+**File Browser** は組み込みのモデルレス画面です。ファイルのダブルクリックまたは **Open in Text Viewer** は非バイナリファイルをテキスト表示し、ブラウザーを閉じません。**Open in MoleditPy** はファイルをメインアプリへ渡し、ブラウザーを閉じます。ボタンは横一列で、ウィンドウ幅を広げて表示します。
+
+ツールバーの **SSH Terminal** は接続先ホストを選択し、前回選択を記憶します。システムの端末で OpenSSH を起動し、通常はログイン先のホームから開始します。ジョブの右クリック **SSH Terminal Here** はそのジョブのディレクトリで開始します。対話端末のため TUI を利用でき、追加の Python 端末ライブラリは不要です。
+
+**No.** 列は Submitted 順の番号です。既定は No. の降順で新しいジョブを上に表示します。`.pmejbs` v2 は各ジョブの `number` を保存します。旧形式は読み込め、保存時に v2 へ変換します。読み込みだけではファイルを書き換えません。`.sh` ファイルからの既定コマンドは `bash {input}` です。
+
 ## 利用上の注意
 
 入力パスは **File**、**Folder**、**Status** の列に表示します。行を選んで完全なパスを表示・コピーでき、ファイル選択、ドラッグ＆ドロップ、行ごとのパス貼り付けで追加できます。**Move up/down** で最初の `{input}` に使うファイルを指定します。アップロード名が重複するファイルは改名するか別々に送信してください。Job Details には **Files and folders** と **Full record and script** のタブがあります。
@@ -264,4 +272,4 @@ SLURM、PBS/Torque、SGE/UGE の投入形式はドキュメントと単体テス
 
 -----
 
-*このページは **Job Manager v3.0.1** を対象に、2026-10-21 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.1.3** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

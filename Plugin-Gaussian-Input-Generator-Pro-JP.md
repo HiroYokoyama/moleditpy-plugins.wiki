@@ -1,6 +1,6 @@
 # Plugin: Gaussian Input Generator Pro（日本語）
 
-**Gaussian Input Generator Pro** は Gaussian 16 の `.gjf`/`.com` 入力ファイルを1つのダイアログで作成します — Link 0 コマンド、ルートセクション、座標、テール入力、任意で連結する `--Link1--` ジョブまで、直接編集可能なライブプレビューと、既存のルートラインをダイアログのコントロールに完全に再展開（ラウンドトリップ）する機能を備えます。
+**Gaussian Input Generator Pro** は Gaussian 16 の `.gjf`/`.com` 入力ファイルを1つのダイアログで作成します — Link 0 コマンド、ルートセクション、座標、テール入力、任意で連結する `--Link1--` ジョブまで、直接編集可能なライブプレビューと、既存入力の対応する条件・構造を回収する機能を備えます。フォームで表せない命令も原文全体を保持します。
 
 | | |
 | :--- | :--- |
@@ -34,10 +34,10 @@
 | **Molecular Specification** | 電荷と多重度。 |
 | **Coordinate Format** | 直交座標（XYZ）、Gaussian Z-マトリックス、または `Variables:` セクション付きの Z-マトリックス。 |
 | **Tail / Additional Input** | 座標ブロックの後に続く任意の内容を書く自由記述エリアと、**Insert** テンプレートピッカー：ModRedundant Freeze/Scan、Basis Set（`Gen`）、ECP（`GenECP`）、NBO Analysis（`$NBO`）、Link1 のスタブ、Connectivity。 |
-| **Additional Job (`--Link1--`)** | 「Enable additional Link1 job」チェックボックス。チェックすると2つ目の Route Section と Tail グループが表示され、2つ目のジョブのジオメトリソース — チェックポイントから読む（`Geom=Check Guess=Read`）か現在のジオメトリをコピーするか — を選べます。`%chk`/`%oldchk` の配線は自動的に処理されます。選択がルートと合わない場合 — ジョブ1が `Opt` なのに座標をコピーする（ジョブ2は初期構造を使うことになる）、または Checkpoint を選んだのにジョブ2のルートに `Geom=Check` がない — は警告が表示されます。 |
+| **Additional Job (`--Link1--`)** | Job 2 のルート、Tail、座標の取得元を指定します。Checkpoint 選択時は必要に応じて `Geom=Check` を追加し、明示された `Geom=Check` / `Geom=AllCheck` は取得元の選択より優先します。Job 1 の Opt 後に座標をコピーすると初期構造を使うため警告します。 |
 | **Input Preview** | 完全な `.gjf` を直接編集可能な形でライブ表示します。**Reset/Refresh Preview** ボタンとグローバルな **Auto Suffix** チェックボックスがあります。 |
 
-下部のボタンバー：**Close** と **Save Gaussian Input File...**（自動命名時のみ `%chk=` を保存名に合わせ、明示指定・読み込み済みの名前は保持します）。3つ目の **Submit to Cluster...** ボタンは [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインが入っているときだけ表示され、必要なら入力を保存した上で Job Manager の送信ウィザードにファイルを渡します。
+下部には **Close**、**Load Input File...**、**Save Gaussian Input File...** があります。自動命名のチェックポイントのみ保存名に合わせ、明示指定・読み込み済みの名前は保持します。Job Manager がある場合は **Submit to Cluster...** も表示されます。
 
 -----
 

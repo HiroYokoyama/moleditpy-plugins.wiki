@@ -67,6 +67,12 @@ If you use CASCADE's predictions, please cite: Y. Guan, S. V. Shree Sowndarya, L
 
 -----
 
+Spectra use a first-order model. Isotopically labelled hydrogen is not counted as ordinary 1H, and changing spectrometer frequency preserves J in Hz.
+
+See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) for the numerical checks and remaining limits.
+
+-----
+
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
@@ -75,4 +81,4 @@ If you use CASCADE's predictions, please cite: Y. Guan, S. V. Shree Sowndarya, L
 
 -----
 
-*This page documents **NMR Predictor (CASCADE) v2.0.1**, and was last updated on 2026-10-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NMR Predictor (CASCADE) v2.0.2**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -105,4 +105,4 @@ Use positive cell lengths and finite angles between 0° and 180°. Limits are 64
 
 -----
 
-*This page documents **CIF Viewer v2.0.1**, and was last updated on 2026-10-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CIF Viewer v2.0.2**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

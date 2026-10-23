@@ -52,4 +52,4 @@ Because DECIMER relies on TensorFlow, note the following platform-specific prere
 
 -----
 
-*This page documents **DECIMER Image Importer v2.0.1**, and was last updated on 2026-10-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **DECIMER Image Importer v2.0.2**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -52,4 +52,4 @@ TensorFlow をバックエンドとするため、以下の点にご留意くだ
 
 -----
 
-*このページは **DECIMER Image Importer v2.0.1** を対象に、2026-10-21 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **DECIMER Image Importer v2.0.2** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

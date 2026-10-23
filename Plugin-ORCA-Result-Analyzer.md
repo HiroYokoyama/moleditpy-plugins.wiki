@@ -102,6 +102,10 @@ Properties, orbital bases, trajectories and cube lookup use the corresponding ca
 
 -----
 
+See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) for the numerical checks and remaining limits.
+
+-----
+
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
@@ -111,4 +115,4 @@ Properties, orbital bases, trajectories and cube lookup use the corresponding ca
 
 -----
 
-*This page documents **ORCA Result Analyzer v5.0.2**, and was last updated on 2026-10-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v5.0.3**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

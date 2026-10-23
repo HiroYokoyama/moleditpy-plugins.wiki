@@ -1,6 +1,6 @@
 # Plugin: Gaussian Input Generator Pro
 
-**Gaussian Input Generator Pro** builds Gaussian 16 `.gjf`/`.com` input files in a single dialog — Link 0 commands, route section, coordinates, tail input, and an optional chained `--Link1--` job — with a live, directly-editable preview and full round-trip parsing of an existing route line back into the dialog's controls.
+**Gaussian Input Generator Pro** builds Gaussian 16 `.gjf`/`.com` input files in a single dialog — Link 0 commands, route section, coordinates, tail input, and an optional chained `--Link1--` job — with a live, directly-editable preview and recovery of supported conditions and geometry from existing input. The complete source text is preserved for commands outside the form's supported controls.
 
 | | |
 | :--- | :--- |
@@ -34,16 +34,16 @@ The main dialog is titled "Gaussian Input Generator Pro" followed by its version
 | **Molecular Specification** | Charge and Multiplicity. |
 | **Coordinate Format** | Cartesian (XYZ), Gaussian Z-matrix, or Z-matrix with a `Variables:` section. |
 | **Tail / Additional Input** | Free-text area for anything after the coordinate block, plus an **Insert** template picker: ModRedundant Freeze/Scan, Basis Set (`Gen`), ECP (`GenECP`), NBO Analysis (`$NBO`), a Link1 stub, or Connectivity. |
-| **Additional Job (`--Link1--`)** | "Enable additional Link1 job" checkbox. When checked, a second Route Section and a second Tail group appear, with a choice of geometry source for the second job — read from the checkpoint (`Geom=Check Guess=Read`) or copy the current geometry — and `%chk`/`%oldchk` wiring handled automatically. A warning appears when the choice does not fit the routes: copied coordinates after an `Opt` in job 1 (job 2 would use the starting geometry), or Checkpoint chosen without `Geom=Check` in the job 2 route. |
+| **Additional Job (`--Link1--`)** | "Enable additional Link1 job" checkbox. When checked, a second Route Section and a second Tail group appear, with a choice of geometry source for the second job — read from the checkpoint (`Geom=Check Guess=Read`) or copy the current geometry — and `%chk`/`%oldchk` wiring handled automatically. Copied coordinates after an `Opt` in job 1 trigger a warning because job 2 would use the starting geometry. Checkpoint selection adds `Geom=Check` when no checkpoint geometry option is present; explicit `Geom=Check` or `Geom=AllCheck` takes precedence over the geometry-source selector. |
 | **Input Preview** | Live, directly-editable preview of the full `.gjf`; a **Reset/Refresh Preview** button and a global **Auto Suffix** checkbox. |
 
-Bottom bar: **Close** and **Save Gaussian Input File...** (which names an automatic checkpoint after the chosen filename; explicit or imported checkpoint names are preserved). A third button, **Submit to Cluster...**, appears only when the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin is installed; it saves the input if needed and hands the file to Job Manager's submit wizard.
+Bottom bar: **Close**, **Load Input File...** and **Save Gaussian Input File...** (which names an automatic checkpoint after the chosen filename; explicit or imported checkpoint names are preserved). An additional button, **Submit to Cluster...**, appears only when the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin is installed; it saves the input if needed and hands the file to Job Manager's submit wizard.
 
 -----
 
 ## 3. The Route Builder
 
-Clicking **Builder...** opens "Gaussian Route Builder", a tabbed dialog with a live **Route Preview** strip at the bottom. Reopening the builder on an existing route re-parses it back into every tab's controls. Keywords and options it has no control for (`Temperature=`, `Counterpoise=`, `Pseudo=Read`, `Opt=(QST2)`, `SCF=(MaxCycle=...)`, ...) are carried through unchanged, and a route with no job keyword stays a single point.
+Clicking **Builder...** opens "Gaussian Route Builder", a tabbed dialog with a live **Route Preview** strip at the bottom. Reopening the builder recovers the options represented by its controls. Keywords and options it has no control for (`Temperature=`, `Counterpoise=`, `Pseudo=Read`, `Opt=(QST2)`, `SCF=(MaxCycle=...)`, ...) are carried through unchanged, and a route with no job keyword stays a single point.
 
 ### 3.1 Job Type
 

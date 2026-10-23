@@ -52,4 +52,4 @@ Ion masses and isotope patterns use explicit isotope composition. The m/z calcul
 
 -----
 
-*This page documents **MS Spectrum Simulation Neo v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MS Spectrum Simulation Neo v2026.10.24**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

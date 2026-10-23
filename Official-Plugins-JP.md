@@ -2,6 +2,8 @@
 
 [互換性・ライセンス・セキュリティ](./Compatibility-and-Security-JP)
 
+Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/HiroYokoyama/moleditpy-plugins/releases/latest) で生成されます。外部プラグインは各リポジトリのリリースから取得します。インストーラーは `REGISTRY/plugins.json` の URL と SHA-256 を使用します。
+
 このページは、MoleditPy の公式プラグインコレクション — [moleditpy-plugins](https://github.com/HiroYokoyama/moleditpy-plugins)（REGISTRY/plugins.json が、ブラウザ版 [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) と **Plugin Installer** プラグインの両方が参照する権威あるインデックスです）に含まれるすべてのプラグインをカタログ化したものです。インストール方法は [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) を参照してください。
 
 各プラグインには専用の解説ページが用意されており、以下およびカタログ各項目からリンクされています:

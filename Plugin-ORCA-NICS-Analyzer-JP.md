@@ -54,7 +54,7 @@
 
 ## 4. ORCA Result Analyzer との連携
 
-**ORCA Result Analyzer** で `Bq` ゴースト原子を含む ORCA 計算結果を開くと、メニューに **Analysis ▸ NICS Analysis...** が自動表示されます。これを選択すると、対象の出力ファイルが読み込まれた状態で本プラグインが直接起動します。
+**ORCA NICS Analyzer** がインストール・読み込み済みの場合、ORCA Result Analyzer の **Analysis ▸ NICS Analysis...** から現在の出力を渡せます。メニューは Analysis を開くたびに利用可否を確認します。これを選択すると、対象の出力ファイルが読み込まれた状態で本プラグインが直接起動します。
 
 -----
 
@@ -73,4 +73,4 @@
 
 -----
 
-*このページは **ORCA NICS Analyzer v0.7.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA NICS Analyzer v0.7.1** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

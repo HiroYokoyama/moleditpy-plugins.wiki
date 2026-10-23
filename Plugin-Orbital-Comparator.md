@@ -59,4 +59,4 @@ Use the slot selector to choose a cube’s molecular structure. **Load Structure
 
 -----
 
-*This page documents **Orbital Comparator v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Orbital Comparator v2026.10.23**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -61,4 +61,4 @@ The destination label identifies localhost and loopback addresses as local, and 
 
 -----
 
-*This page documents **Chat with Molecule Neo (Local) v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Chat with Molecule Neo (Local) v2026.10.22**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

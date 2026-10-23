@@ -4,7 +4,7 @@
 
 | | |
 | :--- | :--- |
-| リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Gaussian_MO_Analyzer`) |
+| リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Gaussian_MO_Analyzer/gaussian_fchk_mo_analyzer/`、ZIP は [Releases](https://github.com/HiroYokoyama/moleditpy-plugins/releases/latest) から配布) |
 | 作者 | HiroYokoyama |
 | 対応OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
@@ -26,16 +26,16 @@
 
 ## 2. 軌道エネルギー準位図と軌道選択
 
-- **HOMO / LUMO の自動判定**: 最高被占軌道（HOMO）および最低空軌道（LUMO）を自動検出し、HOMO-LUMO ギャップを電子ボルト（$\mathrm{eV}$）および Hartree 単位で明示。
-- **エネルギー準位図 (MO Diagram)**: 軌道エネルギーの階段状ダイアグラムを表示し、電子占有数（2重占有、不対電子 SOMO、空軌道）を視覚的に確認可能。
-- **開殻系のスピン分離**: 非制限計算（UHF / UDFT）における $\alpha$ スピン軌道と $\beta$ スピン軌道を独立して切り替え表示できます。
+- **HOMO / LUMO**: alpha 電子数がある場合、その占有境界に基づいて軌道リストへラベルを付けます。
+- **軌道エネルギー**: FCHK にある alpha 軌道エネルギーを表示します。
+- **開殻系**: UHF / UDFT でも表示対象は alpha 軌道です。beta 軌道の切り替え表示には対応していません。HOMO / LUMO も alpha チャネルの値です。
 
 -----
 
 ## 3. 3D 等値面のスタイリング
 
-- **位相の色分け表示**: 正の位相（青色）と負の位相（赤色／黄色）を標準配色で美しくレンダリング。
-- **アイソバリュー（等値面閾値）の動的調整**: スライダー操作により、軌道の広がりや節面の現れ方を即座に調整できます。
+- **位相の色分け表示**: 既定では正の振幅が赤、負の振幅が青です。
+- **等値面閾値**: スピンボックスで波動関数振幅の閾値（$\mathrm{bohr^{-3/2}}$）を調整します。
 - **透過率とメッシュ表示**: アイソサーフェスの不透明度を調整し、軌道ローブの内側にある分子骨格（原子・結合）を見通すことができます。
 
 -----
@@ -43,6 +43,10 @@
 ## 利用上の注意
 
 Cube の読み込みは256 MiB、2,000,000グリッド点まで対応します。グリッド生成は各軸125点まで指定できます。キャッシュした Cube は入力内容とグリッド設定に対応します。
+
+-----
+
+数値検証の範囲と残る制約は [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) を参照してください。
 
 -----
 
@@ -55,4 +59,4 @@ Cube の読み込みは256 MiB、2,000,000グリッド点まで対応します�
 
 -----
 
-*このページは **Gaussian MO Analyzer v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian MO Analyzer v2026.10.25** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

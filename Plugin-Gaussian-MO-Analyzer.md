@@ -4,7 +4,7 @@
 
 | | |
 | :--- | :--- |
-| Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Gaussian_MO_Analyzer`) |
+| Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Gaussian_MO_Analyzer/gaussian_fchk_mo_analyzer/`; install the ZIP from [Releases](https://github.com/HiroYokoyama/moleditpy-plugins/releases/latest)) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
@@ -43,6 +43,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## Usage notes
 
 Cube loading supports up to 256 MiB and 2,000,000 grid points. Set at most 125 points per axis when generating a grid. Cached cubes are associated with the input contents and grid settings.
+
+-----
+
+See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) for the numerical checks and remaining limits.
 
 -----
 

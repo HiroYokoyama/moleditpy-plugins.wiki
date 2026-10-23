@@ -35,9 +35,9 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 | **Simple Input Line (`!`)** | ORCA のルートライン — 直接編集するか、**Builder...** ボタン（[§3](#3-キーワードビルダー) を参照）から対話的に組み立てます。 |
 | **Molecular Specification** | 電荷とスピン多重度のフィールド。 |
 | **Coordinate Format** | 座標ブロックの書式（例：プレーンな xyz）を選択します。「XYZ File (xyzfile)」を選ぶと **Use Job Manager relay tag** チェックボックスが現れ、ファイル名にリテラルな名前の代わりに編集可能なタグ（既定値 `[prevfile:.xyz]`）を入れられます — 入力を提出する際に [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインがこれを、選択したジョブの実際の座標ファイルに解決します。**Save as Default** でタグ文字列を新規ドキュメント用の既定値として保存できます。 |
-| **Advanced Blocks** | ブロックテンプレートのドロップダウンと **Insert** ボタン — 22 種類の ORCA ブロック（`%output`、`%eprnmr`、`%scf`、`%geom`、`%elprop`、`%plots`、`%tddft`、`%cis`、`%rocis`、`%mrci`、`%casscf`、`%mdci`、`%neb`、`%md`、`%compound`、`%basis`、`%cpcm`、`%rel`、`%mp2`、`%dft`、`%frag`、`%freq`、`%loc`、`%esd`）のうち1つについて、注釈付きの `%block ... end` スタブを挿入します。一部のブロックは座標ブロックより前に、それ以外は後に置く必要があるため、サブタブで生のブロックエディタが **Pre-Coord** と **Post-Coord** の2つのタブに分かれています。 |
+| **Advanced Blocks** | ブロックテンプレートのドロップダウンと **Insert** ボタン — 24 種類の ORCA テンプレート（`%output`、`%eprnmr`、`%scf`、`%geom`、`%elprop`、`%plots`、`%tddft`、`%cis`、`%rocis`、`%mrci`、`%casscf`、`%mdci`、`%neb`、`%md`、`%compound`、`%basis`、`%cpcm`、`%rel`、`%mp2`、`DFT Grid (DefGrid2)`、`%frag`、`%freq`、`%loc`、`%esd`）のうち1つについて、対応する入力を挿入します。DFT Grid は `%dft` ブロックではなく `! DefGrid2` を出力します。一部のブロックは座標ブロックより前に、それ以外は後に置く必要があるため、サブタブで生のブロックエディタが **Pre-Coord** と **Post-Coord** の2つのタブに分かれています。 |
 | **Second Job (`$new_job`)** | ORCA の複合マルチジョブ構文用の、完全に独立したミニフォーム — 独自のリソース/`%maxcore`、独自の Simple Input Line、独自の Coordinates グループ、独自の任意 `%` ブロックを持ちます。ジョブ2が `* xyzfile` でジョブ1の構造を読み、ファイル名が空欄の場合は、ORCA がその構造を書き出す名前（保存した `.inp` の名前に `.xyz`）を使います。 |
-| **Input Preview** | 完全な `.inp` テキストを読み取り専用でライブ表示します。**Reset/Refresh Preview** ボタンで、表示がずれた場合に強制的に再構築できます。 |
+| **Input Preview** | 完全な `.inp` テキストを直接編集できます。読み込み・直接編集した原文を優先し、**Reset/Refresh Preview** を押した場合に設定と表示構造から再生成します。 |
 
 下部には **Close**、**Load Input File...**、**Save ORCA Input File...** があり、Job Manager がある場合は **Submit to Cluster...** も表示されます。読み込みでは対応する Job 1 の条件と構造を回収し、フォームで表現できない命令も含めた原文全体を編集可能な状態で保持します。
 

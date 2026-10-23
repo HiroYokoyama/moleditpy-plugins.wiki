@@ -451,6 +451,14 @@ SLURM, PBS/Torque and SGE/UGE submission formats are based on documentation and 
 
 -----
 
+### File Browser, SSH Terminal and job numbering
+
+**File Browser** is a built-in modeless window. Double-clicking a non-binary file or choosing **Open in Text Viewer** shows text while keeping the browser open. **Open in MoleditPy** hands the file to the application and closes the browser. Its buttons occupy one row in a wider window.
+
+The toolbar **SSH Terminal** chooses a host and remembers the last selection. It starts OpenSSH in the system terminal at the normal login home directory. A job's context-menu **SSH Terminal Here** starts at that job's directory. The interactive terminal supports TUI programs without an additional Python terminal library.
+
+**No.** numbers jobs in Submitted order. The default sort is No. descending, with newest submissions first. `.pmejbs` v2 stores each job's `number`; older files remain readable and convert when saved. Reading alone does not rewrite the file. The default command for dropped `.sh` files is `bash {input}`.
+
 ## Usage notes
 
 Input paths appear in **File**, **Folder** and **Status** columns. Select rows to view/copy full paths; add files by picker, drag-and-drop or pasted lines. **Move up/down** sets which file supplies the first `{input}`. Rename duplicate upload filenames or submit them separately. Job Details provides **Files and folders** and **Full record and script** tabs.
@@ -466,4 +474,4 @@ Input paths appear in **File**, **Folder** and **Status** columns. Select rows t
 
 -----
 
-*This page documents **Job Manager v3.0.1**, and was last updated on 2026-10-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.1.3**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
