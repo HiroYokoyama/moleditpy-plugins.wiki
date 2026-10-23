@@ -125,6 +125,8 @@ The dialog contains **Server**, **File access** and **Client configuration** sec
 - [Plugin: Job Manager](./Plugin-Job-Manager) — cluster calculation submission with its own local REST API
 - [Plugin: Python Console](./Plugin-Python-Console) — interactive in-app Python interpreter
 
+Atom indices and formal charges must be integers. Fractional values, booleans and non-finite numbers are rejected before editing the molecule. Reaction anchors must name an existing atom; XYZ structure comparisons require finite coordinates.
+
 -----
 
-*This page documents **MCP Server v2.0.1**, and was last updated on 2026-10-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v2.0.2**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

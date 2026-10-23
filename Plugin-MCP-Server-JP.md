@@ -125,6 +125,8 @@ MCP リクエストには `Authorization: Bearer <token>` を使用します。*
 - [プラグイン: Job Manager](./Plugin-Job-Manager-JP) — ローカル REST API を備えたクラスタ計算投入管理
 - [プラグイン: Python Console](./Plugin-Python-Console-JP) — アプリ内対話型 Python コンソール
 
+原子インデックスと形式電荷は整数で指定してください。小数・真偽値・非有限値は、分子を変更する前に拒否されます。反応のアンカーは実在する原子を指定し、XYZ構造比較の座標には有限値を使用してください。
+
 -----
 
-*このページは **MCP Server v2.0.1** を対象に、2026-10-21 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v2.0.2** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
