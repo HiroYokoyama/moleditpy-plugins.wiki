@@ -24,19 +24,19 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 2. Orbital energy diagrams and inspection
+## 2. Orbital list and inspection
 
-- **HOMO and LUMO identification**: Automatically identifies the Highest Occupied Molecular Orbital (HOMO) and Lowest Unoccupied Molecular Orbital (LUMO), highlighting the HOMO-LUMO gap in electronvolts ($\mathrm{eV}$) and Hartrees.
-- **Interactive MO energy diagram**: Visual ladder plot of orbital energies with occupation indicators (doubly occupied, singly occupied SOMO, virtual/unoccupied).
-- **Open-shell support**: Inspect $\alpha$ and $\beta$ spin orbitals independently for unrestricted (UHF / UDFT) calculations.
+- **HOMO and LUMO identification**: Labels the occupied/virtual boundary and nearby orbitals in the MO list using the alpha-electron count when available.
+- **Orbital energies**: Lists the alpha orbital energies from the FCHK file when present.
+- **Open-shell files**: Displays the alpha orbitals of unrestricted (UHF / UDFT) calculations. Alpha labels identify the channel; beta-orbital selection is not supported by this viewer. HOMO/LUMO labels refer to the alpha channel.
 
 -----
 
 ## 3. 3D visualization and isosurface styling
 
-- **Dual-lobe color rendering**: Standard positive (blue) and negative (red/yellow) wavefunction phase coloring.
-- **Isovalue control**: Fine-tune the isosurface threshold value ($\mathrm{e/bohr^3}$) via a continuous slider.
-- **Surface transparency and mesh modes**: Adjust surface opacity to see the underlying atomic skeleton inside the orbital lobes.
+- **Dual-lobe color rendering**: Positive amplitudes are red and negative amplitudes are blue by default.
+- **Isovalue control**: Set the wavefunction-amplitude threshold ($\mathrm{bohr^{-3/2}}$) with the isovalue spin box.
+- **Surface transparency**: Adjust surface opacity to see the underlying atomic skeleton inside the orbital lobes.
 
 -----
 
@@ -55,4 +55,4 @@ Cube loading supports up to 256 MiB and 2,000,000 grid points. Set at most 125 p
 
 -----
 
-*This page documents **Gaussian MO Analyzer v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian MO Analyzer v2026.10.25**, and was last updated on 2026-10-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
