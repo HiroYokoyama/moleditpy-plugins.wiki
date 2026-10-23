@@ -270,6 +270,8 @@ SLURM、PBS/Torque、SGE/UGE の投入形式はドキュメントと単体テス
 - [Plugin: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) — 同様に `%oldchk` 向け
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) — 完了した ORCA ジョブの出力を自動的に開きます
 
+追加ダウンロード後も、以前に取得したファイルの記録は保持されます。ホストから取得したファイルは File Browser 内でローカルとして扱われ、再取得せずにテキストを開けます。一覧を更新してもフィルターは保持され、別フォルダーの同名ファイルは区別されます。Job Server 経由でも、結果取得時に元の入力ファイルを上書きしません。
+
 -----
 
-*このページは **Job Manager v3.1.3** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.1.4** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

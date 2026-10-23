@@ -472,6 +472,8 @@ Input paths appear in **File**, **Folder** and **Status** columns. Select rows t
 - [Plugin: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) — same, for `%oldchk`
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — opens a finished ORCA job's output automatically
 
+Additional downloads retain earlier downloaded-file records. Files fetched from the host become local rows in the File Browser and can be reopened as text without downloading again. Refreshing the list keeps the active filter and distinguishes same-named files in different folders. Result downloads also protect the original input files when using Job Server.
+
 -----
 
-*This page documents **Job Manager v3.1.3**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.1.4**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
