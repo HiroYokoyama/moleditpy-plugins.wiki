@@ -554,3 +554,5 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 -----
 
 *This catalogue was written on 2026-10-21. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
+
+Maintainers: see [Shared maintenance tools](./Shared-Maintenance-Tools) for canonical scripts and release configuration.

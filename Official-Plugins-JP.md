@@ -552,3 +552,5 @@ SSH 経由でリモートの HPC クラスタに計算を投入し、キュー�
 -----
 
 *このカタログは 2026-10-21 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
+
+開発・配布処理の共通化は [共通メンテナンスツール](./Shared-Maintenance-Tools-JP) を参照してください。
