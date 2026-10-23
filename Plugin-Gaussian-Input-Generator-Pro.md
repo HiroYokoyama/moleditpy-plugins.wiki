@@ -37,7 +37,7 @@ The main dialog is titled "Gaussian Input Generator Pro" followed by its version
 | **Additional Job (`--Link1--`)** | "Enable additional Link1 job" checkbox. When checked, a second Route Section and a second Tail group appear, with a choice of geometry source for the second job — read from the checkpoint (`Geom=Check Guess=Read`) or copy the current geometry — and `%chk`/`%oldchk` wiring handled automatically. A warning appears when the choice does not fit the routes: copied coordinates after an `Opt` in job 1 (job 2 would use the starting geometry), or Checkpoint chosen without `Geom=Check` in the job 2 route. |
 | **Input Preview** | Live, directly-editable preview of the full `.gjf`; a **Reset/Refresh Preview** button and a global **Auto Suffix** checkbox. |
 
-Bottom bar: **Close** and **Save Gaussian Input File...** (which rewrites `%chk=` to match the chosen filename). A third button, **Submit to Cluster...**, appears only when the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin is installed; it saves the input if needed and hands the file to Job Manager's submit wizard.
+Bottom bar: **Close** and **Save Gaussian Input File...** (which names an automatic checkpoint after the chosen filename; explicit or imported checkpoint names are preserved). A third button, **Submit to Cluster...**, appears only when the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin is installed; it saves the input if needed and hands the file to Job Manager's submit wizard.
 
 -----
 
@@ -82,11 +82,19 @@ A table of ModRedundant freeze/scan rows built by clicking 2, 3, or 4 atoms in t
 2. Set Link 0 resources (or **Auto**), then **Builder...** to configure Job Type, Method/Basis, Solvation/Dispersion, TD-DFT, Properties, and any Constraints/Scan.
 3. Optionally enable **Additional Job (Link1)** for a chained calculation (e.g. Opt on job 1, then Freq reading the checkpoint on job 2).
 4. Review the Input Preview (it's directly editable if you need a last-minute tweak).
-5. **Save Gaussian Input File...** — the `%chk` name is rewritten to match, or **Submit to Cluster...** to save and hand it straight to Job Manager.
+5. **Save Gaussian Input File...** — automatic `%chk` names follow the save filename, or **Submit to Cluster...** to save and hand it straight to Job Manager.
 
 -----
 
-## 5. See also
+## 5. Input preservation and calculation conditions
+
+Existing inputs appear verbatim in Preview. Direct edits take priority. **Recover Conditions from Text** recovers supported controls without regenerating the source. Only **Reset/Refresh Preview** regenerates from controls and the displayed structure; unsupported commands can be discarded by that explicit operation. Projects store optional `input_text` only when the source needs preserving.
+
+Regeneration honors Bohr units and ghost-atom identity. Undefined linear Z-matrix reference planes fall back to Cartesian rather than exporting NaN values.
+
+`Geom=Check` omits coordinates; `Geom=AllCheck` also omits title and charge/multiplicity. Link1 continues Job 1's checkpoint without reapplying `%oldchk`. Selecting TS does not automatically add `NoEigenTest`.
+
+## 6. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — the equivalent generator for ORCA
@@ -94,4 +102,4 @@ A table of ModRedundant freeze/scan rows built by clicking 2, 3, or 4 atoms in t
 
 -----
 
-*This page documents **Gaussian Input Generator Pro v2.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Input Generator Pro v2.1.2**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

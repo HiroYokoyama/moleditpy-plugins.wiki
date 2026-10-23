@@ -37,7 +37,7 @@
 | **Additional Job (`--Link1--`)** | 「Enable additional Link1 job」チェックボックス。チェックすると2つ目の Route Section と Tail グループが表示され、2つ目のジョブのジオメトリソース — チェックポイントから読む（`Geom=Check Guess=Read`）か現在のジオメトリをコピーするか — を選べます。`%chk`/`%oldchk` の配線は自動的に処理されます。選択がルートと合わない場合 — ジョブ1が `Opt` なのに座標をコピーする（ジョブ2は初期構造を使うことになる）、または Checkpoint を選んだのにジョブ2のルートに `Geom=Check` がない — は警告が表示されます。 |
 | **Input Preview** | 完全な `.gjf` を直接編集可能な形でライブ表示します。**Reset/Refresh Preview** ボタンとグローバルな **Auto Suffix** チェックボックスがあります。 |
 
-下部のボタンバー：**Close** と **Save Gaussian Input File...**（選んだファイル名に合わせて `%chk=` を書き換えます）。3つ目の **Submit to Cluster...** ボタンは [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインが入っているときだけ表示され、必要なら入力を保存した上で Job Manager の送信ウィザードにファイルを渡します。
+下部のボタンバー：**Close** と **Save Gaussian Input File...**（自動命名時のみ `%chk=` を保存名に合わせ、明示指定・読み込み済みの名前は保持します）。3つ目の **Submit to Cluster...** ボタンは [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインが入っているときだけ表示され、必要なら入力を保存した上で Job Manager の送信ウィザードにファイルを渡します。
 
 -----
 
@@ -82,11 +82,19 @@ MoleditPy の3Dビューアで2、3、または4個の原子をクリックし�
 2. Link 0 のリソースを設定する（または **Auto**）。**Builder...** で Job Type、Method/Basis、Solvation/Dispersion、TD-DFT、Properties、必要な Constraints/Scan を設定する。
 3. 必要に応じて **Additional Job (Link1)** を有効にして連結計算を行う（例：ジョブ1で Opt、ジョブ2でチェックポイントを読み込んで Freq）。
 4. Input Preview を確認する（直接編集可能なので、直前の微調整もできます）。
-5. **Save Gaussian Input File...** を実行する — `%chk` の名前は保存名に合わせて書き換えられます。クラスタに投げる場合は **Submit to Cluster...** を使います。
+5. **Save Gaussian Input File...** を実行する — 自動命名の `%chk` のみ保存名に合わせます。クラスタに投げる場合は **Submit to Cluster...** を使います。
 
 -----
 
-## 5. See also
+## 5. 入力の保持と計算条件
+
+既存入力は Preview に原文のまま表示します。直接編集したテキストが優先され、**Recover Conditions from Text** は原文を再生成せず対応項目を回収します。**Reset/Refresh Preview** を明示した場合だけ設定と表示構造から再生成します。フォームで扱えない命令は、この操作で失われる場合があります。原文が必要な場合だけ `.pmeprj` に `input_text` を保存します。
+
+Bohr 指定の再生成でも物理的な構造と ghost atom を保持します。直線状の参照で内部座標が未定義になる場合は NaN を書かず Cartesian 表示へフォールバックします。
+
+`Geom=Check` では座標、`Geom=AllCheck` ではタイトル・電荷／多重度・座標を省略します。Link1 は Job 1 のチェックポイントを引き継ぎ、`%oldchk` を再適用しません。TS 選択は `NoEigenTest` を自動追加しません。
+
+## 6. See also
 
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [Plugin: ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) — ORCA 向けの同等のジェネレーター
@@ -94,4 +102,4 @@ MoleditPy の3Dビューアで2、3、または4個の原子をクリックし�
 
 -----
 
-*このページは **Gaussian Input Generator Pro v2.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Input Generator Pro v2.1.2** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

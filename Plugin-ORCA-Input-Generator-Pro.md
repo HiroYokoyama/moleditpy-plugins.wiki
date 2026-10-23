@@ -39,7 +39,7 @@ Opening `Export ▸ ORCA Input...` shows a single window with these sections, to
 | **Second Job (`$new_job`)** | A full parallel mini-form — its own resources/`%maxcore`, its own Simple Input Line, its own Coordinates group, and its own optional `%` blocks — for ORCA's compound multi-job syntax. When Job 2 reads Job 1's geometry through `* xyzfile` and no filename is given, it uses the name ORCA writes that geometry to: the saved `.inp` name with `.xyz`. |
 | **Input Preview** | Read-only, live-updating view of the complete `.inp` text; a **Reset/Refresh Preview** button forces a rebuild if it ever falls out of sync. |
 
-The bottom bar has **Close** and **Save ORCA Input File...**, plus a **Submit to Cluster...** button that appears only when the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin is installed and hands the saved input to its submit wizard. There is also an **Open...** action that round-trips an existing `.inp` file: it re-populates every field, including reconstructing the Constraints/Scan table and re-selecting "Scan (Relaxed Surface)" as the job type if the file contains a scan block.
+The bottom bar includes **Close**, **Load Input File...**, **Save ORCA Input File...**, and **Submit to Cluster...** when Job Manager is installed. Loading recovers supported Job 1 settings and displays supported coordinates; the complete input remains editable and authoritative, including commands that the form cannot represent.
 
 -----
 
@@ -111,11 +111,19 @@ Property and print toggles: NBO, NPA, ChElPG, Hirshfeld/CM5, UCO, UNO, SOMO, FOD
 7. Insert any extra `%blocks` needed via the Advanced Blocks dropdown, splitting Pre-Coord vs. Post-Coord as required.
 8. `Save ORCA Input File...` and hand the `.inp` to ORCA — or **Submit to Cluster...** to send it to a remote queue through Job Manager.
 
-To revisit a previous job, use **Open...** to load an existing `.inp` — including one built entirely outside MoleditPy — back into the dialog for editing.
+To revisit a previous job, use **Load Input File...** to load an existing `.inp` — including one built entirely outside MoleditPy — back into the dialog for editing.
 
 -----
 
-## 5. See also
+## 5. Input preservation and calculation conditions
+
+Existing inputs appear verbatim in Preview. Direct edits take priority. **Recover Conditions from Text** recovers supported controls without regenerating the source. Only **Reset/Refresh Preview** regenerates from controls and the displayed structure; unsupported commands can be discarded by that explicit operation. Projects store optional `input_text` only when the source needs preserving.
+
+Regeneration honors Bohr units and ghost-atom identity. Undefined linear Z-matrix reference planes fall back to Cartesian rather than exporting NaN values.
+
+ORCA initial Hessians use `%geom Calc_Hess true`. MD templates use `Initvel`, `Thermostat` and `Run`. Adapt example atom indices, filenames and run lengths to the actual calculation.
+
+## 6. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — for analyzing the `.out` file this input produces
@@ -123,4 +131,4 @@ To revisit a previous job, use **Open...** to load an existing `.inp` — includ
 
 -----
 
-*This page documents **ORCA Input Generator Pro v4.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v4.1.2**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -39,7 +39,7 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 | **Second Job (`$new_job`)** | ORCA の複合マルチジョブ構文用の、完全に独立したミニフォーム — 独自のリソース/`%maxcore`、独自の Simple Input Line、独自の Coordinates グループ、独自の任意 `%` ブロックを持ちます。ジョブ2が `* xyzfile` でジョブ1の構造を読み、ファイル名が空欄の場合は、ORCA がその構造を書き出す名前（保存した `.inp` の名前に `.xyz`）を使います。 |
 | **Input Preview** | 完全な `.inp` テキストを読み取り専用でライブ表示します。**Reset/Refresh Preview** ボタンで、表示がずれた場合に強制的に再構築できます。 |
 
-下部のボタンバーには **Close** と **Save ORCA Input File...** があります。さらに **Submit to Cluster...** ボタンがあり、[Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインが入っているときだけ表示され、保存した入力をその送信ウィザードに渡します。また、既存の `.inp` ファイルをラウンドトリップする **Open...** アクションもあり、Constraints/Scan テーブルの再構築や、ファイルにスキャンブロックが含まれる場合の Job Type の "Scan (Relaxed Surface)" への再選択を含め、すべてのフィールドを再構成します。
+下部には **Close**、**Load Input File...**、**Save ORCA Input File...** があり、Job Manager がある場合は **Submit to Cluster...** も表示されます。読み込みでは対応する Job 1 の条件と構造を回収し、フォームで表現できない命令も含めた原文全体を編集可能な状態で保持します。
 
 -----
 
@@ -111,11 +111,19 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 7. 必要な `%blocks` を Advanced Blocks のドロップダウンから挿入し、必要に応じて Pre-Coord/Post-Coord に振り分ける。
 8. `Save ORCA Input File...` で保存し、`.inp` を ORCA に渡す。リモートのキューに投げる場合は、Job Manager 経由の **Submit to Cluster...** を使う。
 
-過去のジョブを再編集するには、**Open...** で既存の `.inp`（MoleditPy の外で作成されたものも含む）をダイアログに読み込みます。
+過去のジョブを再編集するには、**Load Input File...** で既存の `.inp`（MoleditPy の外で作成されたものも含む）をダイアログに読み込みます。
 
 -----
 
-## 5. See also
+## 5. 入力の保持と計算条件
+
+既存入力は Preview に原文のまま表示します。直接編集したテキストが優先され、**Recover Conditions from Text** は原文を再生成せず対応項目を回収します。**Reset/Refresh Preview** を明示した場合だけ設定と表示構造から再生成します。フォームで扱えない命令は、この操作で失われる場合があります。原文が必要な場合だけ `.pmeprj` に `input_text` を保存します。
+
+Bohr 指定の再生成でも物理的な構造と ghost atom を保持します。直線状の参照で内部座標が未定義になる場合は NaN を書かず Cartesian 表示へフォールバックします。
+
+ORCA の初期 Hessian は `%geom Calc_Hess true`、MD は `Initvel` / `Thermostat` / `Run` の構文を使用します。例の原子番号・ファイル名・実行ステップ数は計算対象に合わせて編集してください。
+
+## 6. See also
 
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) — この入力から生成される `.out` ファイルの解析
@@ -123,4 +131,4 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 
 -----
 
-*このページは **ORCA Input Generator Pro v4.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v4.1.2** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
