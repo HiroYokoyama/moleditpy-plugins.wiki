@@ -127,6 +127,8 @@ The dialog contains **Server**, **File access** and **Client configuration** sec
 
 Atom indices and formal charges must be integers. Fractional values, booleans and non-finite numbers are rejected before editing the molecule. Reaction anchors must name an existing atom; XYZ structure comparisons require finite coordinates.
 
+Reaction anchors must also belong to a reaction match; an unmatched anchor cannot silently select another site. JSON flags such as `confirm` and `overwrite` accept only `true` or `false`. XYZ exports validate ordering, precision, comments and finite coordinates; image saves use atomic/exclusive writes. File searches and source trees skip symbolic links and Windows reparse points. Stopping the server cancels queued edits before the GUI bridge is retired, and a hidden Status dialog pauses its polling timer.
+
 -----
 
-*This page documents **MCP Server v2.0.2**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v2.0.3**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

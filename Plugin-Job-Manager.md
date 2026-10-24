@@ -474,6 +474,8 @@ Input paths appear in **File**, **Folder** and **Status** columns. Select rows t
 
 Additional downloads retain earlier downloaded-file records. Files fetched from the host become local rows in the File Browser and can be reopened as text without downloading again. Refreshing the list keeps the active filter and distinguishes same-named files in different folders. Result downloads also protect the original input files when using Job Server.
 
+Batch resource scanning reads each input separately and checks every job against the host budget before submission. Helper queues reserve tasks × CPUs per task and preserve job state when a queue query fails. Results from an earlier host selection or replaced job list are ignored. Archived/reconstructed details are read-only, and cancelling or failing to open a result keeps the File Browser open. OpenSSH transfers distinguish legacy SCP quoting from the SFTP default in OpenSSH 9+, while Paramiko drains both output streams and resolves Windows home paths through SFTP. Web job states refresh without requiring host usage sampling, and Tailscale name lookup runs in the background.
+
 -----
 
-*This page documents **Job Manager v3.1.4**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.1.5**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -272,6 +272,8 @@ SLURM、PBS/Torque、SGE/UGE の投入形式はドキュメントと単体テス
 
 追加ダウンロード後も、以前に取得したファイルの記録は保持されます。ホストから取得したファイルは File Browser 内でローカルとして扱われ、再取得せずにテキストを開けます。一覧を更新してもフィルターは保持され、別フォルダーの同名ファイルは区別されます。Job Server 経由でも、結果取得時に元の入力ファイルを上書きしません。
 
+バッチ投入時は入力ごとに資源指定を読み取り、全ジョブがホストの予算内に収まることを確認してから投入します。ヘルパーはタスク数 × タスクあたり CPU 数を予約し、キューへの問い合わせ失敗でジョブを LOST に変更しません。別ホストの選択前やジョブリストの切り替え前に開始した処理の結果は、現在の表示へ反映しません。アーカイブ・再構築リストの詳細は読み取り専用で、結果を開く操作がキャンセル・失敗した場合は File Browser を閉じません。OpenSSH 転送は旧 SCP と OpenSSH 9 以降の SFTP でパスの扱いを分けます。Paramiko は標準出力と標準エラーを並行して読み、Windows のホームは SFTP で解決します。Web のジョブ状態は負荷計測なしでも更新され、Tailscale の名前解決はバックグラウンドで実行します。
+
 -----
 
-*このページは **Job Manager v3.1.4** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.1.5** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

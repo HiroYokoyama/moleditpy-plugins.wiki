@@ -127,6 +127,8 @@ MCP リクエストには `Authorization: Bearer <token>` を使用します。*
 
 原子インデックスと形式電荷は整数で指定してください。小数・真偽値・非有限値は、分子を変更する前に拒否されます。反応のアンカーは実在する原子を指定し、XYZ構造比較の座標には有限値を使用してください。
 
+反応アンカーは反応パターンに一致する部位に含まれる必要があり、一致しなければ別の部位を勝手に変更しません。`confirm` や `overwrite` には JSON の `true` / `false` のみ指定できます。XYZ 書き出しでは原子順・精度・コメント・有限座標を検証し、画像は一時ファイルから安全に保存します。ファイル検索とソースツリー表示はシンボリックリンクと Windows の再解析ポイントをたどりません。サーバー停止時は待機中の編集を取り消してから GUI ブリッジを破棄し、Status 画面を隠すと定期更新を停止します。
+
 -----
 
-*このページは **MCP Server v2.0.2** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v2.0.3** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
