@@ -123,6 +123,8 @@ Bohr 指定の再生成でも物理的な構造と ghost atom を保持します
 
 ORCA の初期 Hessian は `%geom Calc_Hess true`、MD は `Initvel` / `Thermostat` / `Run` の構文を使用します。例の原子番号・ファイル名・実行ステップ数は計算対象に合わせて編集してください。
 
+生成した入力の電荷・多重度、CPU数・メモリ値、Save Asで決まった自動参照名もプロジェクト再読込で保持します。保存済みテキストの復元だけでは、プロジェクトの分子を置き換えません。極端に大きな整数は原文に残し、Qtの範囲を超える値をウィジェットへ渡しません。入力ファイルの保存に失敗した場合は既存ファイルを保持します。文書切替後も未保存の旧入力ウィンドウが残る場合は、旧入力を独立させ、新プロジェクトへ編集が混ざることを防ぎます。 外部XYZファイル名も保持します。
+
 ## 6. See also
 
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
@@ -131,4 +133,4 @@ ORCA の初期 Hessian は `%geom Calc_Hess true`、MD は `Initvel` / `Thermost
 
 -----
 
-*このページは **ORCA Input Generator Pro v4.1.2** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v4.1.3** を対象に、2026-10-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -94,6 +94,8 @@ Regeneration honors Bohr units and ghost-atom identity. Undefined linear Z-matri
 
 `Geom=Check` omits coordinates; `Geom=AllCheck` also omits title and charge/multiplicity. Link1 continues Job 1's checkpoint without reapplying `%oldchk`. Selecting TS does not automatically add `NoEigenTest`.
 
+Generated charge/spin, CPU and memory settings, and automatic references chosen by Save As survive project reopening. Restoring saved text does not replace the project molecule. Extreme integers remain in source text without overflowing Qt widgets. Failed input exports preserve the previous file. Unsaved editors that remain open after document reset are detached from the next project, preserving their text without mixing project state.
+
 ## 6. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
@@ -102,4 +104,4 @@ Regeneration honors Bohr units and ghost-atom identity. Undefined linear Z-matri
 
 -----
 
-*This page documents **Gaussian Input Generator Pro v2.1.2**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Input Generator Pro v2.1.3**, and was last updated on 2026-10-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
