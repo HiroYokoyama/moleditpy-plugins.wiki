@@ -461,6 +461,19 @@ The toolbar **SSH Terminal** chooses a host and remembers the last selection. It
 
 ## Usage notes
 
+Dependent submissions wait for the predecessor to reach the queue. A failed
+upload or timeout is reported instead of silently dropping an after-success
+dependency. Cancelling one job releases dependents only in the built-in helper
+queue; native scheduler dependency conditions remain in effect.
+
+Downloads keep running jobs monitored and preserve status changes that arrive
+during a transfer. A failed remote fetch does not return an older cache file as
+a fresh result. Reserved wrapper/log/completion filenames are checked before
+uploading. Large CPU requests are preserved within Qt's supported integer range;
+out-of-range requests are explained before submission. Failed completion reads
+and host-usage probes report communication failures, and unrepresentable job
+timestamps display a placeholder.
+
 Input paths appear in **File**, **Folder** and **Status** columns. Select rows to view/copy full paths; add files by picker, drag-and-drop or pasted lines. **Move up/down** sets which file supplies the first `{input}`. Rename duplicate upload filenames or submit them separately. Job Details provides **Files and folders** and **Full record and script** tabs.
 
 -----
@@ -478,4 +491,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 -----
 
-*This page documents **Job Manager v3.1.5**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.1.6**, and was last updated on 2026-10-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
