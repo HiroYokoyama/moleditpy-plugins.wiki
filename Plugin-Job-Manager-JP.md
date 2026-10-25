@@ -89,6 +89,8 @@ ORCA、Gaussian、Psi4、NWChem、Q-Chem、GAMESS の入力ファイルは自身
 
 「このジョブの後にこれを実行する」は各スケジューラ自身の仕組み（`--dependency=afterok`、`-W depend`、`-hold_jid`）、あるいはキューのないホストではラッパーが前のプロセスを待つ方法で実現します。ジョブ同士の成否に依存させたくない場合は `afterany` を選べます。キューが決して満たせない依存関係の下で、失敗したジョブの後ろに取り残されたジョブは、誤解を招く恒久的な `PENDING` ではなく `BLOCKED` と表示されます。
 
+OpenPBS 23.06 では、`afterok` を満たせなくなった子ジョブをスケジューラが自動削除する場合があります。ラッパーが開始されず終了コードも残らないため、この場合は `LOST` と表示され、計算成功とは扱いません。
+
 ### 小さなジョブを先に流す
 
 キューシステムのないホストでは、ウィザードの **Force run: start now, ahead of the queue** にチェックを入れると、ジョブがホストに届いた瞬間に開始されます — ジョブ数の上限、コアとメモリの予算、そこで待っているすべてのジョブを飛び越えます。何時間もの計算の後ろで待たせたくない、短い確認用ジョブのためのものです。すでに待機中のジョブも、ジョブテーブルの右クリックメニュー **Force Run Now** で同じように開始できます。実行中のジョブと並んで走り、終わるまでヘルパーキューはそのコアを使用中として数えます。まだ終わっていないジョブの後ろに連鎖したジョブは強制開始できません。クラスタではスケジューラが順番を決めるため、この選択肢は表示されません。
@@ -280,4 +282,6 @@ SLURM、PBS/Torque、SGE/UGE の投入形式はドキュメントと単体テス
 
 -----
 
-*このページは **Job Manager v3.1.6** を対象に、2026-10-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
+
+*このページは **Job Manager v3.2.0** を対象に、2026-10-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

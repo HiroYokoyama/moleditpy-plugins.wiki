@@ -148,6 +148,10 @@ queue at all — a wrapper that waits for the previous process. Ask for
 stranded behind a failure under a dependency the queue can never satisfy is
 shown as `BLOCKED`, not a permanently misleading `PENDING`.
 
+OpenPBS 23.06 can instead automatically delete a dependent whose `afterok`
+condition becomes impossible. Its wrapper never starts or writes an exit code,
+so Job Manager reports `LOST`; it does not report a successful calculation.
+
 ### Starting a small job now
 
 On a host with no queue system, **Force run: start now, ahead of the queue**
@@ -491,4 +495,6 @@ Batch resource scanning reads each input separately and checks every job against
 
 -----
 
-*This page documents **Job Manager v3.1.6**, and was last updated on 2026-10-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
+
+*This page documents **Job Manager v3.2.0**, and was last updated on 2026-10-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
