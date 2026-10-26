@@ -433,11 +433,30 @@ run for days.
 | File | Holds |
 | :--- | :--- |
 | `settings.json` | host profiles, submit presets, preferences, saved command templates — no password is ever written here |
-| `jobs.pmejbs` | the tracked job list, plain JSON |
-| `archived/jobs_<date>.pmejbs` | lists written by **File ▸ Clear List...** — clearing never deletes |
+| `jobs.pmejdb` | new tracked job lists, SQLite; existing legacy lists stay JSON until explicitly converted |
+| `archived/jobs_<date>.pmejdb` | lists written by **File ▸ Clear List...** — clearing never deletes |
 | `downloads/` | fetched results, one directory per job |
 | `api_token` | the local API's shared secret — written on first use only if you switched that API on, and readable only by you |
 | `api.json` | where the local API is listening, written while it runs and deleted when it stops; this is how a client finds it |
+
+### SQLite lists, Save As and Convert
+
+Version 3.3.0 uses **`.pmejdb` (SQLite)** for new internal lists and portable
+saved/shared lists. **File ▸ Save As...** offers both `.pmejdb` and legacy JSON
+`.pmejbs`; both extensions support File Import and drag-and-drop. Settings remain
+in `settings.json`. Result contents and host credentials are not embedded in lists.
+
+Existing `.pmejbs` and `jobs.json` remain JSON until **File ▸ Convert to Job
+Database...** is chosen. Convert is enabled only for a legacy live list. Close
+other windows using that list and finish uploads/downloads first. It verifies the
+new DB, archives the original bytes, then switches tracking; an existing target
+is never overwritten. Converted default lists remain the default after restart.
+Opening/reloading alone never saves or converts a file.
+
+SQLite transactions preserve other local windows' additions, updates and removals.
+Use **Reload List** to display another window's changes, and Save As for a shared
+snapshot. Completed exports use rollback journaling without WAL sidecars; do not
+use synchronization folders as a multi-host live database service.
 
 A folder of results nobody tracked — fetched by hand, copied off a cluster,
 or run before this plugin existed — can be rebuilt into a read-only job
@@ -451,7 +470,7 @@ cancelled or polled, since there is no host behind any of it.
 
 Each chained job waits for one predecessor. Specify branching scheduler dependencies in *Extra directives*. The helper queue uses FIFO with core and memory budgets and supports **Force run**. The local API uses the same machine’s loopback address.
 
-SLURM, PBS/Torque and SGE/UGE submission formats are based on documentation and unit tests. Verify behavior on your target cluster and report issues with the scheduler name, version and error text.
+Real-daemon validation passed for SLURM 21.08.5, OpenPBS 23.06.06 and Grid Engine 8.1.9. Verify site-specific behavior on your target cluster and report issues with the scheduler name, version and error text.
 
 -----
 
@@ -461,7 +480,7 @@ SLURM, PBS/Torque and SGE/UGE submission formats are based on documentation and 
 
 The toolbar **SSH Terminal** chooses a host and remembers the last selection. It starts OpenSSH in the system terminal at the normal login home directory. A job's context-menu **SSH Terminal Here** starts at that job's directory. The interactive terminal supports TUI programs without an additional Python terminal library.
 
-**No.** numbers jobs in Submitted order. The default sort is No. descending, with newest submissions first. `.pmejbs` v2 stores each job's `number`; older files remain readable and convert when saved. Reading alone does not rewrite the file. The default command for dropped `.sh` files is `bash {input}`.
+**No.** numbers jobs in Submitted order. The default sort is No. descending, with newest submissions first. Both `.pmejdb` and legacy `.pmejbs` store each job's `number`. Legacy JSON records gain v2 numbering when explicitly saved, but remain JSON until Convert is chosen. Reading alone never converts or rewrites a file. The default command for dropped `.sh` files is `bash {input}`.
 
 ## Usage notes
 
@@ -497,4 +516,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.2.0**, and was last updated on 2026-10-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.3.0**, and was last updated on 2026-10-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

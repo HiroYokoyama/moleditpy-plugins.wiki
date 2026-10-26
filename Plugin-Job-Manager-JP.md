@@ -233,11 +233,30 @@ python -m job_manager --host-monitor     # Host Monitor
 | ファイル | 内容 |
 | :--- | :--- |
 | `settings.json` | ホストプロファイル、投入プリセット、設定、保存済みコマンドテンプレート — パスワードは一切書き込まれません |
-| `jobs.pmejbs` | 追跡中のジョブ一覧（プレーンな JSON） |
-| `archived/jobs_<date>.pmejbs` | **File ▸ Clear List...** で書き出されたリスト — クリアしても削除はされません |
+| `jobs.pmejdb` | 新規のジョブ一覧（SQLite）。既存の旧リストは明示的に変換するまで JSON のまま |
+| `archived/jobs_<date>.pmejdb` | **File ▸ Clear List...** で書き出されたリスト — クリアしても削除はされません |
 | `downloads/` | 取得済みの結果（ジョブごとに1ディレクトリ） |
 | `api_token` | ローカル API の共有シークレット — ローカル API を有効にした場合にのみ、初回使用時に書き込まれます。読めるのは本人だけです |
 | `api.json` | ローカル API の待ち受け先。稼働中に書かれ、停止時に削除されます — クライアントはこれで API を見つけます |
+
+### SQLite リスト・Save As・Convert
+
+3.3.0 では、新規の内部保存・保存・共有に **`.pmejdb`（SQLite）** を使います。
+**File ▸ Save As...** では `.pmejdb` と従来の JSON `.pmejbs` の両方を選べます。
+両拡張子を File Import とドラッグ＆ドロップに登録しています。設定は引き続き
+`settings.json` に保存し、結果ファイルの内容やホストの認証情報はリストに含めません。
+
+既存の `.pmejbs` と `jobs.json` は **File ▸ Convert to Job Database...** を
+選ぶまで JSON のままです。Convert は旧形式の現行リストでのみ有効です。
+同じ旧リストを使う他のウィンドウを閉じ、アップロード・ダウンロードが終わってから
+実行してください。新 DB を検証し、元ファイルのバイト列をそのままアーカイブへ保存して
+追跡先を切り替えます。既存の変換先 DB は上書きしません。通常のリストを変換した場合は
+再起動後も新 DB を使います。開く・再読込するだけでは変換も保存もしません。
+
+SQLite のトランザクションにより、他のローカルウィンドウの追加・更新・削除を保護します。
+他ウィンドウの変更の表示には **Reload List**、共有用コピーの作成には Save As を使います。
+保存完了後は WAL の付属ファイルが不要な単一ファイルです。同期フォルダーを複数 PC から
+同時編集するライブ DB としては使わないでください。
 
 手作業で取得した、クラスタからコピーしてきた、あるいはこのプラグインが存在する前に実行された — 誰も追跡していない結果のフォルダは、**File ▸ Rebuild from Folder...** で読み取り専用のジョブ記録として再構築できます：出力を含むディレクトリごとに1エントリが、その隣に保存されます。再構築されたリストの中身は、背後にホストがないため投入もキャンセルもポーリングもできません。
 
@@ -257,7 +276,7 @@ SLURM、PBS/Torque、SGE/UGE の投入形式はドキュメントと単体テス
 
 ツールバーの **SSH Terminal** は接続先ホストを選択し、前回選択を記憶します。システムの端末で OpenSSH を起動し、通常はログイン先のホームから開始します。ジョブの右クリック **SSH Terminal Here** はそのジョブのディレクトリで開始します。対話端末のため TUI を利用でき、追加の Python 端末ライブラリは不要です。
 
-**No.** 列は Submitted 順の番号です。既定は No. の降順で新しいジョブを上に表示します。`.pmejbs` v2 は各ジョブの `number` を保存します。旧形式は読み込め、保存時に v2 へ変換します。読み込みだけではファイルを書き換えません。`.sh` ファイルからの既定コマンドは `bash {input}` です。
+**No.** 列は Submitted 順の番号です。既定は No. の降順で新しいジョブを上に表示します。`.pmejdb` と旧 `.pmejbs` は各ジョブの `number` を保存します。旧 JSON のレコードは保存時に v2 の番号を持ちますが、Convert を選ぶまで JSON のままです。読み込みだけでは形式を変換したり保存したりしません。`.sh` ファイルからの既定コマンドは `bash {input}` です。
 
 ## 利用上の注意
 
@@ -284,4 +303,4 @@ SLURM、PBS/Torque、SGE/UGE の投入形式はドキュメントと単体テス
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.2.0** を対象に、2026-10-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.3.0** を対象に、2026-10-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
