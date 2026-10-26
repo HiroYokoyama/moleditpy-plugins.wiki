@@ -279,7 +279,9 @@ SLURM、PBS/Torque、SGE/UGE の投入形式はドキュメントと単体テス
 
 ### File Browser・SSH Terminal・ジョブ番号
 
-**File Browser** は組み込みのモデルレス画面です。ファイルのダブルクリックまたは **Open in Text Viewer** は非バイナリファイルをテキスト表示し、ブラウザーを閉じません。**Open in MoleditPy** はファイルをメインアプリへ渡し、ブラウザーを閉じます。ボタンは横一列で、ウィンドウ幅を広げて表示します。
+**File Browser** は組み込みのモデルレス画面です。ファイルのダブルクリックまたは **Open in Text Viewer** は非バイナリファイルをテキスト表示し、ブラウザーを閉じません。**Open in MoleditPy** はファイルをメインアプリへ渡し、ブラウザーを閉じます。ボタンは横一列で、ウィンドウ幅を広げて表示します。 ファイルの Text Viewer にも **Open in MoleditPy** があり、表示中の省略テキストではなく元ファイル全体を渡し、Viewer と元の File Browser の両方を閉じます。キャンセル・拒否時は両方を残します。未対応拡張子はエディターを消去する前に拒否し、通常の `.txt` は OpenBabel の誤読を防ぐ既存の保護を維持します。
+
+Job Server 接続では、有効期限のある認証状態を件数制限付きでプロセスのメモリ上に再利用し、監視のたびに新しいセッションや認証履歴を作る処理を抑えます。認証鍵と証明書の検証、デバイス失効の確認は維持し、bearer token はディスクに保存しません。
 
 ツールバーの **SSH Terminal** は接続先ホストを選択し、前回選択を記憶します。システムの端末で OpenSSH を起動し、通常はログイン先のホームから開始します。ジョブの右クリック **SSH Terminal Here** はそのジョブのディレクトリで開始します。対話端末のため TUI を利用でき、追加の Python 端末ライブラリは不要です。
 
@@ -310,4 +312,4 @@ SLURM、PBS/Torque、SGE/UGE の投入形式はドキュメントと単体テス
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.3.1** を対象に、2026-10-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.3.2** を対象に、2026-10-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
