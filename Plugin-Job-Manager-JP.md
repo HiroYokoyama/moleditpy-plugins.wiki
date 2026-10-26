@@ -224,6 +224,12 @@ python -m job_manager --host-monitor     # Host Monitor
 
 `pythonw -m job_manager` を呼ぶ `.bat` を作れば（コンソールウィンドウが残りません）、Windows でどちらもワンクリックのデスクトップショートカットにできます。スタンドアロンの Job Manager は同時に 1 つだけ動きます。もう 1 つ起動すると、動いている方のモニターが前面に出ます。
 
+3.3.1 から、生存確認は標準ライブラリのループバックソケットと起動ごとのランダムな
+トークンを使います。検出情報は起動時に一度だけ保存し、終了時に削除します。
+定期的な heartbeat 書き込みはありません。ウィンドウ表示・停止要求のファイルは
+操作時だけ作ります。3.3.0 以前からの更新後は、古い Job Manager のモニターと
+トレイをすべて終了してから再起動してください。旧ファイル式の検出コードは削除しました。
+
 -----
 
 ## 8. データの保存場所
@@ -232,6 +238,7 @@ python -m job_manager --host-monitor     # Host Monitor
 
 | ファイル | 内容 |
 | :--- | :--- |
+| `instances/<pid>.json` | 起動時に一度だけ保存する検出情報。生存確認はループバックソケットでメモリ上の通信を行う |
 | `settings.json` | ホストプロファイル、投入プリセット、設定、保存済みコマンドテンプレート — パスワードは一切書き込まれません |
 | `jobs.pmejdb` | 新規のジョブ一覧（SQLite）。既存の旧リストは明示的に変換するまで JSON のまま |
 | `archived/jobs_<date>.pmejdb` | **File ▸ Clear List...** で書き出されたリスト — クリアしても削除はされません |
@@ -303,4 +310,4 @@ SLURM、PBS/Torque、SGE/UGE の投入形式はドキュメントと単体テス
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.3.0** を対象に、2026-10-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.3.1** を対象に、2026-10-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

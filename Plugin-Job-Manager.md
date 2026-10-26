@@ -422,6 +422,13 @@ makes either one a double-click desktop shortcut on Windows. Only one
 standalone Job Manager runs at a time: starting another brings the running
 one's monitor forward instead.
 
+From 3.3.1, instance liveness uses a stdlib loopback responder with a random
+per-start token. The registration is written once and removed on exit; there
+are no periodic heartbeat writes. Window/stop requests write only when requested.
+After upgrading from 3.3.0 or earlier, close all existing Job Manager monitors
+and tray processes before restarting. The old file-heartbeat detection has
+been removed.
+
 -----
 
 ## 8. Where your data lives
@@ -432,6 +439,7 @@ run for days.
 
 | File | Holds |
 | :--- | :--- |
+| `instances/<pid>.json` | discovery information written once per process; liveness is checked in memory through a loopback socket |
 | `settings.json` | host profiles, submit presets, preferences, saved command templates — no password is ever written here |
 | `jobs.pmejdb` | new tracked job lists, SQLite; existing legacy lists stay JSON until explicitly converted |
 | `archived/jobs_<date>.pmejdb` | lists written by **File ▸ Clear List...** — clearing never deletes |
@@ -516,4 +524,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.3.0**, and was last updated on 2026-10-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.3.1**, and was last updated on 2026-10-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
