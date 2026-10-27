@@ -2,7 +2,7 @@
 
 [Compatibility, licensing and security](./Compatibility-and-Security)
 
-The Gaussian MO Analyzer distribution ZIP is generated in [GitHub Releases](https://github.com/HiroYokoyama/moleditpy-plugins/releases/latest). External plugins come from their own repository releases. The installer uses the URL and SHA-256 in `REGISTRY/plugins.json`.
+The Gaussian MO Analyzer distribution ZIP is generated in [GitHub Releases](https://github.com/HiroYokoyama/moleditpy-plugins/releases/latest). External plugins come from their own repository releases. The installer uses the URL and SHA-256 in `REGISTRY/plugins.json` to confirm that the downloaded file is unchanged from the reviewed version; a mismatch blocks installation.
 
 This page catalogues every plugin in MoleditPy's official collection — [moleditpy-plugins](https://github.com/HiroYokoyama/moleditpy-plugins), whose REGISTRY/plugins.json is the authoritative index read by both the in-browser [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) and the **Plugin Installer** plugin. See [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) for how to install any of these.
 

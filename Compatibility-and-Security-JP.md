@@ -6,6 +6,6 @@
 
 独立したプラグインは作者がライセンスを選べます。移行対象の保守中の第一者コードは原則 LGPL-3.0-or-later です。NMRShiftDB2、PySCF Calculator、OpenBabel Conversion Tool は GPLv3 を維持します。Molibrary はプラグインが LGPL、本体の別サーバーが GPLv3 です。第三者ライブラリ・モデル・データの条件は変更されません。[適用範囲](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/LICENSING.md)と各配布物の通知を確認してください。
 
-プラグインはユーザーと同じ権限で動作し、サンドボックス化されていません。レジストリの SHA-256 は取得したバイト列の一致を確認するもので、安全性の監査や配布者の認証ではありません。[Security Policy](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/SECURITY.md)に従って非公開で報告してください。
+プラグインはユーザーと同じ権限で動作し、サンドボックス化されていません。Plugin Installer の SHA-256 検証は、取得したファイルがレジストリに記録されたレビュー済みバージョンから変更されていないことを確認します。不一致の場合はインストールをブロックし、実際にインストールするファイルとレビュー対象の同一性を確保します。[Security Policy](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/SECURITY.md)に従って非公開で報告してください。
 
 Plugin Installer と Plugin Explorer にはレジストリのライセンス情報を表示します。**Not specified** は情報が未指定であることを意味します。依存ライブラリやデータの条件は、配布元の通知を確認してください。作者は `PLUGIN_LICENSE` を宣言できます。詳細は[プラグイン投稿ガイド](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/CONTRIBUTING.md)を参照してください。
