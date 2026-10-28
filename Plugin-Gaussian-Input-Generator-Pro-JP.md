@@ -37,7 +37,7 @@
 | **Additional Job (`--Link1--`)** | Job 2 のルート、Tail、座標の取得元を指定します。Checkpoint 選択時は必要に応じて `Geom=Check` を追加し、明示された `Geom=Check` / `Geom=AllCheck` は取得元の選択より優先します。Job 1 の Opt 後に座標をコピーすると初期構造を使うため警告します。 |
 | **Input Preview** | 完全な `.gjf` を直接編集可能な形でライブ表示します。**Reset/Refresh Preview** ボタンとグローバルな **Auto Suffix** チェックボックスがあります。 |
 
-下部には **Close**、**Load Input File...**、**Save Gaussian Input File...** があります。自動命名のチェックポイントのみ保存名に合わせ、明示指定・読み込み済みの名前は保持します。Job Manager がある場合は **Submit to Cluster...** も表示されます。
+ダイアログ右上に **Load Input File...**、下部には **Close** と **Save Gaussian Input File...** があります。自動命名のチェックポイントのみ保存名に合わせ、明示指定・読み込み済みの名前は保持します。Job Manager がある場合は **Submit to Cluster...** も表示されます。
 
 -----
 
@@ -104,4 +104,4 @@ Bohr 指定の再生成でも物理的な構造と ghost atom を保持します
 
 -----
 
-*このページは **Gaussian Input Generator Pro v2.1.3** を対象に、2026-10-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Input Generator Pro v2.1.4** を対象に、2026-10-28 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

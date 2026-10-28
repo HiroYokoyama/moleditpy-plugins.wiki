@@ -72,4 +72,4 @@ Select structures and press **Ctrl+Shift+→** to add a reaction arrow to their 
 
 -----
 
-*This page documents **Reaction Sketcher v4.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Reaction Sketcher v4.0.1**, and was last updated on 2026-10-28. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

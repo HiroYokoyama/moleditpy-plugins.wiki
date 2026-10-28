@@ -37,7 +37,7 @@ The main dialog is titled "Gaussian Input Generator Pro" followed by its version
 | **Additional Job (`--Link1--`)** | "Enable additional Link1 job" checkbox. When checked, a second Route Section and a second Tail group appear, with a choice of geometry source for the second job — read from the checkpoint (`Geom=Check Guess=Read`) or copy the current geometry — and `%chk`/`%oldchk` wiring handled automatically. Copied coordinates after an `Opt` in job 1 trigger a warning because job 2 would use the starting geometry. Checkpoint selection adds `Geom=Check` when no checkpoint geometry option is present; explicit `Geom=Check` or `Geom=AllCheck` takes precedence over the geometry-source selector. |
 | **Input Preview** | Live, directly-editable preview of the full `.gjf`; a **Reset/Refresh Preview** button and a global **Auto Suffix** checkbox. |
 
-Bottom bar: **Close**, **Load Input File...** and **Save Gaussian Input File...** (which names an automatic checkpoint after the chosen filename; explicit or imported checkpoint names are preserved). An additional button, **Submit to Cluster...**, appears only when the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin is installed; it saves the input if needed and hands the file to Job Manager's submit wizard.
+**Load Input File...** sits at the top right of the dialog. Bottom bar: **Close** and **Save Gaussian Input File...** (which names an automatic checkpoint after the chosen filename; explicit or imported checkpoint names are preserved). An additional button, **Submit to Cluster...**, appears only when the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin is installed; it saves the input if needed and hands the file to Job Manager's submit wizard.
 
 -----
 
@@ -104,4 +104,4 @@ Generated charge/spin, CPU and memory settings, and automatic references chosen 
 
 -----
 
-*This page documents **Gaussian Input Generator Pro v2.1.3**, and was last updated on 2026-10-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Input Generator Pro v2.1.4**, and was last updated on 2026-10-28. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -39,7 +39,7 @@ Opening `Export ▸ ORCA Input...` shows a single window with these sections, to
 | **Second Job (`$new_job`)** | A full parallel mini-form — its own resources/`%maxcore`, its own Simple Input Line, its own Coordinates group, and its own optional `%` blocks — for ORCA's compound multi-job syntax. When Job 2 reads Job 1's geometry through `* xyzfile` and no filename is given, it uses the name ORCA writes that geometry to: the saved `.inp` name with `.xyz`. |
 | **Input Preview** | Editable view of the complete `.inp` text. Loaded or directly edited text takes priority; **Reset/Refresh Preview** explicitly rebuilds it from controls and the displayed structure. |
 
-The bottom bar includes **Close**, **Load Input File...**, **Save ORCA Input File...**, and **Submit to Cluster...** when Job Manager is installed. Loading recovers supported Job 1 settings and displays supported coordinates; the complete input remains editable and authoritative, including commands that the form cannot represent.
+**Load Input File...** sits at the top right of the dialog. The bottom bar includes **Close**, **Save ORCA Input File...**, and **Submit to Cluster...** when Job Manager is installed. Loading recovers supported Job 1 settings and displays supported coordinates; the complete input remains editable and authoritative, including commands that the form cannot represent.
 
 -----
 
@@ -133,4 +133,4 @@ Generated charge/spin, CPU and memory settings, and automatic references chosen 
 
 -----
 
-*This page documents **ORCA Input Generator Pro v4.1.3**, and was last updated on 2026-10-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v4.1.4**, and was last updated on 2026-10-28. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

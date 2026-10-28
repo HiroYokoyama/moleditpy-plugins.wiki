@@ -39,7 +39,7 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 | **Second Job (`$new_job`)** | ORCA の複合マルチジョブ構文用の、完全に独立したミニフォーム — 独自のリソース/`%maxcore`、独自の Simple Input Line、独自の Coordinates グループ、独自の任意 `%` ブロックを持ちます。ジョブ2が `* xyzfile` でジョブ1の構造を読み、ファイル名が空欄の場合は、ORCA がその構造を書き出す名前（保存した `.inp` の名前に `.xyz`）を使います。 |
 | **Input Preview** | 完全な `.inp` テキストを直接編集できます。読み込み・直接編集した原文を優先し、**Reset/Refresh Preview** を押した場合に設定と表示構造から再生成します。 |
 
-下部には **Close**、**Load Input File...**、**Save ORCA Input File...** があり、Job Manager がある場合は **Submit to Cluster...** も表示されます。読み込みでは対応する Job 1 の条件と構造を回収し、フォームで表現できない命令も含めた原文全体を編集可能な状態で保持します。
+ダイアログ右上に **Load Input File...**、下部には **Close** と **Save ORCA Input File...** があり、Job Manager がある場合は **Submit to Cluster...** も表示されます。読み込みでは対応する Job 1 の条件と構造を回収し、フォームで表現できない命令も含めた原文全体を編集可能な状態で保持します。
 
 -----
 
@@ -133,4 +133,4 @@ ORCA の初期 Hessian は `%geom Calc_Hess true`、MD は `Initvel` / `Thermost
 
 -----
 
-*このページは **ORCA Input Generator Pro v4.1.3** を対象に、2026-10-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v4.1.4** を対象に、2026-10-28 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
