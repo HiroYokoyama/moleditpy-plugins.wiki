@@ -58,4 +58,4 @@ The progress dialog provides **Cancel**. Conversion has a 30-second timeout and 
 
 -----
 
-*This page documents **OpenBabel Conversion Tool v2026.10.20**, and was last updated on 2026-10-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OpenBabel Conversion Tool v2026.10.29**, and was last updated on 2026-10-28. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
