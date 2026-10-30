@@ -55,13 +55,13 @@
 
 結合 *n* 本の環について、HOMA = 1 − (1/*n*) Σ α<sub>j</sub>(R<sub>opt,j</sub> − R<sub>i</sub>)² です。パラメータは Krygowski（1993）の C–C、C–N、C–O、C–P、C–S、N–N、N–O を使います。それ以外の結合を含む環は *n/a* です。すべての結合が同じ種類の環は、Krygowski と Cyrański（1996）に従って EN（平均結合長の伸び）と GEO（結合交替）に分けます。環は RDKit の最小環集合（SSSR）で、結合長は 3D 座標から求めます。
 
-式・パラメータ・EN/GEO の分解・引用文献は、文献と Crossref に照らして独立に確認しました。テストでは、文献値のベンゼン（C–C 1.397 Å で HOMA 0.979）と、ORCA の B3LYP/def2-SVP で最適化したベンゼン（HOMA 0.968）を再現します。パラメータ表と文献の一覧は [README](https://github.com/HiroYokoyama/moleditpy_homa_analyzer#method) にあります。
+式・パラメータ・EN/GEO の分解・引用文献は、文献と Crossref に照らして独立に確認しました。テストでは、文献値のベンゼン（C–C 1.397 Å で HOMA 0.979）と、ORCA の B3LYP/def2-SVP で最適化したベンゼン（HOMA 0.968）を再現し、r2SCAN-3c で最適化したナフタレン（0.812。文献値 0.802）とフェナントレン（外側の環 0.885、中央の環 0.535。MMFF94s では中央の環が 0.788）も確かめます。パラメータ表と文献の一覧は [README](https://github.com/HiroYokoyama/moleditpy_homa_analyzer#method) にあります。
 
 -----
 
 ## 4. 構造についての警告
 
-HOMA は結合長から計算するので、構造の精度がそのまま結果の精度になります。パネルは MoleditPy が記録した直前の最適化手法を読み、それが力場（MMFF94、MMFF94s、UFF、GAFF、Ghemical、PMEFF、力場による拘束付き最適化）の場合、または最適化せずに 3D 化しただけの場合に警告を出します。ファイルから読み込んだ構造や、量子化学計算のプラグインで最適化した構造では警告を出しません。
+HOMA は結合長から計算するので、構造の精度がそのまま結果の精度になります。パネルは MoleditPy が記録した直前の最適化手法を読み、それが力場（MMFF94、MMFF94s、UFF、GAFF、Ghemical、PMEFF、力場による拘束付き最適化）の場合、または最適化せずに 3D 化しただけの場合に警告を出します。ファイルから読み込んだ構造や、量子化学計算のプラグインで最適化した構造では警告を出しません。MoleditPy は新しい構造を読み込んでも直前の手法を残すため、パネルはその手法が表示中の構造のものかを確かめます。これら以外の名前で後から追加された力場は判定できません。
 
 -----
 
@@ -74,4 +74,4 @@ HOMA は結合長から計算するので、構造の精度がそのまま結果
 
 -----
 
-*このページは **HOMA Analyzer v0.1.0** を対象に、2026-10-31 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **HOMA Analyzer v0.1.1** を対象に、2026-10-31 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -55,13 +55,13 @@ Labels and spheres that use the gradient share one colormap and range, so one le
 
 For a ring of *n* bonds, HOMA = 1 − (1/*n*) Σ α<sub>j</sub>(R<sub>opt,j</sub> − R<sub>i</sub>)², with the bond-type parameters of Krygowski (1993) for C–C, C–N, C–O, C–P, C–S, N–N and N–O. Rings containing any other bond show *n/a*. Rings whose bonds are all of one type are split into EN (mean bond elongation) and GEO (bond alternation) after Krygowski and Cyrański (1996). Rings are RDKit's smallest set of smallest rings, and bond lengths come from the 3D coordinates.
 
-The formula, the parameters, the EN/GEO split and the citations were checked independently against the literature and Crossref. The tests reproduce the published benzene value (HOMA 0.979 at C–C 1.397 Å) and a B3LYP/def2-SVP ORCA benzene geometry (HOMA 0.968). The full parameter table and references are in the [README](https://github.com/HiroYokoyama/moleditpy_homa_analyzer#method).
+The formula, the parameters, the EN/GEO split and the citations were checked independently against the literature and Crossref. The tests reproduce the published benzene value (HOMA 0.979 at C–C 1.397 Å) and a B3LYP/def2-SVP ORCA benzene geometry (HOMA 0.968), and check r2SCAN-3c geometries of naphthalene (0.812, published 0.802) and phenanthrene (outer rings 0.885, middle ring 0.535; MMFF94s gives the middle ring 0.788). The full parameter table and references are in the [README](https://github.com/HiroYokoyama/moleditpy_homa_analyzer#method).
 
 -----
 
 ## 4. Geometry warning
 
-HOMA is computed from bond lengths, so it is only as good as the geometry. The panel reads the method MoleditPy recorded for the last successful optimization and shows a warning when it is a force field (MMFF94, MMFF94s, UFF, GAFF, Ghemical, PMEFF or a constrained force-field optimization) or when the structure was embedded without optimization. No warning is shown for structures loaded from a file or optimized by a quantum-chemical plugin.
+HOMA is computed from bond lengths, so it is only as good as the geometry. The panel reads the method MoleditPy recorded for the last successful optimization and shows a warning when it is a force field (MMFF94, MMFF94s, UFF, GAFF, Ghemical, PMEFF or a constrained force-field optimization) or when the structure was embedded without optimization. No warning is shown for structures loaded from a file or optimized by a quantum-chemical plugin. MoleditPy keeps the last method when a new structure is loaded, so the panel checks that the method belongs to the structure on screen. A force field added later by a plugin under a name other than these is not recognized.
 
 -----
 
@@ -74,4 +74,4 @@ HOMA is computed from bond lengths, so it is only as good as the geometry. The p
 
 -----
 
-*This page documents **HOMA Analyzer v0.1.0**, and was last updated on 2026-10-31. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **HOMA Analyzer v0.1.1**, and was last updated on 2026-10-31. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
