@@ -66,6 +66,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Orbital Comparator](./Plugin-Orbital-Comparator) — [JP](./Plugin-Orbital-Comparator-JP)
 - [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)
 - [POV-Ray Export](./Plugin-POV-Ray-Export) — [JP](./Plugin-POV-Ray-Export-JP)
+- [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint) — [JP](./Plugin-Paste-3D-to-PowerPoint-JP)
 - [Paste XYZ](./Plugin-Paste-XYZ) — [JP](./Plugin-Paste-XYZ-JP)
 - [Paste from ChemDraw](./Plugin-Paste-from-ChemDraw) — [JP](./Plugin-Paste-from-ChemDraw-JP)
 - [Pets in Editor](./Plugin-Pets-in-Editor) — [JP](./Plugin-Pets-in-Editor-JP)
@@ -95,7 +96,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (84 plugins)
+## Summary table (85 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -182,6 +183,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Group Template](#group-template) | Editing | Plugin Toolbar (**Groups**) + `Plugins ▸ Group Template...` | 310-substituent palette |
 | [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) | Import | `Plugins ▸ OPSIN Name to Structure...` | offline IUPAC name → structure; requires a JRE — **[full page](./Plugin-OPSIN-Name-to-Structure)** |
 | [ReShiki Importer](./Plugin-ReShiki-Importer) | Import | `.rsk` opener + `Edit ▸ Paste from ReShiki` | ReShiki is a separate app by Ameyanagi — **[full page](./Plugin-ReShiki-Importer)** |
+| [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | native PowerPoint 3D model; clipboard copy Windows-only — **[full page](./Plugin-Paste-3D-to-PowerPoint)** |
 
 -----
 
@@ -512,6 +514,10 @@ Predicts a SMILES structure from a PNG/JPG/JPEG chemical-structure drawing using
 ### Blender Export Pro
 
 A stylized/deformed Blender exporter with a live 3D preview: a tabbed dialog (Presets, Atoms, Bonds, Deformation, Material, Scene, Export) with 36 bundled presets (Classic Ball-and-Stick, CPK, Cute Cartoon, Glass Sculpture, Claymation, Neon Glow, Chrome Showroom, and more), custom JSON preset save/load, ring-panel and ring-outline rendering (filled hexagon plates or perimeter tubes with per-ring styling), and one-click `bpy` script generation whose preview mirrors what the generated script will produce. `Extensions ▸ Blender Export Pro...`, and also registers a "Blender Export Pro (Preview)" 3D style. No extra Python dependencies — Blender itself is not required on the MoleditPy machine. Distinct from the simpler, bundled **Blender Export** plugin above.
+
+### Paste 3D to PowerPoint
+
+Copies whatever the 3D view shows — molecules, CIF Viewer crystals, cube-file orbitals and other plugin meshes — to the clipboard as a native PowerPoint 3D model, keeping the viewing direction, colors, gloss and transparency. Press Ctrl+V in PowerPoint to get a rotatable model, and add the Turntable animation to make it spin during the slide show. Lines become tubes, and a parallel-projection view is pasted with a narrow field of view. A settings window chooses the light rig and brightness, the field of view, the pasted size and an optional line color for white unit-cell lines. The same model can also be saved as glTF (`.glb`). **The clipboard copy is Windows-only**; on other platforms export `.glb` and insert it. Ships from its own repository ([`moleditpy_paste_3d_to_powerpoint`](https://github.com/HiroYokoyama/moleditpy_paste_3d_to_powerpoint)). `Export ▸ Copy 3D to PowerPoint`, `Export ▸ Export 3D Scene as glTF (.glb)...` and `Settings ▸ Paste 3D to PowerPoint...`. No extra dependencies. **[full page](./Plugin-Paste-3D-to-PowerPoint)**
 
 ### NMR Predictor (CASCADE)
 

@@ -65,6 +65,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 - [Orbital Comparator (日本語)](./Plugin-Orbital-Comparator-JP) — [EN](./Plugin-Orbital-Comparator)
 - [PMEFF (日本語)](./Plugin-PMEFF-JP) — [EN](./Plugin-PMEFF)
 - [POV-Ray Export (日本語)](./Plugin-POV-Ray-Export-JP) — [EN](./Plugin-POV-Ray-Export)
+- [Paste 3D to PowerPoint (日本語)](./Plugin-Paste-3D-to-PowerPoint-JP) — [EN](./Plugin-Paste-3D-to-PowerPoint)
 - [Paste XYZ (日本語)](./Plugin-Paste-XYZ-JP) — [EN](./Plugin-Paste-XYZ)
 - [Paste from ChemDraw (日本語)](./Plugin-Paste-from-ChemDraw-JP) — [EN](./Plugin-Paste-from-ChemDraw)
 - [Pets in Editor (日本語)](./Plugin-Pets-in-Editor-JP) — [EN](./Plugin-Pets-in-Editor)
@@ -94,7 +95,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 
 -----
 
-## 一覧表（84件）
+## 一覧表（85件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -181,6 +182,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 | [Group Template](#group-template) | Editing | プラグインツールバー（**Groups**）＋ `Plugins ▸ Group Template...` | 310種の置換基パレット |
 | [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP) | Import | `Plugins ▸ OPSIN Name to Structure...` | オフラインの IUPAC 名 → 構造変換。JRE が必要 — **[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)** |
 | [ReShiki Importer](./Plugin-ReShiki-Importer-JP) | Import | `.rsk` オープナー + `Edit ▸ Paste from ReShiki` | ReShiki は Ameyanagi 氏による別アプリ — **[専用ページ](./Plugin-ReShiki-Importer-JP)** |
+| [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint-JP) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | PowerPoint の 3D モデルとして貼り付け。クリップボードへのコピーは Windows のみ — **[専用ページ](./Plugin-Paste-3D-to-PowerPoint-JP)** |
 
 -----
 
@@ -511,6 +513,10 @@ Custom CPK の **Size %** は 10〜300% に設定できます。3D の空白を�
 ### Blender Export Pro
 
 ライブ3Dプレビュー付きの、スタイライズ/デフォルメされた Blender エクスポーターです：タブ形式のダイアログ（Presets、Atoms、Bonds、Deformation、Material、Scene、Export）、36種類の同梱プリセット（Classic Ball-and-Stick、CPK、Cute Cartoon、Glass Sculpture、Claymation、Neon Glow、Chrome Showroom など）、カスタム JSON プリセットの保存/読み込み、環パネル・環アウトラインのレンダリング（塗りつぶされた六角形プレート、または個別スタイル設定可能な外周チューブ）、そしてプレビューが生成されるスクリプトの結果をそのまま反映する、ワンクリックの `bpy` スクリプト生成に対応しています。`Extensions ▸ Blender Export Pro...` に加え、「Blender Export Pro (Preview)」という3Dスタイルも登録します。追加の Python 依存関係はなく、MoleditPy 側のマシンに Blender 自体は不要です。上記のよりシンプルな同梱プラグイン **Blender Export** とは別物です。
+
+### Paste 3D to PowerPoint
+
+3D 表示に描かれているもの（分子、CIF Viewer の結晶、cube ファイルの軌道、その他のプラグインのメッシュ）を、画面の向き・色・光沢・透明度を保ったまま、PowerPoint の 3D モデルとしてクリップボードにコピーします。PowerPoint で Ctrl+V を押すとスライド上で回転できるモデルとして貼り付けられ、ターンテーブル アニメーションを付ければスライドショー中に回転させられます。線は管（チューブ）にして書き出し、平行投影の画面は狭い視野角で再現します。設定画面では、光源の種類と明るさ、視野角、貼り付けサイズ、白い単位格子線を見やすくする線の色を選べます。同じモデルを glTF（`.glb`）ファイルとして保存することもできます。**クリップボードへのコピーは Windows のみ**で、他の OS では `.glb` を書き出して挿入します。独自のリポジトリ（[`moleditpy_paste_3d_to_powerpoint`](https://github.com/HiroYokoyama/moleditpy_paste_3d_to_powerpoint)）から配布されています。`Export ▸ Copy 3D to PowerPoint`、`Export ▸ Export 3D Scene as glTF (.glb)...`、`Settings ▸ Paste 3D to PowerPoint...`。追加の依存関係はありません。**[専用ページ](./Plugin-Paste-3D-to-PowerPoint-JP)**
 
 ### NMR Predictor (CASCADE)
 

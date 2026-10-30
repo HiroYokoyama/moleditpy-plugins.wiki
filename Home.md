@@ -78,6 +78,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Orbital Comparator](./Plugin-Orbital-Comparator) — [JP](./Plugin-Orbital-Comparator-JP)
   * [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)
   * [POV-Ray Export](./Plugin-POV-Ray-Export) — [JP](./Plugin-POV-Ray-Export-JP)
+  * [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint) — [JP](./Plugin-Paste-3D-to-PowerPoint-JP)
   * [Paste XYZ](./Plugin-Paste-XYZ) — [JP](./Plugin-Paste-XYZ-JP)
   * [Paste from ChemDraw](./Plugin-Paste-from-ChemDraw) — [JP](./Plugin-Paste-from-ChemDraw-JP)
   * [Pets in Editor](./Plugin-Pets-in-Editor) — [JP](./Plugin-Pets-in-Editor-JP)
