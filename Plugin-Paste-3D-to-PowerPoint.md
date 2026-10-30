@@ -91,4 +91,4 @@ Colors are converted from sRGB to the linear values glTF requires. Without this 
 
 -----
 
-*This page documents **Paste 3D to PowerPoint v0.1.0**, and was last updated on 2026-10-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Paste 3D to PowerPoint v0.1.1**, and was last updated on 2026-10-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
