@@ -61,7 +61,7 @@ The formula, the parameters, the EN/GEO split and the citations were checked ind
 
 ## 4. Geometry warning
 
-HOMA is computed from bond lengths, so it is only as good as the geometry. The panel reads the method MoleditPy recorded for the last successful optimization and shows a warning when it is a force field (MMFF94, MMFF94s, UFF, GAFF, Ghemical, PMEFF or a constrained force-field optimization) or when the structure was embedded without optimization. No warning is shown for structures loaded from a file or optimized by a quantum-chemical plugin. MoleditPy keeps the last method when a new structure is loaded, so the panel checks that the method belongs to the structure on screen. A force field added later by a plugin under a name other than these is not recognized.
+HOMA is computed from bond lengths, so it is only as good as the geometry. The panel reads the method MoleditPy recorded for the last successful optimization and shows a warning when it is a force field (MMFF94, MMFF94s, UFF, GAFF, Ghemical, PMEFF or a constrained force-field optimization) or when the structure was embedded without optimization. No warning is shown for structures loaded from a file or optimized by a quantum-chemical plugin. From MoleditPy 5.1.2 the recorded method follows the structure and the panel takes it as it is. On 5.1.1 and earlier MoleditPy keeps the last method when a new structure is loaded, so the panel checks that the method belongs to the structure on screen; there, a force-field structure restored by redo or opened from a `.pmeprj` shows no warning. A force field added later by a plugin under a name other than these is not recognized.
 
 -----
 
@@ -74,4 +74,4 @@ HOMA is computed from bond lengths, so it is only as good as the geometry. The p
 
 -----
 
-*This page documents **HOMA Analyzer v0.1.1**, and was last updated on 2026-10-31. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **HOMA Analyzer v0.1.2**, and was last updated on 2026-10-31. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
