@@ -55,6 +55,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer) — [JP](./Plugin-Gaussian-MO-Analyzer-JP)
   * [Group Template](./Plugin-Group-Template) — [JP](./Plugin-Group-Template-JP)
   * [High Resolution Imager](./Plugin-High-Resolution-Imager) — [JP](./Plugin-High-Resolution-Imager-JP)
+  * [HOMA Analyzer](./Plugin-HOMA-Analyzer) — [JP](./Plugin-HOMA-Analyzer-JP)
   * [Job Manager](./Plugin-Job-Manager) — [JP](./Plugin-Job-Manager-JP)
   * [MCP Server](./Plugin-MCP-Server) — [JP](./Plugin-MCP-Server-JP)
   * [MOPAC Input Generator](./Plugin-MOPAC-Input-Generator) — [JP](./Plugin-MOPAC-Input-Generator-JP)

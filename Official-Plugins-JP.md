@@ -43,6 +43,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 - [Gaussian MO Analyzer (日本語)](./Plugin-Gaussian-MO-Analyzer-JP) — [EN](./Plugin-Gaussian-MO-Analyzer)
 - [Group Template (日本語)](./Plugin-Group-Template-JP) — [EN](./Plugin-Group-Template)
 - [High Resolution Imager (日本語)](./Plugin-High-Resolution-Imager-JP) — [EN](./Plugin-High-Resolution-Imager)
+- [HOMA Analyzer (日本語)](./Plugin-HOMA-Analyzer-JP) — [EN](./Plugin-HOMA-Analyzer)
 - [Job Manager (日本語)](./Plugin-Job-Manager-JP) — [EN](./Plugin-Job-Manager)
 - [MCP Server (日本語)](./Plugin-MCP-Server-JP) — [EN](./Plugin-MCP-Server)
 - [MOPAC Input Generator (日本語)](./Plugin-MOPAC-Input-Generator-JP) — [EN](./Plugin-MOPAC-Input-Generator)
@@ -95,7 +96,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 
 -----
 
-## 一覧表（85件）
+## 一覧表（86件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -159,6 +160,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 | [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | Plugins メニュー（レガシー） | ローカルの OpenAI 互換サーバー |
 | [MCP Server](#mcp-server) | AI | バックグラウンドサービス | Model Context Protocol |
 | [NICS Placer](#nics-placer) | Analysis, DFT | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
+| [HOMA Analyzer](./Plugin-HOMA-Analyzer-JP) | Analysis, Visualization | `Analysis ▸ HOMA Analyzer` | 環ごとの HOMA、3D のラベル・球、CSV — **[専用ページ](./Plugin-HOMA-Analyzer-JP)** |
 | [Molibrary Browser](#molibrary-browser) | File | `Database ▸ Molibrary` | 社内ネットワーク化学データベースクライアント |
 | [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins メニュー（レガシー） | マルチフレーム XYZ の再生と GIF 録画 |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
@@ -452,6 +454,10 @@ MoleditPy を [Model Context Protocol](https://modelcontextprotocol.io/) 経由�
 ### NICS Placer
 
 現在の3D構造中の環（芳香族・非芳香族の両方）を検出し、NICS(0)/NICS(1)± のプローブ位置に `Bq` ゴースト原子を配置します — NICS(1)± は SVD による最良適合環平面を使用し、NICS(0.5)/NICS(2) のようなバリアント用にプローブの高さを調整可能です。`custom_symbol` プロパティを通じて ORCA Input Generator Pro と互換性があり、プローブが生成される `.inp` にそのまま引き継がれます。付随する **Grid** モードでは、2D/3D スキャン用に矩形の平面/ボックス状のプローブを配置できます。`3D Edit ▸ NICS Placer...` と `3D Edit ▸ NICS Grid (2D, 3D)...`。依存関係：RDKit、PySide6。
+
+### HOMA Analyzer
+
+芳香族性を構造（結合長）の面から見るプラグインです。現在の 3D 構造のすべての環について HOMA を計算し（Krygowski 1993 の C–C、C–N、C–O、C–P、C–S、N–N、N–O のパラメータ）、結合が 1 種類の環では EN/GEO に分解します。右側のパネルに環の一覧を表示し、3D 表示では各環の中心に値のラベルと、必要なら球を置きます。ラベルと球はそれぞれ HOMA のグラデーションで色分けでき、凡例も付きます（カラーマップ・範囲・凡例はすべて設定可能。ラベルは任意のフォントで太字・斜体・下線も可）。表の行を選ぶと、その環を 3D で強調します。環の一覧と環の結合長は CSV に書き出せます。直前の最適化が力場（MMFF、UFF、GAFF、Ghemical、PMEFF）の場合は、結合長が HOMA に向かないことを警告します。独自のリポジトリ（[`moleditpy_homa_analyzer`](https://github.com/HiroYokoyama/moleditpy_homa_analyzer)）から配布されています。`Analysis ▸ HOMA Analyzer`。依存関係：NumPy、PySide6、PyVista、RDKit。**[専用ページ](./Plugin-HOMA-Analyzer-JP)**
 
 ### ORCA NICS Analyzer
 

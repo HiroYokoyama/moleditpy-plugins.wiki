@@ -43,6 +43,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer) — [JP](./Plugin-Gaussian-MO-Analyzer-JP)
 - [Group Template](./Plugin-Group-Template) — [JP](./Plugin-Group-Template-JP)
 - [High Resolution Imager](./Plugin-High-Resolution-Imager) — [JP](./Plugin-High-Resolution-Imager-JP)
+- [HOMA Analyzer](./Plugin-HOMA-Analyzer) — [JP](./Plugin-HOMA-Analyzer-JP)
 - [Job Manager](./Plugin-Job-Manager) — [JP](./Plugin-Job-Manager-JP)
 - [MCP Server](./Plugin-MCP-Server) — [JP](./Plugin-MCP-Server-JP)
 - [MOPAC Input Generator](./Plugin-MOPAC-Input-Generator) — [JP](./Plugin-MOPAC-Input-Generator-JP)
@@ -96,7 +97,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (85 plugins)
+## Summary table (86 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -160,6 +161,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | Plugins menu (legacy) | local OpenAI-compatible server |
 | [MCP Server](#mcp-server) | AI | background service | Model Context Protocol |
 | [NICS Placer](#nics-placer) | Analysis, DFT | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
+| [HOMA Analyzer](./Plugin-HOMA-Analyzer) | Analysis, Visualization | `Analysis ▸ HOMA Analyzer` | HOMA per ring, 3D labels/spheres, CSV — **[full page](./Plugin-HOMA-Analyzer)** |
 | [Molibrary Browser](#molibrary-browser) | File | `Database ▸ Molibrary` | intranet chem database client |
 | [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins menu (legacy) | multi-frame XYZ player + GIF recording |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
@@ -453,6 +455,10 @@ Every MCP POST requires Bearer token authentication. Copy client configuration f
 ### NICS Placer
 
 Detects rings in the current 3D structure (aromatic and non-aromatic) and places `Bq` ghost atoms at NICS(0)/NICS(1)± probe positions — NICS(1)± uses an SVD best-fit ring plane, with an adjustable probe height for variants like NICS(0.5)/NICS(2). Compatible with ORCA Input Generator Pro via the `custom_symbol` property, so probes carry through into the generated `.inp`. A companion **Grid** mode places a rectangular plane/box of probes for 2D/3D scans. `3D Edit ▸ NICS Placer...` and `3D Edit ▸ NICS Grid (2D, 3D)...`. Dependencies: RDKit, PySide6.
+
+### HOMA Analyzer
+
+The geometric side of an aromaticity study: computes the HOMA index of every ring in the current 3D structure (Krygowski 1993 parameters for C–C, C–N, C–O, C–P, C–S, N–N and N–O bonds), with the EN/GEO decomposition for rings of a single bond type. A dock on the right lists the rings; the 3D view labels each ring center, optionally with spheres, and labels and spheres can each be colored by HOMA on a gradient with a legend (colormap, range and legend all configurable; labels in any font with bold/italic/underline). Selecting rows highlights those rings in 3D. The ring list and every ring bond length export as CSV. A warning appears when the last optimization was a force field (MMFF, UFF, GAFF, Ghemical, PMEFF), whose bond lengths do not suit HOMA. Ships from its own repository ([`moleditpy_homa_analyzer`](https://github.com/HiroYokoyama/moleditpy_homa_analyzer)). `Analysis ▸ HOMA Analyzer`. Dependencies: NumPy, PySide6, PyVista, RDKit. **[full page](./Plugin-HOMA-Analyzer)**
 
 ### ORCA NICS Analyzer
 

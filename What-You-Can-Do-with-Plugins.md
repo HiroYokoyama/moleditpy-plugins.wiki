@@ -175,6 +175,7 @@ This guide is organized into two parts:
 | Set per-atom formal charges and radical electrons | [**Charge Editor**](./Plugin-Charge-Editor) | `charge_editor` | Table editor with 3D click picking: set formal charge ($-4..+4$) and radical $e^-$ ($0..4$), tallies net charge & multiplicity ($2S+1$). | Built-in |
 | Replace a selected atom with a functional group in 3D | [**3D Functional Group Replacer**](./Plugin-3D-Functional-Group-Replacer) | `functional_group_replacer_3d` | Click an atom in the 3D viewport to substitute it with a functional group while preserving neighbor positions. | Built-in |
 | Detect rings and position NICS(0)/NICS(1) ghost probes | [**NICS Placer**](./Plugin-NICS-Placer) | `nics_placer` | Automatically finds aromatic ring centers and inserts Bq ghost atoms at $0\,\text{\AA}$ and $\pm 1.0\,\text{\AA}$ probe positions. | Built-in |
+| Compute the HOMA aromaticity index of each ring from its bond lengths | [**HOMA Analyzer**](./Plugin-HOMA-Analyzer) | `homa_analyzer` | HOMA with EN/GEO per ring, labeled at the ring centers in 3D with optional gradient spheres and legend; ring list and bond lengths to CSV; warns on force-field geometries. | `pyvista` |
 | Cleave crystal surface slabs with custom Miller indices $(hkl)$ | [**Slab Builder**](./Plugin-Slab-Builder) | `slab_builder` | Cuts surface slabs from CIFs along Miller indices $(hkl)$ with user-defined thickness, vacuum, and termination. | `pymatgen` |
 
 ---

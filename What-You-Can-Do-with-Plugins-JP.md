@@ -175,6 +175,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | 各原子の形式電荷とラジカル電子数を設定し、全電荷・多重度を確認したい | [**Charge Editor**](./Plugin-Charge-Editor-JP) | `charge_editor` | 原子ごとの形式電荷 ($-4..+4$) とラジカル数 ($0..4$) を編集、全電荷とスピン多重度 ($2S+1$) を自動集計。 | 標準機能 |
 | 3D 空間で特定の原子を選択した官能基へ置換したい（周囲の座標は維持） | [**3D Functional Group Replacer**](./Plugin-3D-Functional-Group-Replacer-JP) | `functional_group_replacer_3d` | 3D ビュー内の原子をクリックして置換基を選択し、周囲の配座を維持したまま置換。 | 標準機能 |
 | 芳香環中心を自動検出し、NICS(0)/NICS(1) のゴーストプローブを打ちたい | [**NICS Placer**](./Plugin-NICS-Placer-JP) | `nics_placer` | 環中心と上下 $1.0\,\text{\AA}$ の位置を自動検出し、Bq ゴースト原子を自動配置。 | 標準機能 |
+| 環の結合長から、環ごとの芳香族性の指標 HOMA を求めたい | [**HOMA Analyzer**](./Plugin-HOMA-Analyzer-JP) | `homa_analyzer` | 環ごとの HOMA と EN/GEO。3D の環中心にラベルと、グラデーションの球・凡例を表示。環の一覧と結合長を CSV に。力場の構造には警告。 | `pyvista` |
 | 結晶面を指定してスラブモデルを切り出し、真空層を設けたい | [**Slab Builder**](./Plugin-Slab-Builder-JP) | `slab_builder` | CIF からミラー指数 $(hkl)$ でスラブを切り出し、層数や真空厚みを指定して作成。 | `pymatgen` |
 
 ---
