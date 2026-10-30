@@ -35,13 +35,16 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
   - Configurable startup check that alerts the user when new plugin versions or MoleditPy core updates are published on PyPI.
 - **Batch updates**:
   - One-click update for all out-of-date plugins with progress indicators.
+- **Retired plugins**:
+  - An installed plugin whose registry entry has been retired (hidden) is shown as **Stale**, or **Stale (Disabled)** when disabled. Its tooltips and details name the plugin that replaces it, when the registry records one.
+  - Stale plugins are left out of update recommendations and **Update All**; you can still reinstall or delete them by hand. Nothing is migrated automatically.
 
 -----
 
 ## 2. Typical Workflow
 
 1. Open `Plugin ▸ Plugin Installer...`.
-2. Browse the table of available plugins categorized by status: *Up to date*, *Update available*, or *Not installed*.
+2. Browse the table of available plugins categorized by status: *Up to date*, *Update available*, *Not installed*, or *Stale* (retired).
 3. Click any row to view full metadata: author, description, tags, version, license, and required dependencies.
 4. Click **Install** or **Update** on any plugin.
 5. If missing dependencies are detected, click **Copy install command** to install them in your terminal.
@@ -63,4 +66,4 @@ The installed list includes disabled plugins. The project-page button opens an H
 
 -----
 
-*This page documents **Plugin Installer v2026.10.21**, and was last updated on 2026-10-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Plugin Installer v2026.10.30**, and was last updated on 2026-10-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

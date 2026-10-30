@@ -133,4 +133,4 @@ ORCA の初期 Hessian は `%geom Calc_Hess true`、MD は `Initvel` / `Thermost
 
 -----
 
-*このページは **ORCA Input Generator Pro v4.1.4** を対象に、2026-10-28 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v4.1.5** を対象に、2026-10-30 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

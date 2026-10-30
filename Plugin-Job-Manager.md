@@ -340,7 +340,9 @@ It is **off until you switch it on**, under `Extensions ▸ Job Manager ▸ Loca
 API...`. Nothing listens, and no token is even written to disk, on a machine
 where the plugin is merely installed. Ticking the box shows the URL and the
 token a client needs, and starts the API again at every launch until you
-untick it.
+untick it. In the standalone Job Manager the switch is under
+**Settings... ▸ Local API...**; from 3.4.0 the standalone app and its tray
+process resume the API at launch just as the plugin does.
 
 With several MoleditPy windows open, they share one API: if another running
 instance is already serving it, this one does not start a second listener and
@@ -410,12 +412,22 @@ clients look. A request may carry `submit_options` (see above), which are applie
 
 ## 7. Standalone mode
 
-Job Manager and its Host Monitor both run without MoleditPy at all:
+Job Manager and its Host Monitor both run without MoleditPy at all. From 3.3.4
+Job Manager is also published on PyPI, so it can be installed without MoleditPy:
 
 ```bash
-python -m job_manager                    # Job Monitor
-python -m job_manager --host-monitor     # Host Monitor
+pip install moleditpy-job-manager
+moleditpy-job-manager                    # Job Monitor
+moleditpy-job-manager --host-monitor     # Host Monitor
 ```
+
+From the plugin folder or the release zip, `python -m job_manager` (with
+`--host-monitor` for the Host Monitor) does the same. The package also installs
+`moleditpy-job`, the local-API command-line client under a shorter name.
+Standalone uses the same hosts, job list, downloads and notifications as the
+plugin; only opening a result in the molecular editor needs MoleditPy. See
+[Job Manager without MoleditPy](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/docs/STANDALONE.md)
+for the optional `ssh` and `job-server` extras.
 
 A `.bat` wrapping `pythonw -m job_manager` (so no console window stays open)
 makes either one a double-click desktop shortcut on Windows. Only one
@@ -526,4 +538,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.3.3**, and was last updated on 2026-10-28. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.4.2**, and was last updated on 2026-10-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

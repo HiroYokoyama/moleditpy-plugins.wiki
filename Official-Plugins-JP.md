@@ -114,6 +114,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 | [Blender Export](#blender-export) | File, Visualization | `Export ▸ Export to Blender Script...` | 素の bpy スクリプト |
 | [POV-Ray Export](#pov-ray-export) | File, Visualization | `Export ▸ Export to POV-Ray Scene...` | |
 | [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | tblite 経由の GFN2/GFN1-xTB |
+| [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer-JP) | Optimization | Optimize 3D の手法として選択 + `Settings ▸ Open Babel Optimizer...` | Open Babel の MMFF94s/MMFF94/UFF/GAFF/Ghemical。Python `>=3.10`、GPL-3.0-or-later — **[専用ページ](./Plugin-Open-Babel-Optimizer-JP)** |
 | [All-Trans Optimizer](#all-trans-optimizer) | Optimization | `3D Edit ▸ All-Trans Optimizer` | |
 | [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugins メニュー（レガシー） | モンテカルロ法による立体障害解消 |
 | [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG サンプリング、別スレッドで中断可能 |
@@ -255,6 +256,10 @@ Gaussian Freq Analyzer の ORCA 出力版です：ORCA の `.out`/`.log` ファ�
 ### xTB Optimizer
 
 [tblite](https://github.com/tblite/tblite) パッケージ経由の半経験的 xTB 手法（GFN2-xTB、GFN1-xTB）による構造最適化を、バックグラウンドスレッドで実行します。`3D Edit ▸ xTB Optimizer…`。依存関係：`tblite`、`ase`。**Windows での注意：** tblite は conda-forge からインストールしてください（`mamba install -c conda-forge tblite-python ase`）— PyPI には Windows 用ホイールがありませんが conda-forge チャンネルにはあるため、レジストリ上ではこのプラグインは OS 制限なしとして扱われています。
+
+### Open Babel Optimizer
+
+既存の 3D 構造を、Open Babel の MMFF94s、MMFF94、UFF、GAFF、Ghemical のいずれかの力場で最適化します。原子の並びと結合は変えません。**Optimize 3D** の手法の 1 つとして選べ、設定は `Settings ▸ Open Babel Optimizer...` にあります。Open Babel は別プロセスで動くため、**Cancel** で止められ、失敗したり結果が不正だったりした場合は分子を変更しません。Windows のポータブル版や macOS のアプリ版では、Open Babel を入れた別の Python を設定で指定します。独自のリポジトリ（[`moleditpy_openbabel_optimizer`](https://github.com/HiroYokoyama/moleditpy_openbabel_optimizer)）から配布されています。依存関係：`openbabel>=3.2.1,<3.3`。このページの多くのプラグインと異なり、Python `>=3.10` が必要で、ライセンスは GPL-3.0-or-later です。**[専用ページ](./Plugin-Open-Babel-Optimizer-JP)**
 
 ### All-Trans Optimizer
 

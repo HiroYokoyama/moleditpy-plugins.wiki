@@ -171,7 +171,7 @@ OpenPBS 23.06 では、`afterok` を満たせなくなった子ジョブをス�
 
 MoleditPy のプラグインではないプログラム — スクリプト、パイプライン、別のアプリケーション — も、このプラグインが `127.0.0.1` で提供する小さな HTTP API を通じて、ジョブの投入・監視・結果の回収ができます。
 
-これは**自分で有効にするまでオフ**です（`Extensions ▸ Job Manager ▸ Local API...`）。プラグインをインストールしただけのマシンでは、何もリッスンせず、トークンがディスクに書かれることもありません。チェックを入れるとクライアントに必要な URL とトークンが表示され、以後はチェックを外すまで起動のたびに API が立ち上がります。
+これは**自分で有効にするまでオフ**です（`Extensions ▸ Job Manager ▸ Local API...`）。プラグインをインストールしただけのマシンでは、何もリッスンせず、トークンがディスクに書かれることもありません。チェックを入れるとクライアントに必要な URL とトークンが表示され、以後はチェックを外すまで起動のたびに API が立ち上がります。スタンドアロンの Job Manager では **Settings... ▸ Local API...** で切り替えます。3.4.0 から、スタンドアロンのアプリとそのトレイプロセスも、プラグインと同じく起動時に API を再開します。
 
 MoleditPy を複数開いている場合、API は共有されます。別のインスタンスがすでに API を提供していれば、こちらは 2 つ目のリスナーを起動せず、ダイアログにその旨が表示されます。プラグインを再読み込みすると、新しい読み込みが始まる前に、前の読み込みが提供していた API が閉じられます。クラッシュしたインスタンスが残したファイルは無視されます。
 
@@ -215,12 +215,15 @@ MoleditPy の*内側*で動くプラグインは、すでに自分がいるプ�
 
 ## 7. スタンドアロンモード
 
-Job Manager と Host Monitor はどちらも MoleditPy なしで直接起動できます：
+Job Manager と Host Monitor はどちらも MoleditPy なしで直接起動できます。3.3.4 からは PyPI でも公開しているため、MoleditPy を入れずにインストールすることもできます：
 
 ```bash
-python -m job_manager                    # Job Monitor
-python -m job_manager --host-monitor     # Host Monitor
+pip install moleditpy-job-manager
+moleditpy-job-manager                    # Job Monitor
+moleditpy-job-manager --host-monitor     # Host Monitor
 ```
+
+プラグインのフォルダーやリリースの zip からは、`python -m job_manager`（Host Monitor は `--host-monitor` を付ける）で同じように起動できます。パッケージには、ローカル API のコマンドラインクライアントを短い名前で呼べる `moleditpy-job` コマンドも含まれます。スタンドアロンでも、ホスト・ジョブ一覧・ダウンロード・通知はプラグインと共通です。MoleditPy が必要なのは、結果を分子エディタで開くときだけです。オプションの `ssh`・`job-server` 拡張については [Job Manager without MoleditPy](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/docs/STANDALONE.md) を参照してください。
 
 `pythonw -m job_manager` を呼ぶ `.bat` を作れば（コンソールウィンドウが残りません）、Windows でどちらもワンクリックのデスクトップショートカットにできます。スタンドアロンの Job Manager は同時に 1 つだけ動きます。もう 1 つ起動すると、動いている方のモニターが前面に出ます。
 
@@ -312,4 +315,4 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.3.3** を対象に、2026-10-28 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.4.2** を対象に、2026-10-30 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

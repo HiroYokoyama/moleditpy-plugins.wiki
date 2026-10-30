@@ -115,6 +115,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Blender Export](#blender-export) | File, Visualization | `Export ▸ Export to Blender Script...` | plain bpy script |
 | [POV-Ray Export](#pov-ray-export) | File, Visualization | `Export ▸ Export to POV-Ray Scene...` | |
 | [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | GFN2/GFN1-xTB via tblite |
+| [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer) | Optimization | selectable Optimize 3D method + `Settings ▸ Open Babel Optimizer...` | MMFF94s/MMFF94/UFF/GAFF/Ghemical via Open Babel; Python `>=3.10`, GPL-3.0-or-later — **[full page](./Plugin-Open-Babel-Optimizer)** |
 | [All-Trans Optimizer](#all-trans-optimizer) | Optimization | `3D Edit ▸ All-Trans Optimizer` | |
 | [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugins menu (legacy) | Monte Carlo declash |
 | [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG sampling, threaded + stoppable |
@@ -256,6 +257,10 @@ Plays multi-frame XYZ files (trajectories, IRC paths, optimization histories) fr
 ### xTB Optimizer
 
 Geometry optimization using semiempirical xTB methods (GFN2-xTB, GFN1-xTB) via the [tblite](https://github.com/tblite/tblite) package, run on a background thread. `3D Edit ▸ xTB Optimizer…`. Dependencies: `tblite`, `ase`. **Windows note:** install tblite from conda-forge (`mamba install -c conda-forge tblite-python ase`) — PyPI ships no Windows wheel, though the conda-forge channel does, so the plugin is not OS-restricted in the registry.
+
+### Open Babel Optimizer
+
+Optimizes an existing 3D structure with Open Babel's MMFF94s, MMFF94, UFF, GAFF or Ghemical force field, keeping the atom list and connectivity. It appears as a method under **Optimize 3D**, with its settings under `Settings ▸ Open Babel Optimizer...`. Open Babel runs in a separate process: **Cancel** stops it, and a failed or invalid result leaves the molecule unchanged. For a portable Windows executable or macOS app bundle, point the settings at a separate Python that has Open Babel installed. Ships from its own repository ([`moleditpy_openbabel_optimizer`](https://github.com/HiroYokoyama/moleditpy_openbabel_optimizer)). Dependency: `openbabel>=3.2.1,<3.3`. Unlike most plugins here it requires Python `>=3.10` and is licensed GPL-3.0-or-later. **[Full page](./Plugin-Open-Babel-Optimizer)**
 
 ### All-Trans Optimizer
 
