@@ -24,7 +24,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 1. Opening and pasting
 
 - **Open a `.rsk` file**: `File ▸ Import ▸ Import .rsk (ReShiki Importer)...`, drag the file onto the MoleditPy window, or open it from the command line (`moleditpy drawing.rsk`). The drawing replaces the current 2D structure as one undo step, and the status bar says what was imported and what was left out.
-- **Paste from ReShiki**: copy in ReShiki (Ctrl+C), then choose `Edit ▸ Paste from ReShiki` or press **Ctrl+Alt+V** (**Cmd+Option+V** on macOS). The structure is added to the current drawing at the centre of the view, as one undo step. It reads ReShiki's own clipboard data: its native format on Windows and macOS, and its text copy on Linux.
+- **Paste from ReShiki**: copy in ReShiki (Ctrl+C), then choose `Edit ▸ Paste from ReShiki` or press **Ctrl+Alt+V** (**Cmd+Option+V** on macOS). The structure is added to the current drawing at the centre of the view, as one undo step. It reads ReShiki's own clipboard data: its native format on Windows, macOS and Linux, and its text copy where no native clipboard is available.
 
 -----
 
@@ -43,15 +43,15 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 Coordinates are scaled to MoleditPy's bond length and centred in the view.
 
-**Left out, and reported:** reaction arrows, text, shapes, reaction schemes, isotope labels, centroid atoms of π-complexes and their bonds, and hydrogen-interaction bonds. The editor holds molecules, not figures.
+**Left out, and reported:** reaction arrows, text, shapes, reaction schemes, isotope labels, centroid atoms of π-complexes and their bonds, hydrogen-interaction bonds, generic-structure sites (atom lists, link-node ranges, repeat units) and 3D models. Bonds ReShiki inferred from crystal distances are imported, with a note that their chemistry was never validated. The editor holds molecules, not figures.
 
-**Format support:** written against ReShiki document format version 15 (ReShiki 0.8). A newer file still imports, with a note that its version is newer than the importer knows.
+**Format support:** written against ReShiki document format version 33 (ReShiki 0.13). A newer file still imports, with a note that its version is newer than the importer knows.
 
 -----
 
 ## Usage notes
 
-Supports ReShiki document format 17 (ReShiki 0.10). Newer formats are imported on a best-effort basis, with messages identifying unsupported content.
+Supports ReShiki document format 33 (ReShiki 0.13). Newer formats are imported on a best-effort basis, with messages identifying unsupported content.
 
 -----
 
@@ -63,4 +63,4 @@ Supports ReShiki document format 17 (ReShiki 0.10). Newer formats are imported o
 
 -----
 
-*This page documents **ReShiki Importer v0.3.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ReShiki Importer v0.4.0**, and was last updated on 2026-10-31. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
