@@ -17,6 +17,24 @@
 
 -----
 
+## コマンドラインからインストール
+
+`moleditpy` コマンドが使えるターミナルで実行してください。GitHub Pages から Plugin Installer をダウンロードし、インストール前に確認を求めます。表示されたメタデータを確認し、続行する場合は `y` を入力してください。その後、MoleditPy を起動または再起動します。
+
+**Windows — PowerShell:**
+
+```powershell
+curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py; if ($LASTEXITCODE -eq 0) { moleditpy --install-plugin .\plugin_installer.py }
+```
+
+**Linux / macOS / WSL — Bash または Zsh:**
+
+```sh
+curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && moleditpy --install-plugin ./plugin_installer.py
+```
+
+-----
+
 ## 1. 主な機能
 
 - **オンラインレジストリ同期**:
@@ -64,4 +82,4 @@
 
 -----
 
-*このページは **Plugin Installer v2026.10.30** を対象に、2026-10-30 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Plugin Installer v2026.10.30** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

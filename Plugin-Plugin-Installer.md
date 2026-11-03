@@ -17,6 +17,24 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
+## Install from the command line
+
+Run this in a terminal where `moleditpy` is available. The command downloads Plugin Installer from GitHub Pages, then asks for confirmation before installing it. Review the displayed metadata and type `y` to proceed. Start or restart MoleditPy afterward.
+
+**Windows — PowerShell:**
+
+```powershell
+curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py; if ($LASTEXITCODE -eq 0) { moleditpy --install-plugin .\plugin_installer.py }
+```
+
+**Linux / macOS / WSL — Bash or Zsh:**
+
+```sh
+curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && moleditpy --install-plugin ./plugin_installer.py
+```
+
+-----
+
 ## 1. Key Features
 
 - **Online registry synchronization**:
@@ -66,4 +84,4 @@ The installed list includes disabled plugins. The project-page button opens an H
 
 -----
 
-*This page documents **Plugin Installer v2026.10.30**, and was last updated on 2026-10-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Plugin Installer v2026.10.30**, and was last updated on 2026-11-03. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
