@@ -33,6 +33,10 @@ curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_In
 curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && moleditpy --install-plugin ./plugin_installer.py && rm -- ./plugin_installer.py
 ```
 
+### Using `python -m`
+
+If you launch MoleditPy as a Python module, replace `moleditpy --install-plugin` in these commands with `python -m moleditpy --install-plugin` (or `python3 -m moleditpy --install-plugin` on Linux/macOS). Use the Python environment where MoleditPy is installed. The confirmation and downloaded-file cleanup work the same way, including in the automatic-confirmation commands below.
+
 ### Automatically answer `y`
 
 These commands answer `y` automatically. We recommend reviewing the displayed metadata and confirming manually with the commands above; use automatic confirmation after checking the download source and plugin contents.

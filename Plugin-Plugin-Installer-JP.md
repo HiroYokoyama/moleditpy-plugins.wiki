@@ -33,6 +33,10 @@ curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_In
 curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && moleditpy --install-plugin ./plugin_installer.py && rm -- ./plugin_installer.py
 ```
 
+### `python -m` で実行する場合
+
+Python モジュールとして起動する場合は、各コマンドの `moleditpy --install-plugin` を `python -m moleditpy --install-plugin`（Linux/macOS では `python3 -m moleditpy --install-plugin` でも可）に置き換えてください。MoleditPy をインストールした Python 環境を使います。確認とダウンロードファイルの削除は同じように動作し、下の自動承認版にも使えます。
+
 ### `y` も自動入力する場合
 
 以下は確認への `y` も自動入力します。通常は、上のコマンドで表示されたメタデータを確認し、手動で承認する方法をおすすめします。自動承認は、配布元とプラグインの内容を確認したうえで使用してください。
