@@ -33,6 +33,22 @@ curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_In
 curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && moleditpy --install-plugin ./plugin_installer.py
 ```
 
+### Automatically answer `y`
+
+These commands answer `y` automatically. We recommend reviewing the displayed metadata and confirming manually with the commands above; use automatic confirmation after checking the download source and plugin contents.
+
+**Windows — PowerShell:**
+
+```powershell
+curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py; if ($LASTEXITCODE -eq 0) { 'y' | moleditpy --install-plugin .\plugin_installer.py }
+```
+
+**Linux / macOS / WSL — Bash or Zsh:**
+
+```sh
+curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && printf 'y\n' | moleditpy --install-plugin ./plugin_installer.py
+```
+
 -----
 
 ## 1. Key Features

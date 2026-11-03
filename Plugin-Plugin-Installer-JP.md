@@ -33,6 +33,22 @@ curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_In
 curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && moleditpy --install-plugin ./plugin_installer.py
 ```
 
+### `y` も自動入力する場合
+
+以下は確認への `y` も自動入力します。通常は、上のコマンドで表示されたメタデータを確認し、手動で承認する方法をおすすめします。自動承認は、配布元とプラグインの内容を確認したうえで使用してください。
+
+**Windows — PowerShell:**
+
+```powershell
+curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py; if ($LASTEXITCODE -eq 0) { 'y' | moleditpy --install-plugin .\plugin_installer.py }
+```
+
+**Linux / macOS / WSL — Bash または Zsh:**
+
+```sh
+curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && printf 'y\n' | moleditpy --install-plugin ./plugin_installer.py
+```
+
 -----
 
 ## 1. 主な機能
