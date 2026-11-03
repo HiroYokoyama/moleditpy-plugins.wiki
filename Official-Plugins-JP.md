@@ -204,10 +204,6 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 
 ChemDraw のクリップボードデータ形式（MDLCT/MDLSK）を解析し、ChemDraw からコピーした構造をそのまま MoleditPy にペーストできるようにします。ChemDraw 25.5 で開発・検証済み。依存関係：RDKit。メニュー：`Edit ▸ Paste from ChemDraw`（Ctrl+Shift+V）。
 
-### OpenBabel Conversion Tool
-
-複数分子に対応する低優先度のフォールバックインポーターと `Export ▸ Export via OpenBabel...` を登録します。[専用リポジトリ](https://github.com/HiroYokoyama/moleditpy_openbabel_converter)の ZIP を Plugin Manager でインストールします。Open Babel は別プロセスで動作します。起動・再読み込み時の形式確認は画面を出さず、変換時は進捗・Cancel・30秒タイムアウトを備えます。Python でインストールした MoleditPy と `openbabel>=3.2.1,<3.3` が必要です（Python 3.10–3.14）。コードは GPL-2.0-or-later。**[専用ページ](./Plugin-OpenBabel-Conversion-Tool-JP)**
-
 ### Cube File Viewer
 
 Gaussian Cube ファイル（軌道、密度、その他の体積データ）を可視化します。`.cube`/`.cub` をファイルオープナーとして登録します — メニュー項目はなく、cube ファイルを開くかドラッグするだけです。依存関係：RDKit、PyVista、NumPy。
@@ -471,6 +467,10 @@ NICS 検討の「読み側」を担うプラグインです：NICS Placer など
 -----
 
 ## その他のスタンドアロンプラグイン
+
+### OpenBabel Conversion Tool
+
+複数分子に対応する低優先度のフォールバックインポーターと `Export ▸ Export via OpenBabel...` を登録します。[専用リポジトリ](https://github.com/HiroYokoyama/moleditpy_openbabel_converter)の ZIP を Plugin Manager でインストールします。Open Babel は別プロセスで動作します。起動・再読み込み時の形式確認は画面を出さず、変換時は進捗・Cancel・30秒タイムアウトを備えます。Python でインストールした MoleditPy と `openbabel>=3.2.1,<3.3` が必要です（Python 3.10–3.14）。コードは GPL-2.0-or-later。**[専用ページ](./Plugin-OpenBabel-Conversion-Tool-JP)**
 
 ### Molibrary Browser
 

@@ -74,7 +74,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — [JP](./Plugin-ORCA-Input-Generator-Pro-JP)
   * [ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — [JP](./Plugin-ORCA-NICS-Analyzer-JP)
   * [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — [JP](./Plugin-ORCA-Result-Analyzer-JP)
-  * [OpenBabel Conversion Tool](./Plugin-OpenBabel-Conversion-Tool) — [JP](./Plugin-OpenBabel-Conversion-Tool-JP)
+  * [OpenBabel Conversion Tool](./Plugin-OpenBabel-Conversion-Tool) — [JP](./Plugin-OpenBabel-Conversion-Tool-JP) — [Repository](https://github.com/HiroYokoyama/moleditpy_openbabel_converter)
   - [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer) — [JP](./Plugin-Open-Babel-Optimizer-JP)
   * [Orbital Comparator](./Plugin-Orbital-Comparator) — [JP](./Plugin-Orbital-Comparator-JP)
   * [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)

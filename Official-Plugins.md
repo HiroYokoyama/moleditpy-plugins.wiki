@@ -205,10 +205,6 @@ Pastes XYZ-format coordinates from the clipboard directly into a new 3D molecule
 
 Parses ChemDraw's clipboard data format (MDLCT/MDLSK) so structures copied from ChemDraw paste straight into MoleditPy. Developed against ChemDraw 25.5. Dependency: RDKit. Menu: `Edit ▸ Paste from ChemDraw` (Ctrl+Shift+V).
 
-### OpenBabel Conversion Tool
-
-Registers a low-priority fallback importer with multi-molecule support and `Export ▸ Export via OpenBabel...`. Install its ZIP from the [dedicated repository](https://github.com/HiroYokoyama/moleditpy_openbabel_converter) through Plugin Manager. Open Babel runs in a separate process. Startup/reload format discovery is silent; conversions have progress, Cancel and a 30-second timeout. Requires Python-installed MoleditPy and `openbabel>=3.2.1,<3.3` (Python 3.10–3.14). Code: GPL-2.0-or-later. **[Full page](./Plugin-OpenBabel-Conversion-Tool)**
-
 ### Cube File Viewer
 
 Visualizes Gaussian Cube files (orbitals, densities, and other volumetric data). Registers `.cube`/`.cub` as a file opener — no menu entry, just open or drag in a cube file. Dependencies: RDKit, PyVista, NumPy.
@@ -472,6 +468,10 @@ The read side of a NICS study: place ghost probes (with NICS Placer or otherwise
 -----
 
 ## Other standalone plugins
+
+### OpenBabel Conversion Tool
+
+Registers a low-priority fallback importer with multi-molecule support and `Export ▸ Export via OpenBabel...`. Install its ZIP from the [dedicated repository](https://github.com/HiroYokoyama/moleditpy_openbabel_converter) through Plugin Manager. Open Babel runs in a separate process. Startup/reload format discovery is silent; conversions have progress, Cancel and a 30-second timeout. Requires Python-installed MoleditPy and `openbabel>=3.2.1,<3.3` (Python 3.10–3.14). Code: GPL-2.0-or-later. **[Full page](./Plugin-OpenBabel-Conversion-Tool)**
 
 ### Molibrary Browser
 
