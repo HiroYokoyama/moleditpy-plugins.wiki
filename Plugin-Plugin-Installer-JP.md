@@ -19,18 +19,18 @@
 
 ## コマンドラインからインストール
 
-`moleditpy` コマンドが使えるターミナルで実行してください。GitHub Pages から Plugin Installer をダウンロードし、インストール前に確認を求めます。表示されたメタデータを確認し、続行する場合は `y` を入力してください。その後、MoleditPy を起動または再起動します。
+`moleditpy` コマンドが使えるターミナルで実行してください。GitHub Pages から Plugin Installer をダウンロードし、インストール前に確認を求めます。表示されたメタデータを確認し、続行する場合は `y` を入力してください。コマンドの正常終了後に、ダウンロードした `plugin_installer.py` を削除します。その後、MoleditPy を起動または再起動します。
 
 **Windows — PowerShell:**
 
 ```powershell
-curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py; if ($LASTEXITCODE -eq 0) { moleditpy --install-plugin .\plugin_installer.py }
+curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py; if ($LASTEXITCODE -eq 0) { moleditpy --install-plugin .\plugin_installer.py; if ($LASTEXITCODE -eq 0) { Remove-Item -LiteralPath .\plugin_installer.py } }
 ```
 
 **Linux / macOS / WSL — Bash または Zsh:**
 
 ```sh
-curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && moleditpy --install-plugin ./plugin_installer.py
+curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && moleditpy --install-plugin ./plugin_installer.py && rm -- ./plugin_installer.py
 ```
 
 ### `y` も自動入力する場合
@@ -40,13 +40,13 @@ curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Instal
 **Windows — PowerShell:**
 
 ```powershell
-curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py; if ($LASTEXITCODE -eq 0) { 'y' | moleditpy --install-plugin .\plugin_installer.py }
+curl.exe -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py; if ($LASTEXITCODE -eq 0) { 'y' | moleditpy --install-plugin .\plugin_installer.py; if ($LASTEXITCODE -eq 0) { Remove-Item -LiteralPath .\plugin_installer.py } }
 ```
 
 **Linux / macOS / WSL — Bash または Zsh:**
 
 ```sh
-curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && printf 'y\n' | moleditpy --install-plugin ./plugin_installer.py
+curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Installer/plugin_installer.py" -o plugin_installer.py && printf 'y\n' | moleditpy --install-plugin ./plugin_installer.py && rm -- ./plugin_installer.py
 ```
 
 -----
