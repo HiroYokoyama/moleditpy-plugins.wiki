@@ -62,4 +62,4 @@ XYZ 座標は有限値が必要です。重ね合わせは処理が正常に完�
 
 -----
 
-*このページは **Molecule Comparator v2026.10.24** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Molecule Comparator v2026.10.31** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

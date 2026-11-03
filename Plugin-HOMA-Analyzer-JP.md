@@ -74,4 +74,4 @@ HOMA は結合長から計算するので、構造の精度がそのまま結果
 
 -----
 
-*このページは **HOMA Analyzer v0.1.2** を対象に、2026-10-31 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **HOMA Analyzer v0.1.4** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

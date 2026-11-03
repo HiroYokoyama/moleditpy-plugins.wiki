@@ -1,6 +1,6 @@
 # プラグイン: NMR Predictor (nmrshiftdb2)
 
-**NMR Predictor (nmrshiftdb2)** は、オープンな NMR データベース [nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) の機械学習モデルを用いて、MoleditPy の分子構造から $^{1}\mathrm{H}$ および $^{13}\mathrm{C}$ NMR 化学シフトを予測し、各シグナルの**カップリングパターン**（s, d, t, q, dd, dq …… と J 値 [Hz]）を推定する解析プラグインです。対話的なスペクトル表示と 3D 原子ハイライト連動機能を備えています。処理はすべてローカルで行い、外部には何も送信しません。
+**NMR Predictor (nmrshiftdb2)** は、同梱の nmrshiftdb2 実験データを独自の Python + RDKit 検索で照合し、2D・3D 分子構造から 1H・13C 化学シフトを推定します。溶媒の選択、参照値の範囲・分子数の表示、推定カップリング、対話的スペクトルと 3D 原子ハイライトに対応します。すべてローカルで動作し、Java や初回のデータ生成は不要です。
 
 | | |
 | :--- | :--- |
@@ -9,29 +9,33 @@
 | 対応OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
-| プラグイン本体のライセンス | GPLv3 (retained) |
+| プラグイン本体のライセンス | GPL-3.0-only |
 | メニュー位置 | `Analysis ▸ NMR Prediction (nmrshiftdb2)` |
-| 追加依存関係 | なし（MoleditPy 環境の RDKit, PyVista, NumPy, Matplotlib, PySide6 を使用） — **ただしシステム PATH に Java 実行環境（JRE 8以上）が必要** |
+| 追加依存関係 | MoleditPy 環境の RDKit、PyVista、NumPy、Matplotlib、PySide6 を使用。参照データは ZIP に同梱 |
 
 全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
-GPLv3 を維持し、同梱の予測 JAR は上流 r2333 とバイト単位で一致します。簡略版 Predictor の完全な対応ソースとビルド手順は未確認です。[来歴と条件](https://github.com/HiroYokoyama/moleditpy_nmr_predicator_nmrshiftdb2/blob/main/nmr_predicator_nmrshiftdb2/THIRD_PARTY_SOURCES.md)を参照してください。
+プラグインのコードは GPL-3.0-only、同梱の参照データは nmrshiftdb2 Database License に従います。ZIP 内のライセンス・帰属表示はコードやデータと一緒に保持してください。
 
 -----
 
-## 1. Java 実行環境（JRE）の要件
+## 1. インストールと溶媒の選択
 
-予測エンジン本体は nmrshiftdb2 の Java ライブラリ（`predictorh.jar` および CDK ライブラリ群）で構成されています：
-- システムの `PATH` 上で `java` コマンドが認識できる Java 実行環境（JRE 8 以降）が事前に必要です（ターミナルで `java -version` を確認してください）。
-- 必要な `.jar` アーカイブ群はプラグインのパッケージ内（`lib/` フォルダ）に同梱されているため、外部からのダウンロードやビルド作業は不要です。
+公開 ZIP 全体を Plugin Manager でインストールします。`data/` とライセンス通知をコードと一緒に保持してください。圧縮された参照インデックスは初回の検索時にメモリへ読み込み、同じセッション内で再利用します。
+
+`Analysis ▸ NMR Prediction (nmrshiftdb2)` で核種と参照溶媒を選びます。CDCl3、DMSO-d6、CD3OD、D2O、Acetone-d6、C6D6、Pyridine-d5、THF-d8、CD3CN、CCl4 に対応します。選んだ溶媒の参照だけを使用し、別の溶媒で補完しません。参照数と対応範囲は溶媒によって異なります。報告温度は 273–323 K に制限し、温度未記載の測定も含めます。温度・濃度補正は行いません。
 
 -----
 
-## 2. 対象核種と予測モデル
+## 2. 検索と結果の読み方
 
-- **$^{1}\mathrm{H}$ NMR（プロトン NMR）**: 3D 座標や立体配置情報が利用可能な場合、立体選択的な化学環境を考慮したプロトンの化学シフトを算出。
-- **$^{13}\mathrm{C}$ NMR（炭素 NMR）**: 結合次数、混成状態、置換基の誘起・共鳴効果を考慮した炭素骨格の化学シフトを算出。
-- **高速予測**: HOSE（Hierarchically Ordered Spherical description of Environment）コード体系とニューラルネットワークを組み合わせ、わずか数秒で結果を出力します。
+既知の立体構造には実験参照グループの中央値を使います。それ以外は対象原子から結合半径 4 → 3 → 2 の順に局所環境を検索し、3 種以上の独立した分子結合構造を必要とします。重複測定や対称な原子で参照分子数を水増ししません。同じ分子との一致がなくても局所環境から推定できますが、参照が足りない部位は未対応として示します。
+
+検索キーは E/Z と四面体立体配置を含みます。指定済みの立体配置を保持し、未指定の配置は別扱いにします。3D 配座から未指定の立体情報を補うこともあります。対応するアキラル溶媒では鏡像異性体の参照を共有し、ジアステレオマーを区別します。局所一致で考慮する立体情報は、その環境の範囲内です。
+
+同じ炭素に結合する水素には同じグループ推定値を割り当てます。ジアステレオトピック水素の個別シフト、OH/NH/SH、拡張・非四面体立体化学は扱いません。荷電分子、ラジカル、複数フラグメント、未対応元素、1H/13C 以外の同位体置換を拒否し、重原子は 256 個までです。
+
+**参照 min/max は寄与した実験値の範囲で、信頼区間ではありません。** `Ref. molecules` は独立した分子結合構造の数です。1 参照で範囲がゼロでも高精度の根拠にはなりません。`Exact` は同じ立体構造、`Local (n)` は結合単位の検索半径を示します。参照が部分的なら未対応部位を示し、全くなければ参照不足を通知します。
 
 -----
 
@@ -41,7 +45,7 @@ GPLv3 を維持し、同梱の予測 JAR は上流 r2333 とバイト単位で�
 - **ブロードニング**（2.5.0 以降、既定で有効）: Lorentz 線形で、線幅は $^{1}\mathrm{H}$ 1 Hz、$^{13}\mathrm{C}$ 2 Hz。変更でき、オフにすればスティック表示になります。
 - **多重線表示**（2.5.0 以降）: **Show multiplets** で、選んだ分光計周波数での推定カップリングによる分裂を描きます（$^{1}\mathrm{H}$ では既定で有効）。
 - **ホバー連動ハイライト**: スペクトル上のピーク、または結果一覧テーブルの行にマウスカーソルを合わせると、対応する原子が MoleditPy の 3D ビューア（PyVista）上でリアルタイムに強調表示されます。
-- **テーブル表示**: 各原子番号、元素種、予測化学シフト値（$\delta$, ppm）、その最小・最大値、推定した多重度と J 値を一覧表示。CSV に書き出せます。
+- **テーブル表示**: 各原子番号、元素種、予測化学シフト値（$\delta$, ppm）、参照の最小・最大値、独立参照分子数、一致種別、推定した多重度と J 値を一覧表示。CSV に書き出せます。
 
 -----
 
@@ -60,10 +64,10 @@ nmrshiftdb2 が予測するのはシフトだけです。多重度と J 値は `
 ## 5. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
-- [プラグイン: NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE-JP) — Web サーバー上のグラフニューラルネットワークによる $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ 予測（Java 不要、SMILES を外部送信）
+- [プラグイン: NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE-JP) — Web サーバー上のグラフニューラルネットワークによる $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ 予測（SMILES を外部送信）
 - [プラグイン: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo-JP) — 質量分析（MS）分子イオン同位体パターンの予測・シミュレーション
 - [プラグイン: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer-JP) — 量子化学計算による NMR 磁気遮蔽テンソル解析
 
 -----
 
-*このページは **NMR Predictor (nmrshiftdb2) v3.0.3** を対象に、2026-10-28 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NMR Predictor (nmrshiftdb2) v4.0.2** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

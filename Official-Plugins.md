@@ -97,10 +97,11 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (86 plugins)
+## Summary table (87 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
+| [Copy XYZ](#copy-xyz) | File, Visualization | XYZ coordinate display and copy | author: borisiori |
 | [Paste XYZ](#paste-xyz) | File | `File ▸ Paste XYZ...` | |
 | [Paste from ChemDraw](#paste-from-chemdraw) | File | `Edit ▸ Paste from ChemDraw` | Ctrl+Shift+V |
 | [OpenBabel Conversion Tool](#openbabel-conversion-tool) | File | fallback file importer + `Export ▸ Export via OpenBabel...` | |
@@ -116,7 +117,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Blender Export](#blender-export) | File, Visualization | `Export ▸ Export to Blender Script...` | plain bpy script |
 | [POV-Ray Export](#pov-ray-export) | File, Visualization | `Export ▸ Export to POV-Ray Scene...` | |
 | [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | GFN2/GFN1-xTB via tblite |
-| [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer) | Optimization | selectable Optimize 3D method + `Settings ▸ Open Babel Optimizer...` | MMFF94s/MMFF94/UFF/GAFF/Ghemical via Open Babel; Python `>=3.10`, GPL-3.0-or-later — **[full page](./Plugin-Open-Babel-Optimizer)** |
+| [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer) | Optimization | selectable Optimize 3D method + `Settings ▸ Open Babel Optimizer...` | MMFF94s/MMFF94/UFF/GAFF/Ghemical via Open Babel; Python `>=3.10`, GPL-2.0-or-later — **[full page](./Plugin-Open-Babel-Optimizer)** |
 | [All-Trans Optimizer](#all-trans-optimizer) | Optimization | `3D Edit ▸ All-Trans Optimizer` | |
 | [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugins menu (legacy) | Monte Carlo declash |
 | [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG sampling, threaded + stoppable |
@@ -175,12 +176,12 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
 | [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36 stylized presets |
 | [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) | Analysis | `Analysis ▸ NMR Prediction (CASCADE)...` | **sends the SMILES to an external server** — **[full page](./Plugin-NMR-Predictor-CASCADE)** |
-| [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | requires a JRE |
+| [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | offline Python/RDKit; ten solvents |
 | [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | periodic |
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | periodic |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | periodic |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | cuts (hkl) surface slabs, writes CIF |
-| [Job Manager](./Plugin-Job-Manager) | Utility | `Plugins ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH cluster submission + `.pmejbs` opener — **[full page](./Plugin-Job-Manager)** |
+| [Job Manager](./Plugin-Job-Manager) | Utility | `Extensions ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH cluster submission + `.pmejbs` opener — **[full page](./Plugin-Job-Manager)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | reads NICS out of an ORCA `.out` |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis menu (`add_analysis_tool`) | |
 | [Group Template](#group-template) | Editing | Plugin Toolbar (**Groups**) + `Plugins ▸ Group Template...` | 310-substituent palette |
@@ -192,6 +193,10 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 ## File / Import & export
 
+### Copy XYZ
+
+Shows the current 3D structure as XYZ coordinates in a dialog and copies them to the clipboard. Authored by borisiori and installed through Plugin Manager from its [repository](https://github.com/borisiori/moleditpy-copy-xyz). Dependencies: RDKit and PySide6-Essentials.
+
 ### Paste XYZ
 
 Pastes XYZ-format coordinates from the clipboard directly into a new 3D molecule. No dependencies. Menu: `File ▸ Paste XYZ...`.
@@ -202,7 +207,7 @@ Parses ChemDraw's clipboard data format (MDLCT/MDLSK) so structures copied from 
 
 ### OpenBabel Conversion Tool
 
-Registers as a low-priority fallback file importer (`register_file_opener(..., priority=-1)`) for any format Open Babel understands, with multi-molecule import support, plus an `Export ▸ Export via OpenBabel...` action. Dependency: `openbabel>=3.2.1,<3.3` (Python 3.10–3.14).
+Registers a low-priority fallback importer with multi-molecule support and `Export ▸ Export via OpenBabel...`. Install its ZIP from the [dedicated repository](https://github.com/HiroYokoyama/moleditpy_openbabel_converter) through Plugin Manager. Open Babel runs in a separate process. Startup/reload format discovery is silent; conversions have progress, Cancel and a 30-second timeout. Requires Python-installed MoleditPy and `openbabel>=3.2.1,<3.3` (Python 3.10–3.14). Code: GPL-2.0-or-later. **[Full page](./Plugin-OpenBabel-Conversion-Tool)**
 
 ### Cube File Viewer
 
@@ -262,7 +267,7 @@ Geometry optimization using semiempirical xTB methods (GFN2-xTB, GFN1-xTB) via t
 
 ### Open Babel Optimizer
 
-Optimizes an existing 3D structure with Open Babel's MMFF94s, MMFF94, UFF, GAFF or Ghemical force field, keeping the atom list and connectivity. It appears as a method under **Optimize 3D**, with its settings under `Settings ▸ Open Babel Optimizer...`. Open Babel runs in a separate process: **Cancel** stops it, and a failed or invalid result leaves the molecule unchanged. For a portable Windows executable or macOS app bundle, point the settings at a separate Python that has Open Babel installed. Ships from its own repository ([`moleditpy_openbabel_optimizer`](https://github.com/HiroYokoyama/moleditpy_openbabel_optimizer)). Dependency: `openbabel>=3.2.1,<3.3`. Unlike most plugins here it requires Python `>=3.10` and is licensed GPL-3.0-or-later. **[Full page](./Plugin-Open-Babel-Optimizer)**
+Optimizes an existing 3D structure with Open Babel's MMFF94s, MMFF94, UFF, GAFF or Ghemical force field, keeping the atom list and connectivity. It appears as a method under **Optimize 3D**, with its settings under `Settings ▸ Open Babel Optimizer...`. Open Babel runs in a separate process: **Cancel** stops it, and a failed or invalid result leaves the molecule unchanged. For a portable Windows executable or macOS app bundle, point the settings at a separate Python that has Open Babel installed. Ships from its own repository ([`moleditpy_openbabel_optimizer`](https://github.com/HiroYokoyama/moleditpy_openbabel_optimizer)). Dependency: `openbabel>=3.2.1,<3.3`. Unlike most plugins here it requires Python `>=3.10` and is licensed GPL-2.0-or-later. **[Full page](./Plugin-Open-Babel-Optimizer)**
 
 ### All-Trans Optimizer
 
@@ -536,7 +541,7 @@ Predicts 1H and 13C NMR shifts with [CASCADE](https://nova.chem.colostate.edu/v2
 
 ### NMR Predictor (nmrshiftdb2)
 
-Predicts 1H and 13C NMR shifts using the [nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) prediction engine, shown as an interactive spectrum where hovering a peak or a table row highlights the corresponding atom in the 3D view. It also estimates each signal's multiplicity and J (the `coupling.py` module shared with NMR Predictor (CASCADE)), draws Lorentzian-broadened lines by default and can show the multiplets split; everything runs locally. `Analysis ▸ NMR Prediction (nmrshiftdb2)`. Dependencies: RDKit, PyVista, NumPy, matplotlib, PySide6 — **plus a Java Runtime Environment (JRE 8+) on `PATH`**, since the prediction engine itself is the nmrshiftdb2 Java library (bundled `.jar` files), not a Python package. Like OPSIN Name to Structure, it needs a non-Python runtime.
+Estimates 1H and 13C chemical shifts locally from bundled nmrshiftdb2 experimental data using an original Python + RDKit search. No Java runtime is needed. Choose among ten solvents; search keys include E/Z and tetrahedral configurations. Results show reference min/max, independent reference counts and Exact / Local matches, leaving insufficiently supported sites unassigned. Min/max are not confidence intervals. Includes estimated couplings, multiplets, broadening, CSV export and 3D atom highlighting. `Analysis ▸ NMR Prediction (nmrshiftdb2)`. Code: GPL-3.0-only; reference data: nmrshiftdb2 Database License. **[Full page](./Plugin-NMR-Predictor-nmrshiftdb2)**
 
 ### Strain Homodesmotic Reaction Generator
 
@@ -544,7 +549,7 @@ Builds draft homodesmotic/isodesmic reactions from molecular bonding environment
 
 ### Job Manager
 
-Submits calculations to remote HPC clusters over SSH, tracks their queue status, and fetches results back into MoleditPy — with ready-made command lines for ORCA, Gaussian, CP2K, GAMESS, MOPAC, NWChem, Psi4, PySCF, Quantum ESPRESSO, VASP and xTB. It also runs jobs on the local machine with no SSH at all, chains jobs using each scheduler's own dependency flag, and can hold a job until a chosen time. Work that is already on the cluster needs no upload: point a job at a directory prepared there and give it a command, with an input file named in that directory or none at all — the directory is checked rather than created, and everything the wrapper writes into it carries the job id, so several jobs can share one prepared directory. A job can also reuse a file from another job on the same host — a `[prevfile:.ext]` tag written into the input (e.g. an ORCA `* xyzfile` or a Gaussian `%oldchk`) is resolved to the real filename and copied over on the host itself when the job is submitted; picking a job that has not finished yet chains the new one to start only once it succeeds. [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) and [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) both grow a checkbox that writes this tag, plus a **Submit to Cluster...** button, when this plugin is installed. Drop several files on the monitor to submit each as its own job (batch), or hold Shift to combine them into one job instead; the job table sorts by clicking a column header and filters as you type. Job lists export to CSV or `.pmejbs` and reopen by drag and drop (`.pmejbs` is registered as a file opener). Ships from its own repository ([`moleditpy_job_manager`](https://github.com/HiroYokoyama/moleditpy_job_manager)). `Plugins ▸ Job Manager ▸ Job Monitor` and `▸ Submit Job...`. No extra dependencies.
+Submits calculations to remote HPC clusters over SSH, tracks their queue status, and fetches results back into MoleditPy — with ready-made command lines for ORCA, Gaussian, CP2K, GAMESS, MOPAC, NWChem, Psi4, PySCF, Quantum ESPRESSO, VASP and xTB. It also runs jobs on the local machine with no SSH at all, chains jobs using each scheduler's own dependency flag, and can hold a job until a chosen time. Work that is already on the cluster needs no upload: point a job at a directory prepared there and give it a command, with an input file named in that directory or none at all — the directory is checked rather than created, and everything the wrapper writes into it carries the job id, so several jobs can share one prepared directory. A job can also reuse a file from another job on the same host — a `[prevfile:.ext]` tag written into the input (e.g. an ORCA `* xyzfile` or a Gaussian `%oldchk`) is resolved to the real filename and copied over on the host itself when the job is submitted; picking a job that has not finished yet chains the new one to start only once it succeeds. [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) and [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) both grow a checkbox that writes this tag, plus a **Submit to Cluster...** button, when this plugin is installed. Drop several files on the monitor to submit each as its own job (batch), or hold Shift to combine them into one job instead; the job table sorts by clicking a column header and filters as you type. Job lists export to CSV or `.pmejbs` and reopen by drag and drop (`.pmejbs` is registered as a file opener). Ships from its own repository ([`moleditpy_job_manager`](https://github.com/HiroYokoyama/moleditpy_job_manager)). `Extensions ▸ Job Manager ▸ Job Monitor` and `▸ Submit Job...`. No extra dependencies.
 
 -----
 

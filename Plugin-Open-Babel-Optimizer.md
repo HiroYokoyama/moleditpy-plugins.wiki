@@ -8,7 +8,7 @@ Optimize an existing 3D structure with MMFF94s, MMFF94, UFF, GAFF or Ghemical. T
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.10, <3.15` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
-| Plugin license | GPL-3.0-or-later |
+| Plugin license | GPL-2.0-or-later |
 | Engine dependency | `openbabel>=3.2.1,<3.3` |
 | Menu | **Optimize 3D**; configuration under **Settings → Open Babel Optimizer...** |
 
@@ -26,4 +26,4 @@ When replacing an old installation, uninstall `openbabel-wheel` before installin
 
 [Official Plugins](./Official-Plugins) · [日本語](./Plugin-Open-Babel-Optimizer-JP)
 
-*This page documents **Open Babel Optimizer v1.0.0**, and was last updated on 2026-10-20.*
+*This page documents **Open Babel Optimizer v1.0.1**, and was last updated on 2026-11-03.*

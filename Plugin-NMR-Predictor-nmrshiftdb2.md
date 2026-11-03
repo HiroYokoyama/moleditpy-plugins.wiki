@@ -1,6 +1,6 @@
 # Plugin: NMR Predictor (nmrshiftdb2)
 
-**NMR Predictor (nmrshiftdb2)** predicts $^{1}\mathrm{H}$ and $^{13}\mathrm{C}$ NMR chemical shifts directly from 2D or 3D molecular structures using the [nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) statistical models, estimates the **coupling pattern** of every signal (s, d, t, q, dd, dq, … with J in Hz), and pairs an interactive spectrum with synchronized 3D atom highlighting. Everything runs locally; nothing is sent over the network.
+**NMR Predictor (nmrshiftdb2)** estimates 1H and 13C chemical shifts from 2D or 3D structures using bundled nmrshiftdb2 experimental data and an original Python + RDKit reference search. It offers solvent selection, reference ranges and counts, estimated couplings, an interactive spectrum and synchronized 3D atom highlighting. Everything runs locally; no Java runtime or first-run data generation is required.
 
 | | |
 | :--- | :--- |
@@ -9,29 +9,33 @@
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
-| First-party plugin license | GPLv3 (retained) |
+| First-party plugin license | GPL-3.0-only |
 | Menu location | `Analysis ▸ NMR Prediction (nmrshiftdb2)` |
-| Extra dependencies | None (uses RDKit, PyVista, NumPy, Matplotlib, PySide6) — **plus a Java Runtime Environment (JRE 8+) on PATH** |
+| Extra dependencies | Uses RDKit, PyVista, NumPy, Matplotlib and PySide6 from the MoleditPy environment; reference data is included in the ZIP |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
-GPLv3 is retained. The bundled predictor JARs match upstream r2333 byte for byte; complete source/build correspondence for the stripped-down Predictor remains unverified. See [provenance and terms](https://github.com/HiroYokoyama/moleditpy_nmr_predicator_nmrshiftdb2/blob/main/nmr_predicator_nmrshiftdb2/THIRD_PARTY_SOURCES.md).
+Plugin code is GPL-3.0-only. The bundled reference data is under the nmrshiftdb2 Database License. Keep the license and attribution notices with the code and data.
 
 -----
 
-## 1. Java Runtime Environment (JRE) requirement
+## 1. Installation and solvent selection
 
-The prediction engine is based on the nmrshiftdb2 Java library (`predictorh.jar`, CDK libraries).
-- A Java Runtime Environment (JRE 8 or newer) must be installed on your system and accessible via the system `PATH` (`java -version`).
-- The necessary `.jar` archive files ship bundled inside the plugin package (`lib/` folder), so no external compilation or Maven installation is required.
+Install the complete release ZIP through Plugin Manager. Keep `data/` and the notices with the code. The compressed reference index is loaded into memory on first use and reused within the session.
+
+Choose a nucleus and reference solvent under `Analysis ▸ NMR Prediction (nmrshiftdb2)`. The choices are CDCl3, DMSO-d6, CD3OD, D2O, Acetone-d6, C6D6, Pyridine-d5, THF-d8, CD3CN and CCl4. Only the selected solvent contributes references; no other solvent is used as a fallback. Reference availability varies by solvent. Reported temperatures are restricted to 273–323 K; unreported temperatures are included. There is no temperature or concentration correction.
 
 -----
 
-## 2. Nuclei and prediction models
+## 2. Search and interpretation
 
-- **$^{1}\mathrm{H}$ NMR**: Predicts proton chemical shifts with stereochemical sensitivity where 3D coordinates or defined stereo-bonds are available.
-- **$^{13}\mathrm{C}$ NMR**: Predicts carbon-13 shifts based on atom hybridization, connectivity environments, and substituent inductive/mesomeric effects.
-- **Fast execution**: Employs pre-trained HOSE (Hierarchically Ordered Spherical description of Environment) code databases and neural network models for near-instantaneous calculations.
+A known stereostructure can use its experimental reference-group median. Other structures search rooted neighborhoods at bond radii 4, 3 and 2, requiring at least three independent molecular connectivities. Duplicate spectra and symmetric sites do not inflate that count. Local environments can support an estimate without an identical molecule in the database; insufficient references leave the site unsupported.
+
+Search keys include E/Z and tetrahedral configurations. Specified configurations are retained and unspecified configurations stay separate. A 3D conformer can supply missing stereo tags. Enantiomers share references in the supported achiral solvents; diastereomers remain distinct. Local matches consider only stereochemistry within the matched neighborhood.
+
+All carbon-bound protons on one carbon receive the same group estimate. Individual diastereotopic H shifts, OH/NH/SH, enhanced stereo and non-tetrahedral stereo are unsupported. Charged molecules, radicals, disconnected structures, unsupported elements and isotope substitutions other than 1H/13C are rejected. The heavy-atom limit is 256.
+
+**Reference min/max are the contributing experimental values, not a confidence interval.** `Ref. molecules` counts independent molecular connectivities. A single reference with a zero range does not establish high accuracy. `Exact` identifies the same stereostructure; `Local (n)` gives the neighborhood radius in bonds. Partial coverage leaves missing sites unsupported, and no coverage produces an explicit reference-unavailable message.
 
 -----
 
@@ -41,7 +45,7 @@ The prediction engine is based on the nmrshiftdb2 Java library (`predictorh.jar`
 - **Line broadening** (on by default, since 2.5.0): Lorentzian lines, 1 Hz wide for $^{1}\mathrm{H}$ and 2 Hz for $^{13}\mathrm{C}$; adjustable, or switch it off for plain sticks.
 - **Multiplets** (since 2.5.0): **Show multiplets** splits each signal by its estimated couplings at the chosen spectrometer frequency (on by default for $^{1}\mathrm{H}$).
 - **Hover cross-highlighting**: Hovering the cursor over any peak in the spectrum or over a row in the numerical results table dynamically highlights the corresponding atom in MoleditPy's 3D PyVista viewport.
-- **Table view**: Detailed list showing assigned atom index, chemical element, predicted chemical shift ($\delta$ in ppm), its min/max range, and the estimated multiplicity and J. Exports to CSV.
+- **Table view**: Detailed list showing assigned atom index, chemical element, predicted chemical shift ($\delta$ in ppm), reference min/max, independent reference counts, match types, and estimated multiplicity and J. Exports to CSV.
 
 -----
 
@@ -60,10 +64,10 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
-- [Plugin: NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) — $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ prediction with a graph neural network on a web server (no Java; sends the SMILES externally)
+- [Plugin: NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) — $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ prediction with a graph neural network on a web server (sends the SMILES externally)
 - [Plugin: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — mass spectrometry molecular ion isotopic pattern simulation
 - [Plugin: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — quantum-chemical NMR shielding tensor analysis
 
 -----
 
-*This page documents **NMR Predictor (nmrshiftdb2) v3.0.3**, and was last updated on 2026-10-28. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NMR Predictor (nmrshiftdb2) v4.0.2**, and was last updated on 2026-11-03. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

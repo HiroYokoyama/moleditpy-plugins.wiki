@@ -8,7 +8,7 @@
 | 対応 OS | Windows、macOS、Linux、WSL |
 | 対応 Python | `>=3.10, <3.15` |
 | 対応 MoleditPy | `>=5.0.0, <6.0.0` |
-| プラグインのライセンス | GPL-3.0-or-later |
+| プラグインのライセンス | GPL-2.0-or-later |
 | エンジンの依存パッケージ | `openbabel>=3.2.1,<3.3` |
 | メニュー | **Optimize 3D**、設定は **Settings → Open Babel Optimizer...** |
 
@@ -26,4 +26,4 @@ Open Babel は別プロセスで動作します。Cancel でそのプロセス�
 
 [公式プラグイン一覧](./Official-Plugins-JP) · [English](./Plugin-Open-Babel-Optimizer)
 
-*このページは **Open Babel Optimizer v1.0.0** を対象に、2026-10-20 に最終更新されました。*
+*このページは **Open Babel Optimizer v1.0.1** を対象に、2026-11-03 に最終更新されました。*

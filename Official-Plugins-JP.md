@@ -96,10 +96,11 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 
 -----
 
-## 一覧表（86件）
+## 一覧表（87件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
+| [Copy XYZ](#copy-xyz) | File, Visualization | XYZ 座標の表示・コピー | 作者: borisiori |
 | [Paste XYZ](#paste-xyz) | File | `File ▸ Paste XYZ...` | |
 | [Paste from ChemDraw](#paste-from-chemdraw) | File | `Edit ▸ Paste from ChemDraw` | Ctrl+Shift+V |
 | [OpenBabel Conversion Tool](#openbabel-conversion-tool) | File | フォールバックのファイルインポーター + `Export ▸ Export via OpenBabel...` | |
@@ -115,7 +116,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 | [Blender Export](#blender-export) | File, Visualization | `Export ▸ Export to Blender Script...` | 素の bpy スクリプト |
 | [POV-Ray Export](#pov-ray-export) | File, Visualization | `Export ▸ Export to POV-Ray Scene...` | |
 | [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | tblite 経由の GFN2/GFN1-xTB |
-| [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer-JP) | Optimization | Optimize 3D の手法として選択 + `Settings ▸ Open Babel Optimizer...` | Open Babel の MMFF94s/MMFF94/UFF/GAFF/Ghemical。Python `>=3.10`、GPL-3.0-or-later — **[専用ページ](./Plugin-Open-Babel-Optimizer-JP)** |
+| [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer-JP) | Optimization | Optimize 3D の手法として選択 + `Settings ▸ Open Babel Optimizer...` | Open Babel の MMFF94s/MMFF94/UFF/GAFF/Ghemical。Python `>=3.10`、GPL-2.0-or-later — **[専用ページ](./Plugin-Open-Babel-Optimizer-JP)** |
 | [All-Trans Optimizer](#all-trans-optimizer) | Optimization | `3D Edit ▸ All-Trans Optimizer` | |
 | [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugins メニュー（レガシー） | モンテカルロ法による立体障害解消 |
 | [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG サンプリング、別スレッドで中断可能 |
@@ -174,12 +175,12 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 | [DECIMER Image Importer](#decimer-image-importer) | File, Visualization | `File ▸ Import from Image (DECIMER)...` | |
 | [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36種類のスタイライズプリセット |
 | [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE-JP) | Analysis | `Analysis ▸ NMR Prediction (CASCADE)...` | **SMILES を外部サーバーに送信** — **[詳細ページ](./Plugin-NMR-Predictor-CASCADE-JP)** |
-| [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | JRE が必要 |
+| [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | ローカル Python/RDKit、10 種の溶媒 |
 | [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | 周期系 |
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | 周期系 |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | 周期系 |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | (hkl) 面のスラブを切り出して CIF で出力 |
-| [Job Manager](./Plugin-Job-Manager-JP) | Utility | `Plugins ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH でのクラスタ投入 + `.pmejbs` オープナー — **[詳細ページ](./Plugin-Job-Manager-JP)** |
+| [Job Manager](./Plugin-Job-Manager-JP) | Utility | `Extensions ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH でのクラスタ投入 + `.pmejbs` オープナー — **[詳細ページ](./Plugin-Job-Manager-JP)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | ORCA の `.out` から NICS を読み取り |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis メニュー（`add_analysis_tool`） | |
 | [Group Template](#group-template) | Editing | プラグインツールバー（**Groups**）＋ `Plugins ▸ Group Template...` | 310種の置換基パレット |
@@ -191,6 +192,10 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 
 ## File / インポート・エクスポート
 
+### Copy XYZ
+
+現在の 3D 構造を XYZ 座標のダイアログに表示し、クリップボードへコピーします。作者は borisiori。[配布リポジトリ](https://github.com/borisiori/moleditpy-copy-xyz)から Plugin Manager でインストールします。依存関係は RDKit と PySide6-Essentials です。
+
 ### Paste XYZ
 
 クリップボードの XYZ 形式座標を、そのまま新しい3D分子としてペーストします。依存関係なし。メニュー：`File ▸ Paste XYZ...`。
@@ -201,7 +206,7 @@ ChemDraw のクリップボードデータ形式（MDLCT/MDLSK）を解析し、
 
 ### OpenBabel Conversion Tool
 
-Open Babel が理解できるあらゆる形式に対応する、優先度の低いフォールバックファイルインポーター（`register_file_opener(..., priority=-1)`）として登録され、複数分子のインポートにも対応します。加えて `Export ▸ Export via OpenBabel...` アクションも提供します。依存関係：`openbabel>=3.2.1,<3.3`（Python 3.10–3.14）。
+複数分子に対応する低優先度のフォールバックインポーターと `Export ▸ Export via OpenBabel...` を登録します。[専用リポジトリ](https://github.com/HiroYokoyama/moleditpy_openbabel_converter)の ZIP を Plugin Manager でインストールします。Open Babel は別プロセスで動作します。起動・再読み込み時の形式確認は画面を出さず、変換時は進捗・Cancel・30秒タイムアウトを備えます。Python でインストールした MoleditPy と `openbabel>=3.2.1,<3.3` が必要です（Python 3.10–3.14）。コードは GPL-2.0-or-later。**[専用ページ](./Plugin-OpenBabel-Conversion-Tool-JP)**
 
 ### Cube File Viewer
 
@@ -261,7 +266,7 @@ Gaussian Freq Analyzer の ORCA 出力版です：ORCA の `.out`/`.log` ファ�
 
 ### Open Babel Optimizer
 
-既存の 3D 構造を、Open Babel の MMFF94s、MMFF94、UFF、GAFF、Ghemical のいずれかの力場で最適化します。原子の並びと結合は変えません。**Optimize 3D** の手法の 1 つとして選べ、設定は `Settings ▸ Open Babel Optimizer...` にあります。Open Babel は別プロセスで動くため、**Cancel** で止められ、失敗したり結果が不正だったりした場合は分子を変更しません。Windows のポータブル版や macOS のアプリ版では、Open Babel を入れた別の Python を設定で指定します。独自のリポジトリ（[`moleditpy_openbabel_optimizer`](https://github.com/HiroYokoyama/moleditpy_openbabel_optimizer)）から配布されています。依存関係：`openbabel>=3.2.1,<3.3`。このページの多くのプラグインと異なり、Python `>=3.10` が必要で、ライセンスは GPL-3.0-or-later です。**[専用ページ](./Plugin-Open-Babel-Optimizer-JP)**
+既存の 3D 構造を、Open Babel の MMFF94s、MMFF94、UFF、GAFF、Ghemical のいずれかの力場で最適化します。原子の並びと結合は変えません。**Optimize 3D** の手法の 1 つとして選べ、設定は `Settings ▸ Open Babel Optimizer...` にあります。Open Babel は別プロセスで動くため、**Cancel** で止められ、失敗したり結果が不正だったりした場合は分子を変更しません。Windows のポータブル版や macOS のアプリ版では、Open Babel を入れた別の Python を設定で指定します。独自のリポジトリ（[`moleditpy_openbabel_optimizer`](https://github.com/HiroYokoyama/moleditpy_openbabel_optimizer)）から配布されています。依存関係：`openbabel>=3.2.1,<3.3`。このページの多くのプラグインと異なり、Python `>=3.10` が必要で、ライセンスは GPL-2.0-or-later です。**[専用ページ](./Plugin-Open-Babel-Optimizer-JP)**
 
 ### All-Trans Optimizer
 
@@ -535,7 +540,7 @@ Paton グループの 3D グラフニューラルネットワーク [CASCADE](ht
 
 ### NMR Predictor (nmrshiftdb2)
 
-[nmrshiftdb2](https://nmrshiftdb.nmr.uni-koeln.de/) 予測エンジンを使って 1H と 13C の NMR シフトを予測し、インタラクティブなスペクトルとして表示します。各シグナルの多重度と J 値も推定し（NMR Predictor (CASCADE) と共有の `coupling.py`）、既定で Lorentz 線形のブロードニングを描き、多重線の分裂も表示できます。処理はすべてローカルです。ピークやテーブル行にホバーすると、3Dビューの対応する原子がハイライトされます。`Analysis ▸ NMR Prediction (nmrshiftdb2)`。依存関係：RDKit、PyVista、NumPy、matplotlib、PySide6 — **さらに `PATH` 上に Java 実行環境（JRE 8+）** が必要です。予測エンジン自体が Python パッケージではなく nmrshiftdb2 の Java ライブラリ（同梱の `.jar` ファイル）だからです。OPSIN Name to Structure と同じく、Python 以外のランタイムが必要です。
+同梱の nmrshiftdb2 実験データを独自の Python + RDKit 検索で照合し、1H・13C 化学シフトをローカルで推定します。Java は不要です。10 種の溶媒を選択でき、E/Z と四面体立体配置を考慮します。結果には参照 min/max、独立参照分子数、Exact / Local 一致を表示し、参照不足の部位は未対応として示します。min/max は信頼区間ではありません。推定カップリング、多重線、ブロードニング、CSV、3D 原子ハイライトに対応します。`Analysis ▸ NMR Prediction (nmrshiftdb2)`。コードは GPL-3.0-only、参照データは nmrshiftdb2 Database License。**[専用ページ](./Plugin-NMR-Predictor-nmrshiftdb2-JP)**
 
 ### Strain Homodesmotic Reaction Generator
 
@@ -543,7 +548,7 @@ Paton グループの 3D グラフニューラルネットワーク [CASCADE](ht
 
 ### Job Manager
 
-SSH 経由でリモートの HPC クラスタに計算を投入し、キューの状態を追跡し、結果を MoleditPy に回収します。ORCA、Gaussian、CP2K、GAMESS、MOPAC、NWChem、Psi4、PySCF、Quantum ESPRESSO、VASP、xTB 向けのコマンドラインがあらかじめ用意されています。SSH を使わずローカルマシンで実行することもでき、各スケジューラー固有の依存フラグでジョブを連鎖させたり、指定時刻までジョブを保留したりできます。すでにクラスタ上にある作業はアップロード不要です。あらかじめ用意したディレクトリとコマンドを指定すれば、そこにある入力ファイルを名前で指定しても、入力ファイルなしでも投入できます。ディレクトリは作成されるのではなく存在確認され、ラッパーがそこに書き込むファイルはすべてジョブ ID を含むため、1 つのディレクトリを複数のジョブで共有できます。同じホスト上の別ジョブが作ったファイルを再利用することもできます — 入力ファイルに書いた `[prevfile:.ext]` タグ（例：ORCA の `* xyzfile` や Gaussian の `%oldchk`）が、投入時に実際のファイル名へ解決され、ホスト上でそのままコピーされます。まだ完了していないジョブを選んだ場合は、そのジョブが成功するまで新しいジョブの開始を待たせます。このプラグインが入っていると、[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) と [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) の両方にこのタグを書き込むチェックボックスと **Submit to Cluster...** ボタンが現れます。モニターに複数ファイルをドロップするとそれぞれが個別のジョブとして投入され（バッチ）、Shift を押しながらドロップすると1つのジョブにまとめて投入できます。ジョブテーブルは列ヘッダーのクリックで並べ替え、入力するとその場でフィルタできます。ジョブリストは CSV または `.pmejbs` に書き出しでき、ドラッグ＆ドロップで開き直せます（`.pmejbs` はファイルオープナーとして登録されます）。独自のリポジトリ（[`moleditpy_job_manager`](https://github.com/HiroYokoyama/moleditpy_job_manager)）から配布されます。`Plugins ▸ Job Manager ▸ Job Monitor` および `▸ Submit Job...`。追加の依存関係はありません。
+SSH 経由でリモートの HPC クラスタに計算を投入し、キューの状態を追跡し、結果を MoleditPy に回収します。ORCA、Gaussian、CP2K、GAMESS、MOPAC、NWChem、Psi4、PySCF、Quantum ESPRESSO、VASP、xTB 向けのコマンドラインがあらかじめ用意されています。SSH を使わずローカルマシンで実行することもでき、各スケジューラー固有の依存フラグでジョブを連鎖させたり、指定時刻までジョブを保留したりできます。すでにクラスタ上にある作業はアップロード不要です。あらかじめ用意したディレクトリとコマンドを指定すれば、そこにある入力ファイルを名前で指定しても、入力ファイルなしでも投入できます。ディレクトリは作成されるのではなく存在確認され、ラッパーがそこに書き込むファイルはすべてジョブ ID を含むため、1 つのディレクトリを複数のジョブで共有できます。同じホスト上の別ジョブが作ったファイルを再利用することもできます — 入力ファイルに書いた `[prevfile:.ext]` タグ（例：ORCA の `* xyzfile` や Gaussian の `%oldchk`）が、投入時に実際のファイル名へ解決され、ホスト上でそのままコピーされます。まだ完了していないジョブを選んだ場合は、そのジョブが成功するまで新しいジョブの開始を待たせます。このプラグインが入っていると、[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) と [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) の両方にこのタグを書き込むチェックボックスと **Submit to Cluster...** ボタンが現れます。モニターに複数ファイルをドロップするとそれぞれが個別のジョブとして投入され（バッチ）、Shift を押しながらドロップすると1つのジョブにまとめて投入できます。ジョブテーブルは列ヘッダーのクリックで並べ替え、入力するとその場でフィルタできます。ジョブリストは CSV または `.pmejbs` に書き出しでき、ドラッグ＆ドロップで開き直せます（`.pmejbs` はファイルオープナーとして登録されます）。独自のリポジトリ（[`moleditpy_job_manager`](https://github.com/HiroYokoyama/moleditpy_job_manager)）から配布されます。`Extensions ▸ Job Manager ▸ Job Monitor` および `▸ Submit Job...`。追加の依存関係はありません。
 
 -----
 

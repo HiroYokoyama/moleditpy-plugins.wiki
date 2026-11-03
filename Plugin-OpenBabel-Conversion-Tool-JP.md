@@ -4,14 +4,14 @@
 
 | | |
 | :--- | :--- |
-| リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/OpenBabel_Conversion_Tool`) |
+| リポジトリ | [`moleditpy_openbabel_converter`](https://github.com/HiroYokoyama/moleditpy_openbabel_converter) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.10, <3.15` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
-| プラグイン本体のライセンス | GPLv3 (retained) |
+| プラグイン本体のライセンス | GPL-2.0-or-later |
 | メニュー配置 | `File ▸ Export ▸ Export via OpenBabel...` (ファイルD&Dおよびオープン処理にも自動登録) |
-| 追加依存パッケージ | `openbabel` (PyPI または Conda の `openbabel` パッケージ) |
+| 追加依存パッケージ | `openbabel>=3.2.1,<3.3` |
 
 プラグイン全体のカタログは [Official Plugins (日本語)](./Official-Plugins-JP) を参照してください。
 
@@ -45,6 +45,8 @@
 
 ## 利用上の注意
 
+公開 ZIP を Plugin Manager でインストールしてください。Open Babel は別の Python プロセスで実行し、エディタ内では読み込みません。起動時・プラグイン再読み込み時の対応形式の確認はダイアログを表示せずに行います。実際の変換時は進捗と Cancel を表示します。
+
 進捗ダイアログの **Cancel** で停止できます。変換のタイムアウトは30秒で、入出力32 MiB、500分子、1分子あたり10,000原子まで対応します。大きなファイルは分割してから変換してください。
 
 -----
@@ -58,4 +60,4 @@
 
 -----
 
-*このページは **OpenBabel Conversion Tool v2026.10.29** を対象に、2026-10-28 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **OpenBabel Conversion Tool v2026.11.03** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

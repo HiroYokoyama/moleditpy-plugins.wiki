@@ -4,7 +4,7 @@
 
 旧 MoleditPy 4 用コレクションは [`2026.10.19-MoleditPy_4`](https://github.com/HiroYokoyama/moleditpy-plugins/tree/2026.10.19-MoleditPy_4)、3 用は [`2026.06.19-MoleditPy_3`](https://github.com/HiroYokoyama/moleditpy-plugins/tree/2026.06.19-MoleditPy_3)、2 用は [`2026.03.31-MoleditPy_2`](https://github.com/HiroYokoyama/moleditpy-plugins/tree/2026.03.31-MoleditPy_2) を参照してください。過去のタグは再現用で、セキュリティ修正の対象ではありません。外部プラグインにはそれぞれ独自のリリースがあります。
 
-独立したプラグインは作者がライセンスを選べます。移行対象の保守中の第一者コードは原則 LGPL-3.0-or-later です。NMRShiftDB2、PySCF Calculator、OpenBabel Conversion Tool は GPLv3 を維持します。Molibrary はプラグインが LGPL、本体の別サーバーが GPLv3 です。第三者ライブラリ・モデル・データの条件は変更されません。[適用範囲](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/LICENSING.md)と各配布物の通知を確認してください。
+独立したプラグインは作者がライセンスを選べます。保守中の第一者コードは原則 LGPL-3.0-or-later です。NMR Predictor (nmrshiftdb2) と PySCF Calculator は GPL-3.0-only、OpenBabel Conversion Tool と Open Babel Optimizer は GPL-2.0-or-later です。Molibrary のプラグインは LGPL、別サーバーは GPLv3 です。第三者ライブラリ・モデル・データにはそれぞれの条件が適用されます。[適用範囲](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/LICENSING.md)と各配布物の通知を確認してください。
 
 プラグインはユーザーと同じ権限で動作し、サンドボックス化されていません。Plugin Installer の SHA-256 検証は、取得したファイルがレジストリに記録されたレビュー済みバージョンから変更されていないことを確認します。不一致の場合はインストールをブロックし、実際にインストールするファイルとレビュー対象の同一性を確保します。[Security Policy](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/SECURITY.md)に従って非公開で報告してください。
 

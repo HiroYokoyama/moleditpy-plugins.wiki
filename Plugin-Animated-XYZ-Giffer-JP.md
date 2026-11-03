@@ -58,4 +58,4 @@ XYZ 軌跡は3Dビューアーで1フレームずつ再生します。
 
 -----
 
-*このページは **Animated XYZ Giffer v2026.10.23** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Animated XYZ Giffer v2026.10.31** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -176,6 +176,10 @@ more than one input.
 
 ## 4. The helper queue
 
+Helper **Priority** ranges from −1000 to 1000 (default 0): higher values run first, with submission order preserved for equal values. Change it with **Set Priority...** or **Details**. **Hold** manually pauses an individual waiting job; **Release** removes that hold while preserving After conditions and priority. Manual holds and After waits display **HELD** with their reasons.
+
+**Wait for previous forced job** serializes Force run jobs. Double-click a waiting job for details; use **Tail File** to follow another output file. Each Host Monitor card lists all running jobs.
+
 A host with no scheduler at all — including this machine — still needs jobs
 serialised sensibly. The helper queue dispatches by **physical cores and
 memory**, not by a job count: eight single-core jobs run together on an
@@ -308,8 +312,8 @@ A `.txt` result opens in the plugin's own text window instead of MoleditPy,
 and **Open in Text Viewer** in the result chooser shows *any* file as text,
 whether or not MoleditPy can load it. **Ctrl+F** searches it — Enter or F3 for
 the next match, Shift for the one before. The file is read once and closed, so
-the window never holds it locked. The same window shows **Tail Log** and
-**Details**.
+the window never holds it locked. **Tail Log** uses the text viewer.
+**Details** opens the job record, files and folders, and queue settings.
 
 -----
 
@@ -538,4 +542,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.4.2**, and was last updated on 2026-10-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.6.1**, and was last updated on 2026-11-03. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

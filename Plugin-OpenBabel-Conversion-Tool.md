@@ -4,14 +4,14 @@
 
 | | |
 | :--- | :--- |
-| Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/OpenBabel_Conversion_Tool`) |
+| Repository | [`moleditpy_openbabel_converter`](https://github.com/HiroYokoyama/moleditpy_openbabel_converter) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.10, <3.15` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
-| First-party plugin license | GPLv3 (retained) |
+| First-party plugin license | GPL-2.0-or-later |
 | Menu location | `File ▸ Export ▸ Export via OpenBabel...` (also hooks drag-and-drop & file open dialogs) |
-| Extra dependencies | `openbabel` (PyPI or Conda `openbabel` package) |
+| Extra dependencies | `openbabel>=3.2.1,<3.3` |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -45,6 +45,8 @@ Use a Python-installed MoleditPy environment with this plugin. Portable executab
 
 ## Usage notes
 
+Install the release ZIP through Plugin Manager. Open Babel runs in a separate Python process and is never imported into the editor. Startup and plugin-reload format discovery run without a dialog. Actual conversions retain progress and Cancel.
+
 The progress dialog provides **Cancel**. Conversion has a 30-second timeout and supports up to 32 MiB of input/output, 500 molecules and 10,000 atoms per molecule. Split larger files before converting.
 
 -----
@@ -58,4 +60,4 @@ The progress dialog provides **Cancel**. Conversion has a 30-second timeout and 
 
 -----
 
-*This page documents **OpenBabel Conversion Tool v2026.10.29**, and was last updated on 2026-10-28. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OpenBabel Conversion Tool v2026.11.03**, and was last updated on 2026-11-03. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
