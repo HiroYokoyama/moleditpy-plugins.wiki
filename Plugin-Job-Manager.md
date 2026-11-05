@@ -77,6 +77,15 @@ The server PC's firewall must allow the port unless you use Tailscale. See the
 [setup guide](https://github.com/HiroYokoyama/moleditpy_job_server/blob/main/docs/LAN_SETUP.md), which also covers trusting the CA in a browser for the
 Web UI. Job Server 0.6.0 or later is needed for a direct LAN connection.
 
+**Advanced > Login commands** run on the server PC at the start of each job, in its shell
+(PowerShell on Windows, Bash on Linux), for setup such as `conda activate`. The server's own
+**Commands before each job** run before them, for every user.
+
+**Server URL** can also be a `.local` name, such as `https://your-pc.local:8767`, once the
+server has it selected. This needs Job Server 0.6.2 and Job Manager 3.9.2 or later. Selecting
+a name for the first time replaces the server's local CA, so choose **Trust local server CA...**
+again on each PC.
+
 ### Host Monitor
 
 `Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average.
@@ -584,4 +593,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.9.1**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.9.2**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
