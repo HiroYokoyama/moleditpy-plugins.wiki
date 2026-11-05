@@ -120,4 +120,4 @@ DOS tasks use the selected smearing. Valid additional INCAR tags override genera
 
 -----
 
-*This page documents **VASP Input Generator v0.10.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **VASP Input Generator v0.10.1**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

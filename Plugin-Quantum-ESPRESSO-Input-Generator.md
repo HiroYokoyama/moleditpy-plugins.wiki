@@ -105,4 +105,4 @@ Additional namelist/card text is validated before export. Tetrahedron occupation
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v0.13.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Input Generator v0.13.1**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

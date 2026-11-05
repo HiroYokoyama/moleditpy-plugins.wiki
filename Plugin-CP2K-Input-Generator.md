@@ -97,4 +97,4 @@ For reduced periodicity, the Poisson solver is `MT` for `NONE` or `XY`, and `ANA
 
 -----
 
-*This page documents **CP2K Input Generator v0.11.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CP2K Input Generator v0.11.1**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

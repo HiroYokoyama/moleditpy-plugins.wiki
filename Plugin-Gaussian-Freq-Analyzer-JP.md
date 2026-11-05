@@ -57,4 +57,4 @@ FCHK 入力には、宣言数と一致する完全で有限の座標・質量・
 
 -----
 
-*このページは **Gaussian Freq Analyzer v2026.10.23** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Freq Analyzer v2026.11.05** を対象に、2026-11-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

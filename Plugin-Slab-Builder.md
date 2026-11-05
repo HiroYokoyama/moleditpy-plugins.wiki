@@ -65,4 +65,4 @@ Supercell repeats are applied after slab construction. Use integer Miller indice
 
 -----
 
-*This page documents **Slab Builder v0.8.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Slab Builder v0.8.1**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

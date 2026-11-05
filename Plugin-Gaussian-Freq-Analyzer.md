@@ -58,4 +58,4 @@ FCHK input requires complete, finite coordinate, mass, frequency and mode-vector
 
 -----
 
-*This page documents **Gaussian Freq Analyzer v2026.10.23**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Freq Analyzer v2026.11.05**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
