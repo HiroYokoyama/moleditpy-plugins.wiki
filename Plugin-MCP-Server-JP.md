@@ -116,6 +116,8 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 MCP リクエストには `Authorization: Bearer <token>` を使用します。**Status & Settings** からクライアント設定をコピーし、トークンは非公開にしてください。
 
+2.1.0 から、MCP の設定はすべてインストール先プラグインフォルダーの `mcp_server/settings.json` に保存します。対象はポート、自動開始、プロトコルモード、認証トークン、ベースフォルダ、許可する拡張子、読み取り専用フォルダーです。Plugin Installer は更新時にこのファイルを保持し、リリースパッケージには含まれません。アップグレード後の初回起動時に MoleditPy の共有設定から既存の値を取り込むので、設定済みのクライアントはそのまま使えます。古いキーは削除しませんが、以後は読みません。このファイルを削除すると取り込みをやり直します。不正な形式のファイルはエラーを表示し、変更しません。トークンを含むため、非公開にし、ソース管理や共有プラグインフォルダーに入れないでください。
+
 画面は **Server**、**File access**、**Client configuration** に分かれます。フォルダーの行を選んでパスを表示・コピーできます。**Add…**、**Remove selected**、**Clear all…** で読み取り専用権限を管理します。両方の一覧に属するパスは読み書き可能フォルダーの権限を優先します。
 
 -----
@@ -132,4 +134,4 @@ MCP リクエストには `Authorization: Bearer <token>` を使用します。*
 
 -----
 
-*このページは **MCP Server v2.0.4** を対象に、2026-10-30 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v2.1.0** を対象に、2026-11-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -116,6 +116,8 @@ Reloading plugins stops the running server and starts it again with the reloaded
 
 MCP requests use `Authorization: Bearer <token>`. Copy client configuration from **Status & Settings** and keep its token private.
 
+From version 2.1.0, all MCP settings are saved in `mcp_server/settings.json` inside the installed plugin folder: the port, auto-start, protocol mode, authentication token, base folder, allowed extensions and read-only folders. The Plugin Installer keeps this file when updating, and release packages do not contain it. The first launch after upgrading imports the existing values from MoleditPy's shared settings, so configured clients keep working; the old keys are left in place but no longer read. Deleting the file runs the import again, and a malformed file is reported and left untouched. The file holds the token, so keep it private and out of source control and shared plugin folders.
+
 The dialog contains **Server**, **File access** and **Client configuration** sections. Select a folder row to view or copy its path. **Add…**, **Remove selected** and **Clear all…** manage read-only permissions. The read/write folder takes priority when a path belongs to both permission lists.
 
 -----
@@ -132,4 +134,4 @@ Reaction anchors must also belong to a reaction match; an unmatched anchor canno
 
 -----
 
-*This page documents **MCP Server v2.0.4**, and was last updated on 2026-10-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v2.1.0**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -97,7 +97,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (87 plugins)
+## Summary table (90 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -109,6 +109,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Cube File Viewer Advanced](#cube-file-viewer-advanced) | File | `.cube`/`.cub` file opener | PBR/SSAO rendering |
 | [Mapped Cube Viewer](#mapped-cube-viewer) | File, Analysis | Plugins menu (legacy) | maps one cube onto another's isosurface |
 | [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | Plugins menu (legacy) | up to 4 cubes at once |
+| [Encrypted Project Pro](#encrypted-project-pro) | File | `.pmeecp` opener + `Export ▸ Encrypted Project Pro (.pmeecp)...` | passwords, key files, PEM keys, YubiKey PIV |
 | [Encrypted Project](#encrypted-project) | File | `.pmeenc` opener + `Export ▸ Export Encrypted (.pmeenc)...` | AES-128 |
 | [Gaussian FCHK Loader](#gaussian-fchk-loader) | File, DFT | `.fchk`/`.fck`/`.fch` opener (dispatcher) | no menu entry |
 | [Gaussian Freq Analyzer](#gaussian-freq-analyzer) | Analysis, DFT, File | `.fchk` opener (via FCHK Loader) | IR + normal modes |
@@ -181,6 +182,8 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | periodic |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | periodic |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | cuts (hkl) surface slabs, writes CIF |
+| [Project Notes](#project-notes) | Utility | `View ▸ Note Editor...` | Markdown notes saved in the project |
+| [Job Server](#job-server) | Utility | `Extensions ▸ Job Server...` | shared job queue for trusted users; private networks only |
 | [Job Manager](./Plugin-Job-Manager) | Utility | `Extensions ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH cluster submission + `.pmejbs` opener — **[full page](./Plugin-Job-Manager)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | reads NICS out of an ORCA `.out` |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis menu (`add_analysis_tool`) | |
@@ -224,6 +227,10 @@ Loads and compares up to four `.cube` files side by side — each with its own c
 ### Encrypted Project
 
 Saves molecular/project data with AES-128 password protection into a `.pmeenc` file — registers both a `.pmeenc` file opener and an `Export ▸ Export Encrypted (.pmeenc)...` action. Dependency: `cryptography`.
+
+### Encrypted Project Pro
+
+Saves encrypted projects as `.pmeecp` with authenticated encryption, using passwords, key files, PEM keys or YubiKey PIV. All encryption runs locally, and the format is separate from the basic plugin's `.pmeenc`. Registers a `.pmeecp` file opener and `Export ▸ Encrypted Project Pro (.pmeecp)...`. Python `>=3.10, <3.15`. Dependency: `cryptography`; optional: `yubikey-manager`. See its [repository](https://github.com/HiroYokoyama/moleditpy_encrypted_project_pro).
 
 ### Gaussian FCHK Loader
 
@@ -551,6 +558,14 @@ Builds draft homodesmotic/isodesmic reactions from molecular bonding environment
 
 Submits calculations to remote HPC clusters over SSH, tracks their queue status, and fetches results back into MoleditPy — with ready-made command lines for ORCA, Gaussian, CP2K, GAMESS, MOPAC, NWChem, Psi4, PySCF, Quantum ESPRESSO, VASP and xTB. It also runs jobs on the local machine with no SSH at all, chains jobs using each scheduler's own dependency flag, and can hold a job until a chosen time. Work that is already on the cluster needs no upload: point a job at a directory prepared there and give it a command, with an input file named in that directory or none at all — the directory is checked rather than created, and everything the wrapper writes into it carries the job id, so several jobs can share one prepared directory. A job can also reuse a file from another job on the same host — a `[prevfile:.ext]` tag written into the input (e.g. an ORCA `* xyzfile` or a Gaussian `%oldchk`) is resolved to the real filename and copied over on the host itself when the job is submitted; picking a job that has not finished yet chains the new one to start only once it succeeds. [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) and [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) both grow a checkbox that writes this tag, plus a **Submit to Cluster...** button, when this plugin is installed. Drop several files on the monitor to submit each as its own job (batch), or hold Shift to combine them into one job instead; the job table sorts by clicking a column header and filters as you type. Job lists export to CSV or `.pmejbs` and reopen by drag and drop (`.pmejbs` is registered as a file opener). Ships from its own repository ([`moleditpy_job_manager`](https://github.com/HiroYokoyama/moleditpy_job_manager)). `Extensions ▸ Job Manager ▸ Job Monitor` and `▸ Submit Job...`. No extra dependencies.
 
+### Project Notes
+
+Keeps Markdown notes inside the project file, with **Edit** and **Preview** tabs. A project containing notes opens the editor automatically; saving the project saves the notes. `View ▸ Note Editor...`. Python `>=3.10, <3.15`. No extra dependencies. See its [repository](https://github.com/HiroYokoyama/moleditpy_project_notes).
+
+### Job Server
+
+An authenticated shared job queue and headless server that [Job Manager](./Plugin-Job-Manager) can submit to, with an administration plugin and a browser interface. Jobs keep running when MoleditPy closes or the daemon restarts. Jobs execute arbitrary commands under the service account, so admit only trusted users, and **never expose it to the public internet**: use localhost, a private LAN over HTTPS, or a private Tailscale tailnet. `Extensions ▸ Job Server...`. Windows, Linux and WSL; Python `>=3.11`. Dependencies: `fastapi`, `uvicorn`, `cryptography`, `psutil`, `packaging`. See its [repository](https://github.com/HiroYokoyama/moleditpy_job_server).
+
 -----
 
 ## Retired plugins
@@ -575,6 +590,6 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 
 -----
 
-*This catalogue was written on 2026-10-21. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
+*This catalogue was written on 2026-11-05. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
 
 Maintainers: see [Shared maintenance tools](./Shared-Maintenance-Tools) for canonical scripts and release configuration.

@@ -96,7 +96,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 
 -----
 
-## 一覧表（87件）
+## 一覧表（90件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -108,6 +108,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 | [Cube File Viewer Advanced](#cube-file-viewer-advanced) | File | `.cube`/`.cub` ファイルオープナー | PBR/SSAO レンダリング |
 | [Mapped Cube Viewer](#mapped-cube-viewer) | File, Analysis | Plugins メニュー（レガシー） | 1つの cube をもう1つの等値面にマッピング |
 | [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | Plugins メニュー（レガシー） | cube を最大4つまで同時表示 |
+| [Encrypted Project Pro](#encrypted-project-pro) | File | `.pmeecp` オープナー + `Export ▸ Encrypted Project Pro (.pmeecp)...` | パスワード、鍵ファイル、PEM 鍵、YubiKey PIV |
 | [Encrypted Project](#encrypted-project) | File | `.pmeenc` オープナー + `Export ▸ Export Encrypted (.pmeenc)...` | AES-128 |
 | [Gaussian FCHK Loader](#gaussian-fchk-loader) | File, DFT | `.fchk`/`.fck`/`.fch` オープナー（ディスパッチャー） | メニュー項目なし |
 | [Gaussian Freq Analyzer](#gaussian-freq-analyzer) | Analysis, DFT, File | `.fchk` オープナー（FCHK Loader経由） | IR + 基準振動 |
@@ -180,6 +181,8 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | 周期系 |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | 周期系 |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | (hkl) 面のスラブを切り出して CIF で出力 |
+| [Project Notes](#project-notes) | Utility | `View ▸ Note Editor...` | プロジェクトに保存する Markdown ノート |
+| [Job Server](#job-server) | Utility | `Extensions ▸ Job Server...` | 信頼できるユーザー向けの共有ジョブキュー。プライベートネットワーク専用 |
 | [Job Manager](./Plugin-Job-Manager-JP) | Utility | `Extensions ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH でのクラスタ投入 + `.pmejbs` オープナー — **[詳細ページ](./Plugin-Job-Manager-JP)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | ORCA の `.out` から NICS を読み取り |
 | [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis メニュー（`add_analysis_tool`） | |
@@ -223,6 +226,10 @@ Gaussian Cube ファイル（軌道、密度、その他の体積データ）を
 ### Encrypted Project
 
 分子/プロジェクトデータを AES-128 パスワード保護付きで `.pmeenc` ファイルに保存します — `.pmeenc` ファイルオープナーと `Export ▸ Export Encrypted (.pmeenc)...` アクションの両方を登録します。依存関係：`cryptography`。
+
+### Encrypted Project Pro
+
+認証付き暗号でプロジェクトを `.pmeecp` に保存します。パスワード、鍵ファイル、PEM 鍵、YubiKey PIV を使えます。暗号化はすべてローカルで行い、基本プラグインの `.pmeenc` とは別の形式です。`.pmeecp` ファイルオープナーと `Export ▸ Encrypted Project Pro (.pmeecp)...` を登録します。Python `>=3.10, <3.15`。依存関係：`cryptography`、オプション：`yubikey-manager`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_encrypted_project_pro)を参照してください。
 
 ### Gaussian FCHK Loader
 
@@ -550,6 +557,14 @@ Paton グループの 3D グラフニューラルネットワーク [CASCADE](ht
 
 SSH 経由でリモートの HPC クラスタに計算を投入し、キューの状態を追跡し、結果を MoleditPy に回収します。ORCA、Gaussian、CP2K、GAMESS、MOPAC、NWChem、Psi4、PySCF、Quantum ESPRESSO、VASP、xTB 向けのコマンドラインがあらかじめ用意されています。SSH を使わずローカルマシンで実行することもでき、各スケジューラー固有の依存フラグでジョブを連鎖させたり、指定時刻までジョブを保留したりできます。すでにクラスタ上にある作業はアップロード不要です。あらかじめ用意したディレクトリとコマンドを指定すれば、そこにある入力ファイルを名前で指定しても、入力ファイルなしでも投入できます。ディレクトリは作成されるのではなく存在確認され、ラッパーがそこに書き込むファイルはすべてジョブ ID を含むため、1 つのディレクトリを複数のジョブで共有できます。同じホスト上の別ジョブが作ったファイルを再利用することもできます — 入力ファイルに書いた `[prevfile:.ext]` タグ（例：ORCA の `* xyzfile` や Gaussian の `%oldchk`）が、投入時に実際のファイル名へ解決され、ホスト上でそのままコピーされます。まだ完了していないジョブを選んだ場合は、そのジョブが成功するまで新しいジョブの開始を待たせます。このプラグインが入っていると、[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) と [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) の両方にこのタグを書き込むチェックボックスと **Submit to Cluster...** ボタンが現れます。モニターに複数ファイルをドロップするとそれぞれが個別のジョブとして投入され（バッチ）、Shift を押しながらドロップすると1つのジョブにまとめて投入できます。ジョブテーブルは列ヘッダーのクリックで並べ替え、入力するとその場でフィルタできます。ジョブリストは CSV または `.pmejbs` に書き出しでき、ドラッグ＆ドロップで開き直せます（`.pmejbs` はファイルオープナーとして登録されます）。独自のリポジトリ（[`moleditpy_job_manager`](https://github.com/HiroYokoyama/moleditpy_job_manager)）から配布されます。`Extensions ▸ Job Manager ▸ Job Monitor` および `▸ Submit Job...`。追加の依存関係はありません。
 
+### Project Notes
+
+Markdown のノートをプロジェクトファイルの中に保存します。**Edit** と **Preview** のタブがあります。ノートを含むプロジェクトを開くとエディターが自動で開き、プロジェクトの保存でノートも保存されます。`View ▸ Note Editor...`。Python `>=3.10, <3.15`。追加の依存関係はありません。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_project_notes)を参照してください。
+
+### Job Server
+
+[Job Manager](./Plugin-Job-Manager-JP) から投入できる、認証付きの共有ジョブキューとヘッドレスサーバーです。管理用プラグインとブラウザー画面があります。MoleditPy を閉じてもデーモンを再起動しても、ジョブは実行を続けます。ジョブはサービスアカウントの権限で任意のコマンドを実行するので、信頼できるユーザーだけを許可し、**インターネットには絶対に公開しないでください**。localhost、HTTPS のプライベート LAN、プライベートな Tailscale tailnet で使います。`Extensions ▸ Job Server...`。Windows、Linux、WSL、Python `>=3.11`。依存関係：`fastapi`、`uvicorn`、`cryptography`、`psutil`、`packaging`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_job_server)を参照してください。
+
 -----
 
 ## 廃止されたプラグイン
@@ -573,6 +588,6 @@ SSH 経由でリモートの HPC クラスタに計算を投入し、キュー�
 
 -----
 
-*このカタログは 2026-10-21 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
+*このカタログは 2026-11-05 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
 
 開発・配布処理の共通化は [共通メンテナンスツール](./Shared-Maintenance-Tools-JP) を参照してください。

@@ -166,11 +166,21 @@ the option is not offered there.
 
 ### Batch drag-and-drop
 
-Drop several input files on the Job Monitor and each becomes its own job by
-default, named after itself and prefilled with a chosen command template.
-Hold **Shift** while dropping to keep the older behaviour instead — one job
-with every dropped file uploaded to it, for a command that genuinely wants
-more than one input.
+Drop several input files on the Job Monitor and each opens its own submit
+window, so each can have its own command and settings. More than ten files asks
+first. Hold **Shift** while dropping to get one window and one job with every
+file uploaded to it, for a command that wants more than one input. The likeliest
+input goes first, because the first file names the job and fills `{input}`;
+**Move up / Move down** changes that. Files dropped on an open submit window join
+that job. To run the same command on many files, add them with **Add files...**
+and tick **Submit each file as its own job**.
+
+A drop always copies: the original file stays where it is, even when **Shift** is
+held during a drag from the file manager.
+
+Walltime starts empty, which means no time limit. On a Job Server host, Submit
+checks the server's total CPU and memory budgets first; a request over either
+budget stays in the window with its inputs intact, so it can be adjusted.
 
 -----
 
@@ -315,6 +325,16 @@ the next match, Shift for the one before. The file is read once and closed, so
 the window never holds it locked. **Tail Log** uses the text viewer.
 **Details** opens the job record, files and folders, and queue settings.
 
+A file's Text Viewer is read only until **File > Edit Mode** (Ctrl+E) is on, and
+outside it **Ctrl+S** is Save As, so a stray key press cannot overwrite a result.
+In Edit Mode **Ctrl+S** overwrites the file and the bottom row shows **Save**,
+**Save As** and **Close**. Closing, reloading or leaving Edit Mode with unsaved
+changes asks first, and so does overwriting a file something else has changed. A
+file keeps its encoding, byte order mark and line endings unless you choose others
+in the **File** menu, and **Reopen with Encoding** reads it again as another. A file
+over 5 MB shows only its end and cannot be edited. The window also has **New**,
+**Open**, **Print**, **Replace**, **Go to Line**, line numbers and zoom.
+
 -----
 
 ## 6. Submitting from other programs
@@ -378,6 +398,9 @@ only and imports nothing else from the plugin, so it can be copied next to
 whatever program needs it. Routes cover submitting, listing, cancelling,
 downloading, tailing a log and listing a job's remote files, and also:
 
+- **a host's helper queue** — pause, resume or change its limits with
+  `POST /hosts/{id}/queue`. Submissions can also copy named files from a directory
+  on the same host with `relay_source_dir` and `relay_filenames`;
 - **how busy a host is** — cores, load and memory, and on a helper queue what
   is running, what is waiting in the order it will start, and how many jobs are
   ahead of each (`GET /hosts/{id}/status`);
@@ -504,6 +527,8 @@ Real-daemon validation passed for SLURM 21.08.5, OpenPBS 23.06.06 and Grid Engin
 
 Job Server hosts reuse bounded, expiring authentication state in process memory across monitor and file operations, so each poll no longer creates a new session/authentication event. Credentials and TLS trust remain checked, device revocation remains enforced, and bearer tokens are not saved to disk.
 
+**File Browser** beside **SSH Terminal** on the toolbar, and under **Tools**, opens the same window on a host's whole remote root, for what a queue left beside the jobs or a job the list no longer knows. It is not offered for Job Server hosts. A folder is read from the host only when you open it, so a root holding many files does not slow the window, and one folder shows at most 50,000 rows. **Refresh** reads the root and the open folders again. Hidden names are not listed. The filter covers the folders opened so far. A small loading window appears when a folder or a file takes more than a moment, and **Cancel** stops waiting. Each open fetches the file again, since it may still be being written, and a file over 100 MiB asks first. Saving an edit made here changes only the local copy, not the file on the host.
+
 The toolbar **SSH Terminal** chooses a host and remembers the last selection. It starts OpenSSH in the system terminal at the normal login home directory. A job's context-menu **SSH Terminal Here** starts at that job's directory. The interactive terminal supports TUI programs without an additional Python terminal library.
 
 **No.** numbers jobs in Submitted order. The default sort is No. descending, with newest submissions first. Both `.pmejdb` and legacy `.pmejbs` store each job's `number`. Legacy JSON records gain v2 numbering when explicitly saved, but remain JSON until Convert is chosen. Reading alone never converts or rewrites a file. The default command for dropped `.sh` files is `bash {input}`.
@@ -542,4 +567,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.6.1**, and was last updated on 2026-11-03. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.8.2**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
