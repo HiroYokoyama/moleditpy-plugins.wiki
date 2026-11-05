@@ -38,6 +38,23 @@ OpenSSH バックエンドは `ssh` をバッチモードで実行するため�
 
 **Windows ネイティブ**での実行には何もインストールする必要がありません — ラッパー、状態確認、プラグイン自身のコマンドはすべて OS 標準の PowerShell で、スケジューラのないホスト向けの PowerShell 版ヘルパーキューも用意されています。**WSL 内**での実行は、ジョブディレクトリ・ラッパー・出力をすべて Linux 側に保ちます（クラスタに送るのと同じ bash スクリプト）。入力ファイルは `wslpath` 経由で変換・コピーされます。
 
+### Job Server ホスト
+
+5 つ目のバックエンド **Job Server (HTTPS)** は、別の PC の [MoleditPy Job Server](https://github.com/HiroYokoyama/moleditpy_job_server) に
+SSH を使わず接続します。ホストのフォームには、選んだ **Backend** で使う行だけが表示され、
+Job Server の行は設定する順に並んでいます。
+
+1. **Server URL** に、サーバー PC の **Server > Copy connection addresses** で得たアドレス
+   (`https://192.168.1.20:8767` など)を入れます。
+2. サーバーのローカル HTTPS を使う場合は **Trust local server CA...** を選びます。CA の SHA-256 指紋が
+   表示されるので、サーバー PC の指紋と見比べて、一致しているときだけ **Yes** を選びます。
+   Tailscale Serve のように公開された正規の証明書を使うアドレスでは不要です。
+3. **Sign in to Job Server...** を選びます。
+
+Tailscale を使わない場合は、サーバー PC のファイアウォールでポートを許可する必要があります。
+[設定手順](https://github.com/HiroYokoyama/moleditpy_job_server/blob/main/docs/LAN_SETUP_JP.md) を参照してください。Web UI 用にブラウザーで CA を信頼する方法も
+載っています。LAN から直接接続するには Job Server 0.6.0 以上が必要です。
+
 ### Host Monitor
 
 `Extensions ▸ Job Manager ▸ Host Monitor` は、ウィンドウが開いている間、設定された全ホストのリアルタイムな CPU 負荷とメモリ使用率の履歴を表示します。ログインノードへの不要なアクセスを防ぐため、ウィンドウが閉じるとサンプリングは直ちに停止します。各ホストカードには瞬間的な CPU メーターとともに、カーネルの3つのロードアベレージ（1分、5分、15分。`/proc/loadavg` または `uptime` から取得）が表示されます。ランキュー平均が存在しない Windows ホストでは、CPU 使用率をロードアベレージと誤認させないよう、瞬間負荷のみが表示されます。
@@ -328,4 +345,4 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.8.2** を対象に、2026-11-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.9.1** を対象に、2026-11-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

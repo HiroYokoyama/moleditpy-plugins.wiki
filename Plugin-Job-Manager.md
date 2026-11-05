@@ -60,6 +60,23 @@ scheduler. Running **inside WSL** from Windows keeps the job directory, the
 wrapper and the outputs on the Linux side — the same bash script a cluster
 would run — with input files translated and copied across via `wslpath`.
 
+### Job Server hosts
+
+A fifth backend, **Job Server (HTTPS)**, connects to a [MoleditPy Job Server](https://github.com/HiroYokoyama/moleditpy_job_server)
+on another PC, with no SSH involved. The host form shows only the rows the chosen
+**Backend** uses, and the Job Server rows follow the order of setup:
+
+1. Set **Server URL** to the address from **Server > Copy connection addresses** on the
+   server PC, such as `https://192.168.1.20:8767`.
+2. For the server's local HTTPS, choose **Trust local server CA...**. Job Manager shows the
+   CA's SHA-256 fingerprint. Compare it with the server PC and choose **Yes** only if they
+   match. A publicly trusted address, such as Tailscale Serve, skips this step.
+3. Choose **Sign in to Job Server...**.
+
+The server PC's firewall must allow the port unless you use Tailscale. See the
+[setup guide](https://github.com/HiroYokoyama/moleditpy_job_server/blob/main/docs/LAN_SETUP.md), which also covers trusting the CA in a browser for the
+Web UI. Job Server 0.6.0 or later is needed for a direct LAN connection.
+
 ### Host Monitor
 
 `Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average.
@@ -567,4 +584,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.8.2**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.9.1**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
