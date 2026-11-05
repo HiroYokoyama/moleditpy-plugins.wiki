@@ -86,6 +86,10 @@ server has it selected. This needs Job Server 0.6.2 and Job Manager 3.9.2 or lat
 a name for the first time replaces the server's local CA, so choose **Trust local server CA...**
 again on each PC.
 
+A job's **File Browser** needs no download or mirror: with nothing local, it lists the job's
+directory on the host, and opening a file there downloads it first. Double-clicking a finished
+job opens it too. **Download** remains the way to fetch several files at once or choose a folder.
+
 ### Host Monitor
 
 `Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average.
@@ -593,4 +597,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.9.2**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.9.3**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

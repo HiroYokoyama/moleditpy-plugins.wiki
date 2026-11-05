@@ -63,6 +63,10 @@ Linux は Bash)で実行されます。`conda activate` などの準備に使い
 Job Server 0.6.2 と Job Manager 3.9.2 以上が必要です。名前を初めて選ぶとサーバーのローカル CA が置き換わるので、
 各 PC で **Trust local server CA...** をもう一度実行してください。
 
+ジョブの **File Browser** は、ダウンロードやミラーがなくても使えます。手元にファイルがなければ、ホストにあるジョブの
+ディレクトリを一覧し、ファイルを開くときに先にダウンロードします。終了済みのジョブをダブルクリックしても開きます。
+複数のファイルをまとめて取得したり、保存先を選んだりするときは **Download** を使います。
+
 ### Host Monitor
 
 `Extensions ▸ Job Manager ▸ Host Monitor` は、ウィンドウが開いている間、設定された全ホストのリアルタイムな CPU 負荷とメモリ使用率の履歴を表示します。ログインノードへの不要なアクセスを防ぐため、ウィンドウが閉じるとサンプリングは直ちに停止します。各ホストカードには瞬間的な CPU メーターとともに、カーネルの3つのロードアベレージ（1分、5分、15分。`/proc/loadavg` または `uptime` から取得）が表示されます。ランキュー平均が存在しない Windows ホストでは、CPU 使用率をロードアベレージと誤認させないよう、瞬間負荷のみが表示されます。
@@ -353,4 +357,4 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.9.2** を対象に、2026-11-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.9.3** を対象に、2026-11-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
