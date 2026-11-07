@@ -97,7 +97,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (90 plugins)
+## Summary table (93 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -144,6 +144,9 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) | DFT, Generator | `Export ▸ ORCA Input...` | **[full page](./Plugin-ORCA-Input-Generator-Pro)** |
 | [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) | Analysis, DFT, File | `.out` opener + `Extensions ▸ ORCA Result Analyzer` | **[full page](./Plugin-ORCA-Result-Analyzer)** |
 | [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) | File, Generator | `Export ▸ Gaussian Input...` | **[full page](./Plugin-Gaussian-Input-Generator-Pro)** |
+| [GAMESS Input Generator Pro](#gamess-input-generator-pro) | File, Generator | `Export ▸ GAMESS Input...` + `File ▸ Import ▸ GAMESS Input...` + `.inp` opener | under development |
+| [Gaussian Result Analyzer](#gaussian-result-analyzer) | Analysis, DFT, File | `.log`/`.out`/`.fchk`/`.fch` opener + `Extensions ▸ Gaussian Result Analyzer` | under development |
+| [GAMESS Result Analyzer](#gamess-result-analyzer) | Analysis, DFT, File | `.log`/`.out` opener + `Extensions ▸ GAMESS Result Analyzer` | under development |
 | [PySCF Calculator](./Plugin-PySCF-Calculator) | DFT, Optimization, Visualization | `Extensions ▸ PySCF Calculator...` | macOS/Linux/WSL only — **[full page](./Plugin-PySCF-Calculator)** |
 | [CIF Viewer](./Plugin-CIF-Viewer) | File | `View ▸ CIF Viewer Panel` + `.cif` opener | **[full page](./Plugin-CIF-Viewer)** |
 | [Crash Traceback Logger](#crash-traceback-logger) | Utility | automatic at startup (no menu) | local crash traceback log |
@@ -363,6 +366,18 @@ Five plugins share the same design: a legacy `run(mw)` dialog (auto-registered i
 | PySCF Input Generator | Generates a standalone PySCF Python script (rather than driving a calculation directly — see [PySCF Calculator](./Plugin-PySCF-Calculator) for that) |
 | Psi4 Input Generator | Psi4 |
 | NWChem Input Generator | NWChem |
+
+### GAMESS Input Generator Pro
+
+Under development. Writes GAMESS (US) input from the current molecule and reads it back: a group builder for method, basis, job and properties, an editable live preview, presets, and warnings for inputs GAMESS would refuse. The inputs behind its claims were run with GAMESS 2024 R2. `.inp` is shared with ORCA, so the file's groups are checked first and anything else goes on to the plugin that handles it. `Export ▸ GAMESS Input...`, `File ▸ Import ▸ GAMESS Input...`. Python `>=3.10, <3.15`. No extra dependencies. See its [repository](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro).
+
+### Gaussian Result Analyzer
+
+Under development. Reads Gaussian output (`.log`, `.out`) and formatted checkpoints (`.fchk`, `.fch`) into analysis windows: SCF trace, molecular orbitals in 3D, optimization and relaxed scan paths, forces, atomic charges, dipole, frequencies, thermochemistry, TD-DFT, NMR, NBO and post-HF energies. `.log` and `.out` are shared with other programs, so the header is checked first and other programs' output goes on to the plugin that handles it. `Extensions ▸ Gaussian Result Analyzer`. Dependencies: RDKit, PySide6, matplotlib, Pillow; optional: nmrsim. See its [repository](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer).
+
+### GAMESS Result Analyzer
+
+Under development. Reads GAMESS (US) output (`.log`, `.out`) into analysis windows: SCF trace, molecular orbitals in 3D, optimization paths, forces, atomic charges, dipole, frequencies with IR and Raman, thermochemistry, TD-DFT, NMR, Mayer bond orders and post-HF energies. The file's header is checked first, as with the Gaussian analyzer. `Extensions ▸ GAMESS Result Analyzer`. Dependencies: RDKit, PySide6, matplotlib, Pillow. See its [repository](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer).
 
 ### ORCA xyz2inp GUI
 
@@ -590,6 +605,6 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 
 -----
 
-*This catalogue was written on 2026-11-05. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
+*This catalogue was written on 2026-11-08. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
 
 Maintainers: see [Shared maintenance tools](./Shared-Maintenance-Tools) for canonical scripts and release configuration.
