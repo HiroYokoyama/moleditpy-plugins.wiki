@@ -133,9 +133,9 @@
 | [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) | DFT, Generator | `Export ▸ ORCA Input...` | **[詳細ページ](./Plugin-ORCA-Input-Generator-Pro-JP)** |
 | [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) | Analysis, DFT, File | `.out` オープナー + `Extensions ▸ ORCA Result Analyzer` | **[詳細ページ](./Plugin-ORCA-Result-Analyzer-JP)** |
 | [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) | File, Generator | `Export ▸ Gaussian Input...` | **[詳細ページ](./Plugin-Gaussian-Input-Generator-Pro-JP)** |
-| [GAMESS Input Generator Pro](#gamess-input-generator-pro) | File, Generator | `Export ▸ GAMESS Input...` + `File ▸ Import ▸ GAMESS Input...` + `.inp` オープナー | 開発中 |
-| [Gaussian Result Analyzer](#gaussian-result-analyzer) | Analysis, DFT, File | `.log`/`.out`/`.fchk`/`.fch` オープナー + `Extensions ▸ Gaussian Result Analyzer` | 開発中 |
-| [GAMESS Result Analyzer](#gamess-result-analyzer) | Analysis, DFT, File | `.log`/`.out` オープナー + `Extensions ▸ GAMESS Result Analyzer` | 開発中 |
+| [GAMESS Input Generator Pro](#gamess-input-generator-pro) | File, Generator | `Export ▸ GAMESS Input...` + `File ▸ Import ▸ GAMESS Input...` + `.inp` オープナー | |
+| [Gaussian Result Analyzer](#gaussian-result-analyzer) | Analysis, DFT, File | `.log`/`.out`/`.fchk`/`.fch` オープナー + `Extensions ▸ Gaussian Result Analyzer` | |
+| [GAMESS Result Analyzer](#gamess-result-analyzer) | Analysis, DFT, File | `.log`/`.out` オープナー + `Extensions ▸ GAMESS Result Analyzer` | |
 | [PySCF Calculator](./Plugin-PySCF-Calculator-JP) | DFT, Optimization, Visualization | `Extensions ▸ PySCF Calculator...` | macOS/Linux/WSL のみ — **[詳細ページ](./Plugin-PySCF-Calculator-JP)** |
 | [CIF Viewer](./Plugin-CIF-Viewer-JP) | File | `View ▸ CIF Viewer Panel` + `.cif` オープナー | **[詳細ページ](./Plugin-CIF-Viewer-JP)** |
 | [Crash Traceback Logger](#crash-traceback-logger) | Utility | 起動時に自動実行（メニューなし） | クラッシュ時のローカルログ |
@@ -341,15 +341,15 @@ Atom Colorizer の結合版です — 3Dビューアでインデックスや原�
 
 ### GAMESS Input Generator Pro
 
-開発中です。現在の分子から GAMESS (US) の入力を書き出し、読み戻すこともできます。メソッド、基底、ジョブ、物性のグループビルダー、編集可能なライブプレビュー、プリセット、GAMESS が拒否する入力への警告を備えます。機能の裏付けとなる入力は GAMESS 2024 R2 で実行済みです。`.inp` は ORCA と共通のため、まずファイルのグループを確認し、それ以外は対応するプラグインに渡します。`Export ▸ GAMESS Input...`、`File ▸ Import ▸ GAMESS Input...`。Python `>=3.10, <3.15`。追加の依存関係はありません。引退した旧 GAMESS Input Generator の後継です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro)を参照してください。
+現在の分子から GAMESS (US) の入力を書き出し、読み戻すこともできます。メソッド、基底、ジョブ、物性のグループビルダー、編集可能なライブプレビュー、プリセット、GAMESS が拒否する入力への警告を備えます。機能の裏付けとなる入力は GAMESS 2024 R2 で実行済みです。`.inp` は ORCA と共通のため、まずファイルのグループを確認し、それ以外は対応するプラグインに渡します。`Export ▸ GAMESS Input...`、`File ▸ Import ▸ GAMESS Input...`。Python `>=3.10, <3.15`。追加の依存関係はありません。引退した旧 GAMESS Input Generator の後継です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro)を参照してください。
 
 ### Gaussian Result Analyzer
 
-開発中です。Gaussian の出力（`.log`、`.out`）とフォーマット済みチェックポイント（`.fchk`、`.fch`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化と緩和スキャンの経路、力、原子電荷、双極子、振動数、熱化学、TD-DFT、NMR、NBO、post-HF エネルギー。`.log` と `.out` は他のプログラムと共通のため、まずヘッダーを確認し、他のプログラムの出力は対応するプラグインに渡します。`Extensions ▸ Gaussian Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow、オプション：nmrsim。引退した Gaussian FCHK Loader、Gaussian Freq Analyzer、Gaussian MO Analyzer の後継です。ORCA の出力については、引退した ORCA Freq Analyzer の後継は [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer)を参照してください。
+Gaussian の出力（`.log`、`.out`）とフォーマット済みチェックポイント（`.fchk`、`.fch`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化と緩和スキャンの経路、力、原子電荷、双極子、振動数、熱化学、TD-DFT、NMR、NBO、post-HF エネルギー。`.log` と `.out` は他のプログラムと共通のため、まずヘッダーを確認し、他のプログラムの出力は対応するプラグインに渡します。`Extensions ▸ Gaussian Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow、オプション：nmrsim。引退した Gaussian FCHK Loader、Gaussian Freq Analyzer、Gaussian MO Analyzer の後継です。ORCA の出力については、引退した ORCA Freq Analyzer の後継は [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer)を参照してください。
 
 ### GAMESS Result Analyzer
 
-開発中です。GAMESS (US) の出力（`.log`、`.out`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化の経路、力、原子電荷、双極子、IR と Raman を含む振動数、熱化学、TD-DFT、NMR、Mayer 結合次数、post-HF エネルギー。Gaussian 版と同じく、まずファイルのヘッダーを確認します。`Extensions ▸ GAMESS Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer)を参照してください。
+GAMESS (US) の出力（`.log`、`.out`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化の経路、力、原子電荷、双極子、IR と Raman を含む振動数、熱化学、TD-DFT、NMR、Mayer 結合次数、post-HF エネルギー。Gaussian 版と同じく、まずファイルのヘッダーを確認します。`Extensions ▸ GAMESS Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer)を参照してください。
 
 ### ORCA xyz2inp GUI
 
