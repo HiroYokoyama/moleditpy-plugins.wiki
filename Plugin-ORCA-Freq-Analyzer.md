@@ -1,5 +1,7 @@
 # Plugin: ORCA Freq Analyzer
 
+> **Retired.** This plugin is no longer listed in the Plugin Installer. Use [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) instead; for an existing installation, the Plugin Installer shows it as the migration target. The page below is kept for reference.
+
 **ORCA Freq Analyzer** is the ORCA counterpart to Gaussian Freq Analyzer, parsing vibrational frequency calculations from ORCA output (`.out`, `.log`) files to display interactive IR spectra, animate 3D vibrational normal modes, and export animated GIFs.
 
 | | |

@@ -47,7 +47,7 @@ The thermochemistry template uses `PM7 FORCE THERMO`. Set charge and spin throug
 ## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
-- [Plugin: GAMESS Input Generator](./Plugin-GAMESS-Input-Generator) — GAMESS input generation
+- [GAMESS Input Generator Pro](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) — GAMESS input generation
 - [Plugin: PySCF Input Generator](./Plugin-PySCF-Input-Generator) — PySCF script generator
 - [Plugin: Job Manager](./Plugin-Job-Manager) — submit MOPAC calculations to local queues or HPC clusters
 

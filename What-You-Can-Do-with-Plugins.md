@@ -31,13 +31,12 @@ This guide is organized into two parts:
      - **ORCA**: Use [**`orca_input_generator_pro`**](./Plugin-ORCA-Input-Generator-Pro) (validates keywords, builds method blocks, configures CPCM/SMD solvents, and handles custom ghost atom symbols).
      - **Gaussian**: Use [**`gaussian_input_generator_pro`**](./Plugin-Gaussian-Input-Generator-Pro) (supports multi-job route sections, link0 commands, basis set customization, and solvent models).
      - **PySCF**: Use [**`pyscf_input_generator`**](./Plugin-PySCF-Input-Generator) for Python runscripts, or run calculations directly inside MoleditPy using [**`pyscf_calculator`**](./Plugin-PySCF-Calculator) (single-point energy, GeomeTRIC geometry optimization, and frequency analysis).
-     - **Other QM engines**: Use [**`mopac_input_generator`**](./Plugin-MOPAC-Input-Generator), [**`gamess_input_generator`**](./Plugin-GAMESS-Input-Generator), [**`psi4_input_generator`**](./Plugin-Psi4-Input-Generator), or [**`nwchem_input_generator`**](./Plugin-NWChem-Input-Generator).
+     - **Other QM engines**: Use [**`mopac_input_generator`**](./Plugin-MOPAC-Input-Generator), [**`gamess_input_generator_pro`**](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro), [**`psi4_input_generator`**](./Plugin-Psi4-Input-Generator), or [**`nwchem_input_generator`**](./Plugin-NWChem-Input-Generator).
   5. **HPC Job Dispatch & Queue Tracking**:
      - Use [**`job_manager`**](./Plugin-Job-Manager) to submit calculations to remote clusters via SSH (SLURM, PBS/Torque, SGE, LSF) or locally, chain dependent jobs, and pull output files back into MoleditPy.
   6. **Post-SCF & Output Analysis**:
      - **Comprehensive ORCA Output Analysis (Recommended)**: Load `.out` files into [**`orca_result_analyzer`**](./Plugin-ORCA-Result-Analyzer) for an all-in-one post-processing dashboard covering SCF convergence, orbital energy diagrams (HOMO/LUMO), vibrational IR spectra, TD-DFT UV-Vis absorption, and NMR chemical shielding.
-     - **Specialized Vibrational IR & Normal Modes**: Use [**`orca_freq_analyzer`**](./Plugin-ORCA-Freq-Analyzer) or [**`gaussian_freq_analyzer`**](./Plugin-Gaussian-Freq-Analyzer) to plot harmonic IR spectra, animate 3D vibrational normal modes, and export animated GIFs.
-     - **Gaussian Molecular Orbitals**: Load Gaussian FCHK files into [**`gaussian_mo_analyzer`**](./Plugin-Gaussian-MO-Analyzer) to evaluate basis function coefficients and generate 3D Cube isosurfaces (S, P, D, F, G shells).
+     - **Comprehensive Gaussian Output Analysis**: Load `.log`/`.out` or `.fchk`/`.fch` files into [**`gaussian_result_analyzer`**](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) for SCF traces, molecular orbitals in 3D, vibrational IR spectra with normal-mode animation and GIF export, thermochemistry, TD-DFT and NMR. ORCA normal modes and IR spectra are covered by `orca_result_analyzer` above.
      - **Aromaticity Maps**: Load ORCA outputs into [**`orca_nics_analyzer`**](./Plugin-ORCA-NICS-Analyzer) for 2D NICS contour maps and 3D ICSS isosurfaces.
 
 ---
@@ -129,7 +128,6 @@ This guide is organized into two parts:
 | Encrypt and password-protect proprietary project files | [**Encrypted Project**](./Plugin-Encrypted-Project) | `encrypted_project` | AES-128 password encryption for saving and opening protected `.pmeenc` project files. | `cryptography` |
 | Open and visualize volumetric Gaussian `.cube` files | [**Cube File Viewer**](./Plugin-Cube-File-Viewer) | `cube_file_viewer` | 3D isosurface rendering with positive/negative color mapping, custom isovalues, and wireframes. | `pyvista`, `numpy` |
 | Visualize Cube files with PBR materials and ambient occlusion | [**Cube File Viewer Advanced**](./Plugin-Cube-File-Viewer-Advanced) | `cube_file_viewer_advanced` | Advanced volumetric rendering with PBR surface materials, SSAO, lighting, and textures. | `pyvista`, `numpy` |
-| Automatically detect and dispatch Gaussian FCHK files | [**Gaussian FCHK Loader**](./Plugin-Gaussian-FCHK-Loader) | `gaussian_fchk_loader` | Smart loader dialog for `.fchk`, `.fch`, and `.fck` files dispatching to Frequency or MO Analyzer. | Built-in |
 
 ---
 
@@ -186,7 +184,7 @@ This guide is organized into two parts:
 | Create advanced ORCA inputs with keywords and block editor | [**ORCA Input Generator Pro**](./Plugin-ORCA-Input-Generator-Pro) | `orca_input_generator_pro` | Validated ORCA keyword builder, method/basis presets, CPCM/SMD solvation, and coordinate block editor. | Built-in |
 | Generate Gaussian input decks (`.gjf` / `.com`) with presets | [**Gaussian Input Generator Pro**](./Plugin-Gaussian-Input-Generator-Pro) | `gaussian_input_generator_pro` | Route section builder, memory/processor controls, solvent models, and multi-job step support. | Built-in |
 | Generate clean PySCF Python execution scripts | [**PySCF Input Generator**](./Plugin-PySCF-Input-Generator) | `pyscf_input_generator` | Generates runnable PySCF scripts configured with methods, basis sets, and spin parameters. | Built-in |
-| Prepare input files for GAMESS (US) | [**GAMESS Input Generator**](./Plugin-GAMESS-Input-Generator) | `gamess_input_generator` | Generates `$CONTRL`, `$BASIS`, `$DATA`, and SCF convergence settings for GAMESS. | Built-in |
+| Prepare input files for GAMESS (US) | [**GAMESS Input Generator Pro**](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) | `gamess_input_generator_pro` | Group builder for method, basis, job and properties, with live preview, presets and input loading. Under development. | Built-in |
 | Prepare input files for MOPAC semi-empirical methods | [**MOPAC Input Generator**](./Plugin-MOPAC-Input-Generator) | `mopac_input_generator` | Generates MOPAC keyword headers (PM6, PM7, RM1) with coordinates and charge/mult flags. | Built-in |
 | Prepare input files for Psi4 | [**Psi4 Input Generator**](./Plugin-Psi4-Input-Generator) | `psi4_input_generator` | Generates Python-based or standard text input decks for Psi4 quantum chemistry calculations. | Built-in |
 | Prepare input files for NWChem | [**NWChem Input Generator**](./Plugin-NWChem-Input-Generator) | `nwchem_input_generator` | Generates structured NWChem input files with memory allocations, theory, and basis sets. | Built-in |
@@ -200,9 +198,7 @@ This guide is organized into two parts:
 ### 7. Calculation Analysis & Output Visualization
 | What I want to do | Suggested Plugin | Plugin ID | Key Features & Implementation | Requirements / Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Analyze Gaussian vibrational frequencies and export IR GIFs | [**Gaussian Freq Analyzer**](./Plugin-Gaussian-Freq-Analyzer) | `gaussian_freq_analyzer` | Parses Gaussian FCHK files, plots interactive IR spectra, animates vibrational modes, and exports GIFs. | `Pillow`, `numpy` |
-| Analyze ORCA vibrational frequencies and plot IR spectrum | [**ORCA Freq Analyzer**](./Plugin-ORCA-Freq-Analyzer) | `orca_freq_analyzer` | Reads ORCA `.out` files to display harmonic vibrational frequencies, normal mode vectors, and IR spectra. | `Pillow`, `numpy` |
-| Render Gaussian molecular orbitals (HOMO/LUMO) from FCHK | [**Gaussian MO Analyzer**](./Plugin-Gaussian-MO-Analyzer) | `gaussian_mo_analyzer` | Evaluates basis function coefficients and computes 3D Cube isosurfaces for arbitrary MOs (S, P, D, F, G shells). | `pyvista`, `numpy` |
+| Analyze Gaussian output and FCHK files (frequencies, MOs, TD-DFT, NMR) | [**Gaussian Result Analyzer**](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) | `gaussian_result_analyzer` | Reads `.log`/`.out`/`.fchk`/`.fch`: SCF trace, 3D molecular orbitals, IR spectra with normal-mode animation and GIF export, thermochemistry, TD-DFT, NMR. Under development. | `matplotlib`, `Pillow` |
 | Parse ORCA outputs (SCF, orbital levels, TD-DFT UV-Vis) | [**ORCA Result Analyzer**](./Plugin-ORCA-Result-Analyzer) | `orca_result_analyzer` | Comprehensive ORCA post-processor: SCF energy trace, orbital diagrams, TD-DFT UV-Vis, and NMR shielding. | `matplotlib` |
 | Plot 2D NICS shielding contours & 3D ICSS isosurfaces | [**ORCA NICS Analyzer**](./Plugin-ORCA-NICS-Analyzer) | `orca_nics_analyzer` | Analyzes NICS shielding tensors from ORCA outputs: 1D scan profiles, 2D contour maps, and 3D ICSS cubes. | `pyvista`, `matplotlib` |
 | Map ESP onto electron density isosurface from two Cube files | [**Mapped Cube Viewer**](./Plugin-Mapped-Cube-Viewer) | `mapped_cube_viewer` | Maps property values (e.g. ESP) onto geometric isosurfaces (e.g. electron density) using two `.cube` files. | `pyvista`, `numpy` |

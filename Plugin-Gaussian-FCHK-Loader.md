@@ -1,5 +1,7 @@
 # Plugin: Gaussian FCHK Loader
 
+> **Retired.** This plugin is no longer listed in the Plugin Installer. Use [Gaussian Result Analyzer](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) instead; for an existing installation, the Plugin Installer shows it as the migration target. The page below is kept for reference.
+
 **Gaussian FCHK Loader** is a background file dispatcher that inspects the contents of Gaussian Formatted Checkpoint files (`.fchk`, `.fch`, `.fck`) when opened in MoleditPy, automatically delegating to either the Gaussian Freq Analyzer or the Gaussian MO Analyzer.
 
 | | |

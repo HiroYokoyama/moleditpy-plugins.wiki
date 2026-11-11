@@ -53,7 +53,7 @@ DFT の選択に対応する XC キーワードを生成します。電子相関
 ## 4. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
-- [プラグイン: GAMESS Input Generator](./Plugin-GAMESS-Input-Generator-JP) — GAMESS 入力作成
+- [GAMESS Input Generator Pro](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) — GAMESS 入力作成
 - [プラグイン: PySCF Input Generator](./Plugin-PySCF-Input-Generator-JP) — PySCF スクリプト作成
 - [プラグイン: Job Manager](./Plugin-Job-Manager-JP) — クラスタへの計算投入管理
 

@@ -1,5 +1,7 @@
 # Plugin: GAMESS Input Generator
 
+> **Retired.** This plugin is no longer listed in the Plugin Installer. Use [GAMESS Input Generator Pro](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) instead; for an existing installation, the Plugin Installer shows it as the migration target. The page below is kept for reference.
+
 **GAMESS Input Generator** creates formatted input files (`.inp`) for the [GAMESS (US)](https://www.msg.chem.iastate.edu/gamess/) quantum chemistry package from 3D molecular structures in MoleditPy, supporting standard run types, SCF wavefunctions, DFT functionals, and Pople/Dunning basis sets.
 
 | | |

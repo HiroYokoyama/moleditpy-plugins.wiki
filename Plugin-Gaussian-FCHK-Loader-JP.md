@@ -1,5 +1,7 @@
 # プラグイン: Gaussian FCHK Loader
 
+> **引退しました。** このプラグインは Plugin Installer に表示されなくなりました。後継の [Gaussian Result Analyzer](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) を使用してください。インストール済みの場合、Plugin Installer に移行先として表示されます。以下は旧版の記録です。
+
 **Gaussian FCHK Loader** は、MoleditPy で Gaussian のフォーマット済みチェックポイントファイル（`.fchk`, `.fch`, `.fck`）を開いた際に内部データを自動検知し、内容に応じて Gaussian Freq Analyzer または Gaussian MO Analyzer へと適切に振り分ける（ディスパッチする）プラグインです。
 
 | | |

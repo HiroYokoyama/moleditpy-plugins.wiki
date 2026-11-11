@@ -31,13 +31,12 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
      - **ORCA**: [**`orca_input_generator_pro`**](./Plugin-ORCA-Input-Generator-Pro-JP)（キーワード構文検証、ブロックビルダー、CPCM/SMD 溶媒、Bq ゴースト原子記号に対応）。
      - **Gaussian**: [**`gaussian_input_generator_pro`**](./Plugin-Gaussian-Input-Generator-Pro-JP)（マルチステップ計算、ルートセクション構文チェック、Link0 コマンド、溶媒モデル設定）。
      - **PySCF**: [**`pyscf_input_generator`**](./Plugin-PySCF-Input-Generator-JP) で Python 実行スクリプトを出力、または [**`pyscf_calculator`**](./Plugin-PySCF-Calculator-JP) を使って MoleditPy 内で直接単一エネルギー・GeomeTRIC 最適化・振動解析を実行。
-     - **その他の計算プログラム**: [**`mopac_input_generator`**](./Plugin-MOPAC-Input-Generator-JP)、[**`gamess_input_generator`**](./Plugin-GAMESS-Input-Generator-JP)、[**`psi4_input_generator`**](./Plugin-Psi4-Input-Generator-JP)、[**`nwchem_input_generator`**](./Plugin-NWChem-Input-Generator-JP)。
+     - **その他の計算プログラム**: [**`mopac_input_generator`**](./Plugin-MOPAC-Input-Generator-JP)、[**`gamess_input_generator_pro`**](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro)、[**`psi4_input_generator`**](./Plugin-Psi4-Input-Generator-JP)、[**`nwchem_input_generator`**](./Plugin-NWChem-Input-Generator-JP)。
   5. **スパコン投入とキュー管理**:
      - [**`job_manager`**](./Plugin-Job-Manager-JP) でリモート計算クラスタ（SLURM, PBS, SGE, LSF 等）へ SSH 経由でジョブ投入、依存関係チェイニング、キュー監視、結果ファイル回収。
   6. **計算結果・物性の解析**:
      - **ORCA 出力の総合解析（推奨）**: ORCA の `.out` ファイルを [**`orca_result_analyzer`**](./Plugin-ORCA-Result-Analyzer-JP) で読み込むことで、SCF エネルギー収束、分子軌道エネルギー準位図 (HOMO/LUMO)、赤外 (IR) 振動スペクトル、TD-DFT UV-Vis 吸収スペクトル、NMR 遮蔽テンソルを 1 つの統合ダッシュボードで一括解析できます。
-     - **基準振動アニメーション専用解析**: 基準振動の 3D アニメーション表示や GIF 出力に特化したい場合は、[**`orca_freq_analyzer`**](./Plugin-ORCA-Freq-Analyzer-JP) または [**`gaussian_freq_analyzer`**](./Plugin-Gaussian-Freq-Analyzer-JP) を使用。
-     - **Gaussian 分子軌道可視化**: Gaussian FCHK からは [**`gaussian_mo_analyzer`**](./Plugin-Gaussian-MO-Analyzer-JP)（S, P, D, F, G 殻対応で Cube 等値面生成）。
+     - **Gaussian 出力の総合解析**: Gaussian の `.log`/`.out` や `.fchk`/`.fch` を [**`gaussian_result_analyzer`**](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) で読み込むと、SCF の推移、分子軌道の 3D 表示、基準振動アニメーションと GIF 出力付きの IR スペクトル、熱化学、TD-DFT、NMR を解析できます。ORCA の基準振動と IR スペクトルは上記の `orca_result_analyzer` で扱えます。
      - **NICS 芳香属性マップ**: [**`orca_nics_analyzer`**](./Plugin-ORCA-NICS-Analyzer-JP) で 2D 遮蔽等高線マップおよび 3D ICSS 等値面を表示。
 
 ---
@@ -129,7 +128,6 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | 機密分子プロジェクトをパスワード付きで安全に保存したい | [**Encrypted Project**](./Plugin-Encrypted-Project-JP) | `encrypted_project` | AES-128 暗号化とパスワード保護による `.pmeenc` ファイルの保存・読み込み。 | `cryptography` |
 | Gaussian の `.cube` ファイル（電子密度・分子軌道）を可視化したい | [**Cube File Viewer**](./Plugin-Cube-File-Viewer-JP) | `cube_file_viewer` | 等値面、正負の色分け、ワイヤーフレーム表示を備えた 3D 等値面ビューア。 | `pyvista`, `numpy` |
 | Cube ファイルを PBR マテリアルやアンビエントオクルージョンで美麗に表示したい | [**Cube File Viewer Advanced**](./Plugin-Cube-File-Viewer-Advanced-JP) | `cube_file_viewer_advanced` | PBR 質感、SSAO、陰影効果を備えた高度なボリュームレンダリングビューア。 | `pyvista`, `numpy` |
-| Gaussian FCHK ファイルを自動判別して適切な解析ツールへ渡したい | [**Gaussian FCHK Loader**](./Plugin-Gaussian-FCHK-Loader-JP) | `gaussian_fchk_loader` | `.fchk`, `.fch`, `.fck` を検知し、振動解析または軌道解析へ自動ディスパッチ。 | 標準機能 |
 
 ---
 
@@ -186,7 +184,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | ORCA の高機能な入力ファイルをキーワード検証付きで作成したい | [**ORCA Input Generator Pro**](./Plugin-ORCA-Input-Generator-Pro-JP) | `orca_input_generator_pro` | ORCA キーワードビルダー、ブロックエディタ、CPCM/SMD 溶媒、Bq 原子対応。 | 標準機能 |
 | Gaussian 用入力 (`.gjf` / `.com`) を各種プリセットから作成したい | [**Gaussian Input Generator Pro**](./Plugin-Gaussian-Input-Generator-Pro-JP) | `gaussian_input_generator_pro` | ルートセクション構文チェック、メモリ・プロセッサ指定、マルチステップ計算対応。 | 標準機能 |
 | PySCF 実行用 Python スクリプトを生成したい | [**PySCF Input Generator**](./Plugin-PySCF-Input-Generator-JP) | `pyscf_input_generator` | 計算条件や基底関数を設定した実行可能な PySCF Python スクリプトを生成。 | 標準機能 |
-| GAMESS (US) 用の入力デッキを作成したい | [**GAMESS Input Generator**](./Plugin-GAMESS-Input-Generator-JP) | `gamess_input_generator` | `$CONTRL`, `$BASIS`, `$DATA` などの入力カードを生成。 | 標準機能 |
+| GAMESS (US) 用の入力デッキを作成したい | [**GAMESS Input Generator Pro**](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) | `gamess_input_generator_pro` | メソッド、基底、ジョブ、物性のグループビルダー、ライブプレビュー、プリセット、入力の読み込み。開発中。 | 標準機能 |
 | MOPAC 半経験的計算用入力を作成したい | [**MOPAC Input Generator**](./Plugin-MOPAC-Input-Generator-JP) | `mopac_input_generator` | PM6, PM7, RM1 などのキーワードと座標・電荷指定を含む入力を生成。 | 標準機能 |
 | Psi4 用の入力スクリプトを作成したい | [**Psi4 Input Generator**](./Plugin-Psi4-Input-Generator-JP) | `psi4_input_generator` | Psi4 用の Python 形式またはテキスト形式の入力スクリプトを生成。 | 標準機能 |
 | NWChem 用の入力ファイルを作成したい | [**NWChem Input Generator**](./Plugin-NWChem-Input-Generator-JP) | `nwchem_input_generator` | メモリ、理論、基底関数指定を含む NWChem 入力ファイルを生成。 | 標準機能 |
@@ -200,9 +198,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 ### 7. 計算結果解析・可視化
 | やりたいこと | おすすめプラグイン | プラグイン ID | 主な機能と実装 | 必要な依存・備考 |
 | :--- | :--- | :--- | :--- | :--- |
-| Gaussian の振動数を解析し、IR スペクトル表示と基準振動アニメ GIF を出力したい | [**Gaussian Freq Analyzer**](./Plugin-Gaussian-Freq-Analyzer-JP) | `gaussian_freq_analyzer` | FCHK を読み込み、IR スペクトル描画、基準振動の 3D アニメーション、GIF 出力。 | `Pillow`, `numpy` |
-| ORCA の出力から振動数・赤外吸収スペクトルを解析したい | [**ORCA Freq Analyzer**](./Plugin-ORCA-Freq-Analyzer-JP) | `orca_freq_analyzer` | ORCA `.out` を読み込み、振動数、基準振動ベクトル、IR スペクトルを表示。 | `Pillow`, `numpy` |
-| Gaussian FCHK ファイルから分子軌道 (HOMO/LUMO 等) を Cube 生成して描画したい | [**Gaussian MO Analyzer**](./Plugin-Gaussian-MO-Analyzer-JP) | `gaussian_mo_analyzer` | 基底関数係数から Cube 等値面を生成（S, P, D, F, G 殻対応）。 | `pyvista`, `numpy` |
+| Gaussian の出力や FCHK を解析したい（振動数、分子軌道、TD-DFT、NMR） | [**Gaussian Result Analyzer**](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) | `gaussian_result_analyzer` | `.log`/`.out`/`.fchk`/`.fch` を読み込み、SCF の推移、分子軌道の 3D 表示、基準振動アニメーションと GIF 出力付きの IR スペクトル、熱化学、TD-DFT、NMR を表示。開発中。 | `matplotlib`, `Pillow` |
 | ORCA 出力からエネルギー収束、軌道順位、TD-DFT 吸収スペクトルを総合解析したい | [**ORCA Result Analyzer**](./Plugin-ORCA-Result-Analyzer-JP) | `orca_result_analyzer` | ORCA 出力総合ポストプロセッサ（SCF 収束履歴、軌道準位図、TD-DFT UV-Vis、NMR 遮蔽）。 | `matplotlib` |
 | ORCA 出力から 2D NICS 遮蔽等高線マップや 3D ICSS 等値面を描きたい | [**ORCA NICS Analyzer**](./Plugin-ORCA-NICS-Analyzer-JP) | `orca_nics_analyzer` | ORCA 出力中の遮蔽テンソルから 1D スキャン、2D 等高線平面、3D ICSS Cube を作成。 | `pyvista`, `matplotlib` |
 | 静電ポテンシャル (ESP) を電子密度等値面上にカラーマッピングしたい | [**Mapped Cube Viewer**](./Plugin-Mapped-Cube-Viewer-JP) | `mapped_cube_viewer` | 2つの Cube ファイルから、電子密度等の等値面上に静電ポテンシャルをカラーマップ。 | `pyvista`, `numpy` |

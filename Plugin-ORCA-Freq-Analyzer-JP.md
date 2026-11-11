@@ -1,5 +1,7 @@
 # プラグイン: ORCA Freq Analyzer
 
+> **引退しました。** このプラグインは Plugin Installer に表示されなくなりました。後継の [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) を使用してください。インストール済みの場合、Plugin Installer に移行先として表示されます。以下は旧版の記録です。
+
 **ORCA Freq Analyzer** は、ORCA の計算出力ファイル（`.out`, `.log`）から振動数計算結果を読み取り、赤外（IR）スペクトル表示、3D ビューアでの基準振動（ノーマルモード）アニメーション表示、およびアニメーション GIF の書き出しを行う解析プラグインです。
 
 | | |

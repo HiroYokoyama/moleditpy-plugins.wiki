@@ -2,7 +2,7 @@
 
 [互換性・ライセンス・セキュリティ](./Compatibility-and-Security-JP)
 
-Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/HiroYokoyama/moleditpy-plugins/releases/latest) で生成されます。外部プラグインは各リポジトリのリリースから取得します。インストーラーは `REGISTRY/plugins.json` の URL と SHA-256 を使用し、取得したファイルがレビュー済みバージョンから変更されていないことを確認します。不一致の場合はインストールをブロックします。
+このリポジトリで配布するパッケージプラグインの ZIP は [GitHub Releases](https://github.com/HiroYokoyama/moleditpy-plugins/releases/latest) で生成されます。外部プラグインは各リポジトリのリリースから取得します。インストーラーは `REGISTRY/plugins.json` の URL と SHA-256 を使用し、取得したファイルがレビュー済みバージョンから変更されていないことを確認します。不一致の場合はインストールをブロックします。
 
 このページは、MoleditPy の公式プラグインコレクション — [moleditpy-plugins](https://github.com/HiroYokoyama/moleditpy-plugins)（REGISTRY/plugins.json が、ブラウザ版 [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) と **Plugin Installer** プラグインの両方が参照する権威あるインデックスです）に含まれるすべてのプラグインをカタログ化したものです。インストール方法は [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) を参照してください。
 
@@ -36,11 +36,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 - [Dummy Atom Mode (日本語)](./Plugin-Dummy-Atom-Mode-JP) — [EN](./Plugin-Dummy-Atom-Mode)
 - [Elemental Analysis (日本語)](./Plugin-Elemental-Analysis-JP) — [EN](./Plugin-Elemental-Analysis)
 - [Encrypted Project (日本語)](./Plugin-Encrypted-Project-JP) — [EN](./Plugin-Encrypted-Project)
-- [GAMESS Input Generator (日本語)](./Plugin-GAMESS-Input-Generator-JP) — [EN](./Plugin-GAMESS-Input-Generator)
-- [Gaussian FCHK Loader (日本語)](./Plugin-Gaussian-FCHK-Loader-JP) — [EN](./Plugin-Gaussian-FCHK-Loader)
-- [Gaussian Freq Analyzer (日本語)](./Plugin-Gaussian-Freq-Analyzer-JP) — [EN](./Plugin-Gaussian-Freq-Analyzer)
 - [Gaussian Input Generator Pro (日本語)](./Plugin-Gaussian-Input-Generator-Pro-JP) — [EN](./Plugin-Gaussian-Input-Generator-Pro)
-- [Gaussian MO Analyzer (日本語)](./Plugin-Gaussian-MO-Analyzer-JP) — [EN](./Plugin-Gaussian-MO-Analyzer)
 - [Group Template (日本語)](./Plugin-Group-Template-JP) — [EN](./Plugin-Group-Template)
 - [High Resolution Imager (日本語)](./Plugin-High-Resolution-Imager-JP) — [EN](./Plugin-High-Resolution-Imager)
 - [HOMA Analyzer (日本語)](./Plugin-HOMA-Analyzer-JP) — [EN](./Plugin-HOMA-Analyzer)
@@ -57,7 +53,6 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 - [NMR Predictor (nmrshiftdb2) (日本語)](./Plugin-NMR-Predictor-nmrshiftdb2-JP) — [EN](./Plugin-NMR-Predictor-nmrshiftdb2)
 - [NWChem Input Generator (日本語)](./Plugin-NWChem-Input-Generator-JP) — [EN](./Plugin-NWChem-Input-Generator)
 - [OPSIN Name to Structure (日本語)](./Plugin-OPSIN-Name-to-Structure-JP) — [EN](./Plugin-OPSIN-Name-to-Structure)
-- [ORCA Freq Analyzer (日本語)](./Plugin-ORCA-Freq-Analyzer-JP) — [EN](./Plugin-ORCA-Freq-Analyzer)
 - [ORCA Input Generator Pro (日本語)](./Plugin-ORCA-Input-Generator-Pro-JP) — [EN](./Plugin-ORCA-Input-Generator-Pro)
 - [ORCA NICS Analyzer (日本語)](./Plugin-ORCA-NICS-Analyzer-JP) — [EN](./Plugin-ORCA-NICS-Analyzer)
 - [ORCA Result Analyzer (日本語)](./Plugin-ORCA-Result-Analyzer-JP) — [EN](./Plugin-ORCA-Result-Analyzer)
@@ -96,7 +91,7 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 
 -----
 
-## 一覧表（93件）
+## 一覧表（88件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -110,10 +105,6 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 | [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | Plugins メニュー（レガシー） | cube を最大4つまで同時表示 |
 | [Encrypted Project Pro](#encrypted-project-pro) | File | `.pmeecp` オープナー + `Export ▸ Encrypted Project Pro (.pmeecp)...` | パスワード、鍵ファイル、PEM 鍵、YubiKey PIV |
 | [Encrypted Project](#encrypted-project) | File | `.pmeenc` オープナー + `Export ▸ Export Encrypted (.pmeenc)...` | AES-128 |
-| [Gaussian FCHK Loader](#gaussian-fchk-loader) | File, DFT | `.fchk`/`.fck`/`.fch` オープナー（ディスパッチャー） | メニュー項目なし |
-| [Gaussian Freq Analyzer](#gaussian-freq-analyzer) | Analysis, DFT, File | `.fchk` オープナー（FCHK Loader経由） | IR + 基準振動 |
-| [Gaussian MO Analyzer](#gaussian-mo-analyzer) | Analysis, DFT, File, Visualization | `.fchk` オープナー | zip パッケージとして配布 |
-| [ORCA Freq Analyzer](#orca-freq-analyzer) | Analysis, DFT, File | `.out`/`.log` オープナー | IR + 基準振動 |
 | [Blender Export](#blender-export) | File, Visualization | `Export ▸ Export to Blender Script...` | 素の bpy スクリプト |
 | [POV-Ray Export](#pov-ray-export) | File, Visualization | `Export ▸ Export to POV-Ray Scene...` | |
 | [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | tblite 経由の GFN2/GFN1-xTB |
@@ -136,7 +127,6 @@ Gaussian MO Analyzer の配布 ZIP は [GitHub Releases](https://github.com/Hiro
 | [High Resolution Imager](#high-resolution-imager) | Utility, Visualization | `Export ▸ High Resolution Screenshot...` | |
 | [Dark Mode Theme](#dark-mode-theme) | Visualization | なし — 自動適用 | `autorun()` |
 | [MOPAC Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
-| [GAMESS Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
 | [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | Plugins メニュー（レガシー） | |
 | [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
 | [NWChem Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
@@ -233,22 +223,6 @@ Gaussian Cube ファイル（軌道、密度、その他の体積データ）を
 ### Encrypted Project Pro
 
 認証付き暗号でプロジェクトを `.pmeecp` に保存します。パスワード、鍵ファイル、PEM 鍵、YubiKey PIV を使えます。暗号化はすべてローカルで行い、基本プラグインの `.pmeenc` とは別の形式です。`.pmeecp` ファイルオープナーと `Export ▸ Encrypted Project Pro (.pmeecp)...` を登録します。Python `>=3.10, <3.15`。依存関係：`cryptography`、オプション：`yubikey-manager`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_encrypted_project_pro)を参照してください。
-
-### Gaussian FCHK Loader
-
-ビューアそのものではなく、賢いディスパッチャーです。`.fchk`/`.fch`/`.fck` を高優先度（100）のファイルオープナーとして登録し、ファイルの内容に応じて Gaussian Freq Analyzer か Gaussian MO Analyzer のどちらかに処理を引き渡します。メニュー項目なし。依存関係：PySide6。
-
-### Gaussian Freq Analyzer
-
-Gaussian FCHK ファイルの振動数を解析します：IR スペクトル表示、アニメーション付き基準振動、アニメーションの GIF エクスポート。上記の FCHK Loader を通じた `.fchk` 拡張子の関連付け、またはレガシーの Plugins メニューエントリから開きます。自身の直接的なメニューアクションは、そのディスパッチに一本化するため無効化されています。依存関係：RDKit、PySide6、NumPy、Pillow。
-
-### Gaussian MO Analyzer
-
-Gaussian FCHK ファイルから分子軌道を可視化するために、その場で Cube ファイルを生成します。S、P、D、F、球面調和の G 殻に対応 — 特筆すべきは、正確にレンダリングできない基底関数を持つファイルは、誤った曲面を黙って表示するのではなく **拒否する** 点です。ほとんどの同梱プラグインが単一の `.py` ファイルであるのに対し、複数ファイルの zip パッケージ（`gaussian_fchk_mo_analyzer/`）として配布されます。`.fchk`/`.fch`/`.fck`（優先度10）とドラッグ&ドロップハンドラーを登録します。依存関係：RDKit、NumPy、PyVista、PySide6。
-
-### ORCA Freq Analyzer
-
-Gaussian Freq Analyzer の ORCA 出力版です：ORCA の `.out`/`.log` ファイルから IR スペクトル、アニメーション付き基準振動、GIF エクスポートを提供します。依存関係：RDKit、PySide6、NumPy、Pillow。
 
 ### Blender Export
 
@@ -356,23 +330,22 @@ Atom Colorizer の結合版です — 3Dビューアでインデックスや原�
 
 ### 量子化学入力ジェネレーター群
 
-5つのプラグインが同じ設計を共有しています：レガシーの `run(mw)` ダイアログ（**Plugins** メニューに自動登録、`initialize()` なし）、「分子が読み込まれていません」という共通の警告ガード、そして特定の量子化学パッケージ向けのプレーンな入力テキスト作成に特化している点です。それぞれ依存関係は RDKit、PySide6。
+4つのプラグインが同じ設計を共有しています：レガシーの `run(mw)` ダイアログ（**Plugins** メニューに自動登録、`initialize()` なし）、「分子が読み込まれていません」という共通の警告ガード、そして特定の量子化学パッケージ向けのプレーンな入力テキスト作成に特化している点です。それぞれ依存関係は RDKit、PySide6。
 
 | プラグイン | 対象パッケージ |
 | :--- | :--- |
 | MOPAC Input Generator | [MOPAC](http://openmopac.net/) 半経験的計算 |
-| GAMESS Input Generator | GAMESS (US) |
 | PySCF Input Generator | 計算を直接実行するのではなく、スタンドアロンの PySCF Python スクリプトを生成します（実際に計算を実行したい場合は [PySCF Calculator](./Plugin-PySCF-Calculator-JP) 参照） |
 | Psi4 Input Generator | Psi4 |
 | NWChem Input Generator | NWChem |
 
 ### GAMESS Input Generator Pro
 
-開発中です。現在の分子から GAMESS (US) の入力を書き出し、読み戻すこともできます。メソッド、基底、ジョブ、物性のグループビルダー、編集可能なライブプレビュー、プリセット、GAMESS が拒否する入力への警告を備えます。機能の裏付けとなる入力は GAMESS 2024 R2 で実行済みです。`.inp` は ORCA と共通のため、まずファイルのグループを確認し、それ以外は対応するプラグインに渡します。`Export ▸ GAMESS Input...`、`File ▸ Import ▸ GAMESS Input...`。Python `>=3.10, <3.15`。追加の依存関係はありません。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro)を参照してください。
+開発中です。現在の分子から GAMESS (US) の入力を書き出し、読み戻すこともできます。メソッド、基底、ジョブ、物性のグループビルダー、編集可能なライブプレビュー、プリセット、GAMESS が拒否する入力への警告を備えます。機能の裏付けとなる入力は GAMESS 2024 R2 で実行済みです。`.inp` は ORCA と共通のため、まずファイルのグループを確認し、それ以外は対応するプラグインに渡します。`Export ▸ GAMESS Input...`、`File ▸ Import ▸ GAMESS Input...`。Python `>=3.10, <3.15`。追加の依存関係はありません。引退した旧 GAMESS Input Generator の後継です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro)を参照してください。
 
 ### Gaussian Result Analyzer
 
-開発中です。Gaussian の出力（`.log`、`.out`）とフォーマット済みチェックポイント（`.fchk`、`.fch`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化と緩和スキャンの経路、力、原子電荷、双極子、振動数、熱化学、TD-DFT、NMR、NBO、post-HF エネルギー。`.log` と `.out` は他のプログラムと共通のため、まずヘッダーを確認し、他のプログラムの出力は対応するプラグインに渡します。`Extensions ▸ Gaussian Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow、オプション：nmrsim。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer)を参照してください。
+開発中です。Gaussian の出力（`.log`、`.out`）とフォーマット済みチェックポイント（`.fchk`、`.fch`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化と緩和スキャンの経路、力、原子電荷、双極子、振動数、熱化学、TD-DFT、NMR、NBO、post-HF エネルギー。`.log` と `.out` は他のプログラムと共通のため、まずヘッダーを確認し、他のプログラムの出力は対応するプラグインに渡します。`Extensions ▸ Gaussian Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow、オプション：nmrsim。引退した Gaussian FCHK Loader、Gaussian Freq Analyzer、Gaussian MO Analyzer の後継です。ORCA の出力については、引退した ORCA Freq Analyzer の後継は [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer)を参照してください。
 
 ### GAMESS Result Analyzer
 

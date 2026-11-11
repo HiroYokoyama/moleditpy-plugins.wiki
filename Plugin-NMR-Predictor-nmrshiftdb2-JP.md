@@ -70,4 +70,4 @@ nmrshiftdb2 が予測するのはシフトだけです。多重度と J 値は `
 
 -----
 
-*このページは **NMR Predictor (nmrshiftdb2) v4.0.2** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NMR Predictor (nmrshiftdb2) v4.0.4** を対象に、2026-11-11 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

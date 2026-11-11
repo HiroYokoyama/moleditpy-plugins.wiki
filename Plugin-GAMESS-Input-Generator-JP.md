@@ -1,5 +1,7 @@
 # プラグイン: GAMESS Input Generator
 
+> **引退しました。** このプラグインは Plugin Installer に表示されなくなりました。後継の [GAMESS Input Generator Pro](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) を使用してください。インストール済みの場合、Plugin Installer に移行先として表示されます。以下は旧版の記録です。
+
 **GAMESS Input Generator** は、MoleditPy の 3D 分子構造から量子化学計算パッケージ [GAMESS (US)](https://www.msg.chem.iastate.edu/gamess/) の入力ファイル（`.inp`）を生成するプラグインです。標準的な計算タスク、SCF 波動関数、DFT 汎関数、基底関数の設定とリアルタイムプレビューを提供します。
 
 | | |

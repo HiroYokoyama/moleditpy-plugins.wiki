@@ -23,7 +23,7 @@
 
 1. 分子を描くか読み込みます。3D 構造を推奨します。E/Z・R/S は 3D 構造から読み取られ、SMILES に反映されます。
 2. `Analysis ▸ NMR Prediction (CASCADE)...` を開くと、核種（$^{1}\mathrm{H}$ / $^{13}\mathrm{C}$）、分光計の周波数、対称等価原子の平均化オプション、そして**送信される SMILES** を表示するダイアログが出ます。
-3. **Send & Predict** でジョブを送信します。サーバー側で 3D 化と MMFF 配座探索を行い、Boltzmann 重み付きの配座集団でシフトを予測します。小さな分子で 30 秒ほどです。処理はバックグラウンドスレッドで行うので MoleditPy は操作でき、**Cancel** で待機を中止できます。
+3. **Send & Predict** でジョブを送信します。サーバー側で 3D 化と MMFF 配座探索を行い、Boltzmann 重み付きの配座集団でシフトを予測します。完了までの時間はサーバーの状況によります。処理はバックグラウンドスレッドで行うので MoleditPy は操作でき、**Cancel** で待機を中止できます。
 4. 結果は部分構造マッチングで手元の原子に対応付けます。
 
 送信前に、複数のフラグメントを含む構造（塩・溶媒）、サニタイズできない構造、対象核種を持たない分子への予測要求は送信せずに断ります。
@@ -81,4 +81,4 @@ CASCADE の予測を利用する場合は次を引用してください：Y. Gua
 
 -----
 
-*このページは **NMR Predictor (CASCADE) v2.0.3** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NMR Predictor (CASCADE) v2.0.4** を対象に、2026-11-11 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -49,7 +49,7 @@ AI assistants connecting to the server gain access to 61 structured tools:
 - `edit_bonds`: Add or remove bonds by atom index pairs, the way the Bond Editor plugin does: the 3D coordinates are kept and one undo step is recorded. Useful for long or partial contacts that distance-based bonding leaves out; an edit above normal valence is kept and reported rather than refused.
 - `trigger_3d_conversion`: Generate 3D coordinates (ETKDG embedding + force-field optimization). Waits until the conversion has finished (or reports why it failed); pass `wait: false` to return immediately.
 - `optimize_geometry`: Refine the **existing** 3D conformer with MMFF94 or UFF.
-- `run_python`: Execute Python / RDKit code on MoleditPy's main thread with full access to the plugin context (`ctx`).
+- `run_python`: Execute Python / RDKit code on MoleditPy's main thread with full access to the plugin context (`ctx`). It is not a sandbox: the code runs with your full access to the computer. Since 2.2.0, **Status & Settings ▸ run_python tool** decides whether a client may use it: **Allowed** (default) runs without asking, **Ask each time** shows the code in a MoleditPy dialog and runs it only on Yes, and **Off** refuses it and leaves it out of the tool list. The file-access limits below bind a client only while this is set to Ask each time or Off.
 - `clear_canvas`, `check_chemistry`, `refresh_ui`: Clear the editor, run the valence check, and resync the UI after direct edits.
 
 ### 3D visualization and camera
@@ -116,6 +116,8 @@ Reloading plugins stops the running server and starts it again with the reloaded
 
 MCP requests use `Authorization: Bearer <token>`. Copy client configuration from **Status & Settings** and keep its token private.
 
+A connected assistant acts on text it reads, such as a structure file, a compound record or the plugin registry. Choose **Ask each time** or **Off** for `run_python` unless you need unattended code execution and trust everything the assistant will read. Since 2.2.0, UNC and device paths (for example `\\server\share`) are refused by `request_read_folder`, `set_file_io_config` and absolute reads, and the write and delete tools refuse the plugin's own `settings.json`.
+
 From version 2.1.0, all MCP settings are saved in `mcp_server/settings.json` inside the installed plugin folder: the port, auto-start, protocol mode, authentication token, base folder, allowed extensions and read-only folders. The Plugin Installer keeps this file when updating, and release packages do not contain it. The first launch after upgrading imports the existing values from MoleditPy's shared settings, so configured clients keep working; the old keys are left in place but no longer read. Deleting the file runs the import again, and a malformed file is reported and left untouched. The file holds the token, so keep it private and out of source control and shared plugin folders.
 
 The dialog contains **Server**, **File access** and **Client configuration** sections. Select a folder row to view or copy its path. **Add…**, **Remove selected** and **Clear all…** manage read-only permissions. The read/write folder takes priority when a path belongs to both permission lists.
@@ -134,4 +136,4 @@ Reaction anchors must also belong to a reaction match; an unmatched anchor canno
 
 -----
 
-*This page documents **MCP Server v2.1.0**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v2.2.0**, and was last updated on 2026-11-11. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

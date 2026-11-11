@@ -49,7 +49,7 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 - `edit_bonds`: 原子番号の組で結合を追加・削除。Bond Editor プラグインと同じ方法で、3D 座標は保たれ、Undo 1 回分として記録されます。距離に基づく結合で拾われない長い接触や部分結合に便利です。通常の原子価を超える編集も拒否せずに保持し、その旨を返します。
 - `trigger_3d_conversion`: 3D 座標を生成（ETKDG による埋め込み＋力場最適化）。変換が終わるまで待って結果（失敗時はその理由）を返します。`wait: false` ですぐに戻ります。
 - `optimize_geometry`: 既存の 3D 配座を MMFF94 / UFF で再最適化。
-- `run_python`: MoleditPy のメインスレッド上で、プラグインコンテキスト（`ctx`）に完全にアクセスできる Python / RDKit コードを実行。
+- `run_python`: MoleditPy のメインスレッド上で、プラグインコンテキスト（`ctx`）に完全にアクセスできる Python / RDKit コードを実行。サンドボックスではなく、コードはこのコンピューターに対するユーザーの全権限で動きます。2.2.0 から **Status & Settings ▸ run_python tool** で利用可否を選べます：**Allowed**（既定）は確認なしで実行、**Ask each time** はコードを MoleditPy のダイアログに表示し Yes のときだけ実行、**Off** は拒否し、ツール一覧にも出しません。下記のファイルアクセス制限がクライアント全体の境界になるのは、Ask each time または Off のときだけです。
 - `clear_canvas`, `check_chemistry`, `refresh_ui`: エディタの消去、原子価チェック、直接編集後の UI 再同期。
 
 ### 3D 可視化とカメラ制御
@@ -116,6 +116,8 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 MCP リクエストには `Authorization: Bearer <token>` を使用します。**Status & Settings** からクライアント設定をコピーし、トークンは非公開にしてください。
 
+接続したアシスタントは、構造ファイル、化合物レコード、プラグインレジストリなど、読み込んだテキストに従って動作します。無人でのコード実行が必要で、アシスタントが読むものをすべて信頼できる場合を除き、`run_python` は **Ask each time** または **Off** にしてください。2.2.0 から、UNC パスとデバイスパス（例：`\\server\share`）は `request_read_folder`、`set_file_io_config`、絶対パスでの読み込みで拒否され、書き込み・削除ツールはプラグイン自身の `settings.json` を拒否します。
+
 2.1.0 から、MCP の設定はすべてインストール先プラグインフォルダーの `mcp_server/settings.json` に保存します。対象はポート、自動開始、プロトコルモード、認証トークン、ベースフォルダ、許可する拡張子、読み取り専用フォルダーです。Plugin Installer は更新時にこのファイルを保持し、リリースパッケージには含まれません。アップグレード後の初回起動時に MoleditPy の共有設定から既存の値を取り込むので、設定済みのクライアントはそのまま使えます。古いキーは削除しませんが、以後は読みません。このファイルを削除すると取り込みをやり直します。不正な形式のファイルはエラーを表示し、変更しません。トークンを含むため、非公開にし、ソース管理や共有プラグインフォルダーに入れないでください。
 
 画面は **Server**、**File access**、**Client configuration** に分かれます。フォルダーの行を選んでパスを表示・コピーできます。**Add…**、**Remove selected**、**Clear all…** で読み取り専用権限を管理します。両方の一覧に属するパスは読み書き可能フォルダーの権限を優先します。
@@ -134,4 +136,4 @@ MCP リクエストには `Authorization: Bearer <token>` を使用します。*
 
 -----
 
-*このページは **MCP Server v2.1.0** を対象に、2026-11-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v2.2.0** を対象に、2026-11-11 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

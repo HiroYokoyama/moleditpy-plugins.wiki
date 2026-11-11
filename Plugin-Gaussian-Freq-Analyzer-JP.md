@@ -1,5 +1,7 @@
 # プラグイン: Gaussian Freq Analyzer
 
+> **引退しました。** このプラグインは Plugin Installer に表示されなくなりました。後継の [Gaussian Result Analyzer](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) を使用してください。インストール済みの場合、Plugin Installer に移行先として表示されます。以下は旧版の記録です。
+
 **Gaussian Freq Analyzer** は、Gaussian のフォーマット済みチェックポイントファイル（`.fchk`, `.fch`, `.fck`）から振動数計算結果を読み込み、インタラクティブな赤外（IR）スペクトル表示、3D ビューアでのノーマルモード（基準振動）のアニメーション表示、およびアニメーション GIF の書き出しを行う解析プラグインです。
 
 | | |

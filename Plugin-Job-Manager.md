@@ -51,7 +51,7 @@ blocks on an invisible password prompt and no password ever reaches the
 process table. A host that only accepts passwords needs the paramiko backend
 with *Ask for a password when connecting* ticked. Passwords are never written
 to disk — held in memory for the session, asked for again after a restart.
-Unknown host keys are rejected, not silently trusted.
+Unknown host keys are rejected, not silently trusted. From 3.11.1 a host whose key differs from the one on file is refused with a warning and nothing to accept, on both backends. Accepting a new key appends one line to `known_hosts` and leaves the rest of the file untouched. The paramiko backend reads `@cert-authority` lines and refuses `@revoked` keys.
 
 Running on **Windows natively** needs nothing installed: the wrapper, the
 status checks and the plugin's own commands are all PowerShell, which ships
@@ -88,11 +88,13 @@ again on each PC.
 
 A job's **File Browser** needs no download or mirror: with nothing local, it lists the job's
 directory on the host, and opening a file there downloads it first. Double-clicking a finished
-job opens it too. **Download** remains the way to fetch several files at once or choose a folder.
+job opens it too. **Download** remains the way to fetch several files at once or choose a folder. From 3.10.0 the browser also lists the host's files after some have been downloaded: local rows appear at once and the host listing is merged in when it arrives.
+
+From 3.11.0 a job waiting on a Job Server shows its place in the queue: **State** reads `PENDING (3 ahead)` or `PENDING (next in line)`, and **Details** has a **Queue position** row. An older server does not report it. From 3.10.1 **Sign in to Job Server...** and **Trust server CA...** show a loading window while they wait; **Cancel** stops waiting, and a device or CA the server already accepted is still saved.
 
 ### Host Monitor
 
-`Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average.
+`Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average. A Job Server host's card (from 3.10.0) shows the server PC's CPU and memory, its running and waiting jobs, the reserved share of the CPU budget and whether the queue is paused. Hiding or restoring a card applies to the browser page too.
 
 **Checking on it from a phone.** Tick **Serve the Host Monitor to a browser** under **Web Monitor** in **Settings…** and the same cards, meters and job lists are served as a web page — with or without the Host Monitor window open, and from the tray process too once MoleditPy has closed. Hosts are sampled only while someone is looking, and sampling stops six minutes after the last request. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg 8770`, which **Links and Tailscale…** can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The theme button cycles **Auto → Light → Dark**; Auto (the default) follows the device's own light/dark setting, including a switch made while the tab is open. You can also choose how often the page polls. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing.
 
@@ -489,7 +491,7 @@ for the optional `ssh` and `job-server` extras.
 A `.bat` wrapping `pythonw -m job_manager` (so no console window stays open)
 makes either one a double-click desktop shortcut on Windows. Only one
 standalone Job Manager runs at a time: starting another brings the running
-one's monitor forward instead.
+one's monitor forward instead. From 3.11.1 this also holds when two start at the same moment: the running process holds an operating-system lock, which is released if it crashes. **Open in MoleditPy** buttons are hidden in the standalone app.
 
 From 3.3.1, instance liveness uses a stdlib loopback responder with a random
 per-start token. The registration is written once and removed on exit; there
@@ -557,7 +559,7 @@ Real-daemon validation passed for SLURM 21.08.5, OpenPBS 23.06.06 and Grid Engin
 
 Job Server hosts reuse bounded, expiring authentication state in process memory across monitor and file operations, so each poll no longer creates a new session/authentication event. Credentials and TLS trust remain checked, device revocation remains enforced, and bearer tokens are not saved to disk.
 
-**File Browser** beside **SSH Terminal** on the toolbar, and under **Tools**, opens the same window on a host's whole remote root, for what a queue left beside the jobs or a job the list no longer knows. It is not offered for Job Server hosts. A folder is read from the host only when you open it, so a root holding many files does not slow the window, and one folder shows at most 50,000 rows. **Refresh** reads the root and the open folders again. Hidden names are not listed. The filter covers the folders opened so far. A small loading window appears when a folder or a file takes more than a moment, and **Cancel** stops waiting. Each open fetches the file again, since it may still be being written, and a file over 100 MiB asks first. Saving an edit made here changes only the local copy, not the file on the host.
+**File Browser** beside **SSH Terminal** on the toolbar, and under **Tools**, opens the same window on a host's whole remote root, for what a queue left beside the jobs or a job the list no longer knows. For a Job Server host (from 3.9.4) it shows the folders the server lets you see, read page by page, and downloads selected files or folders without a shell. A folder is read from the host only when you open it, so a root holding many files does not slow the window, and one folder shows at most 50,000 rows. **Refresh** reads the root and the open folders again. Hidden names are not listed. The filter covers the folders opened so far. A small loading window appears when a folder or a file takes more than a moment, and **Cancel** stops waiting. Each open fetches the file again, since it may still be being written, and a file over 100 MiB asks first. Saving an edit made here changes only the local copy, not the file on the host.
 
 The toolbar **SSH Terminal** chooses a host and remembers the last selection. It starts OpenSSH in the system terminal at the normal login home directory. A job's context-menu **SSH Terminal Here** starts at that job's directory. The interactive terminal supports TUI programs without an additional Python terminal library.
 
@@ -597,4 +599,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.9.3**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.11.1**, and was last updated on 2026-11-11. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

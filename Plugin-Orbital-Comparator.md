@@ -55,7 +55,7 @@ Use the slot selector to choose a cube’s molecular structure. **Load Structure
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Cube File Viewer](./Plugin-Cube-File-Viewer) — standard single-cube visualizer
 - [Plugin: Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer) — map scalar fields onto isosurfaces
-- [Plugin: Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer) — on-the-fly MO visualization from `.fchk`
+- [Gaussian Result Analyzer](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) — MO visualization from Gaussian output and `.fchk`
 
 -----
 

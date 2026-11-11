@@ -2,7 +2,7 @@
 
 [Compatibility, licensing and security](./Compatibility-and-Security)
 
-The Gaussian MO Analyzer distribution ZIP is generated in [GitHub Releases](https://github.com/HiroYokoyama/moleditpy-plugins/releases/latest). External plugins come from their own repository releases. The installer uses the URL and SHA-256 in `REGISTRY/plugins.json` to confirm that the downloaded file is unchanged from the reviewed version; a mismatch blocks installation.
+Package ZIPs for plugins hosted in this repository are generated in [GitHub Releases](https://github.com/HiroYokoyama/moleditpy-plugins/releases/latest). External plugins come from their own repository releases. The installer uses the URL and SHA-256 in `REGISTRY/plugins.json` to confirm that the downloaded file is unchanged from the reviewed version; a mismatch blocks installation.
 
 This page catalogues every plugin in MoleditPy's official collection — [moleditpy-plugins](https://github.com/HiroYokoyama/moleditpy-plugins), whose REGISTRY/plugins.json is the authoritative index read by both the in-browser [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) and the **Plugin Installer** plugin. See [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) for how to install any of these.
 
@@ -36,11 +36,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Dummy Atom Mode](./Plugin-Dummy-Atom-Mode) — [JP](./Plugin-Dummy-Atom-Mode-JP)
 - [Elemental Analysis](./Plugin-Elemental-Analysis) — [JP](./Plugin-Elemental-Analysis-JP)
 - [Encrypted Project](./Plugin-Encrypted-Project) — [JP](./Plugin-Encrypted-Project-JP)
-- [GAMESS Input Generator](./Plugin-GAMESS-Input-Generator) — [JP](./Plugin-GAMESS-Input-Generator-JP)
-- [Gaussian FCHK Loader](./Plugin-Gaussian-FCHK-Loader) — [JP](./Plugin-Gaussian-FCHK-Loader-JP)
-- [Gaussian Freq Analyzer](./Plugin-Gaussian-Freq-Analyzer) — [JP](./Plugin-Gaussian-Freq-Analyzer-JP)
 - [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) — [JP](./Plugin-Gaussian-Input-Generator-Pro-JP)
-- [Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer) — [JP](./Plugin-Gaussian-MO-Analyzer-JP)
 - [Group Template](./Plugin-Group-Template) — [JP](./Plugin-Group-Template-JP)
 - [High Resolution Imager](./Plugin-High-Resolution-Imager) — [JP](./Plugin-High-Resolution-Imager-JP)
 - [HOMA Analyzer](./Plugin-HOMA-Analyzer) — [JP](./Plugin-HOMA-Analyzer-JP)
@@ -58,7 +54,6 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2) — [JP](./Plugin-NMR-Predictor-nmrshiftdb2-JP)
 - [NWChem Input Generator](./Plugin-NWChem-Input-Generator) — [JP](./Plugin-NWChem-Input-Generator-JP)
 - [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) — [JP](./Plugin-OPSIN-Name-to-Structure-JP)
-- [ORCA Freq Analyzer](./Plugin-ORCA-Freq-Analyzer) — [JP](./Plugin-ORCA-Freq-Analyzer-JP)
 - [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — [JP](./Plugin-ORCA-Input-Generator-Pro-JP)
 - [ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — [JP](./Plugin-ORCA-NICS-Analyzer-JP)
 - [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — [JP](./Plugin-ORCA-Result-Analyzer-JP)
@@ -97,7 +92,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (93 plugins)
+## Summary table (88 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -111,10 +106,6 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | Plugins menu (legacy) | up to 4 cubes at once |
 | [Encrypted Project Pro](#encrypted-project-pro) | File | `.pmeecp` opener + `Export ▸ Encrypted Project Pro (.pmeecp)...` | passwords, key files, PEM keys, YubiKey PIV |
 | [Encrypted Project](#encrypted-project) | File | `.pmeenc` opener + `Export ▸ Export Encrypted (.pmeenc)...` | AES-128 |
-| [Gaussian FCHK Loader](#gaussian-fchk-loader) | File, DFT | `.fchk`/`.fck`/`.fch` opener (dispatcher) | no menu entry |
-| [Gaussian Freq Analyzer](#gaussian-freq-analyzer) | Analysis, DFT, File | `.fchk` opener (via FCHK Loader) | IR + normal modes |
-| [Gaussian MO Analyzer](#gaussian-mo-analyzer) | Analysis, DFT, File, Visualization | `.fchk` opener | ships as a zip package |
-| [ORCA Freq Analyzer](#orca-freq-analyzer) | Analysis, DFT, File | `.out`/`.log` opener | IR + normal modes |
 | [Blender Export](#blender-export) | File, Visualization | `Export ▸ Export to Blender Script...` | plain bpy script |
 | [POV-Ray Export](#pov-ray-export) | File, Visualization | `Export ▸ Export to POV-Ray Scene...` | |
 | [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | GFN2/GFN1-xTB via tblite |
@@ -137,7 +128,6 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [High Resolution Imager](#high-resolution-imager) | Utility, Visualization | `Export ▸ High Resolution Screenshot...` | |
 | [Dark Mode Theme](#dark-mode-theme) | Visualization | none — applies automatically | `autorun()` |
 | [MOPAC Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
-| [GAMESS Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
 | [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | Plugins menu (legacy) | |
 | [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
 | [NWChem Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
@@ -234,22 +224,6 @@ Saves molecular/project data with AES-128 password protection into a `.pmeenc` f
 ### Encrypted Project Pro
 
 Saves encrypted projects as `.pmeecp` with authenticated encryption, using passwords, key files, PEM keys or YubiKey PIV. All encryption runs locally, and the format is separate from the basic plugin's `.pmeenc`. Registers a `.pmeecp` file opener and `Export ▸ Encrypted Project Pro (.pmeecp)...`. Python `>=3.10, <3.15`. Dependency: `cryptography`; optional: `yubikey-manager`. See its [repository](https://github.com/HiroYokoyama/moleditpy_encrypted_project_pro).
-
-### Gaussian FCHK Loader
-
-A smart dispatcher, not a viewer in its own right: it registers `.fchk`/`.fch`/`.fck` as a file opener at high priority (100) and, based on the file's content, hands off to either the Gaussian Freq Analyzer or the Gaussian MO Analyzer. No menu entry. Dependency: PySide6.
-
-### Gaussian Freq Analyzer
-
-Analyzes vibrational frequencies from Gaussian FCHK files: an IR spectrum view, animated normal modes, and GIF export of the animation. Opens via the `.fchk` file association (through the FCHK Loader above) or the legacy Plugins-menu entry; its own direct menu action is disabled in favor of that dispatch. Dependencies: RDKit, PySide6, NumPy, Pillow.
-
-### Gaussian MO Analyzer
-
-Visualizes molecular orbitals from Gaussian FCHK files by generating Cube files on the fly. Supports S, P, D, F, and spherical G shells. Files with unsupported basis functions produce a message. Ships as a multi-file zip package (`gaussian_fchk_mo_analyzer/`), unlike most bundled plugins' single `.py` file. Registers `.fchk`/`.fch`/`.fck` (priority 10) plus a drag-and-drop handler. Dependencies: RDKit, NumPy, PyVista, PySide6.
-
-### ORCA Freq Analyzer
-
-The ORCA-output counterpart to Gaussian Freq Analyzer: IR spectrum, animated normal modes, GIF export, from an ORCA `.out`/`.log` file. Dependencies: RDKit, PySide6, NumPy, Pillow.
 
 ### Blender Export
 
@@ -357,23 +331,22 @@ Automatically applies a dark-mode stylesheet to the whole application on load �
 
 ### Quantum-chemistry input generators
 
-Five plugins share the same design: a legacy `run(mw)` dialog (auto-registered in the **Plugins** menu, no `initialize()`), a common "no molecule loaded" warning guard, and a focus on writing plain input text for one specific QM package. Dependencies: RDKit, PySide6 for each.
+Four plugins share the same design: a legacy `run(mw)` dialog (auto-registered in the **Plugins** menu, no `initialize()`), a common "no molecule loaded" warning guard, and a focus on writing plain input text for one specific QM package. Dependencies: RDKit, PySide6 for each.
 
 | Plugin | Target package |
 | :--- | :--- |
 | MOPAC Input Generator | [MOPAC](http://openmopac.net/) semi-empirical calculations |
-| GAMESS Input Generator | GAMESS (US) |
 | PySCF Input Generator | Generates a standalone PySCF Python script (rather than driving a calculation directly — see [PySCF Calculator](./Plugin-PySCF-Calculator) for that) |
 | Psi4 Input Generator | Psi4 |
 | NWChem Input Generator | NWChem |
 
 ### GAMESS Input Generator Pro
 
-Under development. Writes GAMESS (US) input from the current molecule and reads it back: a group builder for method, basis, job and properties, an editable live preview, presets, and warnings for inputs GAMESS would refuse. The inputs behind its claims were run with GAMESS 2024 R2. `.inp` is shared with ORCA, so the file's groups are checked first and anything else goes on to the plugin that handles it. `Export ▸ GAMESS Input...`, `File ▸ Import ▸ GAMESS Input...`. Python `>=3.10, <3.15`. No extra dependencies. See its [repository](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro).
+Under development. Writes GAMESS (US) input from the current molecule and reads it back: a group builder for method, basis, job and properties, an editable live preview, presets, and warnings for inputs GAMESS would refuse. The inputs behind its claims were run with GAMESS 2024 R2. `.inp` is shared with ORCA, so the file's groups are checked first and anything else goes on to the plugin that handles it. `Export ▸ GAMESS Input...`, `File ▸ Import ▸ GAMESS Input...`. Python `>=3.10, <3.15`. No extra dependencies. Replaces the retired legacy GAMESS Input Generator. See its [repository](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro).
 
 ### Gaussian Result Analyzer
 
-Under development. Reads Gaussian output (`.log`, `.out`) and formatted checkpoints (`.fchk`, `.fch`) into analysis windows: SCF trace, molecular orbitals in 3D, optimization and relaxed scan paths, forces, atomic charges, dipole, frequencies, thermochemistry, TD-DFT, NMR, NBO and post-HF energies. `.log` and `.out` are shared with other programs, so the header is checked first and other programs' output goes on to the plugin that handles it. `Extensions ▸ Gaussian Result Analyzer`. Dependencies: RDKit, PySide6, matplotlib, Pillow; optional: nmrsim. See its [repository](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer).
+Under development. Reads Gaussian output (`.log`, `.out`) and formatted checkpoints (`.fchk`, `.fch`) into analysis windows: SCF trace, molecular orbitals in 3D, optimization and relaxed scan paths, forces, atomic charges, dipole, frequencies, thermochemistry, TD-DFT, NMR, NBO and post-HF energies. `.log` and `.out` are shared with other programs, so the header is checked first and other programs' output goes on to the plugin that handles it. `Extensions ▸ Gaussian Result Analyzer`. Dependencies: RDKit, PySide6, matplotlib, Pillow; optional: nmrsim. Replaces the retired Gaussian FCHK Loader, Gaussian Freq Analyzer and Gaussian MO Analyzer; for ORCA output, the retired ORCA Freq Analyzer is replaced by [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer). See its [repository](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer).
 
 ### GAMESS Result Analyzer
 

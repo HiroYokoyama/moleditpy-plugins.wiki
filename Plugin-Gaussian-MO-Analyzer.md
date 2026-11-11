@@ -1,5 +1,7 @@
 # Plugin: Gaussian MO Analyzer
 
+> **Retired.** This plugin is no longer listed in the Plugin Installer. Use [Gaussian Result Analyzer](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) instead; for an existing installation, the Plugin Installer shows it as the migration target. The page below is kept for reference.
+
 **Gaussian MO Analyzer** visualizes molecular orbitals (HOMO, LUMO, and arbitrary MO levels) from Gaussian Formatted Checkpoint (`.fchk`, `.fch`, `.fck`) files by generating 3D volumetric isosurfaces directly on the fly in MoleditPy's 3D viewer.
 
 | | |

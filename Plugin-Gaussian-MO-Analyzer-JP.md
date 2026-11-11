@@ -1,5 +1,7 @@
 # プラグイン: Gaussian MO Analyzer
 
+> **引退しました。** このプラグインは Plugin Installer に表示されなくなりました。後継の [Gaussian Result Analyzer](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) を使用してください。インストール済みの場合、Plugin Installer に移行先として表示されます。以下は旧版の記録です。
+
 **Gaussian MO Analyzer** は、Gaussian のフォーマット済みチェックポイントファイル（`.fchk`, `.fch`, `.fck`）から分子軌道係数および基底関数情報を直接読み込み、HOMO、LUMOをはじめとする任意の分子軌道（MO）の 3D 等値面（アイソサーフェス）をオンザフライ計算して可視化するプラグインです。
 
 | | |

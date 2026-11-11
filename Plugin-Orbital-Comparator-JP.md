@@ -55,7 +55,7 @@
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Cube File Viewer](./Plugin-Cube-File-Viewer-JP) — 標準の単一 Cube ビューア
 - [プラグイン: Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer-JP) — 等値面へのスカラー値マッピング
-- [プラグイン: Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer-JP) — `.fchk` からのオンザフライ分子軌道可視化
+- [Gaussian Result Analyzer](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) — Gaussian の出力と `.fchk` からの分子軌道可視化
 
 -----
 
