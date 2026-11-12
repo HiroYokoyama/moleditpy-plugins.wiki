@@ -22,6 +22,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Load multiple structures**: Compare structures from different calculation levels (e.g. DFT vs. force field, experimental X-ray vs. optimized model, or two conformational isomers).
 - **Kabsch alignment algorithm**: Aligns structures rigid-body in 3D space to minimize root-mean-square displacement between corresponding atom pairs.
 - **Heavy-atom and all-atom RMSD**: Compute RMSD considering heavy atoms only or including hydrogens.
+- **Matched atoms**: With the Substructure (MCS) method, the results table, Copy Results and the CSV export show how many atoms the common substructure covers, for example `72/74`. The search first requires matching valences and bond orders. Structures without hydrogens (X-ray models before hydrogen placement, XYZ imports) come out of bond perception with radicals and different bond orders, and that strict search can shrink to a few atoms. When it covers less than half of the smaller molecule, the plugin searches again comparing only elements and connectivity and keeps the larger match, marked `(loose)`. A match below 50% is flagged with a warning mark and a dialog, because the RMSD of such a small fragment does not describe the whole molecule.
 
 -----
 
@@ -62,4 +63,4 @@ XYZ coordinates must be finite. Alignment applies to the active comparison entri
 
 -----
 
-*This page documents **Molecule Comparator v2026.11.05**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molecule Comparator v2026.11.13**, and was last updated on 2026-11-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
