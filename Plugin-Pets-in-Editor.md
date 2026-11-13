@@ -51,4 +51,4 @@ Personal settings live in `pets_in_editor/settings.json` inside the plugin direc
 
 -----
 
-*This page documents **Pets in Editor v0.4.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Pets in Editor v1.0.0**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

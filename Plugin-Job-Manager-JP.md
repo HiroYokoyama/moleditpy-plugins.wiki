@@ -69,6 +69,8 @@ Job Server 0.6.2 と Job Manager 3.9.2 以上が必要です。名前を初め�
 
 3.11.0 からは、Job Server で待機中のジョブに順番を表示します。**State** は `PENDING (3 ahead)` や `PENDING (next in line)` となり、**Details** に **Queue position** 行が加わります。古いサーバーは順番を返しません。3.10.1 からは、**Sign in to Job Server...** と **Trust server CA...** の待ち時間に読み込み画面を表示します。**Cancel** は待つのをやめるだけで、サーバーが受け付けた端末や CA は保存されます。
 
+3.13.0 からは、**Hold**、**Release**、**Force Run Now**、**Set Priority...** が Job Server のジョブにも使えます。Hold には Job Server 0.13 以上が必要で、保留中のジョブは **HELD** と表示されます。Force run と優先度の変更には、サーバーの管理者アカウントが必要です。待つだけのスクリプト向けに、Job Server のジョブは 0 コア・0 メモリで予約できます。サインイン済みのホスト設定には、2 つ目のサインインボタンではなく **Sign out** が表示されます。サーバー上でこの端末を失効させ、保存した認証情報を削除すると、**Sign in to Job Server...** に戻ります（3.12.0 で、ホストを削除せずにサインインし直せるようになりました）。3.13.1 からは、API の `GET /hosts/{id}/status` が Job Server ホストにも応答し、サーバーの CPU・メモリ・キュー（`queue.kind` は `job_server`）を返します。
+
 ### Host Monitor
 
 `Extensions ▸ Job Manager ▸ Host Monitor` は、ウィンドウが開いている間、設定された全ホストのリアルタイムな CPU 負荷とメモリ使用率の履歴を表示します。ログインノードへの不要なアクセスを防ぐため、ウィンドウが閉じるとサンプリングは直ちに停止します。各ホストカードには瞬間的な CPU メーターとともに、カーネルの3つのロードアベレージ（1分、5分、15分。`/proc/loadavg` または `uptime` から取得）が表示されます。ランキュー平均が存在しない Windows ホストでは、CPU 使用率をロードアベレージと誤認させないよう、瞬間負荷のみが表示されます。Job Server ホストのカード（3.10.0 から）には、サーバー PC の CPU とメモリ、実行中と待機中のジョブ数、CPU 予算のうち予約済みの割合、キューが一時停止中かどうかを表示します。カードの非表示・再表示はブラウザー版にも反映されます。
@@ -359,4 +361,4 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.11.1** を対象に、2026-11-11 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.13.1** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

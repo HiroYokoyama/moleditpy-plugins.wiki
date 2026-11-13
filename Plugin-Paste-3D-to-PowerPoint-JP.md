@@ -91,4 +91,4 @@
 
 -----
 
-*このページは **Paste 3D to PowerPoint v0.1.1** を対象に、2026-10-30 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Paste 3D to PowerPoint v1.0.0** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

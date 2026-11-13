@@ -31,4 +31,4 @@ See [Official Plugins](./Official-Plugins) and the [project README](https://gith
 
 -----
 
-*This page documents **Crash Traceback Logger v0.1.0**, and was last updated on 2026-10-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Crash Traceback Logger v1.0.0**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

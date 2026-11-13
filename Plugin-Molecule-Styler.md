@@ -72,4 +72,4 @@ Styles are stored in the project file against each atom's unique id, so they sta
 
 -----
 
-*This page documents **Molecule Styler v0.6.1**, and was last updated on 2026-10-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molecule Styler v1.0.0**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

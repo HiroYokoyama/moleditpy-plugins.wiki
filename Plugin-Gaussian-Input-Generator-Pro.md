@@ -104,4 +104,4 @@ Generated charge/spin, CPU and memory settings, and automatic references chosen 
 
 -----
 
-*This page documents **Gaussian Input Generator Pro v2.1.5**, and was last updated on 2026-10-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Input Generator Pro v2.1.6**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

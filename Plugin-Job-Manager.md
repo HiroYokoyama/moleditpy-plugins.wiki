@@ -92,6 +92,8 @@ job opens it too. **Download** remains the way to fetch several files at once or
 
 From 3.11.0 a job waiting on a Job Server shows its place in the queue: **State** reads `PENDING (3 ahead)` or `PENDING (next in line)`, and **Details** has a **Queue position** row. An older server does not report it. From 3.10.1 **Sign in to Job Server...** and **Trust server CA...** show a loading window while they wait; **Cancel** stops waiting, and a device or CA the server already accepted is still saved.
 
+From 3.13.0 **Hold**, **Release**, **Force Run Now** and **Set Priority...** work on Job Server jobs too. Hold needs Job Server 0.13 or later, and a held job shows **HELD**; force run and priority need an administrator account on the server. A Job Server job may reserve 0 cores and 0 memory, for a script that only waits. Once signed in, the host form shows **Sign out** instead of a second sign-in button: it revokes this device on the server and deletes its saved credential, after which **Sign in to Job Server...** returns. (3.12.0 first let a host sign in again without being deleted.)
+
 ### Host Monitor
 
 `Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average. A Job Server host's card (from 3.10.0) shows the server PC's CPU and memory, its running and waiting jobs, the reserved share of the CPU budget and whether the queue is paused. Hiding or restoring a card applies to the browser page too.
@@ -435,11 +437,13 @@ downloading, tailing a log and listing a job's remote files, and also:
   on the same host with `relay_source_dir` and `relay_filenames`;
 - **how busy a host is** — cores, load and memory, and on a helper queue what
   is running, what is waiting in the order it will start, and how many jobs are
-  ahead of each (`GET /hosts/{id}/status`);
+  ahead of each (`GET /hosts/{id}/status`). From 3.13.1 a Job Server host answers too,
+  with the server's CPU, memory and queue (`queue.kind` is `job_server`);
 - **files anywhere on the host** — list a directory, a file's size and sha256,
   and download files by path (`/hosts/{id}/files`, `/file`, `/download`);
 - **force run** — `"force_run": true` on submit, or `POST /jobs/{id}/force`
-  for one already waiting;
+  for one already waiting. Hold, release, force and priority also reach Job Server jobs;
+  force and priority there need an administrator;
 - **re-check** a `LOST` job (`POST /jobs/{id}/recheck`), with what was found.
 
 ```bash
@@ -599,4 +603,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.11.1**, and was last updated on 2026-11-11. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.13.1**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

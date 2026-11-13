@@ -51,4 +51,4 @@ PNG と WebP のシートに対応します。
 
 -----
 
-*このページは **Pets in Editor v0.4.0** について記載し、最終更新日は 2026-10-19 です。現在のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を確認してください。*
+*このページは **Pets in Editor v1.0.0** について記載し、最終更新日は 2026-11-14 です。現在のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を確認してください。*
