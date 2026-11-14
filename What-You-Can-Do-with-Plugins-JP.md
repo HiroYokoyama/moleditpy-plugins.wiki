@@ -230,6 +230,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | 背景透過の超高解像度 (4K/8K) 論文用 PNG 画像を出力したい | [**High Resolution Imager**](./Plugin-High-Resolution-Imager-JP) | `high_res_imager` | 2K, 4K, 8K および背景透過指定が可能な高 DPI スクリーンショット出力。 | `pyvista` |
 | 複数フレームの XYZ (MD トラジェクトリ) からアニメーション GIF を作成したい | [**Animated XYZ Giffer**](./Plugin-Animated-XYZ-Giffer-JP) | `animated_xyz_giffer` | 複数フレームのトラジェクトリ再生とスライダー操作、アニメーション GIF 保存。 | `Pillow` |
 | PowerPoint のスライドに、回転できる 3D モデルとして構造を貼りたい | [**Paste 3D to PowerPoint**](./Plugin-Paste-3D-to-PowerPoint-JP) | `paste_3d_to_powerpoint` | 3D 表示（分子・結晶・軌道）を PowerPoint の 3D モデルとしてコピー。ターンテーブルを付ければ回転。クリップボードへのコピーは Windows のみ、他の OS は `.glb` 書き出し。 | `pyvista` |
+| 3D 表示を Blender や Web ビューアーなどで使える glTF モデルとして保存したい | [**glTF Exporter**](./Plugin-glTF-Exporter-JP) | `gltf_exporter` | 3D 表示（分子・結晶・軌道）を色・透明度・カメラ付きで `.glb` または `.gltf` に書き出し。 | `pyvista` |
 | 分子が 360 度回転するシームレスなループ GIF を作成したい | [**Rotation Giffer**](./Plugin-Rotation-Giffer-JP) | `rotation_giffer` | カメラを 360 度周回させてシームレスにループするアニメーション GIF を作成。 | `Pillow` |
 | Blender で分子の 3D メッシュを自動生成するスクリプトを出力したい | [**Blender Export**](./Plugin-Blender-Export-JP) | `blender_export` | Blender 内で原子球・結合シリンダーを自動構築する Python スクリプト (`bpy`) を生成。 | 標準機能 |
 | Blender 用にカートゥーン、ガラス、粘土、ローポリ等のスタイルで出力したい | [**Blender Export Pro**](./Plugin-Blender-Export-Pro-JP) | `blender_export_pro` | カートゥーン、ガラス、クレイ、ローポリなどのスタイル別 3D プレビュー付き Blender スクリプト生成。 | 標準機能 |

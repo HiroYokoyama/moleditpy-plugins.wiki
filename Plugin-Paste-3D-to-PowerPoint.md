@@ -87,6 +87,7 @@ Colors are converted from sRGB to the linear values glTF requires. Without this 
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer) — crystal structures to paste
 - [Plugin: Cube File Viewer](./Plugin-Cube-File-Viewer) — orbitals and densities to paste
 - [Plugin: High Resolution Imager](./Plugin-High-Resolution-Imager) — still images of the 3D view
+- [Plugin: glTF Exporter](./Plugin-glTF-Exporter) — the glTF export alone, with `.gltf` and the camera
 - [Plugin: Rotation Giffer](./Plugin-Rotation-Giffer) — rotating GIFs, for software without 3D models
 
 -----

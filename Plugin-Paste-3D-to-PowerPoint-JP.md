@@ -87,6 +87,7 @@
 - [プラグイン: CIF Viewer](./Plugin-CIF-Viewer-JP) — 貼り付けられる結晶構造の表示
 - [プラグイン: Cube File Viewer](./Plugin-Cube-File-Viewer-JP) — 貼り付けられる軌道・電子密度の表示
 - [プラグイン: High Resolution Imager](./Plugin-High-Resolution-Imager-JP) — 3D 表示の静止画出力
+- [プラグイン: glTF Exporter](./Plugin-glTF-Exporter-JP) — glTF 書き出しのみ（`.gltf` 形式とカメラ付き）
 - [プラグイン: Rotation Giffer](./Plugin-Rotation-Giffer-JP) — 3D モデルを扱えないソフト向けの回転 GIF
 
 -----

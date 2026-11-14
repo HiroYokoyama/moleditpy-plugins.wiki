@@ -37,6 +37,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Elemental Analysis](./Plugin-Elemental-Analysis) — [JP](./Plugin-Elemental-Analysis-JP)
 - [Encrypted Project](./Plugin-Encrypted-Project) — [JP](./Plugin-Encrypted-Project-JP)
 - [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) — [JP](./Plugin-Gaussian-Input-Generator-Pro-JP)
+- [glTF Exporter](./Plugin-glTF-Exporter) — [JP](./Plugin-glTF-Exporter-JP)
 - [Group Template](./Plugin-Group-Template) — [JP](./Plugin-Group-Template-JP)
 - [High Resolution Imager](./Plugin-High-Resolution-Imager) — [JP](./Plugin-High-Resolution-Imager-JP)
 - [HOMA Analyzer](./Plugin-HOMA-Analyzer) — [JP](./Plugin-HOMA-Analyzer-JP)
@@ -92,7 +93,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (88 plugins)
+## Summary table (89 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -184,6 +185,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) | Import | `Plugins ▸ OPSIN Name to Structure...` | offline IUPAC name → structure; requires a JRE — **[full page](./Plugin-OPSIN-Name-to-Structure)** |
 | [ReShiki Importer](./Plugin-ReShiki-Importer) | Import | `.rsk` opener + `Edit ▸ Paste from ReShiki` | ReShiki is a separate app by Ameyanagi — **[full page](./Plugin-ReShiki-Importer)** |
 | [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | native PowerPoint 3D model; clipboard copy Windows-only — **[full page](./Plugin-Paste-3D-to-PowerPoint)** |
+| [glTF Exporter](./Plugin-glTF-Exporter) | File, Visualization | `Export ▸ Export 3D Scene as glTF...` | `.glb` or `.gltf` with the view's camera — **[full page](./Plugin-glTF-Exporter)** |
 
 -----
 
@@ -525,6 +527,10 @@ Predicts a SMILES structure from a PNG/JPG/JPEG chemical-structure drawing using
 ### Blender Export Pro
 
 A stylized/deformed Blender exporter with a live 3D preview: a tabbed dialog (Presets, Atoms, Bonds, Deformation, Material, Scene, Export) with 36 bundled presets (Classic Ball-and-Stick, CPK, Cute Cartoon, Glass Sculpture, Claymation, Neon Glow, Chrome Showroom, and more), custom JSON preset save/load, ring-panel and ring-outline rendering (filled hexagon plates or perimeter tubes with per-ring styling), and one-click `bpy` script generation whose preview mirrors what the generated script will produce. `Extensions ▸ Blender Export Pro...`, and also registers a "Blender Export Pro (Preview)" 3D style. No extra Python dependencies — Blender itself is not required on the MoleditPy machine. Distinct from the simpler, bundled **Blender Export** plugin above.
+
+### glTF Exporter
+
+Saves whatever the 3D view shows — molecules, CIF Viewer crystals, cube-file orbitals and other plugin meshes — as a glTF 2.0 model, either a binary `.glb` or a single-file `.gltf` with the geometry embedded. The model keeps the viewing direction, colors, gloss and transparency, lines become tubes, and the file carries the view's camera (perspective, or orthographic for a parallel view), so viewers that use glTF cameras, such as Blender, open it as MoleditPy showed it. One glTF unit is one angstrom. It shares its capture code with Paste 3D to PowerPoint and has no settings. Ships from its own repository ([`moleditpy_gltf_exporter`](https://github.com/HiroYokoyama/moleditpy_gltf_exporter)). `Export ▸ Export 3D Scene as glTF...`. No extra dependencies. **[full page](./Plugin-glTF-Exporter)**
 
 ### Paste 3D to PowerPoint
 

@@ -49,6 +49,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Dummy Atom Mode](./Plugin-Dummy-Atom-Mode) — [JP](./Plugin-Dummy-Atom-Mode-JP)
   * [Encrypted Project](./Plugin-Encrypted-Project) — [JP](./Plugin-Encrypted-Project-JP)
   * [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) — [JP](./Plugin-Gaussian-Input-Generator-Pro-JP)
+  * [glTF Exporter](./Plugin-glTF-Exporter) — [JP](./Plugin-glTF-Exporter-JP)
   * [Group Template](./Plugin-Group-Template) — [JP](./Plugin-Group-Template-JP)
   * [High Resolution Imager](./Plugin-High-Resolution-Imager) — [JP](./Plugin-High-Resolution-Imager-JP)
   * [HOMA Analyzer](./Plugin-HOMA-Analyzer) — [JP](./Plugin-HOMA-Analyzer-JP)

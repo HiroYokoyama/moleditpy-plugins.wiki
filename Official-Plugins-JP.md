@@ -37,6 +37,7 @@
 - [Elemental Analysis (日本語)](./Plugin-Elemental-Analysis-JP) — [EN](./Plugin-Elemental-Analysis)
 - [Encrypted Project (日本語)](./Plugin-Encrypted-Project-JP) — [EN](./Plugin-Encrypted-Project)
 - [Gaussian Input Generator Pro (日本語)](./Plugin-Gaussian-Input-Generator-Pro-JP) — [EN](./Plugin-Gaussian-Input-Generator-Pro)
+- [glTF Exporter (日本語)](./Plugin-glTF-Exporter-JP) — [EN](./Plugin-glTF-Exporter)
 - [Group Template (日本語)](./Plugin-Group-Template-JP) — [EN](./Plugin-Group-Template)
 - [High Resolution Imager (日本語)](./Plugin-High-Resolution-Imager-JP) — [EN](./Plugin-High-Resolution-Imager)
 - [HOMA Analyzer (日本語)](./Plugin-HOMA-Analyzer-JP) — [EN](./Plugin-HOMA-Analyzer)
@@ -91,7 +92,7 @@
 
 -----
 
-## 一覧表（88件）
+## 一覧表（89件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -183,6 +184,7 @@
 | [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP) | Import | `Plugins ▸ OPSIN Name to Structure...` | オフラインの IUPAC 名 → 構造変換。JRE が必要 — **[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)** |
 | [ReShiki Importer](./Plugin-ReShiki-Importer-JP) | Import | `.rsk` オープナー + `Edit ▸ Paste from ReShiki` | ReShiki は Ameyanagi 氏による別アプリ — **[専用ページ](./Plugin-ReShiki-Importer-JP)** |
 | [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint-JP) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | PowerPoint の 3D モデルとして貼り付け。クリップボードへのコピーは Windows のみ — **[専用ページ](./Plugin-Paste-3D-to-PowerPoint-JP)** |
+| [glTF Exporter](./Plugin-glTF-Exporter-JP) | File, Visualization | `Export ▸ Export 3D Scene as glTF...` | 画面のカメラ付きで `.glb` または `.gltf` — **[専用ページ](./Plugin-glTF-Exporter-JP)** |
 
 -----
 
@@ -524,6 +526,10 @@ Custom CPK の **Size %** は 10〜300% に設定できます。3D の空白を�
 ### Blender Export Pro
 
 ライブ3Dプレビュー付きの、スタイライズ/デフォルメされた Blender エクスポーターです：タブ形式のダイアログ（Presets、Atoms、Bonds、Deformation、Material、Scene、Export）、36種類の同梱プリセット（Classic Ball-and-Stick、CPK、Cute Cartoon、Glass Sculpture、Claymation、Neon Glow、Chrome Showroom など）、カスタム JSON プリセットの保存/読み込み、環パネル・環アウトラインのレンダリング（塗りつぶされた六角形プレート、または個別スタイル設定可能な外周チューブ）、そしてプレビューが生成されるスクリプトの結果をそのまま反映する、ワンクリックの `bpy` スクリプト生成に対応しています。`Extensions ▸ Blender Export Pro...` に加え、「Blender Export Pro (Preview)」という3Dスタイルも登録します。追加の Python 依存関係はなく、MoleditPy 側のマシンに Blender 自体は不要です。上記のよりシンプルな同梱プラグイン **Blender Export** とは別物です。
+
+### glTF Exporter
+
+3D 表示に描かれているもの（分子、CIF Viewer の結晶、cube ファイルの軌道、その他のプラグインのメッシュ）を、glTF 2.0 モデルとして保存します。形式はバイナリの `.glb` か、形状を埋め込んだ 1 ファイルの `.gltf` です。画面の向き・色・光沢・透明度を保ち、線は管（チューブ）にします。ファイルには画面のカメラ（透視投影、平行投影なら正投影）も入るため、Blender など glTF のカメラを使うソフトでは MoleditPy と同じ見え方で開けます。glTF の 1 単位は 1 Å です。取り込みコードは Paste 3D to PowerPoint と共通で、設定項目はありません。独自のリポジトリ（[`moleditpy_gltf_exporter`](https://github.com/HiroYokoyama/moleditpy_gltf_exporter)）から配布されています。`Export ▸ Export 3D Scene as glTF...`。追加の依存関係はありません。**[専用ページ](./Plugin-glTF-Exporter-JP)**
 
 ### Paste 3D to PowerPoint
 

@@ -254,7 +254,10 @@ default, an order that does not shuffle as jobs are polled. A double click
 opens the log while a job runs and the result once it has finished. Status survives closing the window, closing the project, and
 restarting MoleditPy — tracking resumes by itself at launch. Click a column
 header to sort (by the real elapsed seconds and real timestamp, not the
-formatted text) and type to filter across every column at once.
+formatted text) and type to filter across every column at once. From 3.13.2 the drop-down
+beside the filter box narrows the list by state: All jobs (the default), Running and
+waiting, Running, Waiting, Finished, or Failed or cancelled. It uses the state shown in
+the State column, so a held job counts as waiting.
 
 | State | Means |
 | :--- | :--- |
@@ -603,4 +606,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.13.1**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.13.2**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
