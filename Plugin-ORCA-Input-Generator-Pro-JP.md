@@ -55,21 +55,19 @@ Simple Input Line の **Builder...** をクリックすると、`!` ルートラ
 | :--- | :--- |
 | Optimization + Freq | `Opt Freq` |
 | Optimization Only | `Opt` |
-| Optimize H Only | `OptH` |
+| Optimize H Only | `Opt` と `%geom optimizehydrogens true` |
 | Frequency Only | `Freq` |
 | Single Point Energy | `SP` |
 | NMR | `NMR` |
 | Scan (Relaxed Surface) | `Scan` |
 | Transition State Opt | `OptTS` |
 | Gradient | `Gradient` |
-| Hessian | `Hessian` |
 | GOAT (Global Search) | `GOAT` |
 | NEB | `NEB`（Nudged Elastic Band） |
 | MD | `MD`（Molecular Dynamics） |
 | IRC | `IRC`（Intrinsic Reaction Coordinate） |
 | EnGrad | `EnGrad`（single point + gradient） |
 | NumGrad | `NumGrad`（numerical gradient） |
-| NumHess | `NumHess`（numerical Hessian only） |
 | ESD(ABS) | 振電吸収（vibronic absorption） |
 | ESD(FLUOR) | 振電蛍光（vibronic fluorescence） |
 
@@ -96,7 +94,7 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 
 ### 3.6 Advanced
 
-プロパティ・出力トグル：NBO、NPA、ChElPG、Hirshfeld/CM5、UCO、UNO、SOMO、FOD、OptRot、Polarizability、Hyperpolarizability、EPR、ZFS、RI-SOMF(1X) スピン軌道相互作用、NoRI、FrozenCore/NoFrozenCore、LargePrint/MiniPrint/PrintBasis、KeepDens/KeepInts。
+プロパティ・出力トグル：NBO、NPA、ChElPG、Hirshfeld/CM5、UCO、UNO、FOD、Polarizability と Hyperpolarizability（`%elprop` として出力）、EPR g テンソルと ZFS（`%eprnmr` として出力）、RI-SOMF(1X) スピン軌道相互作用、NoRI、FrozenCore/NoFrozenCore、LargePrint/MiniPrint/PrintBasis、KeepDens/KeepInts。
 
 -----
 
@@ -133,4 +131,4 @@ ORCA の初期 Hessian は `%geom Calc_Hess true`、MD は `Initvel` / `Thermost
 
 -----
 
-*このページは **ORCA Input Generator Pro v4.1.5** を対象に、2026-10-30 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v4.1.6** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

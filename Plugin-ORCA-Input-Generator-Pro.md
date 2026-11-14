@@ -55,21 +55,19 @@ A **Job Task** dropdown, with `Single Point Energy (SP)` as the default:
 | :--- | :--- |
 | Optimization + Freq | `Opt Freq` |
 | Optimization Only | `Opt` |
-| Optimize H Only | `OptH` |
+| Optimize H Only | `Opt` with `%geom optimizehydrogens true` |
 | Frequency Only | `Freq` |
 | Single Point Energy | `SP` |
 | NMR | `NMR` |
 | Scan (Relaxed Surface) | `Scan` |
 | Transition State Opt | `OptTS` |
 | Gradient | `Gradient` |
-| Hessian | `Hessian` |
 | GOAT (Global Search) | `GOAT` |
 | NEB | `NEB` (Nudged Elastic Band) |
 | MD | `MD` (Molecular Dynamics) |
 | IRC | `IRC` (Intrinsic Reaction Coordinate) |
 | EnGrad | `EnGrad` (single point + gradient) |
 | NumGrad | `NumGrad` (numerical gradient) |
-| NumHess | `NumHess` (numerical Hessian only) |
 | ESD(ABS) | vibronic absorption |
 | ESD(FLUOR) | vibronic fluorescence |
 
@@ -96,7 +94,7 @@ A table (columns: Type, Indices, Value, Scan?, Start, End, Steps) built by **cli
 
 ### 3.6 Advanced
 
-Property and print toggles: NBO, NPA, ChElPG, Hirshfeld/CM5, UCO, UNO, SOMO, FOD, OptRot, Polarizability, Hyperpolarizability, EPR, ZFS, RI-SOMF(1X) spin–orbit coupling, NoRI, FrozenCore/NoFrozenCore, LargePrint/MiniPrint/PrintBasis, and KeepDens/KeepInts.
+Property and print toggles: NBO, NPA, ChElPG, Hirshfeld/CM5, UCO, UNO, FOD, Polarizability and Hyperpolarizability (written as `%elprop`), EPR g-tensor and ZFS (written as `%eprnmr`), RI-SOMF(1X) spin–orbit coupling, NoRI, FrozenCore/NoFrozenCore, LargePrint/MiniPrint/PrintBasis, and KeepDens/KeepInts.
 
 -----
 
@@ -133,4 +131,4 @@ Generated charge/spin, CPU and memory settings, and automatic references chosen 
 
 -----
 
-*This page documents **ORCA Input Generator Pro v4.1.5**, and was last updated on 2026-10-30. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v4.1.6**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
