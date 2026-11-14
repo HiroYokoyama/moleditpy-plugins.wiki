@@ -68,7 +68,7 @@ Gaussian の溶媒名リスト全体を伴う SCRF モデル（PCM, CPCM, SMD, I
 
 ### 3.5 Properties
 
-Population 解析（`Pop=NBO`/NBORead/Hirshfeld/MK/CHelpG/Reg/Full）、`Density=Current`、Symmetry（Loose/NoSymm）、積分グリッド（FineGrid/UltraFine/SuperFine）、`NMR=GIAO`、Polar、`Output=WFN/WFX`、`SCF=(XQC,Tight)`、`Guess=Mix/Read`。
+Population 解析（`Pop=NBO`/NBORead/NBO6/NBO6Read/NBO7/NBO7Read/Hirshfeld/MK/CHelpG/Reg/Full）、`Density=Current`、Symmetry（Loose/NoSymm）、積分グリッド（FineGrid/UltraFine/SuperFine）、`NMR=GIAO`、Polar、`Output=WFN/WFX`、`SCF=(XQC,Tight)`、`Guess=Mix/Read`。
 
 ### 3.6 Constraints/Scan
 
@@ -104,4 +104,4 @@ Bohr 指定の再生成でも物理的な構造と ghost atom を保持します
 
 -----
 
-*このページは **Gaussian Input Generator Pro v2.1.6** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Input Generator Pro v2.1.7** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

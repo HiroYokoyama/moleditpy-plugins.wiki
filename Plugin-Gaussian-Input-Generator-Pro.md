@@ -68,7 +68,7 @@ Its own tab (split out from Properties in a past release): number of states, Sin
 
 ### 3.5 Properties
 
-Population analysis (`Pop=NBO`/NBORead/Hirshfeld/MK/CHelpG/Reg/Full), `Density=Current`, Symmetry (Loose/NoSymm), integral grid (FineGrid/UltraFine/SuperFine), `NMR=GIAO`, Polar, `Output=WFN/WFX`, `SCF=(XQC,Tight)`, `Guess=Mix/Read`.
+Population analysis (`Pop=NBO`/NBORead/NBO6/NBO6Read/NBO7/NBO7Read/Hirshfeld/MK/CHelpG/Reg/Full), `Density=Current`, Symmetry (Loose/NoSymm), integral grid (FineGrid/UltraFine/SuperFine), `NMR=GIAO`, Polar, `Output=WFN/WFX`, `SCF=(XQC,Tight)`, `Guess=Mix/Read`.
 
 ### 3.6 Constraints/Scan
 
@@ -104,4 +104,4 @@ Generated charge/spin, CPU and memory settings, and automatic references chosen 
 
 -----
 
-*This page documents **Gaussian Input Generator Pro v2.1.6**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Input Generator Pro v2.1.7**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
