@@ -50,6 +50,8 @@
 
 HF/DFT の参照状態は RHF、UHF、ROHF、RKS、UKS、ROKS から選びます。メモリ、スレッド数、SCF サイクル、グリッドレベル、収束閾値を編集できます。生成スクリプトは電荷とスピンの整合性を確認します。
 
+[Job Manager](./Plugin-Job-Manager-JP) がインストールされていると、Save の隣に **Submit to Cluster...** が表示されます。スクリプトを保存し（未保存か、保存後に設定を変えた場合だけ保存先を尋ねます）、ファイル名をジョブ名として Job Manager に渡してダイアログを閉じます。Job Manager がなければボタンは表示されません。
+
 -----
 
 ## 4. 関連ページ
@@ -61,4 +63,4 @@ HF/DFT の参照状態は RHF、UHF、ROHF、RKS、UKS、ROKS から選びます
 
 -----
 
-*このページは **PySCF Input Generator v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PySCF Input Generator v2026.11.14** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -108,6 +108,8 @@ The plugin includes an active warning banner that alerts you to common pitfalls:
 
 DOS tasks use the selected smearing. Valid additional INCAR tags override generated values, and validation uses the effective `ISMEAR`. Tetrahedron settings require a suitable k-point mesh. Additional tags must have unique, valid top-level definitions.
 
+With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It writes INCAR, KPOINTS, POSCAR and POTCAR.readme to a directory you choose (skipping the write when they are already current) and hands the four files to Job Manager as one job named after the directory, then closes the dialog. Without Job Manager the button is not shown.
+
 -----
 
 ## 8. See also
@@ -120,4 +122,4 @@ DOS tasks use the selected smearing. Valid additional INCAR tags override genera
 
 -----
 
-*This page documents **VASP Input Generator v0.10.1**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **VASP Input Generator v0.11.0**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

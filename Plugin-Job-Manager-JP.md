@@ -208,7 +208,7 @@ walltime の既定は空欄（時間制限なし）です。Job Server ホスト
 
 ### 入力ジェネレータから
 
-[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) と [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) は、このプラグインがインストールされていると Save の隣に **Submit to Cluster...** ボタンを表示します — インストールされていなければボタン自体が現れません。入力を保存してこのプラグインに渡し、ファイル選択もジョブ名の再入力も不要です。この経路で渡された仕事には投入先のホストの手がかりがない（ファイルは保存ダイアログで指定した場所に書かれるだけ）ため、**equal path** を設定したホストがあればそちらでウィザードが開きます — 結果のダウンロードが不要な唯一のマシンだからです。自分でホストを選べばその選択が優先されます。他のプラグインも、ホストのプラグインリストから見つかる公開 API `job_manager.submit_file(paths, name="")` を使って同じことができます。
+[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP)、[Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP)、および MOPAC・NWChem・Psi4・PySCF・CP2K・Quantum ESPRESSO・VASP の各 Input Generator は、このプラグインがインストールされていると Save の隣に **Submit to Cluster...** ボタンを表示します — インストールされていなければボタン自体が現れません。入力を保存してこのプラグインに渡し、ファイル選択もジョブ名の再入力も不要です。この経路で渡された仕事には投入先のホストの手がかりがない（ファイルは保存ダイアログで指定した場所に書かれるだけ）ため、**equal path** を設定したホストがあればそちらでウィザードが開きます — 結果のダウンロードが不要な唯一のマシンだからです。自分でホストを選べばその選択が優先されます。他のプラグインも、ホストのプラグインリストから見つかる公開 API `job_manager.submit_file(paths, name="")` を使って同じことができます。
 
 ### スクリプトから — ローカル API 経由
 

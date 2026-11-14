@@ -378,8 +378,9 @@ over 5 MB shows only its end and cannot be edited. The window also has **New**,
 
 ### From an input generator
 
-[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) and
-[Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) both
+[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro),
+[Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) and the
+MOPAC, NWChem, Psi4, PySCF, CP2K, Quantum ESPRESSO and VASP input generators
 show a **Submit to Cluster...** button beside Save once this plugin is
 installed — without it, the button does not appear at all. It saves the
 input and hands it here, prefilled, with no file picker and no retyping the

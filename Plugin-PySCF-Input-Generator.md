@@ -50,6 +50,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 Choose RHF, UHF, ROHF, RKS, UKS or ROKS as the HF/DFT reference. Memory, thread count, SCF cycles, grid level and convergence tolerance are editable. Generated scripts check charge/spin compatibility.
 
+With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It saves the script (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
+
 -----
 
 ## 4. See also
@@ -61,4 +63,4 @@ Choose RHF, UHF, ROHF, RKS, UKS or ROKS as the HF/DFT reference. Memory, thread 
 
 -----
 
-*This page documents **PySCF Input Generator v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PySCF Input Generator v2026.11.14**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

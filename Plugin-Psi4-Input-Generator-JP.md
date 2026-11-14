@@ -52,6 +52,8 @@
 
 開殻計算には開殻の参照状態を選びます。HF と電子相関法には HF の参照状態が必要です。出力時に計算法と参照状態の整合性を確認し、選択した保存先を使用します。
 
+[Job Manager](./Plugin-Job-Manager-JP) がインストールされていると、Save の隣に **Submit to Cluster...** が表示されます。入力ファイルを保存し（未保存か、保存後に設定を変えた場合だけ保存先を尋ねます）、ファイル名をジョブ名として Job Manager に渡してダイアログを閉じます。Job Manager がなければボタンは表示されません。
+
 -----
 
 ## 4. 関連ページ
@@ -63,4 +65,4 @@
 
 -----
 
-*このページは **Psi4 Input Generator v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Psi4 Input Generator v2026.11.14** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

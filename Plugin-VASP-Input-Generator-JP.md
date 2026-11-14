@@ -108,6 +108,8 @@ cat /path/to/potcar/PAW_PBE/C/POTCAR \
 
 DOS 計算は選択したスメアリングを使用します。有効な追加 INCAR タグは生成値を上書きし、実際に適用される `ISMEAR` で検証します。四面体法には適切な k 点メッシュが必要です。追加タグのトップレベル定義は一意で有効なものを指定します。
 
+[Job Manager](./Plugin-Job-Manager-JP) がインストールされていると、Save の隣に **Submit to Cluster...** が表示されます。選んだディレクトリに INCAR、KPOINTS、POSCAR、POTCAR.readme を書き出し（内容が最新なら書き直しません）、4 ファイルをディレクトリ名のジョブ 1 件として Job Manager に渡してダイアログを閉じます。Job Manager がなければボタンは表示されません。
+
 -----
 
 ## 8. 関連ページ
@@ -120,4 +122,4 @@ DOS 計算は選択したスメアリングを使用します。有効な追加 
 
 -----
 
-*このページは **VASP Input Generator v0.10.1** を対象に、2026-11-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **VASP Input Generator v0.11.0** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

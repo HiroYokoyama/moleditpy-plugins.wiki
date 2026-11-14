@@ -42,6 +42,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 The thermochemistry template uses `PM7 FORCE THERMO`. Set charge and spin through their controls. UHF/RHF/C.I. keywords must be compatible; high-spin RHF requires explicit C.I./open-shell settings.
 
+With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It saves the input file (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
+
 -----
 
 ## 3. See also
@@ -53,4 +55,4 @@ The thermochemistry template uses `PM7 FORCE THERMO`. Set charge and spin throug
 
 -----
 
-*This page documents **MOPAC Input Generator v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MOPAC Input Generator v2026.11.14**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

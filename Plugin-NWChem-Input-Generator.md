@@ -48,6 +48,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 DFT choices generate the corresponding XC keywords. Correlated methods use the spin reference in the SCF block. Enter a nonempty `start` filename token without whitespace.
 
+With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It saves the input file (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
+
 -----
 
 ## 4. See also
@@ -59,4 +61,4 @@ DFT choices generate the corresponding XC keywords. Correlated methods use the s
 
 -----
 
-*This page documents **NWChem Input Generator v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NWChem Input Generator v2026.11.14**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

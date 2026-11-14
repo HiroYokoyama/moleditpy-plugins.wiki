@@ -85,6 +85,8 @@
 
 低次元周期性の Poisson solver は `NONE`・`XY` に `MT`、その他の低次元周期性に `ANALYTIC` を使用します。スメアリングには0以外の `ADDED_MOS` が必要です。出力時に静電境界条件と SCF・状態の整合性を確認します。
 
+[Job Manager](./Plugin-Job-Manager-JP) がインストールされていると、Save の隣に **Submit to Cluster...** が表示されます。入力ファイルを保存し（未保存か、保存後に設定を変えた場合だけ保存先を尋ねます）、ファイル名をジョブ名として Job Manager に渡してダイアログを閉じます。Job Manager がなければボタンは表示されません。
+
 -----
 
 ## 6. 関連ページ
@@ -97,4 +99,4 @@
 
 -----
 
-*このページは **CP2K Input Generator v0.11.1** を対象に、2026-11-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CP2K Input Generator v0.12.0** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

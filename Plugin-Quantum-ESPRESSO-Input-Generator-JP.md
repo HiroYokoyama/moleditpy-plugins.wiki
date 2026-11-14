@@ -93,6 +93,8 @@
 
 追加 namelist／card のテキストは出力前に検証します。四面体法の占有には自動の一様 k 点メッシュが必要です。対角化法は `david`、`cg`、`paro`、`rmm-davidson`、`rmm-paro` から選べます。
 
+[Job Manager](./Plugin-Job-Manager-JP) がインストールされていると、Save の隣に **Submit to Cluster...** が表示されます。入力ファイルを保存し（未保存か、保存後に設定を変えた場合だけ保存先を尋ねます）、ファイル名をジョブ名として Job Manager に渡してダイアログを閉じます。Job Manager がなければボタンは表示されません。
+
 -----
 
 ## 6. 関連ページ
@@ -105,4 +107,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Input Generator v0.13.1** を対象に、2026-11-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Input Generator v0.14.0** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

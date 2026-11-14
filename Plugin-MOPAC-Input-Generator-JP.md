@@ -42,6 +42,8 @@
 
 熱化学テンプレートは `PM7 FORCE THERMO` を使用します。電荷とスピンは専用コントロールで指定します。UHF/RHF/C.I. キーワードは整合する必要があり、高スピン RHF には明示的な C.I.／開殻設定が必要です。
 
+[Job Manager](./Plugin-Job-Manager-JP) がインストールされていると、Save の隣に **Submit to Cluster...** が表示されます。入力ファイルを保存し（未保存か、保存後に設定を変えた場合だけ保存先を尋ねます）、ファイル名をジョブ名として Job Manager に渡してダイアログを閉じます。Job Manager がなければボタンは表示されません。
+
 -----
 
 ## 3. 関連ページ
@@ -53,4 +55,4 @@
 
 -----
 
-*このページは **MOPAC Input Generator v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MOPAC Input Generator v2026.11.14** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

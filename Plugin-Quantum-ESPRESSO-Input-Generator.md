@@ -93,6 +93,8 @@ The plugin provides smart pseudopotential handling:
 
 Additional namelist/card text is validated before export. Tetrahedron occupations require an automatic uniform k-point mesh. Diagonalization choices are `david`, `cg`, `paro`, `rmm-davidson` and `rmm-paro`.
 
+With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It saves the input file (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
+
 -----
 
 ## 6. See also
@@ -105,4 +107,4 @@ Additional namelist/card text is validated before export. Tetrahedron occupation
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v0.13.1**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Input Generator v0.14.0**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

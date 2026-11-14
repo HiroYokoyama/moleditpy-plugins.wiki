@@ -85,6 +85,8 @@ The plugin provides tailored SCF approaches depending on the electronic characte
 
 For reduced periodicity, the Poisson solver is `MT` for `NONE` or `XY`, and `ANALYTIC` for other reduced-periodicity choices. Smearing requires nonzero `ADDED_MOS`. Export checks electrostatic boundaries and SCF/state compatibility.
 
+With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It saves the input file (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
+
 -----
 
 ## 6. See also
@@ -97,4 +99,4 @@ For reduced periodicity, the Poisson solver is `MT` for `NONE` or `XY`, and `ANA
 
 -----
 
-*This page documents **CP2K Input Generator v0.11.1**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CP2K Input Generator v0.12.0**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
