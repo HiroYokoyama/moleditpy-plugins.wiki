@@ -55,7 +55,7 @@ Simple Input Line の **Builder...** をクリックすると、`!` ルートラ
 | :--- | :--- |
 | Optimization + Freq | `Opt Freq` |
 | Optimization Only | `Opt` |
-| Optimize H Only | `Opt` と `%geom optimizehydrogens true` |
+| Optimize H Only | `OptH` |
 | Frequency Only | `Freq` |
 | Single Point Energy | `SP` |
 | NMR | `NMR` |
@@ -131,4 +131,4 @@ ORCA の初期 Hessian は `%geom Calc_Hess true`、MD は `Initvel` / `Thermost
 
 -----
 
-*このページは **ORCA Input Generator Pro v4.1.7** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v4.1.8** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -55,7 +55,7 @@ A **Job Task** dropdown, with `Single Point Energy (SP)` as the default:
 | :--- | :--- |
 | Optimization + Freq | `Opt Freq` |
 | Optimization Only | `Opt` |
-| Optimize H Only | `Opt` with `%geom optimizehydrogens true` |
+| Optimize H Only | `OptH` |
 | Frequency Only | `Freq` |
 | Single Point Energy | `SP` |
 | NMR | `NMR` |
@@ -131,4 +131,4 @@ Generated charge/spin, CPU and memory settings, and automatic references chosen 
 
 -----
 
-*This page documents **ORCA Input Generator Pro v4.1.7**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v4.1.8**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
