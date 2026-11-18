@@ -100,6 +100,20 @@ A separate panel for reference/correlation (MP2, CCSD) / triples (CCSD(T)) energ
 
 -----
 
+## Command line
+
+From 5.2.0, with MoleditPy 5.3.0 or later, an output can be read without opening a window:
+
+```
+moleditpy -r orca_result_analyzer parse job.out                 # summary
+moleditpy -r orca_result_analyzer parse job.out --json          # all parsed data as JSON
+moleditpy -r orca_result_analyzer parse job.out --json -s scf_energy -s thermal -o job.json
+```
+
+The summary lists the ORCA version, termination, formula, SCF energy, <S²>, HOMO/LUMO gap, dipole, optimisation steps and whether the optimisation converged, frequencies (with the imaginary count), Gibbs energy, excited states, NMR, charges and NBO, and ends with the data sections present. `--json` prints the same data the analysis windows use; `--section` (`-s`, repeatable) keeps only the named sections and `-o` writes to a file. A file that cannot be read, or in which nothing is recognised, exits with status 1. No window is created, so it also runs on a server without a display.
+
+-----
+
 ## Usage notes
 
 Properties, orbital bases, trajectories and cube lookup use the corresponding calculation in the output. Missing cycle energies appear as unavailable. Spectrum CSV exports contain the displayed stick values and units. NMR coupling simulation is off by default and supports cancellation. Changing custom references recalculates shifts.
@@ -119,4 +133,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v5.1.1**, and was last updated on 2026-11-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v5.2.0**, and was last updated on 2026-11-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

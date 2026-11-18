@@ -100,6 +100,20 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 
 -----
 
+## コマンドライン
+
+5.2.0 からは、MoleditPy 5.3.0 以降で、ウィンドウを開かずに出力を読めます。
+
+```
+moleditpy -r orca_result_analyzer parse job.out                 # 要約
+moleditpy -r orca_result_analyzer parse job.out --json          # 読み取ったデータ全部を JSON で
+moleditpy -r orca_result_analyzer parse job.out --json -s scf_energy -s thermal -o job.json
+```
+
+要約には、ORCA のバージョン、終了状態、組成式、SCF エネルギー、<S²>、HOMO/LUMO ギャップ、双極子、最適化のステップ数と収束したかどうか、振動数（虚振動の数）、Gibbs エネルギー、励起状態、NMR、電荷、NBO を出し、最後にデータの項目名を並べます。`--json` は解析ウィンドウが使うのと同じデータを出力し、`--section`（`-s`、複数指定可）で項目を絞り、`-o` でファイルに書きます。読めないファイルや、何も読み取れなかったファイルは終了コード 1 で終わります。ウィンドウを作らないので、画面のないサーバーでも動きます。
+
+-----
+
 ## 利用上の注意
 
 特性、軌道基底、軌跡、Cube の検索は出力内の対応する計算を使用します。取得できないサイクルのエネルギーは欠測として表示します。スペクトル CSV は表示中のスティック値と単位を含めます。NMR の結合シミュレーションは既定でオフで、キャンセルに対応します。カスタム参照値を変更するとシフトを再計算します。
@@ -119,4 +133,4 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 
 -----
 
-*このページは **ORCA Result Analyzer v5.1.1** を対象に、2026-11-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v5.2.0** を対象に、2026-11-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
