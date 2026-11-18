@@ -79,6 +79,8 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 
 5.1.0 からは、Lewis / 非 Lewis 占有数の集計も表示し、NBO 出力の残りの部分を 4 つのタブで読めます。**NBO Population**（原子ごとの Core / Valence / Rydberg）、**NBO Configurations**（自然電子配置。殻は 1s/2s/2p の順）、**NAO**（自然原子軌道の占有数とエネルギー）、**Bond Bending**（混成軌道の方向性と結合の曲がり）です。各タブは出力にその節があるときだけ表示されます。扱う NBO データは Gaussian Result Analyzer と同じになりました。
 
+5.1.1 からは、100 原子を超える分子でも NBO の表を最後の行まで読みます。NBO は原子番号 100 以降を元素記号に詰めて印字する（`H100`、`Cl101`）ため、以前の版ではそれらの原子が NBO 電荷や各表から抜け、拡張した表も 54 原子・78 原子で打ち切られていました。
+
 ### Post-HF Energies & Properties
 
 参照/相関（MP2, CCSD）/三重励起（CCSD(T)）のエネルギー成分内訳、スピン汚染 ⟨S²⟩、分散補正プロパティのための独立したパネル。
@@ -117,4 +119,4 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 
 -----
 
-*このページは **ORCA Result Analyzer v5.1.0** を対象に、2026-11-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v5.1.1** を対象に、2026-11-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
