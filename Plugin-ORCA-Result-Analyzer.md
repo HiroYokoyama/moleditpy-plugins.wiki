@@ -108,9 +108,11 @@ From 5.2.0, with MoleditPy 5.3.0 or later, an output can be read without opening
 moleditpy -r orca_result_analyzer parse job.out                 # summary
 moleditpy -r orca_result_analyzer parse job.out --json          # all parsed data as JSON
 moleditpy -r orca_result_analyzer parse job.out --json -s scf_energy -s thermal -o job.json
+moleditpy -r orca_result_analyzer xyz job.out                   # final structure (5.2.1)
+moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # every step (5.2.1)
 ```
 
-The summary lists the ORCA version, termination, formula, SCF energy, <S²>, HOMO/LUMO gap, dipole, optimisation steps and whether the optimisation converged, frequencies (with the imaginary count), Gibbs energy, excited states, NMR, charges and NBO, and ends with the data sections present. `--json` prints the same data the analysis windows use; `--section` (`-s`, repeatable) keeps only the named sections and `-o` writes to a file. A file that cannot be read, or in which nothing is recognised, exits with status 1. No window is created, so it also runs on a server without a display.
+The summary lists the ORCA version, termination, formula, SCF energy, <S²>, HOMO/LUMO gap, dipole, optimisation steps and whether the optimisation converged, frequencies (with the imaginary count), Gibbs energy, excited states, NMR, charges and NBO, and ends with the data sections present. `--json` prints the same data the analysis windows use; `--section` (`-s`, repeatable) keeps only the named sections and `-o` writes to a file. A file that cannot be read, or in which nothing is recognised, exits with status 1. `xyz` (5.2.1) writes the final structure as XYZ in Ångström with the energy in the comment line; with `--all` it writes a multi-frame XYZ of every scan or IRC point, or of every optimisation cycle when there are no points. No window is created, so it also runs on a server without a display.
 
 -----
 
@@ -133,4 +135,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v5.2.0**, and was last updated on 2026-11-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v5.2.1**, and was last updated on 2026-11-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

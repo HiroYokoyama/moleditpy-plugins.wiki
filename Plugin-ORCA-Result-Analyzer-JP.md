@@ -108,9 +108,11 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 moleditpy -r orca_result_analyzer parse job.out                 # 要約
 moleditpy -r orca_result_analyzer parse job.out --json          # 読み取ったデータ全部を JSON で
 moleditpy -r orca_result_analyzer parse job.out --json -s scf_energy -s thermal -o job.json
+moleditpy -r orca_result_analyzer xyz job.out                   # 最終構造（5.2.1）
+moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステップ（5.2.1）
 ```
 
-要約には、ORCA のバージョン、終了状態、組成式、SCF エネルギー、<S²>、HOMO/LUMO ギャップ、双極子、最適化のステップ数と収束したかどうか、振動数（虚振動の数）、Gibbs エネルギー、励起状態、NMR、電荷、NBO を出し、最後にデータの項目名を並べます。`--json` は解析ウィンドウが使うのと同じデータを出力し、`--section`（`-s`、複数指定可）で項目を絞り、`-o` でファイルに書きます。読めないファイルや、何も読み取れなかったファイルは終了コード 1 で終わります。ウィンドウを作らないので、画面のないサーバーでも動きます。
+要約には、ORCA のバージョン、終了状態、組成式、SCF エネルギー、<S²>、HOMO/LUMO ギャップ、双極子、最適化のステップ数と収束したかどうか、振動数（虚振動の数）、Gibbs エネルギー、励起状態、NMR、電荷、NBO を出し、最後にデータの項目名を並べます。`--json` は解析ウィンドウが使うのと同じデータを出力し、`--section`（`-s`、複数指定可）で項目を絞り、`-o` でファイルに書きます。読めないファイルや、何も読み取れなかったファイルは終了コード 1 で終わります。`xyz`（5.2.1）は最終構造を Å 単位の XYZ で書き、コメント行にエネルギーを入れます。`--all` を付けると、スキャンや IRC の各点を、点がなければ最適化の各サイクルを、複数フレームの XYZ で書きます。ウィンドウを作らないので、画面のないサーバーでも動きます。
 
 -----
 
@@ -133,4 +135,4 @@ moleditpy -r orca_result_analyzer parse job.out --json -s scf_energy -s thermal 
 
 -----
 
-*このページは **ORCA Result Analyzer v5.2.0** を対象に、2026-11-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v5.2.1** を対象に、2026-11-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
