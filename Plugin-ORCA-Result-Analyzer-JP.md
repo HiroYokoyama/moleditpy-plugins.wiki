@@ -77,6 +77,8 @@ TMS、CDCl₃、DMSO-d6 などの実験参照標準に対してプロットさ�
 
 Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ NBO 軌道リスト（行をダブルクリックすると生の NBO 詳細を表示）、さらに E(2) 二次摂動ドナー–アクセプターテーブル。行を選択すると関与する原子が3Dでハイライトされます。
 
+5.1.0 からは、Lewis / 非 Lewis 占有数の集計も表示し、NBO 出力の残りの部分を 4 つのタブで読めます。**NBO Population**（原子ごとの Core / Valence / Rydberg）、**NBO Configurations**（自然電子配置。殻は 1s/2s/2p の順）、**NAO**（自然原子軌道の占有数とエネルギー）、**Bond Bending**（混成軌道の方向性と結合の曲がり）です。各タブは出力にその節があるときだけ表示されます。扱う NBO データは Gaussian Result Analyzer と同じになりました。
+
 ### Post-HF Energies & Properties
 
 参照/相関（MP2, CCSD）/三重励起（CCSD(T)）のエネルギー成分内訳、スピン汚染 ⟨S²⟩、分散補正プロパティのための独立したパネル。
@@ -115,4 +117,4 @@ Mayer 結合次数行列テーブルと、%s/%p/%d/%f 混成の内訳を持つ N
 
 -----
 
-*このページは **ORCA Result Analyzer v5.0.7** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v5.1.0** を対象に、2026-11-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

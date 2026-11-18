@@ -77,6 +77,8 @@ A nucleus-specific (1H/13C/...) stick spectrum plotted against experimental refe
 
 A Mayer bond-order matrix table and an NBO orbital list with %s/%p/%d/%f hybridization breakdown (double-click a row for the raw NBO detail), plus an E(2) second-order perturbation donor–acceptor table. Selecting a row highlights the involved atoms in 3D.
 
+From 5.1.0 the window also shows a Lewis / non-Lewis occupancy summary, and four more tabs read the rest of the NBO output: **NBO Population** (Core / Valence / Rydberg per atom), **NBO Configurations** (natural electron configurations, shells in 1s/2s/2p order), **NAO** (natural atomic orbital occupancies and energies) and **Bond Bending** (hybrid directionality and bond-bending deviations). Each tab appears only when the output contains that section, and the NBO data set now matches the Gaussian Result Analyzer's.
+
 ### Post-HF Energies & Properties
 
 A separate panel for reference/correlation (MP2, CCSD) / triples (CCSD(T)) energy component breakdown, spin contamination ⟨S²⟩, and dispersion-correction properties.
@@ -115,4 +117,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v5.0.7**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v5.1.0**, and was last updated on 2026-11-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
