@@ -94,6 +94,10 @@ From 3.11.0 a job waiting on a Job Server shows its place in the queue: **State*
 
 From 3.13.0 **Hold**, **Release**, **Force Run Now** and **Set Priority...** work on Job Server jobs too. Hold needs Job Server 0.13 or later, and a held job shows **HELD**; force run and priority need an administrator account on the server. A Job Server job may reserve 0 cores and 0 memory, for a script that only waits. Once signed in, the host form shows **Sign out** instead of a second sign-in button: it revokes this device on the server and deletes its saved credential, after which **Sign in to Job Server...** returns. (3.12.0 first let a host sign in again without being deleted.)
 
+From 3.13.3 a Job Server job that is waiting only for a free slot shows the server's own word, **QUEUED**, with its place in the queue as before (`QUEUED (3 ahead)`). A job waiting on a dependency still shows as held, with the reason. Double-clicking a QUEUED Job Server job, or opening its details, treats it as not yet started.
+
+From 3.14.0 a result fetched from a Job Server is checked against the SHA-256 the server sends with that download, instead of first asking the server to hash every file in the job folder. A large job that had just finished, or one still running, could take longer to hash than the 30-second timeout, and the fetch failed; that no longer happens.
+
 ### Host Monitor
 
 `Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average. A Job Server host's card (from 3.10.0) shows the server PC's CPU and memory, its running and waiting jobs, the reserved share of the CPU budget and whether the queue is paused. Hiding or restoring a card applies to the browser page too.
@@ -267,7 +271,7 @@ the State column, so a held job counts as waiting.
 | `FAILED` | wrapper finished, non-zero — the code is shown in the table |
 | `CANCELLED` | you cancelled it |
 | `LOST` | gone from the queue with no exit code recorded |
-| `QUEUED` | chained behind another job that has not finished yet |
+| `QUEUED` | chained behind another job that has not finished yet; on a Job Server host, also waiting for a free slot |
 | `BLOCKED` | behind a job that failed, under a dependency the queue can never satisfy |
 
 `FAILED (rc=143)` is the signature of a job the scheduler itself killed — 143
@@ -496,6 +500,12 @@ plugin; only opening a result in the molecular editor needs MoleditPy. See
 [Job Manager without MoleditPy](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/docs/STANDALONE.md)
 for the optional `ssh` and `job-server` extras.
 
+From 3.14.1, with MoleditPy 5.3.0 or later, the installed plugin also starts
+without opening the editor: `moleditpy -r job_manager` opens the Job Monitor,
+and `moleditpy -r job_manager -m` the Host Monitor. `moleditpy --list-plugins`
+shows which installed plugins can be started this way. `--help` (or `-h`) now
+prints the options and exits, instead of opening or raising a window.
+
 A `.bat` wrapping `pythonw -m job_manager` (so no console window stays open)
 makes either one a double-click desktop shortcut on Windows. Only one
 standalone Job Manager runs at a time: starting another brings the running
@@ -607,4 +617,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.13.2**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.14.1**, and was last updated on 2026-11-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -71,6 +71,10 @@ Job Server 0.6.2 と Job Manager 3.9.2 以上が必要です。名前を初め�
 
 3.13.0 からは、**Hold**、**Release**、**Force Run Now**、**Set Priority...** が Job Server のジョブにも使えます。Hold には Job Server 0.13 以上が必要で、保留中のジョブは **HELD** と表示されます。Force run と優先度の変更には、サーバーの管理者アカウントが必要です。待つだけのスクリプト向けに、Job Server のジョブは 0 コア・0 メモリで予約できます。サインイン済みのホスト設定には、2 つ目のサインインボタンではなく **Sign out** が表示されます。サーバー上でこの端末を失効させ、保存した認証情報を削除すると、**Sign in to Job Server...** に戻ります（3.12.0 で、ホストを削除せずにサインインし直せるようになりました）。3.13.1 からは、API の `GET /hosts/{id}/status` が Job Server ホストにも応答し、サーバーの CPU・メモリ・キュー（`queue.kind` は `job_server`）を返します。
 
+3.13.3 からは、空きスロットだけを待っている Job Server のジョブを、サーバー自身の表記どおり **QUEUED** と表示します。キュー内の位置はこれまでどおり付きます（`QUEUED (3 ahead)`）。依存関係で待っているジョブは、引き続き理由付きの保留として表示されます。QUEUED の Job Server ジョブは、ダブルクリックしても詳細を開いても、まだ開始していないジョブとして扱われます。
+
+3.14.0 からは、Job Server から取得した結果を、そのダウンロードと一緒にサーバーが送る SHA-256 で検証します。以前は先にジョブフォルダーの全ファイルのハッシュをサーバーに計算させていたため、終わったばかりの大きなジョブや実行中のジョブでは 30 秒のタイムアウトを超えて取得に失敗することがありました。今はそうなりません。
+
 ### Host Monitor
 
 `Extensions ▸ Job Manager ▸ Host Monitor` は、ウィンドウが開いている間、設定された全ホストのリアルタイムな CPU 負荷とメモリ使用率の履歴を表示します。ログインノードへの不要なアクセスを防ぐため、ウィンドウが閉じるとサンプリングは直ちに停止します。各ホストカードには瞬間的な CPU メーターとともに、カーネルの3つのロードアベレージ（1分、5分、15分。`/proc/loadavg` または `uptime` から取得）が表示されます。ランキュー平均が存在しない Windows ホストでは、CPU 使用率をロードアベレージと誤認させないよう、瞬間負荷のみが表示されます。Job Server ホストのカード（3.10.0 から）には、サーバー PC の CPU とメモリ、実行中と待機中のジョブ数、CPU 予算のうち予約済みの割合、キューが一時停止中かどうかを表示します。カードの非表示・再表示はブラウザー版にも反映されます。
@@ -164,7 +168,7 @@ walltime の既定は空欄（時間制限なし）です。Job Server ホスト
 | `FAILED` | ラッパー終了、非ゼロ — コードがテーブルに表示されます |
 | `CANCELLED` | キャンセル済み |
 | `LOST` | 終了コードが記録されないままキューから消えた |
-| `QUEUED` | まだ終了していない別ジョブの後ろに連鎖中 |
+| `QUEUED` | まだ終了していない別ジョブの後ろに連鎖中。Job Server ホストでは、空きスロット待ちも含む |
 | `BLOCKED` | 失敗したジョブの後ろで、キューが決して満たせない依存関係の下にある |
 
 `FAILED (rc=143)` はスケジューラ自身がジョブを kill したサイン — 143 は `128 + SIGTERM`、つまりウォールタイム超過、プリエンプション、あるいはノードドレインです。`LOST` はラッパーが終了コードを書き込まないままジョブがキューから消えたことを意味します — 強制 kill、OOM、ノードのクラッシュなどです。リモートディレクトリはツールチップに表示され続け、**Download** と **Tail Log** はどちらも引き続き使えます。
@@ -269,6 +273,8 @@ moleditpy-job-manager --host-monitor     # Host Monitor
 
 プラグインのフォルダーやリリースの zip からは、`python -m job_manager`（Host Monitor は `--host-monitor` を付ける）で同じように起動できます。パッケージには、ローカル API のコマンドラインクライアントを短い名前で呼べる `moleditpy-job` コマンドも含まれます。スタンドアロンでも、ホスト・ジョブ一覧・ダウンロード・通知はプラグインと共通です。MoleditPy が必要なのは、結果を分子エディタで開くときだけです。オプションの `ssh`・`job-server` 拡張については [Job Manager without MoleditPy](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/docs/STANDALONE.md) を参照してください。
 
+3.14.1 からは、MoleditPy 5.3.0 以上があれば、インストール済みのプラグインをエディタを開かずに起動できます。`moleditpy -r job_manager` で Job Monitor、`moleditpy -r job_manager -m` で Host Monitor が開きます。この方法で起動できるプラグインは `moleditpy --list-plugins` で確認できます。また `--help`（`-h`）は、ウィンドウを開いたり前面に出したりせず、オプションを表示して終了するようになりました。
+
 `pythonw -m job_manager` を呼ぶ `.bat` を作れば（コンソールウィンドウが残りません）、Windows でどちらもワンクリックのデスクトップショートカットにできます。スタンドアロンの Job Manager は同時に 1 つだけ動きます。もう 1 つ起動すると、動いている方のモニターが前面に出ます。3.11.1 からは、2 つを同時に起動しても同じです。動いているプロセスが OS のロックを持ち、異常終了してもロックは残りません。スタンドアロンでは **Open in MoleditPy** ボタンを表示しません。
 
 3.3.1 から、生存確認は標準ライブラリのループバックソケットと起動ごとのランダムな
@@ -361,4 +367,4 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.13.2** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.14.1** を対象に、2026-11-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
