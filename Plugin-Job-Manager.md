@@ -36,8 +36,10 @@ without depending on `sacct` or site-specific `qstat -f` parsing.
 ## 2. Adding a host
 
 `Hosts…` opens a dialog for hostname, user, scheduler, and a remote working
-directory; **Test Connection** checks it before you rely on it. Four backends
-are available:
+directory; **Test Connection** checks it before you rely on it. From 3.14.2
+the up and down arrows beside the host list set the order every host picker
+uses, so a cluster used daily need not sit below rarely used ones; hosts not
+yet moved follow alphabetically. Four backends are available:
 
 | | OpenSSH (default) | paramiko (optional) | This machine | WSL |
 | :--- | :--- | :--- | :--- | :--- |
@@ -96,6 +98,8 @@ From 3.13.0 **Hold**, **Release**, **Force Run Now** and **Set Priority...** wor
 
 From 3.13.3 a Job Server job that is waiting only for a free slot shows the server's own word, **QUEUED**, with its place in the queue as before (`QUEUED (3 ahead)`). A job waiting on a dependency still shows as held, with the reason. Double-clicking a QUEUED Job Server job, or opening its details, treats it as not yet started.
 
+From 3.15.0 **Reload List** also asks each Job Server host for its jobs and adds the waiting or running ones the list lacks — a job submitted from the server's web page, or from another computer signed in as the same user. From then on they are polled, tailed, cancelled and downloaded like any other. Finished jobs are not imported.
+
 From 3.14.0 a result fetched from a Job Server is checked against the SHA-256 the server sends with that download, instead of first asking the server to hash every file in the job folder. A large job that had just finished, or one still running, could take longer to hash than the 30-second timeout, and the fetch failed; that no longer happens.
 
 ### Host Monitor
@@ -127,12 +131,43 @@ Gaussian, CP2K, GAMESS, MOPAC, NWChem, Psi4, PySCF, Quantum ESPRESSO, VASP and
 xTB — with the caveats that matter (ORCA needs its own absolute path to start
 MPI workers; `g16` writes its own `.log`; VASP takes no input filename at
 all). A **Script preview** tab shows the exact wrapper before you submit, and
-the whole form saves as a named preset.
+the whole form saves as a named preset with **Save** beside the Preset list;
+**Delete** removes one after asking. **★ Default** makes the selected preset
+the host's default.
+
+What a new submission fills in is set under **Settings ▸ Submit ▸ New
+submission starts from**: an empty form (the default), the preset last used on
+that host, or the host's default preset. Resubmit always starts from the job's
+own settings. The ticks in the submit window — download results
+automatically, download every output file, take cores and memory from the
+input, open the results in MoleditPy — apply to that one job; their starting
+state is set in the same Settings group (from 3.16.0).
 
 ORCA, Gaussian, Psi4, NWChem, Q-Chem and GAMESS inputs are read for their own
 memory and core requests, so the wizard fills those fields in on its own —
 ORCA's `%maxcore` is *per core* and gets multiplied out — without overwriting
 anything already typed by hand.
+
+### Commands, templates and placeholders
+
+`{input}` is the first input file and `{stem}` its name without the
+extension. From 3.14.3 `{1}`, `{2}`, ... name the files in the input list in
+order (the list shows those numbers), and `{all}` is every file, separated by
+spaces. Only braces count, so `${1}` stays the shell's positional parameter.
+A number past the end of the list is refused at submit. In a batch each job
+has only its own file, `{1}`. **Placeholder help...** in the Template
+dropdown shows the full list. The `[input]` spelling and `{basename}` are
+retired: a saved preset or API call still using one is refused with the
+brace spelling to use instead.
+
+The same program often lives at a different path on each machine. From 3.16.0
+saved commands and per-extension defaults can belong to one host or to every
+host, and a host's own is used first there: the Template dropdown offers
+both (*Save current command for <host>...* and *...for every host...*).
+Switching host replaces a command that was filled in automatically, never one
+you typed or picked. **Command Templates...** (Settings ▸ Submit, or Hosts)
+has a Host filter and **Copy to host...**; removing a host says it removes
+that host's own templates and defaults too.
 
 ### Submit options
 
@@ -182,7 +217,9 @@ prepared directory without overwriting each other's results.
 "Run this after that one" uses each scheduler's own mechanism
 (`--dependency=afterok`, `-W depend`, `-hold_jid`), or — where there is no
 queue at all — a wrapper that waits for the previous process. Ask for
-`afterany` when the jobs are independent of each other's success. A job
+`afterany` when the jobs are independent of each other's success. From 3.14.3
+the "Run after the job already queued on this host" box starts unticked, so
+a new job is never silently held behind the last one. A job
 stranded behind a failure under a dependency the queue can never satisfy is
 shown as `BLOCKED`, not a permanently misleading `PENDING`.
 
@@ -255,7 +292,13 @@ queue is readable over plain `ssh` precisely so that is possible.
 The job table shows queue id, state, what a job is queued behind, elapsed
 time, and when it was submitted and last updated — newest submission first by
 default, an order that does not shuffle as jobs are polled. A double click
-opens the log while a job runs and the result once it has finished. Status survives closing the window, closing the project, and
+opens the log while a job runs and the result once it has finished. Whether
+a job's results open in MoleditPy when they arrive is a tick in the submit
+window, kept with the job (from 3.14.4; it was a global setting before), and
+they open once, after the download that runs by itself when the job ends.
+Downloading a running job's outputs, to look at a log part way through, is a
+snapshot: from 3.16.1 it no longer counts as the job's results, so the
+finished outputs are still fetched when the job ends. Status survives closing the window, closing the project, and
 restarting MoleditPy — tracking resumes by itself at launch. Click a column
 header to sort (by the real elapsed seconds and real timestamp, not the
 formatted text) and type to filter across every column at once. From 3.13.2 the drop-down
@@ -298,8 +341,8 @@ host about it.
 
 ### Settings, the tray and the task bar
 
-Every standing preference — the poll interval, where results go and whether
-they open, notifications and chat alerts, the task bar and the tray, the web
+Every standing preference — the poll interval, where results go, the defaults
+for new submissions, notifications and chat alerts, the task bar and the tray, the web
 monitor, the local API — is in one **Settings…** window, reached from the
 monitor's **Tools** menu, the tray menu, or `Extensions ▸ Job Manager`.
 
@@ -314,7 +357,9 @@ bar for the current batch, and the button flashes when a job ends.
 off by default) lets MoleditPy quit for real while the Job Manager carries on
 alone in the tray — polling, notifying, downloading and serving the web monitor.
 Opening MoleditPy again takes the jobs back. By default this applies only when
-the Job Manager was opened in that session.
+the Job Manager was opened in that session; taking it back from the tray
+counts as opening it, and from 3.16.2 that survives updating the plugin from
+the Plugin Installer during the session.
 
 ### Notifications
 
@@ -617,4 +662,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.14.1**, and was last updated on 2026-11-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.16.2**, and was last updated on 2026-11-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

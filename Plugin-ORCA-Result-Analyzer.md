@@ -61,6 +61,8 @@ IR/Raman stick and Gaussian-broadened spectra with interactive peak labels, plus
 
 Electronic Energy / ZPE / Enthalpy / Gibbs summary, with an optional breakdown of vibrational/rotational/translational contributions.
 
+From 5.3.0 the table has separate **Property**, **Value** and **Unit** columns, so values paste into a spreadsheet as numbers. **Ctrl+C** or right-click **Copy Selection** copies exactly the selected cells as tab-separated text; **Copy All**, or **Copy to Clipboard** with at most one cell selected, copies the whole table with its header. An **Energy unit** selector (Eh, kcal/mol, kJ/mol, eV; CODATA 2018 factors) converts every energy row, including the detailed corrections and entropy terms; temperature stays in K. Copying and CSV export follow the unit shown, and the choice is saved with the other thermochemistry settings.
+
 ### TDDFT
 
 Absorption and CD spectra with Gaussian broadening (adjustable sigma) and a peak-stick overlay toggle.
@@ -114,6 +116,8 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # every step (5.
 
 The summary lists the ORCA version, termination, formula, SCF energy, <S²>, HOMO/LUMO gap, dipole, optimisation steps and whether the optimisation converged, frequencies (with the imaginary count), Gibbs energy, excited states, NMR, charges and NBO, and ends with the data sections present. `--json` prints the same data the analysis windows use; `--section` (`-s`, repeatable) keeps only the named sections and `-o` writes to a file. A file that cannot be read, or in which nothing is recognised, exits with status 1. `xyz` (5.2.1) writes the final structure as XYZ in Ångström with the energy in the comment line; with `--all` it writes a multi-frame XYZ of every scan or IRC point, or of every optimisation cycle when there are no points. No window is created, so it also runs on a server without a display.
 
+`-r` is short for `--run-plugin`, and `moleditpy --list-plugins` shows the installed plugins that can be run this way. `python -m orca_result_analyzer parse job.out` works as well, run with the Python MoleditPy is installed in from the folder that contains the `orca_result_analyzer` folder (your plugins folder, or a checkout of the repository); it needs no MoleditPy launcher.
+
 -----
 
 ## Usage notes
@@ -135,4 +139,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v5.2.1**, and was last updated on 2026-11-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v5.3.0**, and was last updated on 2026-11-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

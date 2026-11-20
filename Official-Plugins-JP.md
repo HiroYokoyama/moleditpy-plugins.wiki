@@ -92,7 +92,7 @@
 
 -----
 
-## 一覧表（89件）
+## 一覧表（91件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -176,6 +176,8 @@
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | 周期系 |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | (hkl) 面のスラブを切り出して CIF で出力 |
 | [Project Notes](#project-notes) | Utility | `View ▸ Note Editor...` | プロジェクトに保存する Markdown ノート |
+| [Atom Index Mapper](#atom-index-mapper) | Utility, DFT | `3D Edit ▸ Atom Index Mapper...` | NEB/IRC の両端を同じ原子順に |
+| [Reaction Energy Diagram](#reaction-energy-diagram) | Visualization, Analysis | `Extensions ▸ Reaction Energy Diagram...` + `.pmeedg` を開く | 論文品質のエネルギー図 |
 | [Job Server](#job-server) | Utility | `Extensions ▸ Job Server...` | 信頼できるユーザー向けの共有ジョブキュー。プライベートネットワーク専用 |
 | [Job Manager](./Plugin-Job-Manager-JP) | Utility | `Extensions ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH でのクラスタ投入 + `.pmejbs` オープナー — **[詳細ページ](./Plugin-Job-Manager-JP)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | ORCA の `.out` から NICS を読み取り |
@@ -554,6 +556,14 @@ SSH 経由でリモートの HPC クラスタに計算を投入し、キュー�
 ### Project Notes
 
 Markdown のノートをプロジェクトファイルの中に保存します。**Edit** と **Preview** のタブがあります。ノートを含むプロジェクトを開くとエディターが自動で開き、プロジェクトの保存でノートも保存されます。`View ▸ Note Editor...`。Python `>=3.10, <3.15`。追加の依存関係はありません。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_project_notes)を参照してください。
+
+### Atom Index Mapper
+
+読み込んだ分子の原子番号を、別の構造ファイルの原子順に付け直します。別々に最適化した NEB や IRC の両端をそろえるためのものです。**Match Indices** は 2 つの構造に共通する結合をたどって原子を対応付けるので（すでに重なっている構造なら距離で対応付けることもできます）、反応で変わらない結合はすべて保たれます。水素は結合している重原子に従い、あいまいな箇所は対応を指定して固定できます。レポートには、生成・切断される結合と RMSD が表示されます。**Superimpose** は、読み込んだ分子を形を変えずに原子番号どうしで最小 RMSD になるよう重ね合わせます（Kabsch 法。全原子、重原子のみ、選択した原子から選べます）。XYZ（複数フレームも可）、MOL、SDF、MOL2、PDB を読めます。`3D Edit ▸ Atom Index Mapper...`。Python `>=3.10, <3.15`。追加の依存関係はありません。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_atom_index_mapper)を参照してください。
+
+### Reaction Energy Diagram
+
+論文品質の反応エネルギー図を専用のウィンドウで描きます。MoleditPy で別のファイルを開いても図は消えません。化合物のエネルギーは手入力、ORCA・Gaussian・GAMESS の出力からの読み取り（*E*、*H*、*G*）、またはインストール済みの Result Analyzer プラグインからの選択で入れます。各準位は数値か化合物の和（`cat + sub`、`2*monomer` など）で書き、最初の準位からの相対値を kcal/mol、kJ/mol、eV、Hartree で表示します。複数の経路、極小と遷移状態、障壁の矢印、構造図、ドラッグや非表示ができるラベルに対応し、フォントや線はすべて調整できます。SVG・PDF・EPS・PNG・TIFF で書き出し、`.pmeedg` またはプロジェクト内に保存します。`Extensions ▸ Reaction Energy Diagram...`。Python `>=3.10, <3.15`。依存関係：`matplotlib`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_energy_diagram)を参照してください。
 
 ### Job Server
 

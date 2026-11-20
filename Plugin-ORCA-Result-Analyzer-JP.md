@@ -61,6 +61,8 @@ Mulliken、Löwdin、Hirshfeld、（ファイルにあれば）NBO の電荷popu
 
 Electronic Energy / ZPE / Enthalpy / Gibbs のサマリーで、振動/回転/並進成分の内訳もオプションで表示できます。
 
+5.3.0 からは、表が **Property**・**Value**・**Unit** の列に分かれ、値を表計算ソフトに数値として貼り付けられます。**Ctrl+C** または右クリックの **Copy Selection** で、選んだセルだけをタブ区切りでコピーします。**Copy All**、またはセルを 1 つ以下しか選んでいないときの **Copy to Clipboard** は、見出し付きで表全体をコピーします。**Energy unit**（Eh、kcal/mol、kJ/mol、eV。CODATA 2018 の換算係数）で、詳細な補正項とエントロピー項を含むすべてのエネルギー行を換算します。温度は K のままです。コピーと CSV 出力は表示中の単位に従い、選んだ単位は他の熱化学の設定と一緒に保存されます。
+
 ### TDDFT
 
 調整可能なσでのガウス幅広げによる吸収・CD スペクトルと、ピークスティック重ね合わせのトグル。
@@ -114,6 +116,8 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステッ�
 
 要約には、ORCA のバージョン、終了状態、組成式、SCF エネルギー、<S²>、HOMO/LUMO ギャップ、双極子、最適化のステップ数と収束したかどうか、振動数（虚振動の数）、Gibbs エネルギー、励起状態、NMR、電荷、NBO を出し、最後にデータの項目名を並べます。`--json` は解析ウィンドウが使うのと同じデータを出力し、`--section`（`-s`、複数指定可）で項目を絞り、`-o` でファイルに書きます。読めないファイルや、何も読み取れなかったファイルは終了コード 1 で終わります。`xyz`（5.2.1）は最終構造を Å 単位の XYZ で書き、コメント行にエネルギーを入れます。`--all` を付けると、スキャンや IRC の各点を、点がなければ最適化の各サイクルを、複数フレームの XYZ で書きます。ウィンドウを作らないので、画面のないサーバーでも動きます。
 
+`-r` は `--run-plugin` の短縮形で、`moleditpy --list-plugins` でこの方法で実行できるプラグインの一覧を表示できます。`python -m orca_result_analyzer parse job.out` でも動きます。MoleditPy をインストールした Python で、`orca_result_analyzer` フォルダーを含むフォルダー（プラグインフォルダー、またはリポジトリのチェックアウト）から実行してください。MoleditPy のランチャーは不要です。
+
 -----
 
 ## 利用上の注意
@@ -135,4 +139,4 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステッ�
 
 -----
 
-*このページは **ORCA Result Analyzer v5.2.1** を対象に、2026-11-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v5.3.0** を対象に、2026-11-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

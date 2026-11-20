@@ -93,7 +93,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (89 plugins)
+## Summary table (91 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -177,6 +177,8 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | periodic |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | cuts (hkl) surface slabs, writes CIF |
 | [Project Notes](#project-notes) | Utility | `View ▸ Note Editor...` | Markdown notes saved in the project |
+| [Atom Index Mapper](#atom-index-mapper) | Utility, DFT | `3D Edit ▸ Atom Index Mapper...` | NEB/IRC endpoints in one atom order |
+| [Reaction Energy Diagram](#reaction-energy-diagram) | Visualization, Analysis | `Extensions ▸ Reaction Energy Diagram...` + `.pmeedg` opener | publication-quality energy profiles |
 | [Job Server](#job-server) | Utility | `Extensions ▸ Job Server...` | shared job queue for trusted users; private networks only |
 | [Job Manager](./Plugin-Job-Manager) | Utility | `Extensions ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH cluster submission + `.pmejbs` opener — **[full page](./Plugin-Job-Manager)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | reads NICS out of an ORCA `.out` |
@@ -555,6 +557,14 @@ Submits calculations to remote HPC clusters over SSH, tracks their queue status,
 ### Project Notes
 
 Keeps Markdown notes inside the project file, with **Edit** and **Preview** tabs. A project containing notes opens the editor automatically; saving the project saves the notes. `View ▸ Note Editor...`. Python `>=3.10, <3.15`. No extra dependencies. See its [repository](https://github.com/HiroYokoyama/moleditpy_project_notes).
+
+### Atom Index Mapper
+
+Renumbers the loaded molecule into the atom order of another structure file, for NEB or IRC endpoints optimised separately. **Match Indices** pairs atoms through the bonds the two structures share (or by distance, for structures already on top of each other), so every bond the reaction leaves alone is kept; hydrogens follow their heavy atom, and pinned pairs settle an ambiguous choice. The report lists the bonds that form and break and the RMSD. **Superimpose** fits the loaded molecule onto the file atom by atom at minimum RMSD (Kabsch), on all atoms, heavy atoms or the selection, without changing its shape. Reads XYZ (multi-frame too), MOL, SDF, MOL2 and PDB. `3D Edit ▸ Atom Index Mapper...`. Python `>=3.10, <3.15`. No extra dependencies. See its [repository](https://github.com/HiroYokoyama/moleditpy_atom_index_mapper).
+
+### Reaction Energy Diagram
+
+Draws publication-quality reaction energy profiles in a window of its own, which opening another file in MoleditPy never clears. Compound energies are typed in, read from ORCA, Gaussian and GAMESS outputs (*E*, *H* or *G*), or picked from a Result Analyzer plugin when one is installed. Each level is a number or a sum of compounds (`cat + sub`, `2*monomer`), shown relative to the first level in kcal/mol, kJ/mol, eV or Hartree. Several pathways, minima and transition states, barrier arrows, structures, and labels that can be dragged or hidden; every font and line is adjustable. Exports SVG, PDF, EPS, PNG and TIFF, and saves as `.pmeedg` or in the project. `Extensions ▸ Reaction Energy Diagram...`. Python `>=3.10, <3.15`. Dependency: `matplotlib`. See its [repository](https://github.com/HiroYokoyama/moleditpy_energy_diagram).
 
 ### Job Server
 
