@@ -90,6 +90,35 @@ curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Instal
 
 -----
 
+## Command line (MoleditPy 5.3.2+)
+
+From MoleditPy 5.3.2, the installer also runs without opening the editor. It uses the same registry, compatibility rules, SHA256 check and install steps as the dialog.
+
+```sh
+moleditpy -r plugin_installer list              # installed plugins and their status
+moleditpy -r plugin_installer list --all        # also plugins that are not installed
+moleditpy -r plugin_installer check             # MoleditPy and plugin updates
+moleditpy -r plugin_installer update --all      # update every out-of-date plugin
+moleditpy -r plugin_installer update xyz_editor # update named plugins
+moleditpy -r plugin_installer install pyscf_calculator
+```
+
+| Command | What it does |
+| :--- | :--- |
+| `list [--all] [--json]` | Name, registry id, installed and latest version, and status — the same statuses as the dialog (*Update Available*, *Up to date*, *Stale*, *Disabled*, …). |
+| `check [--json] [--exit-code]` | Reports a newer MoleditPy on PyPI, plugins with updates, and stale plugins with their replacement. `--exit-code` exits with `1` when anything can be updated. |
+| `update PLUGIN... \| --all` | Updates installed plugins. `--all` takes every plugin marked *Update Available*, disabled ones included and stale ones left out. A named plugin that is up to date is skipped unless `--reinstall` is given. |
+| `install PLUGIN...` | Installs plugins that are not installed yet, and lists missing dependencies with a `pip install` command. |
+
+- A plugin is named by its registry id (the `Id` column of `list --all`) or by its name, in any case; quote names with spaces.
+- `update` and `install` list what they will do and ask `Proceed? [y/N]`. `-y` / `--yes` answers yes; without a terminal they refuse to run unless `--yes` is given. `--dry-run` only lists.
+- A plugin that requires another MoleditPy, Python or OS is skipped with the reason; `--force` installs it anyway. A registry entry without a SHA256 checksum is refused unless `--allow-unverified` is given. A checksum mismatch always stops that plugin.
+- Exit status: `0` success or nothing to do, `1` a plugin failed, was skipped or the confirmation was declined, `2` a usage error, `3` the registry could not be fetched or MoleditPy is older than 5.3.2.
+- An editor that is already running keeps the plugin code it loaded; restart MoleditPy after updating.
+- If you launch MoleditPy as a Python module, use `python -m moleditpy -r plugin_installer ...`.
+
+-----
+
 ## Usage notes
 
 The installed list includes disabled plugins. The project-page button opens an HTTP(S) project link. A failed folder-plugin update restores the installation and settings. Downloads support up to 100 MiB; extracted archives support up to 256 MiB and 10,000 entries.
@@ -104,4 +133,4 @@ The installed list includes disabled plugins. The project-page button opens an H
 
 -----
 
-*This page documents **Plugin Installer v2026.10.30**, and was last updated on 2026-11-03. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Plugin Installer v2026.11.22**, and was last updated on 2026-11-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

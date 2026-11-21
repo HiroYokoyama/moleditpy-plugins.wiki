@@ -88,6 +88,35 @@ curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Instal
 
 -----
 
+## コマンドライン（MoleditPy 5.3.2 以降）
+
+MoleditPy 5.3.2 以降では、エディタを開かずにインストーラーを実行できます。レジストリ、互換性の判定、SHA256 の照合、インストールの手順はダイアログと同じです。
+
+```sh
+moleditpy -r plugin_installer list              # インストール済みプラグインと状態
+moleditpy -r plugin_installer list --all        # 未インストールのものも表示
+moleditpy -r plugin_installer check             # MoleditPy とプラグインの更新を確認
+moleditpy -r plugin_installer update --all      # 更新のあるプラグインをすべて更新
+moleditpy -r plugin_installer update xyz_editor # 指定したプラグインを更新
+moleditpy -r plugin_installer install pyscf_calculator
+```
+
+| コマンド | 内容 |
+| :--- | :--- |
+| `list [--all] [--json]` | 名前、レジストリ ID、インストール済みと最新のバージョン、状態を表示します。状態はダイアログと同じです（*Update Available*、*Up to date*、*Stale*、*Disabled* など）。 |
+| `check [--json] [--exit-code]` | PyPI にある新しい MoleditPy、更新のあるプラグイン、公開終了したプラグインとその後継を表示します。`--exit-code` を付けると、更新できるものがある場合に終了コード `1` を返します。 |
+| `update PLUGIN... \| --all` | インストール済みのプラグインを更新します。`--all` は *Update Available* のものをすべて対象にし、無効化したものは含め、Stale のものは除きます。名前で指定したプラグインが最新の場合は、`--reinstall` を付けない限りスキップします。 |
+| `install PLUGIN...` | まだインストールしていないプラグインを導入し、不足している依存パッケージを `pip install` コマンドとともに表示します。 |
+
+- プラグインはレジストリ ID（`list --all` の `Id` 列）または名前で指定します。大文字・小文字は区別しません。空白を含む名前は引用符で囲んでください。
+- `update` と `install` は、実行内容を表示してから `Proceed? [y/N]` と確認します。`-y` / `--yes` で確認を省略できます。端末がない場合は `--yes` がないと実行しません。`--dry-run` は表示だけ行います。
+- 別の MoleditPy・Python・OS を必要とするプラグインは、理由を表示してスキップします。`--force` で強制的に導入できます。SHA256 チェックサムがないレジストリ項目は、`--allow-unverified` を付けない限り導入しません。チェックサムが一致しない場合は、そのプラグインの導入を必ず中止します。
+- 終了コード: `0` 成功または処理なし、`1` 失敗・スキップ・確認で中止、`2` 使い方の誤り、`3` レジストリを取得できない、または MoleditPy が 5.3.2 より古い。
+- 起動中のエディタは読み込んだ時点のプラグインのまま動作します。更新後は MoleditPy を再起動してください。
+- Python モジュールとして起動する場合は `python -m moleditpy -r plugin_installer ...` を使います。
+
+-----
+
 ## 利用上の注意
 
 インストール済み一覧には無効化したプラグインも表示します。プロジェクトページのボタンは HTTP(S) リンクを開きます。フォルダー型の更新に失敗した場合はインストールと設定を復元します。ダウンロードは100 MiB、展開後は256 MiB・10,000項目まで対応します。
@@ -102,4 +131,4 @@ curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Instal
 
 -----
 
-*このページは **Plugin Installer v2026.10.30** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Plugin Installer v2026.11.22** を対象に、2026-11-22 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
