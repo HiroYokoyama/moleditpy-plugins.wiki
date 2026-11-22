@@ -568,7 +568,7 @@ Draws publication-quality reaction energy profiles in a window of its own, which
 
 ### Job Server
 
-An authenticated shared job queue and headless server that [Job Manager](./Plugin-Job-Manager) can submit to, with an administration plugin and a browser interface. Jobs keep running when MoleditPy closes or the daemon restarts. Jobs execute arbitrary commands under the service account, so admit only trusted users, and **never expose it to the public internet**: use localhost, a private LAN over HTTPS, or a private Tailscale tailnet. `Extensions ▸ Job Server...`. Windows, Linux and WSL; Python `>=3.11`. Dependencies: `fastapi`, `uvicorn`, `cryptography`, `psutil`, `packaging`. See its [repository](https://github.com/HiroYokoyama/moleditpy_job_server).
+An authenticated shared job queue and headless server that [Job Manager](./Plugin-Job-Manager) can submit to, with an administration plugin and a browser interface. Jobs keep running when MoleditPy closes or the daemon restarts. From 1.6.0 the server PC can also run and administer it from a terminal — `start`, `stop`, `drain`, `login`, `queue`, `jobs`, `users` and more, as `moleditpy -r job_server ...` or `moleditpy-job-server ...`; the command line signs in as a device of its own and never takes a password as an argument. Jobs execute arbitrary commands under the service account, so admit only trusted users, and **never expose it to the public internet**: use localhost, a private LAN over HTTPS, or a private Tailscale tailnet. `Extensions ▸ Job Server...`. Windows, Linux and WSL; Python `>=3.11`. Dependencies: `fastapi`, `uvicorn`, `cryptography`, `psutil`, `packaging`. See its [repository](https://github.com/HiroYokoyama/moleditpy_job_server).
 
 -----
 

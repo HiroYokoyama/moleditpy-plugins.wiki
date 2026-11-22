@@ -567,7 +567,7 @@ Markdown のノートをプロジェクトファイルの中に保存します�
 
 ### Job Server
 
-[Job Manager](./Plugin-Job-Manager-JP) から投入できる、認証付きの共有ジョブキューとヘッドレスサーバーです。管理用プラグインとブラウザー画面があります。MoleditPy を閉じてもデーモンを再起動しても、ジョブは実行を続けます。ジョブはサービスアカウントの権限で任意のコマンドを実行するので、信頼できるユーザーだけを許可し、**インターネットには絶対に公開しないでください**。localhost、HTTPS のプライベート LAN、プライベートな Tailscale tailnet で使います。`Extensions ▸ Job Server...`。Windows、Linux、WSL、Python `>=3.11`。依存関係：`fastapi`、`uvicorn`、`cryptography`、`psutil`、`packaging`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_job_server)を参照してください。
+[Job Manager](./Plugin-Job-Manager-JP) から投入できる、認証付きの共有ジョブキューとヘッドレスサーバーです。管理用プラグインとブラウザー画面があります。MoleditPy を閉じてもデーモンを再起動しても、ジョブは実行を続けます。1.6.0 以降は、サーバー PC のターミナルから起動・停止と管理もできます（`start`、`stop`、`drain`、`login`、`queue`、`jobs`、`users` など。`moleditpy -r job_server ...` または `moleditpy-job-server ...`）。コマンドラインは独立した端末としてサインインし、パスワードを引数で受け取ることはありません。ジョブはサービスアカウントの権限で任意のコマンドを実行するので、信頼できるユーザーだけを許可し、**インターネットには絶対に公開しないでください**。localhost、HTTPS のプライベート LAN、プライベートな Tailscale tailnet で使います。`Extensions ▸ Job Server...`。Windows、Linux、WSL、Python `>=3.11`。依存関係：`fastapi`、`uvicorn`、`cryptography`、`psutil`、`packaging`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_job_server)を参照してください。
 
 -----
 
