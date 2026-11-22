@@ -240,6 +240,16 @@ python -m job_manager.api_client submit h2o.inp \
 python -m job_manager.api_client wait <job id> --download
 ```
 
+3.17.0 からは、インストール方法にかかわらず同じコマンドを使えます。
+
+| インストール方法 | 実行するコマンド |
+|---|---|
+| レジストリからのプラグイン（MoleditPy 5.3 以上） | `moleditpy -r job_manager submit ...` |
+| `pip install moleditpy-job-manager` | `moleditpy-job submit ...` |
+| `job_manager` フォルダーのコピー | `python -m job_manager.api_client submit ...` |
+
+レジストリから入れたプラグインには `moleditpy-job` コマンドがないため、`moleditpy -r job_manager` 自身がコマンドを受け付けるようになりました。コマンド（`submit`、`wait`、`download`、`hosts` など）を付けると、ウィンドウを開かず、動いているウィンドウを前面に出すこともしません。付けなければ、これまでどおり Job Monitor が開きます。コマンドはすでに動いている Job Manager に依頼するので、投入したジョブは **Submit Job...** から投入したときと同じく、すぐにその Job Monitor に表示されます。終了コードは、成功で 0、API のエラーで 1、待っていたジョブが DONE 以外で終わったときは 2 です。コマンドの一覧は `moleditpy -r job_manager --help`、各コマンドの説明は `COMMAND --help` で表示されます。
+
 ```python
 from job_manager.api_client import JobManagerClient
 
@@ -377,4 +387,4 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.16.2** を対象に、2026-11-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.17.0** を対象に、2026-11-22 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
