@@ -24,7 +24,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It is require
 - **Large System (Fast) style**: atoms and bonds are drawn by VTK's impostor mapper on the GPU, so 100,000 atoms open in under a second and rotate smoothly. It can be chosen from the 3D Style menu for any structure.
 - **Ask before switching**: when a structure above the threshold (2,000 atoms by default) arrives under another style, the plugin asks whether to switch; "Do not ask again" remembers the answer.
 - **Representations**: Ball and Stick, Spacefill, Licorice, Ribbon, Ribbon + Ligands. Ribbons are coloured by secondary structure, rainbow from N to C terminus, by chain, or one colour, with ribbon and atom opacity.
-- **Trajectories**: multi-model PDB, GRO, multi-frame XYZ and multi-record SDF play with first / previous / play / next / last, a slider, frame rate, step and loop. Frames are read lazily from a memory-mapped file, so long trajectories are never loaded whole.
+- **Trajectories**: multi-model PDB, GRO, multi-frame XYZ and multi-record SDF play with first / previous / play / next / last, a slider, frame rate, step and loop. PDB, GRO and XYZ frames are read lazily from a memory-mapped file, so long trajectories are never loaded whole; SDF records are read into memory when the file opens.
 - **Linked to MoleditPy**: the paused frame is written into the current molecule, so measurement, 3D image export and other plugins work on it. Files above the view-only limit (50,000 atoms by default) are shown by the plugin alone.
 - **Periodic box**: GRO box lines (triclinic included), PDB `CRYST1` and extended-XYZ `Lattice=` cells are drawn and can be switched off.
 - **MoleditPy appearance**: radii, bond colour, CPK colours, lighting and background follow MoleditPy's 3D settings, or the plugin's own values.
@@ -62,7 +62,7 @@ Projects (`.pmeprj`) remember the trajectory file, frame and representation, and
 ## Usage notes
 
 - STL/OBJ export needs real meshes, which the Fast style does not create for atoms and bonds; switch to a standard style to export (a pure ribbon exports). 3D image export works.
-- Atom labels, aromatic rings, bond-order display and stereo labels are not drawn in the Fast style.
+- Atom labels, aromatic rings and stereo labels are not drawn in the Fast style. Double and triple bonds known from an SDF file or the MoleditPy molecule are drawn as parallel cylinders; aromatic bonds, and all bonds found by distance, are drawn as single bonds.
 - Bonds come from the first frame (distance test plus PDB `CONECT`); bonds across periodic boundaries are not drawn.
 - Secondary structure comes from PDB `HELIX`/`SHEET` records; MD output without them is drawn as coil. Binary trajectories (XTC, DCD) are not read; convert them, for example with `gmx trjconv -o traj.gro`.
 - Editing coordinates in 3D detaches the structure from its trajectory; reopen the file to play it again.
