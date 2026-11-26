@@ -14,6 +14,7 @@
 - [All-Trans Optimizer (日本語)](./Plugin-All-Trans-Optimizer-JP) — [EN](./Plugin-All-Trans-Optimizer)
 - [Animated XYZ Giffer (日本語)](./Plugin-Animated-XYZ-Giffer-JP) — [EN](./Plugin-Animated-XYZ-Giffer)
 - [Atom Colorizer (日本語)](./Plugin-Atom-Colorizer-JP) — [EN](./Plugin-Atom-Colorizer)
+- [Atom Index Mapper (日本語)](./Plugin-Atom-Index-Mapper-JP) — [EN](./Plugin-Atom-Index-Mapper)
 - [Auto Rotator (日本語)](./Plugin-Auto-Rotator-JP) — [EN](./Plugin-Auto-Rotator)
 - [Blender Export Pro (日本語)](./Plugin-Blender-Export-Pro-JP) — [EN](./Plugin-Blender-Export-Pro)
 - [Blender Export (日本語)](./Plugin-Blender-Export-JP) — [EN](./Plugin-Blender-Export)
@@ -32,17 +33,28 @@
 - [Crash Traceback Logger (日本語)](./Plugin-Crash-Traceback-Logger-JP) — [EN](./Plugin-Crash-Traceback-Logger)
 - [Cube File Viewer Advanced (日本語)](./Plugin-Cube-File-Viewer-Advanced-JP) — [EN](./Plugin-Cube-File-Viewer-Advanced)
 - [Cube File Viewer (日本語)](./Plugin-Cube-File-Viewer-JP) — [EN](./Plugin-Cube-File-Viewer)
+- [Dark Mode Theme (日本語)](./Plugin-Dark-Mode-Theme-JP) — [EN](./Plugin-Dark-Mode-Theme)
 - [DECIMER Image Importer (日本語)](./Plugin-DECIMER-Image-Importer-JP) — [EN](./Plugin-DECIMER-Image-Importer)
 - [Dummy Atom Mode (日本語)](./Plugin-Dummy-Atom-Mode-JP) — [EN](./Plugin-Dummy-Atom-Mode)
 - [Elemental Analysis (日本語)](./Plugin-Elemental-Analysis-JP) — [EN](./Plugin-Elemental-Analysis)
 - [Encrypted Project (日本語)](./Plugin-Encrypted-Project-JP) — [EN](./Plugin-Encrypted-Project)
+- [Encrypted Project Pro (日本語)](./Plugin-Encrypted-Project-Pro-JP) — [EN](./Plugin-Encrypted-Project-Pro)
+- [Force Field Builder (日本語)](./Plugin-Force-Field-Builder-JP) — [EN](./Plugin-Force-Field-Builder)
+- [GAMESS Input Generator Pro (日本語)](./Plugin-GAMESS-Input-Generator-Pro-JP) — [EN](./Plugin-GAMESS-Input-Generator-Pro)
+- [GAMESS Result Analyzer (日本語)](./Plugin-GAMESS-Result-Analyzer-JP) — [EN](./Plugin-GAMESS-Result-Analyzer)
 - [Gaussian Input Generator Pro (日本語)](./Plugin-Gaussian-Input-Generator-Pro-JP) — [EN](./Plugin-Gaussian-Input-Generator-Pro)
+- [Gaussian Result Analyzer (日本語)](./Plugin-Gaussian-Result-Analyzer-JP) — [EN](./Plugin-Gaussian-Result-Analyzer)
 - [glTF Exporter (日本語)](./Plugin-glTF-Exporter-JP) — [EN](./Plugin-glTF-Exporter)
+- [GROMACS Input Generator (日本語)](./Plugin-GROMACS-Input-Generator-JP) — [EN](./Plugin-GROMACS-Input-Generator)
 - [Group Template (日本語)](./Plugin-Group-Template-JP) — [EN](./Plugin-Group-Template)
 - [High Resolution Imager (日本語)](./Plugin-High-Resolution-Imager-JP) — [EN](./Plugin-High-Resolution-Imager)
 - [HOMA Analyzer (日本語)](./Plugin-HOMA-Analyzer-JP) — [EN](./Plugin-HOMA-Analyzer)
 - [Job Manager (日本語)](./Plugin-Job-Manager-JP) — [EN](./Plugin-Job-Manager)
+- [Job Server (日本語)](./Plugin-Job-Server-JP) — [EN](./Plugin-Job-Server)
+- [LAMMPS Input Generator (日本語)](./Plugin-LAMMPS-Input-Generator-JP) — [EN](./Plugin-LAMMPS-Input-Generator)
+- [Large System Viewer (日本語)](./Plugin-Large-System-Viewer-JP) — [EN](./Plugin-Large-System-Viewer)
 - [MCP Server (日本語)](./Plugin-MCP-Server-JP) — [EN](./Plugin-MCP-Server)
+- [MD System Builder (日本語)](./Plugin-MD-System-Builder-JP) — [EN](./Plugin-MD-System-Builder)
 - [MOPAC Input Generator (日本語)](./Plugin-MOPAC-Input-Generator-JP) — [EN](./Plugin-MOPAC-Input-Generator)
 - [MS Spectrum Simulation Neo (日本語)](./Plugin-MS-Spectrum-Simulation-Neo-JP) — [EN](./Plugin-MS-Spectrum-Simulation-Neo)
 - [Mapped Cube Viewer (日本語)](./Plugin-Mapped-Cube-Viewer-JP) — [EN](./Plugin-Mapped-Cube-Viewer)
@@ -53,6 +65,7 @@
 - [NMR Predictor (CASCADE) (日本語)](./Plugin-NMR-Predictor-CASCADE-JP) — [EN](./Plugin-NMR-Predictor-CASCADE)
 - [NMR Predictor (nmrshiftdb2) (日本語)](./Plugin-NMR-Predictor-nmrshiftdb2-JP) — [EN](./Plugin-NMR-Predictor-nmrshiftdb2)
 - [NWChem Input Generator (日本語)](./Plugin-NWChem-Input-Generator-JP) — [EN](./Plugin-NWChem-Input-Generator)
+- [OpenMM Script Generator (日本語)](./Plugin-OpenMM-Script-Generator-JP) — [EN](./Plugin-OpenMM-Script-Generator)
 - [OPSIN Name to Structure (日本語)](./Plugin-OPSIN-Name-to-Structure-JP) — [EN](./Plugin-OPSIN-Name-to-Structure)
 - [ORCA Input Generator Pro (日本語)](./Plugin-ORCA-Input-Generator-Pro-JP) — [EN](./Plugin-ORCA-Input-Generator-Pro)
 - [ORCA NICS Analyzer (日本語)](./Plugin-ORCA-NICS-Analyzer-JP) — [EN](./Plugin-ORCA-NICS-Analyzer)
@@ -67,6 +80,7 @@
 - [Paste from ChemDraw (日本語)](./Plugin-Paste-from-ChemDraw-JP) — [EN](./Plugin-Paste-from-ChemDraw)
 - [Pets in Editor (日本語)](./Plugin-Pets-in-Editor-JP) — [EN](./Plugin-Pets-in-Editor)
 - [Plugin Installer (日本語)](./Plugin-Plugin-Installer-JP) — [EN](./Plugin-Plugin-Installer)
+- [Project Notes (日本語)](./Plugin-Project-Notes-JP) — [EN](./Plugin-Project-Notes)
 - [Psi4 Input Generator (日本語)](./Plugin-Psi4-Input-Generator-JP) — [EN](./Plugin-Psi4-Input-Generator)
 - [PubChem Name Resolver (日本語)](./Plugin-PubChem-Name-Resolver-JP) — [EN](./Plugin-PubChem-Name-Resolver)
 - [PubChem Structure Identifier (日本語)](./Plugin-PubChem-Structure-Identifier-JP) — [EN](./Plugin-PubChem-Structure-Identifier)
@@ -74,14 +88,17 @@
 - [PySCF Input Generator (日本語)](./Plugin-PySCF-Input-Generator-JP) — [EN](./Plugin-PySCF-Input-Generator)
 - [Python Console (日本語)](./Plugin-Python-Console-JP) — [EN](./Plugin-Python-Console)
 - [Quantum ESPRESSO Input Generator (日本語)](./Plugin-Quantum-ESPRESSO-Input-Generator-JP) — [EN](./Plugin-Quantum-ESPRESSO-Input-Generator)
+- [Reaction Energy Diagram (日本語)](./Plugin-Reaction-Energy-Diagram-JP) — [EN](./Plugin-Reaction-Energy-Diagram)
 - [ReShiki Importer (日本語)](./Plugin-ReShiki-Importer-JP) — [EN](./Plugin-ReShiki-Importer)
 - [Reaction Sketcher (日本語)](./Plugin-Reaction-Sketcher-JP) — [EN](./Plugin-Reaction-Sketcher)
 - [Rotation Giffer (日本語)](./Plugin-Rotation-Giffer-JP) — [EN](./Plugin-Rotation-Giffer)
 - [Settings Saver (日本語)](./Plugin-Settings-Saver-JP) — [EN](./Plugin-Settings-Saver)
 - [Slab Builder (日本語)](./Plugin-Slab-Builder-JP) — [EN](./Plugin-Slab-Builder)
 - [Step Optimizer (日本語)](./Plugin-Step-Optimizer-JP) — [EN](./Plugin-Step-Optimizer)
+- [Strain Homodesmotic Reaction Generator (日本語)](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP) — [EN](./Plugin-Strain-Homodesmotic-Reaction-Generator)
 - [Structural Updater (日本語)](./Plugin-Structural-Updater-JP) — [EN](./Plugin-Structural-Updater)
 - [Symmetry Analyzer (日本語)](./Plugin-Symmetry-Analyzer-JP) — [EN](./Plugin-Symmetry-Analyzer)
+- [Trajectory Analysis (日本語)](./Plugin-Trajectory-Analysis-JP) — [EN](./Plugin-Trajectory-Analysis)
 - [VASP Input Generator (日本語)](./Plugin-VASP-Input-Generator-JP) — [EN](./Plugin-VASP-Input-Generator)
 - [VDW Radii Overlay (日本語)](./Plugin-VDW-Radii-Overlay-JP) — [EN](./Plugin-VDW-Radii-Overlay)
 - [Vector Viewer (日本語)](./Plugin-Vector-Viewer-JP) — [EN](./Plugin-Vector-Viewer)
@@ -92,7 +109,7 @@
 
 -----
 
-## 一覧表（91件）
+## 一覧表（98件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -104,7 +121,7 @@
 | [Cube File Viewer Advanced](#cube-file-viewer-advanced) | File | `.cube`/`.cub` ファイルオープナー | PBR/SSAO レンダリング |
 | [Mapped Cube Viewer](#mapped-cube-viewer) | File, Analysis | Plugins メニュー（レガシー） | 1つの cube をもう1つの等値面にマッピング |
 | [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | Plugins メニュー（レガシー） | cube を最大4つまで同時表示 |
-| [Encrypted Project Pro](#encrypted-project-pro) | File | `.pmeecp` オープナー + `Export ▸ Encrypted Project Pro (.pmeecp)...` | パスワード、鍵ファイル、PEM 鍵、YubiKey PIV |
+| [Encrypted Project Pro](./Plugin-Encrypted-Project-Pro-JP) | File | `.pmeecp` オープナー + `Export ▸ Encrypted Project Pro (.pmeecp)...` | パスワード、鍵ファイル、PEM 鍵、YubiKey PIV — **[詳細ページ](./Plugin-Encrypted-Project-Pro-JP)** |
 | [Encrypted Project](#encrypted-project) | File | `.pmeenc` オープナー + `Export ▸ Export Encrypted (.pmeenc)...` | AES-128 |
 | [Blender Export](#blender-export) | File, Visualization | `Export ▸ Export to Blender Script...` | 素の bpy スクリプト |
 | [POV-Ray Export](#pov-ray-export) | File, Visualization | `Export ▸ Export to POV-Ray Scene...` | |
@@ -126,7 +143,7 @@
 | [Vector Viewer](#vector-viewer) | Utility, Visualization | Plugins メニュー（レガシー） | 例：双極子モーメント |
 | [Advanced Rendering](#advanced-rendering) | Visualization | `Settings ▸ Advanced Graphics Settings` + 3D スタイル | ライティング/SSAO/EDL/PBR |
 | [High Resolution Imager](#high-resolution-imager) | Utility, Visualization | `Export ▸ High Resolution Screenshot...` | |
-| [Dark Mode Theme](#dark-mode-theme) | Visualization | なし — 自動適用 | `autorun()` |
+| [Dark Mode Theme](./Plugin-Dark-Mode-Theme-JP) | Visualization | なし — 自動適用 | `autorun()` — **[詳細ページ](./Plugin-Dark-Mode-Theme-JP)** |
 | [MOPAC Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
 | [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | Plugins メニュー（レガシー） | |
 | [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
@@ -134,9 +151,9 @@
 | [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) | DFT, Generator | `Export ▸ ORCA Input...` | **[詳細ページ](./Plugin-ORCA-Input-Generator-Pro-JP)** |
 | [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) | Analysis, DFT, File | `.out` オープナー + `Extensions ▸ ORCA Result Analyzer` | **[詳細ページ](./Plugin-ORCA-Result-Analyzer-JP)** |
 | [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) | File, Generator | `Export ▸ Gaussian Input...` | **[詳細ページ](./Plugin-Gaussian-Input-Generator-Pro-JP)** |
-| [GAMESS Input Generator Pro](#gamess-input-generator-pro) | File, Generator | `Export ▸ GAMESS Input...` + `File ▸ Import ▸ GAMESS Input...` + `.inp` オープナー | |
-| [Gaussian Result Analyzer](#gaussian-result-analyzer) | Analysis, DFT, File | `.log`/`.out`/`.fchk`/`.fch` オープナー + `Extensions ▸ Gaussian Result Analyzer` | |
-| [GAMESS Result Analyzer](#gamess-result-analyzer) | Analysis, DFT, File | `.log`/`.out` オープナー + `Extensions ▸ GAMESS Result Analyzer` | |
+| [GAMESS Input Generator Pro](./Plugin-GAMESS-Input-Generator-Pro-JP) | File, Generator | `Export ▸ GAMESS Input...` + `File ▸ Import ▸ GAMESS Input...` + `.inp` オープナー | **[詳細ページ](./Plugin-GAMESS-Input-Generator-Pro-JP)** |
+| [Gaussian Result Analyzer](./Plugin-Gaussian-Result-Analyzer-JP) | Analysis, DFT, File | `.log`/`.out`/`.fchk`/`.fch` オープナー + `Extensions ▸ Gaussian Result Analyzer` | **[詳細ページ](./Plugin-Gaussian-Result-Analyzer-JP)** |
+| [GAMESS Result Analyzer](./Plugin-GAMESS-Result-Analyzer-JP) | Analysis, DFT, File | `.log`/`.out` オープナー + `Extensions ▸ GAMESS Result Analyzer` | **[詳細ページ](./Plugin-GAMESS-Result-Analyzer-JP)** |
 | [PySCF Calculator](./Plugin-PySCF-Calculator-JP) | DFT, Optimization, Visualization | `Extensions ▸ PySCF Calculator...` | macOS/Linux/WSL のみ — **[詳細ページ](./Plugin-PySCF-Calculator-JP)** |
 | [CIF Viewer](./Plugin-CIF-Viewer-JP) | File | `View ▸ CIF Viewer Panel` + `.cif` オープナー | **[詳細ページ](./Plugin-CIF-Viewer-JP)** |
 | [Crash Traceback Logger](#crash-traceback-logger) | Utility | 起動時に自動実行（メニューなし） | クラッシュ時のローカルログ |
@@ -175,18 +192,25 @@
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | 周期系 |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | 周期系 |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | (hkl) 面のスラブを切り出して CIF で出力 |
-| [Project Notes](#project-notes) | Utility | `View ▸ Note Editor...` | プロジェクトに保存する Markdown ノート |
-| [Atom Index Mapper](#atom-index-mapper) | Utility, DFT | `3D Edit ▸ Atom Index Mapper...` | NEB/IRC の両端を同じ原子順に |
-| [Reaction Energy Diagram](#reaction-energy-diagram) | Visualization, Analysis | `Extensions ▸ Reaction Energy Diagram...` + `.pmeedg` を開く | 論文品質のエネルギー図 |
-| [Job Server](#job-server) | Utility | `Extensions ▸ Job Server...` | 信頼できるユーザー向けの共有ジョブキュー。プライベートネットワーク専用 |
+| [Project Notes](./Plugin-Project-Notes-JP) | Utility | `View ▸ Note Editor...` | プロジェクトに保存する Markdown ノート — **[詳細ページ](./Plugin-Project-Notes-JP)** |
+| [Atom Index Mapper](./Plugin-Atom-Index-Mapper-JP) | Utility, DFT | `3D Edit ▸ Atom Index Mapper...` | NEB/IRC の両端を同じ原子順に — **[詳細ページ](./Plugin-Atom-Index-Mapper-JP)** |
+| [Reaction Energy Diagram](./Plugin-Reaction-Energy-Diagram-JP) | Visualization, Analysis | `Extensions ▸ Reaction Energy Diagram...` + `.pmeedg` を開く | 論文品質のエネルギー図 — **[詳細ページ](./Plugin-Reaction-Energy-Diagram-JP)** |
+| [Job Server](./Plugin-Job-Server-JP) | Utility | `Extensions ▸ Job Server...` | 信頼できるユーザー向けの共有ジョブキュー。プライベートネットワーク専用 — **[詳細ページ](./Plugin-Job-Server-JP)** |
 | [Job Manager](./Plugin-Job-Manager-JP) | Utility | `Extensions ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH でのクラスタ投入 + `.pmejbs` オープナー — **[詳細ページ](./Plugin-Job-Manager-JP)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | ORCA の `.out` から NICS を読み取り |
-| [Strain Homodesmotic Reaction Generator](#strain-homodesmotic-reaction-generator) | DFT | Analysis メニュー（`add_analysis_tool`） | |
+| [Strain Homodesmotic Reaction Generator](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP) | DFT | Analysis メニュー（`add_analysis_tool`） | **[詳細ページ](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP)** |
 | [Group Template](#group-template) | Editing | プラグインツールバー（**Groups**）＋ `Plugins ▸ Group Template...` | 310種の置換基パレット |
 | [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP) | Import | `Plugins ▸ OPSIN Name to Structure...` | オフラインの IUPAC 名 → 構造変換。JRE が必要 — **[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)** |
 | [ReShiki Importer](./Plugin-ReShiki-Importer-JP) | Import | `.rsk` オープナー + `Edit ▸ Paste from ReShiki` | ReShiki は Ameyanagi 氏による別アプリ — **[専用ページ](./Plugin-ReShiki-Importer-JP)** |
 | [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint-JP) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | PowerPoint の 3D モデルとして貼り付け。クリップボードへのコピーは Windows のみ — **[専用ページ](./Plugin-Paste-3D-to-PowerPoint-JP)** |
 | [glTF Exporter](./Plugin-glTF-Exporter-JP) | File, Visualization | `Export ▸ Export 3D Scene as glTF...` | 画面のカメラ付きで `.glb` または `.gltf` — **[専用ページ](./Plugin-glTF-Exporter-JP)** |
+| [MD System Builder](./Plugin-MD-System-Builder-JP) | Utility, Simulation | `Tools ▸ MD System Builder...` | タンパク質の準備、セル、充填、溶媒和とイオン — **[詳細ページ](./Plugin-MD-System-Builder-JP)** |
+| [Force Field Builder](./Plugin-Force-Field-Builder-JP) | MD, Force Field | `Tools ▸ Force Field Builder...` | OpenFF Sage 2.3.0 と Amber ff14SB を同梱。`moleditpy-mdff` を書き出す — **[詳細ページ](./Plugin-Force-Field-Builder-JP)** |
+| [GROMACS Input Generator](./Plugin-GROMACS-Input-Generator-JP) | Generator | `File ▸ Export ▸ GROMACS Input (.gro/.top/.mdp)...` | **[詳細ページ](./Plugin-GROMACS-Input-Generator-JP)** |
+| [LAMMPS Input Generator](./Plugin-LAMMPS-Input-Generator-JP) | Generator | `File ▸ Export ▸ LAMMPS Input (data + in script)...` | **[詳細ページ](./Plugin-LAMMPS-Input-Generator-JP)** |
+| [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator-JP) | Generator | `File ▸ Export ▸ OpenMM Script...` | OpenMM はスクリプトの実行時のみ必要 — **[詳細ページ](./Plugin-OpenMM-Script-Generator-JP)** |
+| [Large System Viewer](./Plugin-Large-System-Viewer-JP) | Visualization, File | **Large System (Fast)** 3D スタイル + `.pdb`/`.gro`/`.xyz`/`.sdf` オープナー | リボン表示、大きな MD の箱、軌跡の再生 — **[詳細ページ](./Plugin-Large-System-Viewer-JP)** |
+| [Trajectory Analysis](./Plugin-Trajectory-Analysis-JP) | Analysis | `Analysis ▸ Trajectory Analysis...` | RDF、MSD、RMSD/RMSF、回転半径、密度、エネルギー — **[詳細ページ](./Plugin-Trajectory-Analysis-JP)** |
 
 -----
 
@@ -226,7 +250,7 @@ Gaussian Cube ファイル（軌道、密度、その他の体積データ）を
 
 ### Encrypted Project Pro
 
-認証付き暗号でプロジェクトを `.pmeecp` に保存します。パスワード、鍵ファイル、PEM 鍵、YubiKey PIV を使えます。暗号化はすべてローカルで行い、基本プラグインの `.pmeenc` とは別の形式です。`.pmeecp` ファイルオープナーと `Export ▸ Encrypted Project Pro (.pmeecp)...` を登録します。Python `>=3.10, <3.15`。依存関係：`cryptography`、オプション：`yubikey-manager`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_encrypted_project_pro)を参照してください。
+認証付き暗号でプロジェクトを `.pmeecp` に保存します。パスワード、鍵ファイル、PEM 鍵、YubiKey PIV を使えます。暗号化はすべてローカルで行い、基本プラグインの `.pmeenc` とは別の形式です。`.pmeecp` ファイルオープナーと `Export ▸ Encrypted Project Pro (.pmeecp)...` を登録します。Python `>=3.10, <3.15`。依存関係：`cryptography`、オプション：`yubikey-manager`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_encrypted_project_pro)を参照してください。**[詳細ページ](./Plugin-Encrypted-Project-Pro-JP)**
 
 ### Blender Export
 
@@ -326,7 +350,7 @@ Atom Colorizer の結合版です — 3Dビューアでインデックスや原�
 
 ### Dark Mode Theme
 
-読み込み時にアプリケーション全体にダークモードのスタイルシートを自動適用します — メニュー項目のない `autorun()` プラグインで、インストールして再起動するだけです。依存関係：PySide6。
+読み込み時にアプリケーション全体にダークモードのスタイルシートを自動適用します — メニュー項目のない `autorun()` プラグインで、インストールして再起動するだけです。依存関係：PySide6。**[詳細ページ](./Plugin-Dark-Mode-Theme-JP)**
 
 -----
 
@@ -345,15 +369,15 @@ Atom Colorizer の結合版です — 3Dビューアでインデックスや原�
 
 ### GAMESS Input Generator Pro
 
-現在の分子から GAMESS (US) の入力を書き出し、読み戻すこともできます。メソッド、基底、ジョブ、物性のグループビルダー、編集可能なライブプレビュー、プリセット、GAMESS が拒否する入力への警告を備えます。機能の裏付けとなる入力は GAMESS 2024 R2 で実行済みです。`.inp` は ORCA と共通のため、まずファイルのグループを確認し、それ以外は対応するプラグインに渡します。`Export ▸ GAMESS Input...`、`File ▸ Import ▸ GAMESS Input...`。Python `>=3.10, <3.15`。追加の依存関係はありません。引退した旧 GAMESS Input Generator の後継です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro)を参照してください。
+現在の分子から GAMESS (US) の入力を書き出し、読み戻すこともできます。メソッド、基底、ジョブ、物性のグループビルダー、編集可能なライブプレビュー、プリセット、GAMESS が拒否する入力への警告を備えます。機能の裏付けとなる入力は GAMESS 2024 R2 で実行済みです。`.inp` は ORCA と共通のため、まずファイルのグループを確認し、それ以外は対応するプラグインに渡します。`Export ▸ GAMESS Input...`、`File ▸ Import ▸ GAMESS Input...`。Python `>=3.10, <3.15`。追加の依存関係はありません。引退した旧 GAMESS Input Generator の後継です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro)を参照してください。**[詳細ページ](./Plugin-GAMESS-Input-Generator-Pro-JP)**
 
 ### Gaussian Result Analyzer
 
-Gaussian の出力（`.log`、`.out`）とフォーマット済みチェックポイント（`.fchk`、`.fch`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化と緩和スキャンの経路、力、原子電荷、双極子、振動数、熱化学、TD-DFT、NMR、NBO、post-HF エネルギー。`.log` と `.out` は他のプログラムと共通のため、まずヘッダーを確認し、他のプログラムの出力は対応するプラグインに渡します。`Extensions ▸ Gaussian Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow、オプション：nmrsim。引退した Gaussian FCHK Loader、Gaussian Freq Analyzer、Gaussian MO Analyzer の後継です。ORCA の出力については、引退した ORCA Freq Analyzer の後継は [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer)を参照してください。
+Gaussian の出力（`.log`、`.out`）とフォーマット済みチェックポイント（`.fchk`、`.fch`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化と緩和スキャンの経路、力、原子電荷、双極子、振動数、熱化学、TD-DFT、NMR、NBO、post-HF エネルギー。`.log` と `.out` は他のプログラムと共通のため、まずヘッダーを確認し、他のプログラムの出力は対応するプラグインに渡します。`Extensions ▸ Gaussian Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow、オプション：nmrsim。引退した Gaussian FCHK Loader、Gaussian Freq Analyzer、Gaussian MO Analyzer の後継です。ORCA の出力については、引退した ORCA Freq Analyzer の後継は [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer)を参照してください。**[詳細ページ](./Plugin-Gaussian-Result-Analyzer-JP)**
 
 ### GAMESS Result Analyzer
 
-GAMESS (US) の出力（`.log`、`.out`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化の経路、力、原子電荷、双極子、IR と Raman を含む振動数、熱化学、TD-DFT、NMR、Mayer 結合次数、post-HF エネルギー。Gaussian 版と同じく、まずファイルのヘッダーを確認します。`Extensions ▸ GAMESS Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer)を参照してください。
+GAMESS (US) の出力（`.log`、`.out`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化の経路、力、原子電荷、双極子、IR と Raman を含む振動数、熱化学、TD-DFT、NMR、Mayer 結合次数、post-HF エネルギー。Gaussian 版と同じく、まずファイルのヘッダーを確認します。`Extensions ▸ GAMESS Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer)を参照してください。**[詳細ページ](./Plugin-GAMESS-Result-Analyzer-JP)**
 
 ### ORCA xyz2inp GUI
 
@@ -374,6 +398,40 @@ POSCAR/INCAR/KPOINTS を出力します。タスクプリセット（一点計�
 ### Slab Builder
 
 バルク結晶から表面スラブを切り出し、P1 の CIF として書き戻します — 上記 3 つのジェネレーターがそのまま読み込めます。表面の基底は (hkl) ミラー指数から構成され、a/b が表面内、c が積層方向になります。六方晶のミラー・ブラベー指数 `(hkil)` も受け付け、`(hkl)` に折りたたみます。層数、両面に均等に振り分けられる真空層の厚さ、一定厚さの切り出し窓をバルクセル内でスライドさせる終端シフト（終端を走査しても原子数は変わりません）、でき上がったスラブの a/b/c スーパーセルを指定できます。バルクはディスク上の `.cif` または CIF Viewer パネルから取得します。`Structure ▸ Slab Builder...`。
+
+-----
+
+## 分子動力学（MD）
+
+描いた分子や PDB ファイルから、そのまま実行できる GROMACS・LAMMPS・OpenMM の計算までを 7 つのプラグインで扱います。**MD System Builder** が周期系を準備し、**Force Field Builder** が中立形式の `moleditpy-mdff` ファイルにパラメータ化し、3 つの入力ジェネレーターがそこから各エンジンのファイルを書き出し、**Large System Viewer** と **Trajectory Analysis** が結果を読みます。既定の使い方では MoleditPy 以外に何も要りません。Python `>=3.10, <3.15`。
+
+### MD System Builder
+
+周期系を組み立てます。PDB ファイルからのタンパク質の準備、セルの設定、分子の充填、水とイオンによる溶媒和、セルの編集を、5 つのタブを持つドックパネルで行います。`Tools ▸ MD System Builder...`。追加の依存関係はありません。**[詳細ページ](./Plugin-MD-System-Builder-JP)**
+
+### Force Field Builder
+
+力場パラメータを割り当て、GROMACS の `.top`/`.itp`、OpenMM ForceField XML、LAMMPS データ、`moleditpy-mdff` JSON を書き出します。同梱の OpenFF Sage 2.3.0 を内蔵の SMIRNOFF エンジンで適用し、タンパク質には同梱の Amber ff14SB を使います。`Tools ▸ Force Field Builder...`。任意：`openff-toolkit`、`openff-nagl`、`openmmforcefields`、`acpype`、AmberTools、`xtb`。**[詳細ページ](./Plugin-Force-Field-Builder-JP)**
+
+### GROMACS Input Generator
+
+ボックス付きの座標、トポロジー、エネルギー最小化・平衡化・本計算用の `.mdp`、インデックスファイル、実行スクリプトを、ライブプレビュー付きで書き出します。`File ▸ Export ▸ GROMACS Input (.gro/.top/.mdp)...`。**[詳細ページ](./Plugin-GROMACS-Input-Generator-JP)**
+
+### LAMMPS Input Generator
+
+LAMMPS のデータファイルと対応する `in.*` スクリプトを、ライブプレビューと保存前の確認項目付きで書き出します。`File ▸ Export ▸ LAMMPS Input (data + in script)...`。**[詳細ページ](./Plugin-LAMMPS-Input-Generator-JP)**
+
+### OpenMM Script Generator
+
+単独で動く OpenMM の実行スクリプト、ボックス付きの PDB、独自分子用の ForceField XML を書き出します。タンパク質の残基は OpenMM の `amber14-all.xml` に任せます。`File ▸ Export ▸ OpenMM Script...`。任意：`openmm`、`openmmforcefields`。**[詳細ページ](./Plugin-OpenMM-Script-Generator-JP)**
+
+### Large System Viewer
+
+リボン表示のタンパク質、数十万原子の溶媒和した箱、再生できる複数フレームの PDB / GRO / XYZ / SDF 軌跡を、MoleditPy 自身の 3D 表示で扱います。**Large System (Fast)** 3D スタイル、ツールバー、`Settings ▸ Large System Viewer Settings...`。MoleditPy を pip でインストールしている必要があります。**[詳細ページ](./Plugin-Large-System-Viewer-JP)**
+
+### Trajectory Analysis
+
+動径分布関数、平均二乗変位と拡散係数、RMSD と RMSF、回転半径、密度プロファイル、フレームごとのエネルギーを求め、CSV と PNG に書き出します。`Analysis ▸ Trajectory Analysis...`。任意：`matplotlib`。**[詳細ページ](./Plugin-Trajectory-Analysis-JP)**
 
 -----
 
@@ -547,7 +605,7 @@ Paton グループの 3D グラフニューラルネットワーク [CASCADE](ht
 
 ### Strain Homodesmotic Reaction Generator
 
-結合環境からホモデスモティック／等デスミック反応の草案を作成します。参照分子の置換、バランス種の追加・必須指定・左右指定・除外に対応し、分子の同一性、原子数、電荷を使って反応を検証します。**Test Equation** で入力した反応式を判定できます。指定内容はプロジェクトに保存し、結果は CSV/HTML/TXT に出力できます。`Analysis ▸ Homodesmotic Reaction`。依存関係：NumPy、SciPy（SciPy が利用できない場合は元素バランスを使用）。MoleditPy 3.0.0 以降に対応します。
+分子の結合環境から、ホモデスモティック／アイソデスミック反応の下書きを混合整数線形計画法で作ります。参照分子の置き換え、釣り合い用の化学種の追加・必須指定・除外ができ、反応の種類は結果の式から求め直し、釣り合わない下書きは取り繕わずに報告します。**Test Equation** で入力した反応式を判定できます。結果は CSV/HTML/TXT に出力できます。`Analysis ▸ Strain Homodesmotic Reaction Generator`。依存関係：NumPy、SciPy。**[詳細ページ](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP)**
 
 ### Job Manager
 
@@ -555,19 +613,19 @@ SSH 経由でリモートの HPC クラスタに計算を投入し、キュー�
 
 ### Project Notes
 
-Markdown のノートをプロジェクトファイルの中に保存します。**Edit** と **Preview** のタブがあります。ノートを含むプロジェクトを開くとエディターが自動で開き、プロジェクトの保存でノートも保存されます。`View ▸ Note Editor...`。Python `>=3.10, <3.15`。追加の依存関係はありません。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_project_notes)を参照してください。
+Markdown のノートをプロジェクトファイルの中に保存します。**Edit** と **Preview** のタブがあります。ノートを含むプロジェクトを開くとエディターが自動で開き、プロジェクトの保存でノートも保存されます。`View ▸ Note Editor...`。Python `>=3.10, <3.15`。追加の依存関係はありません。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_project_notes)を参照してください。**[詳細ページ](./Plugin-Project-Notes-JP)**
 
 ### Atom Index Mapper
 
-読み込んだ分子の原子番号を、別の構造ファイルの原子順に付け直します。別々に最適化した NEB や IRC の両端をそろえるためのものです。**Match Indices** は 2 つの構造に共通する結合をたどって原子を対応付けるので（すでに重なっている構造なら距離で対応付けることもできます）、反応で変わらない結合はすべて保たれます。水素は結合している重原子に従い、あいまいな箇所は対応を指定して固定できます。レポートには、生成・切断される結合と RMSD が表示されます。**Superimpose** は、読み込んだ分子を形を変えずに原子番号どうしで最小 RMSD になるよう重ね合わせます（Kabsch 法。全原子、重原子のみ、選択した原子から選べます）。XYZ（複数フレームも可）、MOL、SDF、MOL2、PDB を読めます。`3D Edit ▸ Atom Index Mapper...`。Python `>=3.10, <3.15`。追加の依存関係はありません。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_atom_index_mapper)を参照してください。
+読み込んだ分子の原子番号を、別の構造ファイルの原子順に付け直します。別々に最適化した NEB や IRC の両端をそろえるためのものです。**Match Indices** は 2 つの構造に共通する結合をたどって原子を対応付けるので（すでに重なっている構造なら距離で対応付けることもできます）、反応で変わらない結合はすべて保たれます。水素は結合している重原子に従い、あいまいな箇所は対応を指定して固定できます。レポートには、生成・切断される結合と RMSD が表示されます。**Superimpose** は、読み込んだ分子を形を変えずに原子番号どうしで最小 RMSD になるよう重ね合わせます（Kabsch 法。全原子、重原子のみ、選択した原子から選べます）。XYZ（複数フレームも可）、MOL、SDF、MOL2、PDB を読めます。`3D Edit ▸ Atom Index Mapper...`。Python `>=3.10, <3.15`。追加の依存関係はありません。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_atom_index_mapper)を参照してください。**[詳細ページ](./Plugin-Atom-Index-Mapper-JP)**
 
 ### Reaction Energy Diagram
 
-論文品質の反応エネルギー図を専用のウィンドウで描きます。MoleditPy で別のファイルを開いても図は消えません。化合物のエネルギーは手入力、ORCA・Gaussian・GAMESS の出力からの読み取り（*E*、*H*、*G*）、またはインストール済みの Result Analyzer プラグインからの選択で入れます。各準位は数値か化合物の和（`cat + sub`、`2*monomer` など）で書き、最初の準位からの相対値を kcal/mol、kJ/mol、eV、Hartree で表示します。複数の経路、極小と遷移状態、障壁の矢印、構造図、ドラッグや非表示ができるラベルに対応し、フォントや線はすべて調整できます。SVG・PDF・EPS・PNG・TIFF で書き出し、`.pmeedg` またはプロジェクト内に保存します。`Extensions ▸ Reaction Energy Diagram...`。Python `>=3.10, <3.15`。依存関係：`matplotlib`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_energy_diagram)を参照してください。
+論文品質の反応エネルギー図を専用のウィンドウで描きます。MoleditPy で別のファイルを開いても図は消えません。化合物のエネルギーは手入力、ORCA・Gaussian・GAMESS の出力からの読み取り（*E*、*H*、*G*）、またはインストール済みの Result Analyzer プラグインからの選択で入れます。各準位は数値か化合物の和（`cat + sub`、`2*monomer` など）で書き、最初の準位からの相対値を kcal/mol、kJ/mol、eV、Hartree で表示します。複数の経路、極小と遷移状態、障壁の矢印、構造図、ドラッグや非表示ができるラベルに対応し、フォントや線はすべて調整できます。SVG・PDF・EPS・PNG・TIFF で書き出し、`.pmeedg` またはプロジェクト内に保存します。`Extensions ▸ Reaction Energy Diagram...`。Python `>=3.10, <3.15`。依存関係：`matplotlib`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_energy_diagram)を参照してください。**[詳細ページ](./Plugin-Reaction-Energy-Diagram-JP)**
 
 ### Job Server
 
-[Job Manager](./Plugin-Job-Manager-JP) から投入できる、認証付きの共有ジョブキューとヘッドレスサーバーです。管理用プラグインとブラウザー画面があります。MoleditPy を閉じてもデーモンを再起動しても、ジョブは実行を続けます。1.6.0 以降は、サーバー PC のターミナルから起動・停止と管理もできます（`start`、`stop`、`drain`、`login`、`queue`、`jobs`、`users` など。`moleditpy -r job_server ...` または `moleditpy-job-server ...`）。コマンドラインは独立した端末としてサインインし、パスワードを引数で受け取ることはありません。ジョブはサービスアカウントの権限で任意のコマンドを実行するので、信頼できるユーザーだけを許可し、**インターネットには絶対に公開しないでください**。localhost、HTTPS のプライベート LAN、プライベートな Tailscale tailnet で使います。`Extensions ▸ Job Server...`。Windows、Linux、WSL、Python `>=3.11`。依存関係：`fastapi`、`uvicorn`、`cryptography`、`psutil`、`packaging`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_job_server)を参照してください。
+[Job Manager](./Plugin-Job-Manager-JP) から投入できる、認証付きの共有ジョブキューとヘッドレスサーバーです。管理用プラグインとブラウザー画面があります。MoleditPy を閉じてもデーモンを再起動しても、ジョブは実行を続けます。1.6.0 以降は、サーバー PC のターミナルから起動・停止と管理もできます（`start`、`stop`、`drain`、`login`、`queue`、`jobs`、`users` など。`moleditpy -r job_server ...` または `moleditpy-job-server ...`）。コマンドラインは独立した端末としてサインインし、パスワードを引数で受け取ることはありません。ジョブはサービスアカウントの権限で任意のコマンドを実行するので、信頼できるユーザーだけを許可し、**インターネットには絶対に公開しないでください**。localhost、HTTPS のプライベート LAN、プライベートな Tailscale tailnet で使います。`Extensions ▸ Job Server...`。Windows、Linux、WSL、Python `>=3.11`。依存関係：`fastapi`、`uvicorn`、`cryptography`、`psutil`、`packaging`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_job_server)を参照してください。**[詳細ページ](./Plugin-Job-Server-JP)**
 
 -----
 
@@ -592,6 +650,6 @@ Markdown のノートをプロジェクトファイルの中に保存します�
 
 -----
 
-*このカタログは 2026-11-08 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
+*このカタログは 2026-11-26 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
 
 開発・配布処理の共通化は [共通メンテナンスツール](./Shared-Maintenance-Tools-JP) を参照してください。
