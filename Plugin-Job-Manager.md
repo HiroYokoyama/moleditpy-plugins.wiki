@@ -88,9 +88,24 @@ server has it selected. This needs Job Server 0.6.2 and Job Manager 3.9.2 or lat
 a name for the first time replaces the server's local CA, so choose **Trust local server CA...**
 again on each PC.
 
-A job's **File Browser** needs no download or mirror: with nothing local, it lists the job's
+A job's file list, **Job Files** (called File Browser before 3.18.0), needs no download or mirror: with nothing local, it lists the job's
 directory on the host, and opening a file there downloads it first. Double-clicking a finished
 job opens it too. **Download** remains the way to fetch several files at once or choose a folder. From 3.10.0 the browser also lists the host's files after some have been downloaded: local rows appear at once and the host listing is merged in when it arrives.
+
+From 3.18.0 the file lists sort by a click on a header (name, size, type, location), folders
+first and names in natural order (`step2` before `step10`); sizes sort by bytes. Folders start
+closed, and the folder holding the main output is opened. The main output is chosen by
+extension first (`.out`, `.log`, ..., `.xyz`); between files of the same extension the one
+nearest the job directory wins, so a step's copy in a sub-folder does not replace the job's
+own result. **Tail File** and **Download** list files in the same order: Tail File opens the
+folder of the file it picks, Download opens every folder with a ticked file, and a filter in
+Tail File opens every folder with a match.
+
+**Log** (called Tail Log before 3.18.2) leads the row of buttons below the job table. A
+double-click on a job runs Details, Log or Job Files depending on the job's state; the button
+it would press is tinted light green while the job is selected. Once a job has ended,
+**Download when the job ends** in Details is greyed out; the name, fetch patterns and results
+folder stay editable for a later Download.
 
 From 3.11.0 a job waiting on a Job Server shows its place in the queue: **State** reads `PENDING (3 ahead)` or `PENDING (next in line)`, and **Details** has a **Queue position** row. An older server does not report it. From 3.10.1 **Sign in to Job Server...** and **Trust server CA...** show a loading window while they wait; **Cancel** stops waiting, and a device or CA the server already accepted is still saved.
 
@@ -321,7 +336,7 @@ the State column, so a held job counts as waiting.
 is `128 + SIGTERM`, i.e. walltime exceeded, preemption, or a node drain.
 `LOST` means the job left the queue without the wrapper writing its exit code
 at all — a hard kill, an OOM, a node falling over — and the remote directory
-is still listed in the tooltip, with **Download** and **Tail Log** both still
+is still listed in the tooltip, with **Download** and **Log** both still
 working.
 
 A job can also read `LOST` when it *did* finish: its exit-code file was not
@@ -408,7 +423,7 @@ A `.txt` result opens in the plugin's own text window instead of MoleditPy,
 and **Open in Text Viewer** in the result chooser shows *any* file as text,
 whether or not MoleditPy can load it. **Ctrl+F** searches it — Enter or F3 for
 the next match, Shift for the one before. The file is read once and closed, so
-the window never holds it locked. **Tail Log** uses the text viewer.
+the window never holds it locked. **Log** uses the text viewer.
 **Details** opens the job record, files and folders, and queue settings.
 
 A file's Text Viewer is read only until **File > Edit Mode** (Ctrl+E) is on, and
@@ -680,4 +695,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.17.0**, and was last updated on 2026-11-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.18.3**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
