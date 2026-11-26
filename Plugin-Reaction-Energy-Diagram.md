@@ -1,0 +1,54 @@
+# Plugin: Reaction Energy Diagram
+
+**Reaction Energy Diagram** draws publication-quality reaction energy profiles in a window of its own. Collect the energies of the compounds as you open their calculations one after another, write each level as a sum of compounds, and export the figure as SVG, PDF, EPS, PNG or TIFF. Opening another file or **File ▸ New** in MoleditPy never clears the diagram, so values can be gathered across many output files.
+
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_energy_diagram`](https://github.com/HiroYokoyama/moleditpy_energy_diagram) |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.10, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
+| Menu location | `Extensions ▸ Reaction Energy Diagram...` + `.pmeedg` opener |
+| Extra dependencies | `matplotlib` |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+![Reaction Energy Diagram](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_energy_diagram/main/img/main.png)
+
+-----
+
+## 1. Features
+
+- **Compounds**: energies in Hartree read from ORCA, Gaussian and GAMESS output (electronic energy *E*, enthalpy *H* or Gibbs energy *G*; the last value in the file). **From Open Document** reads the output MoleditPy has open; reading a file again updates the compound of the same name. Energies can also be typed.
+- **From Result Analyzer**: with the [ORCA](./Plugin-ORCA-Result-Analyzer), [Gaussian](./Plugin-Gaussian-Result-Analyzer) or [GAMESS](./Plugin-GAMESS-Result-Analyzer) Result Analyzer installed, pick any value it has read: final SCF energy, E + ZPE, U, H, G, or the ZPE, enthalpy and Gibbs corrections (for example a high-level single point plus a low-level `Gcorr`).
+- **Levels**: a number in the input unit or an expression of compounds — `cat + sub`, `TS1 - cat`, `2*monomer`, `{Pd(PPh3)2} + L`. Values are shown relative to the first level of the first visible pathway, in kcal/mol, kJ/mol, eV or Hartree.
+- **Pathways**: several, each in its own colour and shown or hidden. A new pathway copies the steps of the current one. Levels are minima or transition states, placed in order or at a chosen position so pathways can share or skip steps.
+- **Mouse placement**: drag any label, value, structure or barrier value; right-click it to hide, edit or reset it; click a level to find it in the table.
+- **Style**: fonts, sizes and colours for every text element; IUPAC quantity symbols by default (Δ*G*, Δ*G*‡) and matplotlib math text in labels; number format; dashed, dotted, solid, smooth-curve or no connectors; barrier arrows from the minimum before each transition state; 2D structures drawn from SMILES (or from the molecule loaded in MoleditPy); axes, legend, figure size and background. **Reset Style to Defaults** puts it all back.
+- The figure on screen has the exported size. SVG keeps text as text; PDF and EPS embed the fonts.
+- **Files**: diagrams save as `.pmeedg`, which MoleditPy opens directly, and optionally inside the `.pmeprj` project. The current diagram is kept between sessions even when never saved.
+
+-----
+
+## 2. Typical workflow
+
+1. Open `Extensions ▸ Reaction Energy Diagram...`.
+2. On the **Compounds** tab choose *G*, *H* or *E* and add the outputs with **From Output Files...**, or use **From Open Document** while going through the calculations.
+3. On the **Levels** tab add a level per step, for example `cat + sub` for the start and `TS1` for the transition state.
+4. Set the look on the **Style** tab, drag labels into place, and use **File ▸ Export Image...** or **Copy Image**.
+5. **File ▸ Save** writes a `.pmeedg` file.
+
+The window also runs on its own: `python -m energy_diagram [file.pmeedg]`.
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer), [Gaussian Result Analyzer](./Plugin-Gaussian-Result-Analyzer), [GAMESS Result Analyzer](./Plugin-GAMESS-Result-Analyzer), [Atom Index Mapper](./Plugin-Atom-Index-Mapper)
+
+-----
+
+*This page documents **Reaction Energy Diagram v0.0.3**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
