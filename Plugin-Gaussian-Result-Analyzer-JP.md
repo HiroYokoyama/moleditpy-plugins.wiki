@@ -1,0 +1,96 @@
+# Plugin: Gaussian Result Analyzer（日本語）
+
+**Gaussian Result Analyzer** は、Gaussian の出力（`.log`、`.out`）と formatted checkpoint（`.fchk`、`.fch`）を読み、軌道、基準振動、スペクトル、電荷、最適化経路を解析ウィンドウで表示します。MoleditPy のウィンドウの隣で動き、軌道・基準振動・スキャン点を選ぶと MoleditPy の 3D 表示が追従します。パーサーと軌道エンジンは実際の Gaussian 16 の出力で確認しています。
+
+Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独立したプロジェクトで、Gaussian, Inc. との提携や承認はありません。読み込むファイルを作るには、ライセンスを受けた Gaussian が必要です。
+
+| | |
+| :--- | :--- |
+| リポジトリ | [`moleditpy_gaussian_result_analyzer`](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) |
+| 作者 | HiroYokoyama |
+| 対応 OS | Windows, macOS, Linux, WSL |
+| 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
+| メニュー位置 | `.log` / `.out` / `.fchk` / `.fch` のオープナー + `Extensions ▸ Gaussian Result Analyzer` |
+| 追加の依存関係 | RDKit, PySide6, matplotlib, Pillow。任意で `nmrsim` |
+
+インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。廃止された Gaussian FCHK Loader、Gaussian Freq Analyzer、Gaussian MO Analyzer を置き換えます。
+
+![Formaldehyde HOMO](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/main/img/mo.png)
+
+-----
+
+## 1. 解析
+
+メインウィンドウには解析ごとのボタンがあり、出力にそのデータがあるときに有効になります。
+
+- **SCF の推移**：ジョブ中のすべての SCF について、反復回数に対するエネルギー。
+- **分子軌道**：HOMO/LUMO を示したエネルギー準位と、制限・非制限波動関数の 3D 等値面。純粋・デカルトの d・f 殻と純粋 g 殻に対応します。**Compare MOs** で最大 4 つの軌道を並べられます。
+- **最適化とスキャン**：ステップに対するエネルギー、緩和スキャンではスキャン座標に対するエネルギー。アニメーションと GIF 書き出し付き。
+- **力**：各構造の勾配を、表示している向きに回転して示します。
+- **原子電荷**：Mulliken、APT、CHELPG、Merz-Kollman、Hirshfeld、CM5、NPA。
+- **双極子モーメント**：構造上のベクトルとして表示。
+- **振動数**：IR と Raman 強度付きの基準振動をアニメーション表示。
+- **熱化学**：ZPE、エンタルピー、ギブズエネルギー、エントロピー項。
+- **TD-DFT**：励起状態とシミュレートしたスペクトル。
+- **NMR**：遮蔽定数と J 結合、シミュレートしたスペクトル。
+- **NBO**：自然軌道と二次摂動 E(2) 相互作用。
+- **post-HF エネルギー**：MP2、CCSD、CCSD(T) の補正と D3 分散。
+
+`.log` と `.out` はほかのプログラムと共通の拡張子なので、まずヘッダーを確認し、ほかのプログラムの出力はそれを扱うプラグインに渡します。
+
+![Benzene IR-active mode with displacement vectors](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/main/img/frequencies.png)
+
+-----
+
+## 2. 出力ファイルと formatted checkpoint
+
+`.log`/`.out` と `.fchk`/`.fch` は、同じ **Open** ボタン、File ▸ Open、ドロップで開けます。どちらかを開くと、同じ名前で同じジョブのもう一方が隣にあればそれも使うので、`Pop=Full` のないジョブでも `formchk job.chk job.fchk` で 3D の軌道を表示できます。checkpoint だけでも、構造、軌道、電荷、双極子、力、基準振動、励起状態、最適化ステップが得られます。
+
+一部の解析で route セクションに必要なキーワード：
+
+| 解析 | route キーワード |
+| :--- | :--- |
+| 3D の軌道 | `Pop=Full GFInput IOp(6/7=3)` |
+| CHELPG・Merz-Kollman 電荷 | `Pop=CHELPG` または `Pop=MK` |
+| Hirshfeld・CM5 電荷 | `Pop=Hirshfeld` |
+| NBO | `Pop=NBO` |
+| Raman | `Freq=Raman` |
+| 力 | `Force`、または `#P` 付きの `Opt` |
+| J 結合 | `NMR=(GIAO,SpinSpin)` |
+| SCF の推移 | `#P` |
+
+MO ウィンドウには、軌道用のキーワードをクリップボードにコピーするボタンがあります。
+
+-----
+
+## 3. コマンドライン
+
+ウィンドウなしでも動くので、スクリプト、バッチジョブ、リモートシェルから使えます（MoleditPy 5.3.0 以降）。
+
+```bash
+moleditpy -r gaussian_result_analyzer parse job.log                 # 要約
+moleditpy -r gaussian_result_analyzer parse job.log --json -s thermal -s frequencies
+moleditpy -r gaussian_result_analyzer xyz job.log -o final.xyz      # 最終構造
+moleditpy -r gaussian_result_analyzer xyz job.log --all -o path.xyz # 全ステップ
+```
+
+`parse` は要約（バージョン、終了状態、組成式、電荷と多重度、SCF エネルギー、<S²>、HOMO/LUMO ギャップ、双極子、最適化、振動数、ギブズエネルギー、励起状態、NMR、電荷、NBO）を、`--json` ではウィンドウが読むデータを出力します。`xyz` は最終構造を、`--all` ではスキャン・IRC の各点または最適化の各サイクルを、コメント行にエネルギーを付けて書き出します。プラグインを含むフォルダーから `python -m gaussian_result_analyzer ...` としても同じです。
+
+-----
+
+## 利用上の注意
+
+デカルト g 関数には対応していません。間違った軌道を表示するのではなく、軌道ウィンドウが描画を断ります。すべての機能は、リポジトリのテストにある実際の Gaussian 16 のジョブで確認しています。
+
+-----
+
+## 4. See also
+
+- [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
+- [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP)、[ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP)、[GAMESS Result Analyzer](./Plugin-GAMESS-Result-Analyzer-JP)
+
+-----
+
+*このページは **Gaussian Result Analyzer v1.3.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
