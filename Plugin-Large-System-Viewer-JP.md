@@ -1,0 +1,79 @@
+# Plugin: Large System Viewer（日本語）
+
+**Large System Viewer** は、大きな系を MoleditPy 自身の 3D 表示で扱います。リボン表示のタンパク質、数十万原子の溶媒和した MD の箱、再生できる複数フレームの PDB / GRO / XYZ / SDF 軌跡です。
+
+| | |
+| :--- | :--- |
+| リポジトリ | [`moleditpy_large_system_viewer`](https://github.com/HiroYokoyama/moleditpy_large_system_viewer) |
+| 作者 | HiroYokoyama |
+| 対応 OS | Windows, macOS, Linux, WSL（pip でインストールした MoleditPy。exe/app のパッケージ版は対象外） |
+| 対応 Python | `>=3.10, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
+| メニュー位置 | **Large System (Fast)** 3D スタイル + ツールバー + `Settings ▸ Large System Viewer Settings...`。`.pdb`、`.ent`、`.gro`、`.xyz`、`.sdf` のオープナー |
+| 追加の依存関係 | なし |
+
+インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。溶媒和した箱は MoleditPy の標準スタイルには大きすぎるため、[MD System Builder](./Plugin-MD-System-Builder-JP) ではこのプラグインが必須です。
+
+![A solvated protein trajectory in the Fast style with its periodic box](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_large_system_viewer/main/docs/images/solvated_protein.png)
+
+-----
+
+## 1. 主な機能
+
+- **Large System (Fast) スタイル**：原子と結合を VTK のインポスター描画で GPU 上に描くので、10 万原子でも 1 秒かからずに開き、滑らかに回転できます。3D Style メニューから任意の構造に選べます。
+- **切り替え前の確認**：しきい値（既定 2,000 原子）を超える構造がほかのスタイルで来ると、切り替えるか尋ねます。「Do not ask again」で答えを記憶します。
+- **表示形式**：Ball and Stick、Spacefill、Licorice、Ribbon、Ribbon + Ligands。リボンは二次構造、N 末端から C 末端への虹色、鎖ごと、単色で色分けでき、リボンと原子の不透明度も変えられます。
+- **軌跡**：複数モデルの PDB、GRO、複数フレームの XYZ、複数レコードの SDF を、先頭・前・再生・次・末尾のボタン、スライダー、フレームレート、ステップ、ループで再生します。フレームはメモリマップしたファイルから必要なときに読むので、長い軌跡でも全体を読み込みません。
+- **MoleditPy との連携**：一時停止したフレームを現在の分子に書き込むので、計測、3D 画像の書き出し、ほかのプラグインがそのフレームに働きます。表示専用の上限（既定 50,000 原子）を超えるファイルはプラグインだけで表示します。
+- **周期ボックス**：GRO のボックス行（三斜晶も可）、PDB の `CRYST1`、拡張 XYZ の `Lattice=` のセルを描き、オフにもできます。
+- **MoleditPy の見た目**：半径、結合色、CPK 色、ライティング、背景は MoleditPy の 3D 設定に従うか、プラグイン独自の値を使います。
+- **[CIF Viewer](./Plugin-CIF-Viewer-JP) との連携**：大きな CIF のスーパーセルにも Fast スタイルを提案し、CIF Viewer のセル表示を保ちます。
+
+![Ribbon + Ligands, rainbow coloured, water hidden](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_large_system_viewer/main/docs/images/protein_ribbon.png)
+
+-----
+
+## 2. 設定
+
+設定はタブに分かれ、別ウィンドウまたは右側のパネルに表示し、プラグインの隣の `settings.json` に保存します。タブごとに Reset ボタンがあります。入力欄は一度クリックしてからでないとマウスホイールに反応しません。
+
+| タブ | 設定 |
+| :--- | :--- |
+| Structure | 表示形式、毎秒フレーム数、ステップ、ループ、往復再生 |
+| Appearance | MoleditPy の見た目を使うか、原子と結合の大きさ、結合の色、鏡面反射、水素、水、原子の不透明度、Ribbon + Ligands の配位子スタイル |
+| Ribbon | 色分け、ヘリックス・シート・コイルと単色の色、幅、滑らかさ、不透明度 |
+| Box | ボックスの表示、色、線幅 |
+| Behaviour | 大きな構造での動作（尋ねる・常に切り替える・保つ）、しきい値、小さな構造で元のスタイルに戻すか、表示専用の上限、設定の開き方、ツールバーの表示と位置 |
+
+プロジェクト（`.pmeprj`）は軌跡ファイル、フレーム、表示形式を記憶し、ファイルが残っていれば読み込み時に軌跡をつなぎ直します。
+
+-----
+
+## 3. 典型的なワークフロー
+
+1. `.pdb`、`.ent`、`.gro`、`.xyz`、`.sdf` ファイルを開く（File ▸ Open、File ▸ Import、コマンドライン、ドラッグ＆ドロップ）。小さな単一フレームのファイルはこれまでどおり開きます。
+2. 大きな構造では **Yes** を選んで Fast スタイルにする。ツールバーが現れ、3D 表示の隣に設定が開きます。
+3. 表示形式を選び、ツールバーでフレームを再生する。
+4. Fast スタイルをやめるには、MoleditPy の **3D Style** メニューでほかのスタイルを選ぶ。
+
+-----
+
+## 利用上の注意
+
+- STL/OBJ の書き出しには実際のメッシュが必要ですが、Fast スタイルは原子と結合のメッシュを作りません。書き出すときは標準のスタイルに切り替えてください（リボンだけなら書き出せます）。3D 画像の書き出しは使えます。
+- Fast スタイルでは、原子ラベル、芳香環、結合次数の表示、立体ラベルを描きません。
+- 結合は最初のフレームから決めます（距離による判定と PDB の `CONECT`）。周期境界をまたぐ結合は描きません。
+- 二次構造は PDB の `HELIX`/`SHEET` レコードから取ります。それがない MD の出力はコイルとして描きます。バイナリの軌跡（XTC、DCD）は読めないので、`gmx trjconv -o traj.gro` などで変換してください。
+- 3D で座標を編集すると、構造は軌跡から切り離されます。再生するにはファイルを開き直してください。
+
+-----
+
+## 4. See also
+
+- [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
+- [MD System Builder](./Plugin-MD-System-Builder-JP)、[Trajectory Analysis](./Plugin-Trajectory-Analysis-JP)、[CIF Viewer](./Plugin-CIF-Viewer-JP)
+
+-----
+
+*このページは **Large System Viewer v0.2.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
