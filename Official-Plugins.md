@@ -205,13 +205,13 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [ReShiki Importer](./Plugin-ReShiki-Importer) | Import | `.rsk` opener + `Edit ▸ Paste from ReShiki` | ReShiki is a separate app by Ameyanagi — **[full page](./Plugin-ReShiki-Importer)** |
 | [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | native PowerPoint 3D model; clipboard copy Windows-only — **[full page](./Plugin-Paste-3D-to-PowerPoint)** |
 | [glTF Exporter](./Plugin-glTF-Exporter) | File, Visualization | `Export ▸ Export 3D Scene as glTF...` | `.glb` or `.gltf` with the view's camera — **[full page](./Plugin-glTF-Exporter)** |
-| [MD System Builder](./Plugin-MD-System-Builder) | Utility, Simulation | `Tools ▸ MD System Builder...` | protein preparation, cell, packing, solvation and ions — **[full page](./Plugin-MD-System-Builder)** |
-| [Force Field Builder](./Plugin-Force-Field-Builder) | MD, Force Field | `Tools ▸ Force Field Builder...` | OpenFF Sage 2.3.0 and Amber ff14SB bundled; writes `moleditpy-mdff` — **[full page](./Plugin-Force-Field-Builder)** |
-| [GROMACS Input Generator](./Plugin-GROMACS-Input-Generator) | Generator | `File ▸ Export ▸ GROMACS Input (.gro/.top/.mdp)...` | **[full page](./Plugin-GROMACS-Input-Generator)** |
-| [LAMMPS Input Generator](./Plugin-LAMMPS-Input-Generator) | Generator | `File ▸ Export ▸ LAMMPS Input (data + in script)...` | **[full page](./Plugin-LAMMPS-Input-Generator)** |
-| [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator) | Generator | `File ▸ Export ▸ OpenMM Script...` | OpenMM needed only to run the script — **[full page](./Plugin-OpenMM-Script-Generator)** |
-| [Large System Viewer](./Plugin-Large-System-Viewer) | Visualization, File | **Large System (Fast)** 3D style + `.pdb`/`.gro`/`.xyz`/`.sdf` opener | ribbons, large MD boxes, trajectory playback — **[full page](./Plugin-Large-System-Viewer)** |
-| [Trajectory Analysis](./Plugin-Trajectory-Analysis) | Analysis | `Analysis ▸ Trajectory Analysis...` | RDF, MSD, RMSD/RMSF, Rg, density, energies — **[full page](./Plugin-Trajectory-Analysis)** |
+| [MD System Builder](./Plugin-MD-System-Builder) | Utility, MD | `Tools ▸ MD System Builder...` | protein preparation, cell, packing, solvation and ions — **[full page](./Plugin-MD-System-Builder)** |
+| [Force Field Builder](./Plugin-Force-Field-Builder) | MD | `Tools ▸ Force Field Builder...` | OpenFF Sage 2.3.0 and Amber ff14SB bundled; writes `moleditpy-mdff` — **[full page](./Plugin-Force-Field-Builder)** |
+| [GROMACS Input Generator](./Plugin-GROMACS-Input-Generator) | Generator, MD | `File ▸ Export ▸ GROMACS Input (.gro/.top/.mdp)...` | **[full page](./Plugin-GROMACS-Input-Generator)** |
+| [LAMMPS Input Generator](./Plugin-LAMMPS-Input-Generator) | Generator, MD | `File ▸ Export ▸ LAMMPS Input (data + in script)...` | **[full page](./Plugin-LAMMPS-Input-Generator)** |
+| [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator) | Generator, MD | `File ▸ Export ▸ OpenMM Script...` | OpenMM needed only to run the script — **[full page](./Plugin-OpenMM-Script-Generator)** |
+| [Large System Viewer](./Plugin-Large-System-Viewer) | Visualization, File, MD | **Large System (Fast)** 3D style + `.pdb`/`.gro`/`.xyz`/`.sdf` opener | ribbons, large MD boxes, trajectory playback — **[full page](./Plugin-Large-System-Viewer)** |
+| [Trajectory Analysis](./Plugin-Trajectory-Analysis) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF, MSD, RMSD/RMSF, Rg, density, energies — **[full page](./Plugin-Trajectory-Analysis)** |
 
 -----
 

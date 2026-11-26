@@ -81,4 +81,4 @@ MoleditPy は元に戻す操作とプロジェクト保存で `moleditpy_cell` �
 
 -----
 
-*このページは **GROMACS Input Generator v0.1.1** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GROMACS Input Generator v0.1.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

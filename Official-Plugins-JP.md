@@ -204,13 +204,13 @@
 | [ReShiki Importer](./Plugin-ReShiki-Importer-JP) | Import | `.rsk` オープナー + `Edit ▸ Paste from ReShiki` | ReShiki は Ameyanagi 氏による別アプリ — **[専用ページ](./Plugin-ReShiki-Importer-JP)** |
 | [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint-JP) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | PowerPoint の 3D モデルとして貼り付け。クリップボードへのコピーは Windows のみ — **[専用ページ](./Plugin-Paste-3D-to-PowerPoint-JP)** |
 | [glTF Exporter](./Plugin-glTF-Exporter-JP) | File, Visualization | `Export ▸ Export 3D Scene as glTF...` | 画面のカメラ付きで `.glb` または `.gltf` — **[専用ページ](./Plugin-glTF-Exporter-JP)** |
-| [MD System Builder](./Plugin-MD-System-Builder-JP) | Utility, Simulation | `Tools ▸ MD System Builder...` | タンパク質の準備、セル、充填、溶媒和とイオン — **[詳細ページ](./Plugin-MD-System-Builder-JP)** |
-| [Force Field Builder](./Plugin-Force-Field-Builder-JP) | MD, Force Field | `Tools ▸ Force Field Builder...` | OpenFF Sage 2.3.0 と Amber ff14SB を同梱。`moleditpy-mdff` を書き出す — **[詳細ページ](./Plugin-Force-Field-Builder-JP)** |
-| [GROMACS Input Generator](./Plugin-GROMACS-Input-Generator-JP) | Generator | `File ▸ Export ▸ GROMACS Input (.gro/.top/.mdp)...` | **[詳細ページ](./Plugin-GROMACS-Input-Generator-JP)** |
-| [LAMMPS Input Generator](./Plugin-LAMMPS-Input-Generator-JP) | Generator | `File ▸ Export ▸ LAMMPS Input (data + in script)...` | **[詳細ページ](./Plugin-LAMMPS-Input-Generator-JP)** |
-| [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator-JP) | Generator | `File ▸ Export ▸ OpenMM Script...` | OpenMM はスクリプトの実行時のみ必要 — **[詳細ページ](./Plugin-OpenMM-Script-Generator-JP)** |
-| [Large System Viewer](./Plugin-Large-System-Viewer-JP) | Visualization, File | **Large System (Fast)** 3D スタイル + `.pdb`/`.gro`/`.xyz`/`.sdf` オープナー | リボン表示、大きな MD の箱、軌跡の再生 — **[詳細ページ](./Plugin-Large-System-Viewer-JP)** |
-| [Trajectory Analysis](./Plugin-Trajectory-Analysis-JP) | Analysis | `Analysis ▸ Trajectory Analysis...` | RDF、MSD、RMSD/RMSF、回転半径、密度、エネルギー — **[詳細ページ](./Plugin-Trajectory-Analysis-JP)** |
+| [MD System Builder](./Plugin-MD-System-Builder-JP) | Utility, MD | `Tools ▸ MD System Builder...` | タンパク質の準備、セル、充填、溶媒和とイオン — **[詳細ページ](./Plugin-MD-System-Builder-JP)** |
+| [Force Field Builder](./Plugin-Force-Field-Builder-JP) | MD | `Tools ▸ Force Field Builder...` | OpenFF Sage 2.3.0 と Amber ff14SB を同梱。`moleditpy-mdff` を書き出す — **[詳細ページ](./Plugin-Force-Field-Builder-JP)** |
+| [GROMACS Input Generator](./Plugin-GROMACS-Input-Generator-JP) | Generator, MD | `File ▸ Export ▸ GROMACS Input (.gro/.top/.mdp)...` | **[詳細ページ](./Plugin-GROMACS-Input-Generator-JP)** |
+| [LAMMPS Input Generator](./Plugin-LAMMPS-Input-Generator-JP) | Generator, MD | `File ▸ Export ▸ LAMMPS Input (data + in script)...` | **[詳細ページ](./Plugin-LAMMPS-Input-Generator-JP)** |
+| [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator-JP) | Generator, MD | `File ▸ Export ▸ OpenMM Script...` | OpenMM はスクリプトの実行時のみ必要 — **[詳細ページ](./Plugin-OpenMM-Script-Generator-JP)** |
+| [Large System Viewer](./Plugin-Large-System-Viewer-JP) | Visualization, File, MD | **Large System (Fast)** 3D スタイル + `.pdb`/`.gro`/`.xyz`/`.sdf` オープナー | リボン表示、大きな MD の箱、軌跡の再生 — **[詳細ページ](./Plugin-Large-System-Viewer-JP)** |
+| [Trajectory Analysis](./Plugin-Trajectory-Analysis-JP) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF、MSD、RMSD/RMSF、回転半径、密度、エネルギー — **[詳細ページ](./Plugin-Trajectory-Analysis-JP)** |
 
 -----
 

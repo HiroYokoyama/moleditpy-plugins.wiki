@@ -80,4 +80,4 @@ The settings and the cell are stored with the project.
 
 -----
 
-*This page documents **OpenMM Script Generator v0.1.3**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OpenMM Script Generator v0.1.4**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
