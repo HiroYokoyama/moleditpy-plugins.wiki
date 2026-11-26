@@ -1,0 +1,94 @@
+# Plugin: GAMESS Result Analyzer（日本語）
+
+**GAMESS Result Analyzer** は、GAMESS (US) の出力（`.log`、`.out`）を読み、軌道、基準振動、スペクトル、電荷、最適化経路を解析ウィンドウで表示します。MoleditPy のウィンドウの隣で動き、軌道・基準振動・最適化ステップを選ぶと MoleditPy の 3D 表示が追従します。パーサーと軌道エンジンは GAMESS 2024 R2 の実際の出力で確認しています。
+
+このプラグインは独立したプロジェクトで、アイオワ州立大学の Gordon グループとの提携や承認はありません。読み込むファイルを作るには GAMESS が必要です。
+
+| | |
+| :--- | :--- |
+| リポジトリ | [`moleditpy_gamess_result_analyzer`](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer) |
+| 作者 | HiroYokoyama |
+| 対応 OS | Windows, macOS, Linux, WSL |
+| 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
+| メニュー位置 | `.log` / `.out` のオープナー + `Extensions ▸ GAMESS Result Analyzer` |
+| 追加の依存関係 | RDKit, PySide6, matplotlib, Pillow |
+
+インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+
+![MoleditPy with the GAMESS Result Analyzer open on a benzene optimization and Hessian](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gamess_result_analyzer/main/img/main.png)
+
+-----
+
+## 1. 解析
+
+メインウィンドウには解析ごとのボタンがあり、出力にそのデータがあるときに有効になります。
+
+- **SCF の推移**：ジョブ中のすべての SCF（RHF、UHF、ROHF）について、反復回数に対するエネルギー。
+- **分子軌道**：HOMO/LUMO を示したエネルギー準位と、制限・非制限波動関数の 3D 等値面（s から g 殻）。**Compare MOs** で最大 4 つの軌道を並べられます。
+- **最適化**：ステップに対するエネルギー。アニメーションと GIF 書き出し付き。
+- **力**：各構造の勾配。
+- **原子電荷**：Mulliken、Lowdin、`$ELPOT`/`$PDC` によるフィット ESP 電荷。
+- **双極子モーメント**：構造上のベクトルとして表示。
+- **振動数**：IR 強度付きの基準振動と、`RUNTYP=RAMAN` による Raman 活性をアニメーション表示。
+- **熱化学**：ZPE、エンタルピー、ギブズエネルギー、エントロピー項。
+- **TD-DFT**：励起状態とシミュレートした吸収スペクトル。
+- **NMR**：GIAO 遮蔽定数とスティックスペクトル。
+- **結合解析**：Mayer 結合次数。
+- **post-HF エネルギー**：MP2、SCS-MP2、CCSD、CCSD(T) と分散補正。
+
+`.log` と `.out` はほかのプログラムと共通の拡張子なので、まずヘッダーを確認し、ほかのプログラムの出力はそれを扱うプラグインに渡します。
+
+-----
+
+## 2. 入力のキーワード
+
+| 解析 | 入力 |
+| :--- | :--- |
+| すべての軌道の 3D 表示 | `$CONTRL NPRINT=7 $END` と一点計算 |
+| フィット ESP 電荷 | `$ELPOT IEPOT=1 WHERE=PDC OUTPUT=BOTH $END` と `$PDC PTSEL=CHELPG CONSTR=CHARGE $END` |
+| 振動数 | `RUNTYP=HESSIAN` |
+| Raman | `RUNTYP=RAMAN` と、Hessian の punch ファイルからの `$HESS` と `$DIPDR` |
+| TD-DFT | `TDDFT=EXCITE` と `DFTTYP` |
+| NMR | `RUNTYP=NMR`、1 コアで。RHF のみ |
+| CCSD・CCSD(T) | `CCTYP=` と、0 より大きい `$SYSTEM MEMDDI` |
+
+MO ウィンドウには、軌道用のキーワードをクリップボードにコピーするボタンがあります。これらの入力は [GAMESS Input Generator Pro](./Plugin-GAMESS-Input-Generator-Pro-JP) で作れます。
+
+-----
+
+## 3. コマンドライン
+
+```bash
+moleditpy -r gamess_result_analyzer parse job.log                 # 要約
+moleditpy -r gamess_result_analyzer parse job.log --json -s thermal -s frequencies
+moleditpy -r gamess_result_analyzer xyz job.log -o final.xyz      # 最終構造
+moleditpy -r gamess_result_analyzer xyz job.log --all -o path.xyz # 全ステップ
+```
+
+エディターも Qt のウィンドウも開きません（MoleditPy 5.3.0 以降。プラグインを含むフォルダーから `python -m gamess_result_analyzer ...` としても使えます）。
+
+-----
+
+## 利用上の注意
+
+次の点は GAMESS が出力する内容によるものです。
+
+- J 結合がないため、NMR は多重線のないスティック表示です。
+- TD-DFT の振動子強度は length gauge だけで、velocity gauge と CD はありません。
+- NBO の表も緩和スキャンの表示もありません（GAMESS にスキャンのキーワードがないため）。
+- 最適化の後、GAMESS は最終構造で占有軌道と一部の仮想軌道だけを再出力します。すべてを見るには `NPRINT=7` で一点計算をしてください。
+
+すべての機能は、リポジトリのテストにある実際の GAMESS のジョブで確認しています。軌道は実空間グリッド上で正規直交性を確かめ、RHF/6-31G(d) の水を Gaussian 16 と比べています。
+
+-----
+
+## 4. See also
+
+- [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
+- [GAMESS Input Generator Pro](./Plugin-GAMESS-Input-Generator-Pro-JP)、[Gaussian Result Analyzer](./Plugin-Gaussian-Result-Analyzer-JP)、[ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP)
+
+-----
+
+*このページは **GAMESS Result Analyzer v1.3.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
