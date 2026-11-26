@@ -42,8 +42,10 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 ### 分子構造の編集
 - `load_molecule_by_name`: PubChem をオンライン検索（例: 「イブプロフェンを読み込んで」）し、即座にキャンバスへ展開。
 - `load_molecule_from_smiles`, `load_from_mol_block`, `show_xyz_in_viewer`: SMILES・MOL/SDF ブロック・XYZ ブロックからの読み込み。
+- `load_molecule_by_name`・`load_molecule_from_smiles`・`load_from_mol_block` は、キャンバスの内容を置き換えます（2.2.2）。`clear_canvas` と同じく、先にキャンバスと現在の分子を消去します（元に戻すポイント付き）。消去は入力の解析や PubChem の検索が成功してから行うので、読み込みに失敗しても何も変わりません。`clear=false` を渡すと、これまでどおり描画に追加します。
 - `load_xyz_file`: ベースフォルダ内の `.xyz` ファイルを、座標を貼り付けずに読み込み。複数フレームのファイル（構造最適化の軌跡）にも対応し、`frame` で 1 つを選べます（既定は最後のフレーム）。
 - XYZ の読み込みが MoleditPy の電荷ダイアログで止まることはありません。イオンには `charge` を、距離に基づく結合だけでよい場合は `skip_chemistry=true` を渡します。どちらも無く電荷 0 で結合を決められない構造は、距離に基づく結合で読み込まれ、その旨が結果に示されます。読み込むたびにカメラを新しい構造に合わせ直します（フレームを順に送るときは `keep_camera=true` で維持）。
+- RDKit が結合次数を決められない遷移金属・ランタノイド・アクチノイドを含む XYZ は、距離に基づく結合で読み込まれます。MoleditPy 5.3.1 のこの確認ダイアログには自動で答えます（2.2.2）。結果には該当する元素名と、指定した `charge` が適用されなかったことが示されます。
 - XYZ の読み込みは現在の文書を置き換えます。未保存の変更（`edit_bonds` などの MCP からの編集も含む）があると、`show_xyz_in_viewer` と `load_xyz_file` は MoleditPy の「Unsaved Changes」ダイアログで止まらずにエラーを返し、何も読み込みません。先に保存するか、変更を破棄してよければ `discard_unsaved=true` を渡します。MCP の呼び出し中にほかのダイアログが開いた場合も、時間切れではなく、そのダイアログ名を含むエラーで返ります。
 - `apply_reaction_smarts`, `add_hydrogens`, `remove_hydrogens`, `set_atom_charge`, `delete_atoms`: 現在の分子を直接編集。いずれも再サニタイズを行い、不正な構造になる場合は変更を拒否します。
 - `edit_bonds`: 原子番号の組で結合を追加・削除。Bond Editor プラグインと同じ方法で、3D 座標は保たれ、Undo 1 回分として記録されます。距離に基づく結合で拾われない長い接触や部分結合に便利です。通常の原子価を超える編集も拒否せずに保持し、その旨を返します。
@@ -136,4 +138,4 @@ MCP リクエストには `Authorization: Bearer <token>` を使用します。*
 
 -----
 
-*このページは **MCP Server v2.2.0** を対象に、2026-11-11 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v2.2.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

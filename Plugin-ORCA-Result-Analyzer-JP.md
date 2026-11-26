@@ -47,7 +47,7 @@ HOMO/LUMO タグ付きの軌道エネルギー/占有数テーブル。3D の cu
 
 ### Atomic Charges
 
-Mulliken、Löwdin、Hirshfeld、（ファイルにあれば）NBO の電荷population テーブル。選択した電荷/population の種類に応じて3D原子を色分けします。
+Mulliken、Löwdin、Hirshfeld、Mayer、CHELPG、MBIS、RESP、NBO のうち、ファイルにある電荷・population のテーブル。選択した電荷/population の種類に応じて3D原子を色分けします。
 
 ### Dipole Moment
 
@@ -139,4 +139,4 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステッ�
 
 -----
 
-*このページは **ORCA Result Analyzer v5.3.0** を対象に、2026-11-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v5.3.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

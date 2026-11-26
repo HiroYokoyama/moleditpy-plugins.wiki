@@ -42,8 +42,10 @@ AI assistants connecting to the server gain access to 61 structured tools:
 ### Molecular manipulation
 - `load_molecule_by_name`: Query PubChem online (e.g. "Load ibuprofen") and render the structure directly onto the canvas.
 - `load_molecule_from_smiles`, `load_from_mol_block`, `show_xyz_in_viewer`: Load structures from SMILES, a MOL/SDF block, or an XYZ block.
+- `load_molecule_by_name`, `load_molecule_from_smiles` and `load_from_mol_block` replace what is on the canvas (2.2.2): they clear the canvas and the current molecule first, with an undo checkpoint, as `clear_canvas` does. The canvas is cleared only after the input parses or the PubChem lookup succeeds, so a failed load changes nothing. `clear=false` adds the molecule to the drawing instead.
 - `load_xyz_file`: Load an `.xyz` file from the base folder without pasting coordinates. Multi-frame files (optimization trajectories) are supported: `frame` picks one (default: the last).
 - XYZ loading never stops on MoleditPy's charge dialog: pass `charge` for an ion, or `skip_chemistry=true` for distance-based bonds only. Without either, a structure whose bonds cannot be assigned at charge 0 loads with distance-based bonds and the result says so. The camera is re-fitted to each new structure unless `keep_camera=true` (for stepping through frames).
+- An XYZ with transition metals, lanthanides or actinides, whose bond orders RDKit cannot assign, loads with distance-based bonds; MoleditPy 5.3.1's confirmation for this is answered for you (2.2.2). The result names those elements and says that a given `charge` was not applied to them.
 - Loading XYZ replaces the current document. If it has unsaved changes (MCP edits such as `edit_bonds` count), `show_xyz_in_viewer` and `load_xyz_file` return an error and load nothing, instead of stopping on MoleditPy's "Unsaved Changes" dialog. Save first, or pass `discard_unsaved=true` to discard the changes and load. Any other dialog that opens during an MCP call is reported as an error naming it, rather than a time-out.
 - `apply_reaction_smarts`, `add_hydrogens`, `remove_hydrogens`, `set_atom_charge`, `delete_atoms`: Edit the current molecule directly; each re-sanitizes and rejects a result that is not a valid structure.
 - `edit_bonds`: Add or remove bonds by atom index pairs, the way the Bond Editor plugin does: the 3D coordinates are kept and one undo step is recorded. Useful for long or partial contacts that distance-based bonding leaves out; an edit above normal valence is kept and reported rather than refused.
@@ -136,4 +138,4 @@ Reaction anchors must also belong to a reaction match; an unmatched anchor canno
 
 -----
 
-*This page documents **MCP Server v2.2.0**, and was last updated on 2026-11-11. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v2.2.2**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

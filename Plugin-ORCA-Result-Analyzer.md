@@ -47,7 +47,7 @@ Force vectors per optimization/scan step, with Auto Scale for vector length, ste
 
 ### Atomic Charges
 
-Mulliken, Löwdin, Hirshfeld, and NBO (if present in the file) population tables; colors the 3D atoms by the selected charge/population type.
+Mulliken, Löwdin, Hirshfeld, Mayer, CHELPG, MBIS, RESP and NBO population tables, whichever the file contains; colors the 3D atoms by the selected charge/population type.
 
 ### Dipole Moment
 
@@ -139,4 +139,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v5.3.0**, and was last updated on 2026-11-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v5.3.2**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
