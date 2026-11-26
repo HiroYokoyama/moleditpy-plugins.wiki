@@ -1,0 +1,75 @@
+# Plugin: GAMESS Input Generator Pro
+
+**GAMESS Input Generator Pro** writes GAMESS (US) input files from the molecule on screen and reads them back: a group builder for method, basis, job and properties, an editable live preview, presets, and warnings for inputs GAMESS would refuse. The inputs behind every claim were run with GAMESS 2024 R2.
+
+This plugin is an independent project, not affiliated with or endorsed by the Gordon Group at Iowa State University. It writes text files; you need your own copy of GAMESS to run them.
+
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_gamess_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.10, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
+| Menu location | `Export ▸ GAMESS Input...` + `File ▸ Import ▸ GAMESS Input...` + `.inp` opener |
+| Extra dependencies | none |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue. It replaces the retired legacy GAMESS Input Generator.
+
+![Main window](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gamess_input_generator_pro/main/img/main.png)
+
+-----
+
+## 1. Features
+
+- **Group builder**: tabs for method, basis, job and properties. It reads the groups you already have, changes only what you pick, and keeps every keyword it has no control for.
+- **Run types**: `ENERGY`, `GRADIENT`, `OPTIMIZE`, `HESSIAN`, `SADPOINT`, `NMR`, `RAMAN`.
+- **Methods**: RHF, UHF and ROHF; 27 DFT functionals with D3 or D3(BJ); MP2; coupled cluster from LCCD to CR-CC(Q); TD-DFT.
+- **Basis sets**: 34 built-in sets; `ISPHER=1` is added for the ones that need it (correlation-consistent, PCseg, Sapporo, KTZV).
+- **Solvent**: PCM with 17 named solvents, and SMD.
+- **Coordinates**: Cartesian under C1, Z-matrix, or Z-matrix with variables, in Angstrom or `UNITS=BOHR`. A ghost atom keeps its element's basis through a negative nuclear charge. A linear reference or a ghost in a Z-matrix falls back to Cartesian, and the window says so.
+- **Memory**: `MWORDS` and `MEMDDI`, with the size in GB beside them.
+- **Extra groups**: `$HESS`, `$DIPDR` and `$VEC` from a punch file go in as written, so Raman, a read Hessian and `MOREAD` work.
+- **Live preview** that you can edit; **Recover Conditions from Text** brings an edited or loaded input back into the controls.
+- **Loading** through File ▸ Import, File ▸ Open or a drop. `.inp` is ORCA's extension too, so the file's groups are checked first and anything else goes on to the plugin that handles it.
+- **Presets**, an automatic file-name suffix by run type, session persistence, and **Submit to Cluster** when [Job Manager](./Plugin-Job-Manager) is installed.
+
+-----
+
+## 2. What GAMESS refuses, and the window warns about
+
+| Input | GAMESS 2024 R2 prints |
+| :--- | :--- |
+| `SCFTYP=RHF` with `MULT` above 1 | `SCFTYP=RHF MUST HAVE MULT=1` |
+| Electron count that cannot have the multiplicity | `CHECK YOUR INPUT CHARGE AND MULTIPLICITY` |
+| `CCSD` or `CCSD(T)` with `MEMDDI=0` | `INSUFFICIENT DISTRIBUTED MEMORY` |
+| Any other `CCTYP` in parallel | `ONLY CCTYP=CCSD OR CCTYP=CCSD(T) CAN RUN IN PARALLEL` |
+| More than one of `DFTTYP`, `MPLEVL`, `CCTYP` | `AT MOST ONE CORRELATION METHOD` |
+| `RUNTYP=NMR` with DFT, an open shell, `DIRSCF` or more than one core | `INCOMPATIBLE OPTION CHOSEN WITH RUNTYP=NMR` |
+| A correlation-consistent or PCseg set without `ISPHER=1` | `PLEASE SET ISPHER=1` |
+| `RUNTYP=SADPOINT` with neither `$HESS` nor `HESS=CALC` | `DID NOT SUPPLY A $HESS GROUP` |
+| `RUNTYP=RAMAN` without `$HESS` and `$DIPDR` | `RAMAN SPECTRUM REQUIRES` |
+
+Opening a molecule with unpaired electrons, or raising the multiplicity, turns RHF into ROHF. The builder writes `HESS=CALC` for a saddle point.
+
+-----
+
+## Usage notes
+
+- Input is written under C1; the plugin does not look for symmetry.
+- A loaded input with other symmetry, `COORD=HINT`, `ZMTMPC`, `PRINAXIS` or `FRAGONLY` stays editable as text but draws no structure.
+- GAMESS has no scan keyword and the plugin has no constraint table, so neither is offered; there are no NBO controls, since the standard build has no NBO.
+- `$DATA` with per-atom basis sets loads, but the window writes `$BASIS` only.
+- The core count is not part of a GAMESS input; set it where you run the job.
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [GAMESS Result Analyzer](./Plugin-GAMESS-Result-Analyzer), [Job Manager](./Plugin-Job-Manager)
+
+-----
+
+*This page documents **GAMESS Input Generator Pro v1.0.0**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
