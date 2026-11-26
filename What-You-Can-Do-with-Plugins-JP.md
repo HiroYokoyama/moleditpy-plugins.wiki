@@ -31,12 +31,12 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
      - **ORCA**: [**`orca_input_generator_pro`**](./Plugin-ORCA-Input-Generator-Pro-JP)（キーワード構文検証、ブロックビルダー、CPCM/SMD 溶媒、Bq ゴースト原子記号に対応）。
      - **Gaussian**: [**`gaussian_input_generator_pro`**](./Plugin-Gaussian-Input-Generator-Pro-JP)（マルチステップ計算、ルートセクション構文チェック、Link0 コマンド、溶媒モデル設定）。
      - **PySCF**: [**`pyscf_input_generator`**](./Plugin-PySCF-Input-Generator-JP) で Python 実行スクリプトを出力、または [**`pyscf_calculator`**](./Plugin-PySCF-Calculator-JP) を使って MoleditPy 内で直接単一エネルギー・GeomeTRIC 最適化・振動解析を実行。
-     - **その他の計算プログラム**: [**`mopac_input_generator`**](./Plugin-MOPAC-Input-Generator-JP)、[**`gamess_input_generator_pro`**](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro)、[**`psi4_input_generator`**](./Plugin-Psi4-Input-Generator-JP)、[**`nwchem_input_generator`**](./Plugin-NWChem-Input-Generator-JP)。
+     - **その他の計算プログラム**: [**`mopac_input_generator`**](./Plugin-MOPAC-Input-Generator-JP)、[**`gamess_input_generator_pro`**](./Plugin-GAMESS-Input-Generator-Pro-JP)、[**`psi4_input_generator`**](./Plugin-Psi4-Input-Generator-JP)、[**`nwchem_input_generator`**](./Plugin-NWChem-Input-Generator-JP)。
   5. **スパコン投入とキュー管理**:
      - [**`job_manager`**](./Plugin-Job-Manager-JP) でリモート計算クラスタ（SLURM, PBS, SGE, LSF 等）へ SSH 経由でジョブ投入、依存関係チェイニング、キュー監視、結果ファイル回収。
   6. **計算結果・物性の解析**:
      - **ORCA 出力の総合解析（推奨）**: ORCA の `.out` ファイルを [**`orca_result_analyzer`**](./Plugin-ORCA-Result-Analyzer-JP) で読み込むことで、SCF エネルギー収束、分子軌道エネルギー準位図 (HOMO/LUMO)、赤外 (IR) 振動スペクトル、TD-DFT UV-Vis 吸収スペクトル、NMR 遮蔽テンソルを 1 つの統合ダッシュボードで一括解析できます。
-     - **Gaussian 出力の総合解析**: Gaussian の `.log`/`.out` や `.fchk`/`.fch` を [**`gaussian_result_analyzer`**](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) で読み込むと、SCF の推移、分子軌道の 3D 表示、基準振動アニメーションと GIF 出力付きの IR スペクトル、熱化学、TD-DFT、NMR を解析できます。ORCA の基準振動と IR スペクトルは上記の `orca_result_analyzer` で扱えます。
+     - **Gaussian 出力の総合解析**: Gaussian の `.log`/`.out` や `.fchk`/`.fch` を [**`gaussian_result_analyzer`**](./Plugin-Gaussian-Result-Analyzer-JP) で読み込むと、SCF の推移、分子軌道の 3D 表示、基準振動アニメーションと GIF 出力付きの IR スペクトル、熱化学、TD-DFT、NMR を解析できます。ORCA の基準振動と IR スペクトルは上記の `orca_result_analyzer` で扱えます。
      - **NICS 芳香属性マップ**: [**`orca_nics_analyzer`**](./Plugin-ORCA-NICS-Analyzer-JP) で 2D 遮蔽等高線マップおよび 3D ICSS 等値面を表示。
 
 ---
@@ -105,10 +105,25 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
      - 2D: [**`group_template`**](./Plugin-Group-Template-JP) パレットから Boc, Ts, TBS, Fmoc など 310 種以上の略号をワンクリック配置。
      - 3D: [**`functional_group_replacer_3d`**](./Plugin-3D-Functional-Group-Replacer-JP) で 3D ビュー内の原子をクリックし、アルキル、アリール、ヘテロ環などの官能基へ置換（周囲の座標は維持）。
   3. **反応式の描画**: [**`reaction_sketcher`**](./Plugin-Reaction-Sketcher-JP) で矢印・条件テキストを配置して反応スキームを作成。
-  4. **歪みエネルギーとホモデスモティック反応**: [**`strain_homodesmotic_reaction_generator`**](./Official-Plugins-JP#strain-homodesmotic-reaction-generator) で原子の結合環境を分類し、環歪みエネルギー評価用の量論バランス反応式を自動構築。
+  4. **歪みエネルギーとホモデスモティック反応**: [**`strain_homodesmotic_reaction_generator`**](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP) で原子の結合環境を分類し、環歪みエネルギー評価用の量論バランス反応式を自動構築。
   5. **物性・スペクトル予測**:
      - NMR シフト予測: [**`nmr_predictor_nmrshiftdb2`**](./Plugin-NMR-Predictor-nmrshiftdb2-JP) ($^1\text{H}$ / $^{13}\text{C}$)。
       - マススペクトル予測: [**`ms_spectrum_simulation_neo`**](./Plugin-MS-Spectrum-Simulation-Neo-JP)（分子イオン同位体パターンシミュレーション）および [**`compound_info_report`**](./Plugin-Compound-Info-Report-JP)（付加イオン $[M+H]^+$, $[M+Na]^+$ 等の精密質量レポート）。
+
+---
+
+### ユースケース 7: 分子動力学（MD）計算の準備と解析（GROMACS / LAMMPS / OpenMM）
+**シナリオ**: 溶液中の小分子、液体の混合物、水の箱に入れたタンパク質を MD で計算したい。周期系を組み立て、力場を割り当て、MD エンジン用の入力をそのまま実行できる形で書き出し、計算後の軌跡も確認したい。すべて MoleditPy の中で行いたい。
+
+* **推奨ツールチェーン**:
+  1. **系の構築**: [**`md_system_builder`**](./Plugin-MD-System-Builder-JP)（`Tools ▸ MD System Builder...`）を開きます。タンパク質なら PDB ファイルを開いて **Prepare Protein**（水素、ヒスチジンの状態、ジスルフィド、末端）を押し、それ以外はセルを設定して分子を充填し、水とイオンで溶媒和します。
+  2. **力場の割り当て**: [**`force_field_builder`**](./Plugin-Force-Field-Builder-JP) で系をパラメータ化します。小分子には同梱の OpenFF Sage 2.3.0、タンパク質には同梱の Amber ff14SB を使い、追加のインストールは要りません。GAFF/GAFF2 や GFN2-xTB 電荷は、対応するツールを入れれば使えます。結果を `moleditpy-mdff` ファイルに保存します。
+  3. **エンジン用の入力**: 同じ `moleditpy-mdff` ファイルから各エンジンのファイルを書き出します。
+     - **GROMACS**: [**`gromacs_input_generator`**](./Plugin-GROMACS-Input-Generator-JP) が `.gro`、`.top`、エネルギー最小化・平衡化・本計算用の `.mdp`、インデックスファイル、実行スクリプトを書き出します。
+     - **LAMMPS**: [**`lammps_input_generator`**](./Plugin-LAMMPS-Input-Generator-JP) がデータファイルと対応する `in.*` スクリプトを書き出します。
+     - **OpenMM**: [**`openmm_script_generator`**](./Plugin-OpenMM-Script-Generator-JP) が単独で動く Python の実行スクリプト、PDB、ForceField XML を書き出します。
+  4. **計算機での実行**: [**`job_manager`**](./Plugin-Job-Manager-JP) でリモートの計算機に投入します。
+  5. **表示と解析**: [**`large_system_viewer`**](./Plugin-Large-System-Viewer-JP) で軌跡を開き（リボン表示、数十万原子、再生）、[**`trajectory_analysis`**](./Plugin-Trajectory-Analysis-JP) で RDF、MSD と拡散係数、RMSD/RMSF、回転半径、密度プロファイルを求めます。
 
 ---
 
@@ -184,21 +199,21 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | ORCA の高機能な入力ファイルをキーワード検証付きで作成したい | [**ORCA Input Generator Pro**](./Plugin-ORCA-Input-Generator-Pro-JP) | `orca_input_generator_pro` | ORCA キーワードビルダー、ブロックエディタ、CPCM/SMD 溶媒、Bq 原子対応。 | 標準機能 |
 | Gaussian 用入力 (`.gjf` / `.com`) を各種プリセットから作成したい | [**Gaussian Input Generator Pro**](./Plugin-Gaussian-Input-Generator-Pro-JP) | `gaussian_input_generator_pro` | ルートセクション構文チェック、メモリ・プロセッサ指定、マルチステップ計算対応。 | 標準機能 |
 | PySCF 実行用 Python スクリプトを生成したい | [**PySCF Input Generator**](./Plugin-PySCF-Input-Generator-JP) | `pyscf_input_generator` | 計算条件や基底関数を設定した実行可能な PySCF Python スクリプトを生成。 | 標準機能 |
-| GAMESS (US) 用の入力デッキを作成したい | [**GAMESS Input Generator Pro**](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) | `gamess_input_generator_pro` | メソッド、基底、ジョブ、物性のグループビルダー、ライブプレビュー、プリセット、入力の読み込み。 | 標準機能 |
+| GAMESS (US) 用の入力デッキを作成したい | [**GAMESS Input Generator Pro**](./Plugin-GAMESS-Input-Generator-Pro-JP) | `gamess_input_generator_pro` | メソッド、基底、ジョブ、物性のグループビルダー、ライブプレビュー、プリセット、入力の読み込み。 | 標準機能 |
 | MOPAC 半経験的計算用入力を作成したい | [**MOPAC Input Generator**](./Plugin-MOPAC-Input-Generator-JP) | `mopac_input_generator` | PM6, PM7, RM1 などのキーワードと座標・電荷指定を含む入力を生成。 | 標準機能 |
 | Psi4 用の入力スクリプトを作成したい | [**Psi4 Input Generator**](./Plugin-Psi4-Input-Generator-JP) | `psi4_input_generator` | Psi4 用の Python 形式またはテキスト形式の入力スクリプトを生成。 | 標準機能 |
 | NWChem 用の入力ファイルを作成したい | [**NWChem Input Generator**](./Plugin-NWChem-Input-Generator-JP) | `nwchem_input_generator` | メモリ、理論、基底関数指定を含む NWChem 入力ファイルを生成。 | 標準機能 |
 | VASP 入力一式 (POSCAR, INCAR, KPOINTS) を作成したい | [**VASP Input Generator**](./Plugin-VASP-Input-Generator-JP) | `vasp_input_generator` | 真空セル中の分子または CIF 結晶から VASP 入力一式を生成（PAW POTCAR ガイド付）。 | `numpy`, `rdkit` |
 | Quantum ESPRESSO pw.x 用入力ファイルを作成したい | [**Quantum ESPRESSO Input Generator**](./Plugin-Quantum-ESPRESSO-Input-Generator-JP) | `qe_input_generator` | 自動真空ボックス、k点メッシュ、擬ポテンシャル定義を含む `pw.x` 入力を生成。 | `numpy`, `rdkit` |
 | CP2K Quickstep 用入力ファイルを作成したい | [**CP2K Input Generator**](./Plugin-CP2K-Input-Generator-JP) | `cp2k_input_generator` | セルパラメータ、GTH/MOLOPT 擬ポテンシャル、OT 解法を含む CP2K 入力を生成。 | `numpy`, `rdkit` |
-| 結合環境を判別して環歪みエネルギー算出用のホモデスモティック反応式を作りたい | [**Strain Homodesmotic Reaction Generator**](./Official-Plugins-JP#strain-homodesmotic-reaction-generator) | `strain_homodesmotic_reaction_generator` | 原子の結合環境を自動分類し、環歪みエネルギー算出用の量論バランス反応式を構築。 | `scipy`, `numpy` |
+| 結合環境を判別して環歪みエネルギー算出用のホモデスモティック反応式を作りたい | [**Strain Homodesmotic Reaction Generator**](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP) | `strain_homodesmotic_reaction_generator` | 原子の結合環境を自動分類し、環歪みエネルギー算出用の量論バランス反応式を構築。 | `scipy`, `numpy` |
 
 ---
 
 ### 7. 計算結果解析・可視化
 | やりたいこと | おすすめプラグイン | プラグイン ID | 主な機能と実装 | 必要な依存・備考 |
 | :--- | :--- | :--- | :--- | :--- |
-| Gaussian の出力や FCHK を解析したい（振動数、分子軌道、TD-DFT、NMR） | [**Gaussian Result Analyzer**](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) | `gaussian_result_analyzer` | `.log`/`.out`/`.fchk`/`.fch` を読み込み、SCF の推移、分子軌道の 3D 表示、基準振動アニメーションと GIF 出力付きの IR スペクトル、熱化学、TD-DFT、NMR を表示。 | `matplotlib`, `Pillow` |
+| Gaussian の出力や FCHK を解析したい（振動数、分子軌道、TD-DFT、NMR） | [**Gaussian Result Analyzer**](./Plugin-Gaussian-Result-Analyzer-JP) | `gaussian_result_analyzer` | `.log`/`.out`/`.fchk`/`.fch` を読み込み、SCF の推移、分子軌道の 3D 表示、基準振動アニメーションと GIF 出力付きの IR スペクトル、熱化学、TD-DFT、NMR を表示。 | `matplotlib`, `Pillow` |
 | ORCA 出力からエネルギー収束、軌道順位、TD-DFT 吸収スペクトルを総合解析したい | [**ORCA Result Analyzer**](./Plugin-ORCA-Result-Analyzer-JP) | `orca_result_analyzer` | ORCA 出力総合ポストプロセッサ（SCF 収束履歴、軌道準位図、TD-DFT UV-Vis、NMR 遮蔽）。 | `matplotlib` |
 | ORCA 出力から 2D NICS 遮蔽等高線マップや 3D ICSS 等値面を描きたい | [**ORCA NICS Analyzer**](./Plugin-ORCA-NICS-Analyzer-JP) | `orca_nics_analyzer` | ORCA 出力中の遮蔽テンソルから 1D スキャン、2D 等高線平面、3D ICSS Cube を作成。 | `pyvista`, `matplotlib` |
 | 静電ポテンシャル (ESP) を電子密度等値面上にカラーマッピングしたい | [**Mapped Cube Viewer**](./Plugin-Mapped-Cube-Viewer-JP) | `mapped_cube_viewer` | 2つの Cube ファイルから、電子密度等の等値面上に静電ポテンシャルをカラーマップ。 | `pyvista`, `numpy` |
@@ -255,6 +270,20 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | 配色や表示設定のプリセットを保存・切り替えたい | [**Settings Saver**](./Plugin-Settings-Saver-JP) | `settings_saver` | 表示設定や配色プロファイルの保存・インポート・エクスポート管理。 | 標準機能 |
 | プロジェクトファイル (`.pmeprj`) に作成日時や変更履歴メタデータを記録したい | [**Metadata Saver**](./Plugin-Metadata-Saver-JP) | `metadata_saver` | 保存フックによりタイムスタンプ、ユーザー名、OS、ファイルパスをプロジェクト内に保存。 | 標準機能 |
 | アプリ実行中の Python REPL を起動して内部変数 (`mw`, `mol`) を操作したい | [**Python Console**](./Plugin-Python-Console-JP) | `console` | アプリケーションの MainWindow (`mw`) や分子オブジェクト (`mol`) に直接アクセス可能な Python REPL。 | 標準機能 |
+
+---
+
+### 12. 分子動力学（GROMACS / LAMMPS / OpenMM）
+| やりたいこと | おすすめプラグイン | プラグインID | 主な機能・実装 | 要件・備考 |
+| :--- | :--- | :--- | :--- | :--- |
+| 周期ボックスを作りたい（分子の充填、水とイオンによる溶媒和） | [**MD System Builder**](./Plugin-MD-System-Builder-JP) | `md_system_builder` | セル、充填、イオンを含む溶媒和、セルの編集を 1 つのドックパネルで行います。 | 追加不要 |
+| PDB ファイルのタンパク質を MD 用に準備したい | [**MD System Builder**](./Plugin-MD-System-Builder-JP) | `md_system_builder` | **Prepare Protein**：Amber ff14SB 用に水素、ヒスチジンの状態、ジスルフィド、末端を整え、正味電荷を報告します。 | 追加不要 |
+| 小分子やタンパク質に力場パラメータを割り当てたい | [**Force Field Builder**](./Plugin-Force-Field-Builder-JP) | `force_field_builder` | 同梱の OpenFF Sage 2.3.0（内蔵 SMIRNOFF エンジン）と Amber ff14SB。GROMACS、OpenMM、LAMMPS、`moleditpy-mdff` を書き出します。 | 追加不要。任意で `openff-toolkit`、`openmmforcefields`、`acpype`、AmberTools、`xtb` |
+| GROMACS の入力一式（`.gro`/`.top`/`.mdp`）を書き出したい | [**GROMACS Input Generator**](./Plugin-GROMACS-Input-Generator-JP) | `gromacs_input_generator` | エネルギー最小化・平衡化・本計算の `.mdp`、インデックスファイル、実行スクリプトをライブプレビュー付きで書き出します。 | 追加不要 |
+| LAMMPS のデータファイルと `in.*` スクリプトを書き出したい | [**LAMMPS Input Generator**](./Plugin-LAMMPS-Input-Generator-JP) | `lammps_input_generator` | データファイルと対応する実行スクリプトを、ライブプレビューと保存前の確認付きで書き出します。 | 追加不要 |
+| OpenMM の実行スクリプトを書き出したい | [**OpenMM Script Generator**](./Plugin-OpenMM-Script-Generator-JP) | `openmm_script_generator` | 単独で動く Python スクリプト、ボックス付き PDB、ForceField XML。タンパク質は OpenMM の `amber14-all.xml` を使います。 | 追加不要。実行時のみ OpenMM が必要 |
+| タンパク質や大きな溶媒和ボックスを表示し、軌跡を再生したい | [**Large System Viewer**](./Plugin-Large-System-Viewer-JP) | `large_system_viewer` | **Large System (Fast)** 3D スタイル、リボン表示、複数フレームの PDB / GRO / XYZ / SDF の再生。 | MoleditPy を pip でインストールしていること |
+| MD の軌跡を解析したい（RDF、MSD、RMSD、密度） | [**Trajectory Analysis**](./Plugin-Trajectory-Analysis-JP) | `trajectory_analysis` | RDF、MSD と拡散係数、RMSD/RMSF、回転半径、密度プロファイル、フレームごとのエネルギー。CSV と PNG に書き出し。 | 追加不要。任意で `matplotlib` |
 
 ---
 

@@ -31,12 +31,12 @@ This guide is organized into two parts:
      - **ORCA**: Use [**`orca_input_generator_pro`**](./Plugin-ORCA-Input-Generator-Pro) (validates keywords, builds method blocks, configures CPCM/SMD solvents, and handles custom ghost atom symbols).
      - **Gaussian**: Use [**`gaussian_input_generator_pro`**](./Plugin-Gaussian-Input-Generator-Pro) (supports multi-job route sections, link0 commands, basis set customization, and solvent models).
      - **PySCF**: Use [**`pyscf_input_generator`**](./Plugin-PySCF-Input-Generator) for Python runscripts, or run calculations directly inside MoleditPy using [**`pyscf_calculator`**](./Plugin-PySCF-Calculator) (single-point energy, GeomeTRIC geometry optimization, and frequency analysis).
-     - **Other QM engines**: Use [**`mopac_input_generator`**](./Plugin-MOPAC-Input-Generator), [**`gamess_input_generator_pro`**](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro), [**`psi4_input_generator`**](./Plugin-Psi4-Input-Generator), or [**`nwchem_input_generator`**](./Plugin-NWChem-Input-Generator).
+     - **Other QM engines**: Use [**`mopac_input_generator`**](./Plugin-MOPAC-Input-Generator), [**`gamess_input_generator_pro`**](./Plugin-GAMESS-Input-Generator-Pro), [**`psi4_input_generator`**](./Plugin-Psi4-Input-Generator), or [**`nwchem_input_generator`**](./Plugin-NWChem-Input-Generator).
   5. **HPC Job Dispatch & Queue Tracking**:
      - Use [**`job_manager`**](./Plugin-Job-Manager) to submit calculations to remote clusters via SSH (SLURM, PBS/Torque, SGE, LSF) or locally, chain dependent jobs, and pull output files back into MoleditPy.
   6. **Post-SCF & Output Analysis**:
      - **Comprehensive ORCA Output Analysis (Recommended)**: Load `.out` files into [**`orca_result_analyzer`**](./Plugin-ORCA-Result-Analyzer) for an all-in-one post-processing dashboard covering SCF convergence, orbital energy diagrams (HOMO/LUMO), vibrational IR spectra, TD-DFT UV-Vis absorption, and NMR chemical shielding.
-     - **Comprehensive Gaussian Output Analysis**: Load `.log`/`.out` or `.fchk`/`.fch` files into [**`gaussian_result_analyzer`**](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) for SCF traces, molecular orbitals in 3D, vibrational IR spectra with normal-mode animation and GIF export, thermochemistry, TD-DFT and NMR. ORCA normal modes and IR spectra are covered by `orca_result_analyzer` above.
+     - **Comprehensive Gaussian Output Analysis**: Load `.log`/`.out` or `.fchk`/`.fch` files into [**`gaussian_result_analyzer`**](./Plugin-Gaussian-Result-Analyzer) for SCF traces, molecular orbitals in 3D, vibrational IR spectra with normal-mode animation and GIF export, thermochemistry, TD-DFT and NMR. ORCA normal modes and IR spectra are covered by `orca_result_analyzer` above.
      - **Aromaticity Maps**: Load ORCA outputs into [**`orca_nics_analyzer`**](./Plugin-ORCA-NICS-Analyzer) for 2D NICS contour maps and 3D ICSS isosurfaces.
 
 ---
@@ -105,10 +105,25 @@ This guide is organized into two parts:
      - In 2D: Open [**`group_template`**](./Plugin-Group-Template) to click-place common protecting groups (Boc, Ts, TBS, Fmoc, etc.) from a palette of 310+ abbreviations.
      - In 3D: Use [**`functional_group_replacer_3d`**](./Plugin-3D-Functional-Group-Replacer) to select an atom in the 3D viewport and substitute it with an alkyl, aryl, carbonyl, or heterocyclic group while preserving neighboring coordinates.
   3. **Reaction Schemes**: Open [**`reaction_sketcher`**](./Plugin-Reaction-Sketcher) to layout 2D reaction steps with reaction arrows, plus signs, conditions, and annotations.
-  4. **Strain & Homodesmotic Reactions**: Use [**`strain_homodesmotic_reaction_generator`**](./Official-Plugins#strain-homodesmotic-reaction-generator) to classify atom bonding environments and construct a balanced homodesmotic equation for ring strain quantification.
+  4. **Strain & Homodesmotic Reactions**: Use [**`strain_homodesmotic_reaction_generator`**](./Plugin-Strain-Homodesmotic-Reaction-Generator) to classify atom bonding environments and construct a balanced homodesmotic equation for ring strain quantification.
   5. **Spectra & Adduct Prediction**:
      - NMR chemical shifts: [**`nmr_predictor_nmrshiftdb2`**](./Plugin-NMR-Predictor-nmrshiftdb2) ($^1\text{H}$ and $^{13}\text{C}$).
       - Mass spectrometry & adducts: [**`ms_spectrum_simulation_neo`**](./Plugin-MS-Spectrum-Simulation-Neo) (molecular ion isotopic pattern simulator) and [**`compound_info_report`**](./Plugin-Compound-Info-Report) (printable synthesis sheet with $[M+H]^+$, $[M+Na]^+$, $[M-H]^-$ adducts).
+
+---
+
+### Use Case 7: Molecular Dynamics Setup and Analysis (GROMACS / LAMMPS / OpenMM)
+**Scenario**: You want to simulate a small molecule in solution, a liquid mixture, or a protein in a water box: build the periodic system, assign a force field, write ready-to-run inputs for your MD engine, and look at the trajectory afterwards, without leaving MoleditPy.
+
+* **Recommended Toolchain**:
+  1. **System Building**: Open [**`md_system_builder`**](./Plugin-MD-System-Builder) (`Tools ▸ MD System Builder...`). For a protein, open the PDB file and press **Prepare Protein** (hydrogens, histidine states, disulfides, termini); otherwise set the cell, pack copies of your molecules, and solvate with water and ions.
+  2. **Force Field Assignment**: Open [**`force_field_builder`**](./Plugin-Force-Field-Builder) to parameterise the system. Small molecules get the bundled OpenFF Sage 2.3.0 and proteins the bundled Amber ff14SB, with no extra installs; GAFF/GAFF2 and GFN2-xTB charges are available when their tools are installed. Save the result as a `moleditpy-mdff` file.
+  3. **Engine Input**: Write the files for your engine from the same `moleditpy-mdff` file:
+     - **GROMACS**: [**`gromacs_input_generator`**](./Plugin-GROMACS-Input-Generator) writes `.gro`, `.top`, `.mdp` files for minimisation, equilibration and production, an index file and run scripts.
+     - **LAMMPS**: [**`lammps_input_generator`**](./Plugin-LAMMPS-Input-Generator) writes a data file and a matching `in.*` script.
+     - **OpenMM**: [**`openmm_script_generator`**](./Plugin-OpenMM-Script-Generator) writes a self-contained Python run script, a PDB and a ForceField XML.
+  4. **Cluster Execution**: Submit the run to a remote host with [**`job_manager`**](./Plugin-Job-Manager).
+  5. **Viewing and Analysis**: Open the trajectory with [**`large_system_viewer`**](./Plugin-Large-System-Viewer) (ribbons, hundreds of thousands of atoms, playback), and compute RDF, MSD and diffusion, RMSD/RMSF, radius of gyration and density profiles with [**`trajectory_analysis`**](./Plugin-Trajectory-Analysis).
 
 ---
 
@@ -184,21 +199,21 @@ This guide is organized into two parts:
 | Create advanced ORCA inputs with keywords and block editor | [**ORCA Input Generator Pro**](./Plugin-ORCA-Input-Generator-Pro) | `orca_input_generator_pro` | Validated ORCA keyword builder, method/basis presets, CPCM/SMD solvation, and coordinate block editor. | Built-in |
 | Generate Gaussian input decks (`.gjf` / `.com`) with presets | [**Gaussian Input Generator Pro**](./Plugin-Gaussian-Input-Generator-Pro) | `gaussian_input_generator_pro` | Route section builder, memory/processor controls, solvent models, and multi-job step support. | Built-in |
 | Generate clean PySCF Python execution scripts | [**PySCF Input Generator**](./Plugin-PySCF-Input-Generator) | `pyscf_input_generator` | Generates runnable PySCF scripts configured with methods, basis sets, and spin parameters. | Built-in |
-| Prepare input files for GAMESS (US) | [**GAMESS Input Generator Pro**](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) | `gamess_input_generator_pro` | Group builder for method, basis, job and properties, with live preview, presets and input loading. | Built-in |
+| Prepare input files for GAMESS (US) | [**GAMESS Input Generator Pro**](./Plugin-GAMESS-Input-Generator-Pro) | `gamess_input_generator_pro` | Group builder for method, basis, job and properties, with live preview, presets and input loading. | Built-in |
 | Prepare input files for MOPAC semi-empirical methods | [**MOPAC Input Generator**](./Plugin-MOPAC-Input-Generator) | `mopac_input_generator` | Generates MOPAC keyword headers (PM6, PM7, RM1) with coordinates and charge/mult flags. | Built-in |
 | Prepare input files for Psi4 | [**Psi4 Input Generator**](./Plugin-Psi4-Input-Generator) | `psi4_input_generator` | Generates Python-based or standard text input decks for Psi4 quantum chemistry calculations. | Built-in |
 | Prepare input files for NWChem | [**NWChem Input Generator**](./Plugin-NWChem-Input-Generator) | `nwchem_input_generator` | Generates structured NWChem input files with memory allocations, theory, and basis sets. | Built-in |
 | Generate VASP inputs (POSCAR, INCAR, KPOINTS) | [**VASP Input Generator**](./Plugin-VASP-Input-Generator) | `vasp_input_generator` | Generates periodic VASP input sets from molecules in vacuum boxes or CIF crystal structures. | `numpy`, `rdkit` |
 | Generate Quantum ESPRESSO pw.x input files | [**Quantum ESPRESSO Input Generator**](./Plugin-Quantum-ESPRESSO-Input-Generator) | `qe_input_generator` | Generates `pw.x` input files with vacuum padding, k-point sampling, and pseudopotential templates. | `numpy`, `rdkit` |
 | Generate CP2K Quickstep input files | [**CP2K Input Generator**](./Plugin-CP2K-Input-Generator) | `cp2k_input_generator` | Prepares CP2K Quickstep inputs with cell parameters, GTH/MOLOPT pseudopotentials, and OT solver. | `numpy`, `rdkit` |
-| Calculate ring strain energy via homodesmotic reactions | [**Strain Homodesmotic Reaction Generator**](./Official-Plugins#strain-homodesmotic-reaction-generator) | `strain_homodesmotic_reaction_generator` | Classifies atom bonding environments and builds balanced homodesmotic reaction equations. | `scipy`, `numpy` |
+| Calculate ring strain energy via homodesmotic reactions | [**Strain Homodesmotic Reaction Generator**](./Plugin-Strain-Homodesmotic-Reaction-Generator) | `strain_homodesmotic_reaction_generator` | Classifies atom bonding environments and builds balanced homodesmotic reaction equations. | `scipy`, `numpy` |
 
 ---
 
 ### 7. Calculation Analysis & Output Visualization
 | What I want to do | Suggested Plugin | Plugin ID | Key Features & Implementation | Requirements / Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Analyze Gaussian output and FCHK files (frequencies, MOs, TD-DFT, NMR) | [**Gaussian Result Analyzer**](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) | `gaussian_result_analyzer` | Reads `.log`/`.out`/`.fchk`/`.fch`: SCF trace, 3D molecular orbitals, IR spectra with normal-mode animation and GIF export, thermochemistry, TD-DFT, NMR. | `matplotlib`, `Pillow` |
+| Analyze Gaussian output and FCHK files (frequencies, MOs, TD-DFT, NMR) | [**Gaussian Result Analyzer**](./Plugin-Gaussian-Result-Analyzer) | `gaussian_result_analyzer` | Reads `.log`/`.out`/`.fchk`/`.fch`: SCF trace, 3D molecular orbitals, IR spectra with normal-mode animation and GIF export, thermochemistry, TD-DFT, NMR. | `matplotlib`, `Pillow` |
 | Parse ORCA outputs (SCF, orbital levels, TD-DFT UV-Vis) | [**ORCA Result Analyzer**](./Plugin-ORCA-Result-Analyzer) | `orca_result_analyzer` | Comprehensive ORCA post-processor: SCF energy trace, orbital diagrams, TD-DFT UV-Vis, and NMR shielding. | `matplotlib` |
 | Plot 2D NICS shielding contours & 3D ICSS isosurfaces | [**ORCA NICS Analyzer**](./Plugin-ORCA-NICS-Analyzer) | `orca_nics_analyzer` | Analyzes NICS shielding tensors from ORCA outputs: 1D scan profiles, 2D contour maps, and 3D ICSS cubes. | `pyvista`, `matplotlib` |
 | Map ESP onto electron density isosurface from two Cube files | [**Mapped Cube Viewer**](./Plugin-Mapped-Cube-Viewer) | `mapped_cube_viewer` | Maps property values (e.g. ESP) onto geometric isosurfaces (e.g. electron density) using two `.cube` files. | `pyvista`, `numpy` |
@@ -255,6 +270,20 @@ This guide is organized into two parts:
 | Save and load customized settings presets | [**Settings Saver**](./Plugin-Settings-Saver) | `settings_saver` | Export, import, and manage setting presets (atom colors, rendering styles, layout) across sessions. | Built-in |
 | Save timestamps, author, and audit metadata in project file | [**Metadata Saver**](./Plugin-Metadata-Saver) | `metadata_saver` | Hooks into project saves to store timestamp, username, OS, and file path for debugging and record-keeping. | Built-in |
 | Open interactive Python REPL to inspect and script MoleditPy | [**Python Console**](./Plugin-Python-Console) | `console` | In-app Python interpreter with live runtime access to `mw` (MainWindow) and `mol` (current molecule). | Built-in |
+
+---
+
+### 12. Molecular Dynamics (GROMACS / LAMMPS / OpenMM)
+| What I want to do | Suggested Plugin | Plugin ID | Key Features & Implementation | Requirements / Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| Build a periodic box: pack molecules, solvate with water and ions | [**MD System Builder**](./Plugin-MD-System-Builder) | `md_system_builder` | Cell, packing, solvation with ions and cell editing in one dock panel. | Built-in |
+| Prepare a protein from a PDB file for MD | [**MD System Builder**](./Plugin-MD-System-Builder) | `md_system_builder` | **Prepare Protein**: hydrogens, histidine states, disulfides, termini and a report of the net charge, for Amber ff14SB. | Built-in |
+| Assign force-field parameters to small molecules and proteins | [**Force Field Builder**](./Plugin-Force-Field-Builder) | `force_field_builder` | Bundled OpenFF Sage 2.3.0 (built-in SMIRNOFF engine) and Amber ff14SB; writes GROMACS, OpenMM, LAMMPS and `moleditpy-mdff`. | Built-in; optional `openff-toolkit`, `openmmforcefields`, `acpype`, AmberTools, `xtb` |
+| Write a GROMACS input set (`.gro`/`.top`/`.mdp`) | [**GROMACS Input Generator**](./Plugin-GROMACS-Input-Generator) | `gromacs_input_generator` | Minimisation, equilibration and production `.mdp` files, index file and run scripts, with a live preview. | Built-in |
+| Write a LAMMPS data file and `in.*` script | [**LAMMPS Input Generator**](./Plugin-LAMMPS-Input-Generator) | `lammps_input_generator` | Data file and matching run script, with a live preview and checks before saving. | Built-in |
+| Write an OpenMM run script | [**OpenMM Script Generator**](./Plugin-OpenMM-Script-Generator) | `openmm_script_generator` | Self-contained Python script, PDB with the box and ForceField XML; proteins use OpenMM's `amber14-all.xml`. | Built-in; OpenMM needed only to run it |
+| View a protein or a large solvated box and play back a trajectory | [**Large System Viewer**](./Plugin-Large-System-Viewer) | `large_system_viewer` | **Large System (Fast)** 3D style, ribbons, multi-frame PDB / GRO / XYZ / SDF playback. | MoleditPy installed with pip |
+| Analyse an MD trajectory (RDF, MSD, RMSD, density) | [**Trajectory Analysis**](./Plugin-Trajectory-Analysis) | `trajectory_analysis` | RDF, MSD and diffusion, RMSD/RMSF, radius of gyration, density profiles, per-frame energies; CSV and PNG export. | Built-in; optional `matplotlib` |
 
 ---
 
