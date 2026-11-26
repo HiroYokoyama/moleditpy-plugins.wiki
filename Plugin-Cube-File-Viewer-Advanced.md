@@ -38,6 +38,7 @@ While the standard Cube File Viewer focuses on basic geometric isosurfaces, the 
 ## Usage notes
 
 Cube files support up to 256 MiB and 2,000,000 grid points. The header supplies units and grid geometry. Loading requires complete atom and field data, finite coordinates and independent grid axes.
+\nOpening a new cube closes the viewer that is already open, also when the new one comes from another plugin or a script (for example through the MCP Server), so an earlier viewer no longer removes the new viewer's isosurfaces.
 
 -----
 
@@ -50,4 +51,4 @@ Cube files support up to 256 MiB and 2,000,000 grid points. The header supplies 
 
 -----
 
-*This page documents **Cube File Viewer Advanced v2026.10.31**, and was last updated on 2026-11-03. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Cube File Viewer Advanced v2026.11.21**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

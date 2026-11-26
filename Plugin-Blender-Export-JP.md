@@ -21,6 +21,7 @@
 
 - **完全独立生成**: `.py` スクリプトのテキストファイルを書き出すだけなので、MoleditPy側で Blender モジュールをインポートする必要がありません。
 - **そのままレンダリング可能**: 生成されたスクリプトを Blender の「Scripting」タブで開いて実行すると、原子のUV球メッシュ、結合の円柱メッシュ、CPKカラーに基づいたPrincipled BSDFマテリアル、カメラ自動フレーミング、3点スタジオ照明が自動構築されます。
+- **すべての結合を出力**: MOL/SDF から読み込んだ配位結合（dative）や、ゼロ次・水素結合も、MoleditPy の 3D 表示と同じく単結合の円柱として書き出します。複数の円柱になるのは二重結合と三重結合だけです。
 - **Blender Export Pro との違い**: 本バンドルプラグインは論文・発表用のクリーンな科学的ボール＆スティックモデルを生成します。一方、独立版の [Blender Export Pro](./Plugin-Blender-Export-Pro-JP) は36種類のアートスタイル（折り紙、ガラス、粘土アニメ、ネオン等）やアプリ内プレビュー機能を備えています。
 
 -----
@@ -43,4 +44,4 @@ blender --background --python molecule_render.py --render-output //output_frame 
 
 -----
 
-*このページは **Blender Export v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Blender Export v2026.11.20** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

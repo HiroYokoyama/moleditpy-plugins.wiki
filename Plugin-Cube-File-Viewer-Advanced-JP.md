@@ -38,6 +38,7 @@
 ## 利用上の注意
 
 Cube ファイルは256 MiB、2,000,000グリッド点まで対応します。単位とグリッド形状はヘッダーから読み取ります。読み込みには完全な原子・フィールドデータ、有限の座標、独立したグリッド軸が必要です。
+\n新しい cube を開くと、開いているビューアは閉じられます。別のプラグインやスクリプト（MCP Server 経由など）から開いた場合も同様なので、前のビューアが新しいビューアの等値面を消すことはなくなりました。
 
 -----
 
@@ -50,4 +51,4 @@ Cube ファイルは256 MiB、2,000,000グリッド点まで対応します。�
 
 -----
 
-*このページは **Cube File Viewer Advanced v2026.10.31** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Cube File Viewer Advanced v2026.11.21** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

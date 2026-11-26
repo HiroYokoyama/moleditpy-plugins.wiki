@@ -21,6 +21,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - **Independent generation**: Operates purely by generating a `.py` script text file; MoleditPy never imports Blender modules.
 - **Ready to render**: Open Blender, load the script in the Scripting tab, and run it. It builds UV sphere meshes for atoms, cylinder meshes for bonds, assigns CPK-colored Principled BSDF materials, sets up camera framing, and creates three-point studio lights.
+- **Every bond is exported**: dative (coordination) bonds read from MOL/SDF files, and zero-order or hydrogen bonds, are written as single-bond cylinders, as MoleditPy's 3D view draws them. Only double and triple bonds get multiple cylinders.
 - **Distinction from Blender Export Pro**: This bundled plugin creates clean, classical scientific ball-and-stick models, whereas the separate [Blender Export Pro](./Plugin-Blender-Export-Pro) plugin provides 36 artistic deformation styles (origami, glass, claymation, neon) and in-app live preview.
 
 -----
@@ -43,4 +44,4 @@ blender --background --python molecule_render.py --render-output //output_frame 
 
 -----
 
-*This page documents **Blender Export v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Blender Export v2026.11.20**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
