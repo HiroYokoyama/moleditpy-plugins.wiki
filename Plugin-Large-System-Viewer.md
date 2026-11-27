@@ -25,6 +25,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It is require
 - **Ask before switching**: when a structure above the threshold (2,000 atoms by default) arrives under another style, the plugin asks whether to switch; "Do not ask again" remembers the answer.
 - **Representations**: Ball and Stick, Spacefill, Licorice, Ribbon, Ribbon + Ligands. Ribbons are coloured by secondary structure, rainbow from N to C terminus, by chain, or one colour, with ribbon and atom opacity.
 - **Trajectories**: multi-model PDB, GRO, multi-frame XYZ and multi-record SDF play with first / previous / play / next / last, a slider, frame rate, step and loop. PDB, GRO and XYZ frames are read lazily from a memory-mapped file, so long trajectories are never loaded whole; SDF records are read into memory when the file opens.
+- **Frame titles**: each frame's title, the XYZ comment line or the SDF molecule name, is shown beside the frame counter in the toolbar (shortened, with the full text in its tooltip), below the frame number in the Frames group (selectable) and in the status bar.
 - **Save GIF**: the toolbar and the Frames group write the frames as an animated GIF, with the frames per second, a frame step, a transparent background and High Quality (an adaptive palette per frame), the same options as ORCA Result Analyzer's GIF export.
 - **Linked to MoleditPy**: the paused frame is written into the current molecule, so measurement, 3D image export and other plugins work on it. Files above the view-only limit (50,000 atoms by default) are shown by the plugin alone.
 - **Periodic box**: GRO box lines (triclinic included), PDB `CRYST1` and extended-XYZ `Lattice=` cells are drawn and can be switched off.
@@ -79,4 +80,4 @@ Projects (`.pmeprj`) remember the trajectory file, frame and representation, and
 
 -----
 
-*This page documents **Large System Viewer v0.3.0**, and was last updated on 2026-11-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Large System Viewer v0.3.1**, and was last updated on 2026-11-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

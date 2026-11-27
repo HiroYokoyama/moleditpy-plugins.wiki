@@ -25,6 +25,7 @@
 - **切り替え前の確認**：しきい値（既定 2,000 原子）を超える構造がほかのスタイルで来ると、切り替えるか尋ねます。「Do not ask again」で答えを記憶します。
 - **表示形式**：Ball and Stick、Spacefill、Licorice、Ribbon、Ribbon + Ligands。リボンは二次構造、N 末端から C 末端への虹色、鎖ごと、単色で色分けでき、リボンと原子の不透明度も変えられます。
 - **軌跡**：複数モデルの PDB、GRO、複数フレームの XYZ、複数レコードの SDF を、先頭・前・再生・次・末尾のボタン、スライダー、フレームレート、ステップ、ループで再生します。PDB、GRO、XYZ のフレームはメモリマップしたファイルから必要なときに読むので、長い軌跡でも全体を読み込みません。SDF のレコードはファイルを開くときにすべてメモリに読み込みます。
+- **フレームのタイトル**：各フレームのタイトル（XYZ のコメント行、SDF の分子名）を、ツールバーのフレーム番号の横（長いときは省略し、全文はツールチップ）、Frames グループのフレーム番号の下（選択してコピーできます）、ステータスバーに表示します。
 - **Save GIF**：ツールバーと Frames グループから、フレームをアニメーション GIF に書き出します。設定はフレームレート、フレームの間引き、背景透明、High Quality（フレームごとの適応パレット）で、ORCA Result Analyzer の GIF 書き出しと同じです。
 - **MoleditPy との連携**：一時停止したフレームを現在の分子に書き込むので、計測、3D 画像の書き出し、ほかのプラグインがそのフレームに働きます。表示専用の上限（既定 50,000 原子）を超えるファイルはプラグインだけで表示します。
 - **周期ボックス**：GRO のボックス行（三斜晶も可）、PDB の `CRYST1`、拡張 XYZ の `Lattice=` のセルを描き、オフにもできます。
@@ -79,4 +80,4 @@
 
 -----
 
-*このページは **Large System Viewer v0.3.0** を対象に、2026-11-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Large System Viewer v0.3.1** を対象に、2026-11-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
