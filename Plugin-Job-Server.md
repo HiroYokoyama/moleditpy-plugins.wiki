@@ -74,4 +74,4 @@ The repository's `docs/` folder covers [accounts](https://github.com/HiroYokoyam
 
 -----
 
-*This page documents **Job Server v1.7.2**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Server v1.7.5**, and was last updated on 2026-11-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

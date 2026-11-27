@@ -148,7 +148,10 @@ MPI workers; `g16` writes its own `.log`; VASP takes no input filename at
 all). A **Script preview** tab shows the exact wrapper before you submit, and
 the whole form saves as a named preset with **Save** beside the Preset list;
 **Delete** removes one after asking. **★ Default** makes the selected preset
-the host's default.
+the host's default. The star is used only when **New submission starts from**
+(below) is set to the host's default preset; from 3.18.4 its tooltip says
+whether that setting is on, and starring a preset while it is off tells you
+what to change.
 
 What a new submission fills in is set under **Settings ▸ Submit ▸ New
 submission starts from**: an empty form (the default), the preset last used on
@@ -157,6 +160,11 @@ own settings. The ticks in the submit window — download results
 automatically, download every output file, take cores and memory from the
 input, open the results in MoleditPy — apply to that one job; their starting
 state is set in the same Settings group (from 3.16.0).
+
+From 3.18.4 the submit window lists only enabled hosts. A host switched off in
+the Hosts dialog cannot be picked, and a remembered last host, a Resubmit or a
+mirror match that names one falls back to an enabled host. With every host
+switched off, the window says so instead of asking for a new host profile.
 
 ORCA, Gaussian, Psi4, NWChem, Q-Chem and GAMESS inputs are read for their own
 memory and core requests, so the wizard fills those fields in on its own —
@@ -695,4 +703,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.18.3**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.18.4**, and was last updated on 2026-11-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

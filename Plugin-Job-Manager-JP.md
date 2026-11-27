@@ -100,9 +100,11 @@ Job Server 0.6.2 と Job Manager 3.9.2 以上が必要です。名前を初め�
 
 ## 3. ジョブの投入
 
-`New Job…` でホストを選び、入力ファイル（複数可）を指定し、walltime / nodes / memory / modules を入力します。**Template…** ドロップダウンには、MoleditPy が入力を書き出せるすべてのプログラム（ORCA、Gaussian、CP2K、GAMESS、MOPAC、NWChem、Psi4、PySCF、Quantum ESPRESSO、VASP、xTB）の定番の起動コマンドが用意されており、それぞれの注意点も反映されています（ORCA は MPI ワーカーを起動するために自身の絶対パスが必要、`g16` は自分で `.log` を書く、VASP は入力ファイル名を一切取らない、など）。**Script preview** タブで投入前に実際のラッパーを確認でき、フォーム全体を名前付きプリセットとして保存できます。プリセット一覧の横の **Save** で保存し、**Delete** で確認のうえ削除します。**★ Default** を押すと、選んでいるプリセットがそのホストの既定になります。
+`New Job…` でホストを選び、入力ファイル（複数可）を指定し、walltime / nodes / memory / modules を入力します。**Template…** ドロップダウンには、MoleditPy が入力を書き出せるすべてのプログラム（ORCA、Gaussian、CP2K、GAMESS、MOPAC、NWChem、Psi4、PySCF、Quantum ESPRESSO、VASP、xTB）の定番の起動コマンドが用意されており、それぞれの注意点も反映されています（ORCA は MPI ワーカーを起動するために自身の絶対パスが必要、`g16` は自分で `.log` を書く、VASP は入力ファイル名を一切取らない、など）。**Script preview** タブで投入前に実際のラッパーを確認でき、フォーム全体を名前付きプリセットとして保存できます。プリセット一覧の横の **Save** で保存し、**Delete** で確認のうえ削除します。**★ Default** を押すと、選んでいるプリセットがそのホストの既定になります。この星が使われるのは、下の **New submission starts from** がホストの既定プリセットになっているときだけです。3.18.4 から、星のツールチップにその設定が有効かどうかが表示され、無効のまま星を付けると、どこを変えればよいかが表示されます。
 
 新しい投入で何を入れておくかは **Settings ▸ Submit ▸ New submission starts from** で選べます。空のフォーム（既定）、そのホストで最後に使ったプリセット、ホストの既定プリセットのいずれかです。Resubmit は常にそのジョブ自身の設定から始まります。投入ウィンドウのチェック（終了時に結果を自動ダウンロード、すべての出力ファイルをダウンロード、入力ファイルからコア数とメモリを読む、結果を MoleditPy で開く）は、そのジョブ 1 件だけに効きます。初期状態は同じ Settings のグループで設定します（3.16.0 から）。
+
+3.18.4 から、投入ウィンドウには有効なホストだけが並びます。Hosts ダイアログで無効にしたホストは選べず、前回使ったホスト、Resubmit、ミラーの一致がそのホストを指していても、有効なホストに切り替わります。すべてのホストが無効のときは、新しいホストプロファイルを求める代わりに、その旨を表示します。
 
 ORCA、Gaussian、Psi4、NWChem、Q-Chem、GAMESS の入力ファイルは自身のメモリ・コア要求を記述しているため、ウィザードはそれを読み取って自動的にフィールドを埋めます — ORCA の `%maxcore` は *コアあたり* の値なので、掛け算して展開されます。すでに手で入力済みの値は上書きされません。
 
@@ -388,4 +390,4 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.18.3** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.18.4** を対象に、2026-11-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
