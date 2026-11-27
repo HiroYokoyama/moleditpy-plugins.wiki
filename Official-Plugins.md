@@ -205,8 +205,8 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [ReShiki Importer](./Plugin-ReShiki-Importer) | Import | `.rsk` opener + `Edit ▸ Paste from ReShiki` | ReShiki is a separate app by Ameyanagi — **[full page](./Plugin-ReShiki-Importer)** |
 | [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | native PowerPoint 3D model; clipboard copy Windows-only — **[full page](./Plugin-Paste-3D-to-PowerPoint)** |
 | [glTF Exporter](./Plugin-glTF-Exporter) | File, Visualization | `Export ▸ Export 3D Scene as glTF...` | `.glb` or `.gltf` with the view's camera — **[full page](./Plugin-glTF-Exporter)** |
-| [MD System Builder](./Plugin-MD-System-Builder) | Utility, MD | `Tools ▸ MD System Builder...` | protein preparation, cell, packing, solvation and ions — **[full page](./Plugin-MD-System-Builder)** |
-| [Force Field Builder](./Plugin-Force-Field-Builder) | MD | `Tools ▸ Force Field Builder...` | OpenFF Sage 2.3.0 and Amber ff14SB bundled; writes `moleditpy-mdff` — **[full page](./Plugin-Force-Field-Builder)** |
+| [MD System Builder](./Plugin-MD-System-Builder) | Utility, MD | `MD ▸ MD System Builder...` | protein preparation, cell, packing, solvation and ions — **[full page](./Plugin-MD-System-Builder)** |
+| [Force Field Builder](./Plugin-Force-Field-Builder) | MD | `MD ▸ Force Field Builder...` | OpenFF Sage 2.3.0 and Amber ff14SB bundled; writes `moleditpy-mdff` — **[full page](./Plugin-Force-Field-Builder)** |
 | [GROMACS Input Generator](./Plugin-GROMACS-Input-Generator) | Generator, MD | `File ▸ Export ▸ GROMACS Input (.gro/.top/.mdp)...` | **[full page](./Plugin-GROMACS-Input-Generator)** |
 | [LAMMPS Input Generator](./Plugin-LAMMPS-Input-Generator) | Generator, MD | `File ▸ Export ▸ LAMMPS Input (data + in script)...` | **[full page](./Plugin-LAMMPS-Input-Generator)** |
 | [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator) | Generator, MD | `File ▸ Export ▸ OpenMM Script...` | OpenMM needed only to run the script — **[full page](./Plugin-OpenMM-Script-Generator)** |
@@ -408,11 +408,11 @@ Seven plugins take a drawn molecule or a PDB file to a ready-to-run GROMACS, LAM
 
 ### MD System Builder
 
-Builds periodic systems: prepares a protein from a PDB file, sets the cell, packs molecules into it, solvates with water and ions, and edits the cell, in a dock panel with five tabs. `Tools ▸ MD System Builder...`. No extra dependencies. **[Full page](./Plugin-MD-System-Builder)**
+Builds periodic systems: prepares a protein from a PDB file, sets the cell, packs molecules into it, solvates with water and ions, and edits the cell, in a dock panel with five tabs. `MD ▸ MD System Builder...`. No extra dependencies. **[Full page](./Plugin-MD-System-Builder)**
 
 ### Force Field Builder
 
-Assigns force-field parameters and writes GROMACS `.top`/`.itp`, OpenMM ForceField XML, LAMMPS data and `moleditpy-mdff` JSON. The bundled OpenFF Sage 2.3.0 is applied by a built-in SMIRNOFF engine, and proteins get the bundled Amber ff14SB. `Tools ▸ Force Field Builder...`. Optional: `openff-toolkit`, `openff-nagl`, `openmmforcefields`, `acpype`, AmberTools, `xtb`. **[Full page](./Plugin-Force-Field-Builder)**
+Assigns force-field parameters and writes GROMACS `.top`/`.itp`, OpenMM ForceField XML, LAMMPS data and `moleditpy-mdff` JSON. The bundled OpenFF Sage 2.3.0 is applied by a built-in SMIRNOFF engine, and proteins get the bundled Amber ff14SB. `MD ▸ Force Field Builder...`. Optional: `openff-toolkit`, `openff-nagl`, `openmmforcefields`, `acpype`, AmberTools, `xtb`. **[Full page](./Plugin-Force-Field-Builder)**
 
 ### GROMACS Input Generator
 

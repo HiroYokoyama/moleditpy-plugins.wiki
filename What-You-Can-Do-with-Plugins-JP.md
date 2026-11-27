@@ -116,7 +116,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 **シナリオ**: 溶液中の小分子、液体の混合物、水の箱に入れたタンパク質を MD で計算したい。周期系を組み立て、力場を割り当て、MD エンジン用の入力をそのまま実行できる形で書き出し、計算後の軌跡も確認したい。すべて MoleditPy の中で行いたい。
 
 * **推奨ツールチェーン**:
-  1. **系の構築**: [**`md_system_builder`**](./Plugin-MD-System-Builder-JP)（`Tools ▸ MD System Builder...`）を開きます。タンパク質なら PDB ファイルを開いて **Prepare Protein**（水素、ヒスチジンの状態、ジスルフィド、末端）を押し、それ以外はセルを設定して分子を充填し、水とイオンで溶媒和します。
+  1. **系の構築**: [**`md_system_builder`**](./Plugin-MD-System-Builder-JP)（`MD ▸ MD System Builder...`）を開きます。タンパク質なら PDB ファイルを開いて **Prepare Protein**（水素、ヒスチジンの状態、ジスルフィド、末端）を押し、それ以外はセルを設定して分子を充填し、水とイオンで溶媒和します。
   2. **力場の割り当て**: [**`force_field_builder`**](./Plugin-Force-Field-Builder-JP) で系をパラメータ化します。小分子には同梱の OpenFF Sage 2.3.0、タンパク質には同梱の Amber ff14SB を使い、追加のインストールは要りません。GAFF/GAFF2 や GFN2-xTB 電荷は、対応するツールを入れれば使えます。結果を `moleditpy-mdff` ファイルに保存します。
   3. **エンジン用の入力**: 同じ `moleditpy-mdff` ファイルから各エンジンのファイルを書き出します。
      - **GROMACS**: [**`gromacs_input_generator`**](./Plugin-GROMACS-Input-Generator-JP) が `.gro`、`.top`、エネルギー最小化・平衡化・本計算用の `.mdp`、インデックスファイル、実行スクリプトを書き出します。

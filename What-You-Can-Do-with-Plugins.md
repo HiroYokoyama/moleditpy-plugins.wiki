@@ -116,7 +116,7 @@ This guide is organized into two parts:
 **Scenario**: You want to simulate a small molecule in solution, a liquid mixture, or a protein in a water box: build the periodic system, assign a force field, write ready-to-run inputs for your MD engine, and look at the trajectory afterwards, without leaving MoleditPy.
 
 * **Recommended Toolchain**:
-  1. **System Building**: Open [**`md_system_builder`**](./Plugin-MD-System-Builder) (`Tools ▸ MD System Builder...`). For a protein, open the PDB file and press **Prepare Protein** (hydrogens, histidine states, disulfides, termini); otherwise set the cell, pack copies of your molecules, and solvate with water and ions.
+  1. **System Building**: Open [**`md_system_builder`**](./Plugin-MD-System-Builder) (`MD ▸ MD System Builder...`). For a protein, open the PDB file and press **Prepare Protein** (hydrogens, histidine states, disulfides, termini); otherwise set the cell, pack copies of your molecules, and solvate with water and ions.
   2. **Force Field Assignment**: Open [**`force_field_builder`**](./Plugin-Force-Field-Builder) to parameterise the system. Small molecules get the bundled OpenFF Sage 2.3.0 and proteins the bundled Amber ff14SB, with no extra installs; GAFF/GAFF2 and GFN2-xTB charges are available when their tools are installed. Save the result as a `moleditpy-mdff` file.
   3. **Engine Input**: Write the files for your engine from the same `moleditpy-mdff` file:
      - **GROMACS**: [**`gromacs_input_generator`**](./Plugin-GROMACS-Input-Generator) writes `.gro`, `.top`, `.mdp` files for minimisation, equilibration and production, an index file and run scripts.

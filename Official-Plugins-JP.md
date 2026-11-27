@@ -204,8 +204,8 @@
 | [ReShiki Importer](./Plugin-ReShiki-Importer-JP) | Import | `.rsk` オープナー + `Edit ▸ Paste from ReShiki` | ReShiki は Ameyanagi 氏による別アプリ — **[専用ページ](./Plugin-ReShiki-Importer-JP)** |
 | [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint-JP) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | PowerPoint の 3D モデルとして貼り付け。クリップボードへのコピーは Windows のみ — **[専用ページ](./Plugin-Paste-3D-to-PowerPoint-JP)** |
 | [glTF Exporter](./Plugin-glTF-Exporter-JP) | File, Visualization | `Export ▸ Export 3D Scene as glTF...` | 画面のカメラ付きで `.glb` または `.gltf` — **[専用ページ](./Plugin-glTF-Exporter-JP)** |
-| [MD System Builder](./Plugin-MD-System-Builder-JP) | Utility, MD | `Tools ▸ MD System Builder...` | タンパク質の準備、セル、充填、溶媒和とイオン — **[詳細ページ](./Plugin-MD-System-Builder-JP)** |
-| [Force Field Builder](./Plugin-Force-Field-Builder-JP) | MD | `Tools ▸ Force Field Builder...` | OpenFF Sage 2.3.0 と Amber ff14SB を同梱。`moleditpy-mdff` を書き出す — **[詳細ページ](./Plugin-Force-Field-Builder-JP)** |
+| [MD System Builder](./Plugin-MD-System-Builder-JP) | Utility, MD | `MD ▸ MD System Builder...` | タンパク質の準備、セル、充填、溶媒和とイオン — **[詳細ページ](./Plugin-MD-System-Builder-JP)** |
+| [Force Field Builder](./Plugin-Force-Field-Builder-JP) | MD | `MD ▸ Force Field Builder...` | OpenFF Sage 2.3.0 と Amber ff14SB を同梱。`moleditpy-mdff` を書き出す — **[詳細ページ](./Plugin-Force-Field-Builder-JP)** |
 | [GROMACS Input Generator](./Plugin-GROMACS-Input-Generator-JP) | Generator, MD | `File ▸ Export ▸ GROMACS Input (.gro/.top/.mdp)...` | **[詳細ページ](./Plugin-GROMACS-Input-Generator-JP)** |
 | [LAMMPS Input Generator](./Plugin-LAMMPS-Input-Generator-JP) | Generator, MD | `File ▸ Export ▸ LAMMPS Input (data + in script)...` | **[詳細ページ](./Plugin-LAMMPS-Input-Generator-JP)** |
 | [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator-JP) | Generator, MD | `File ▸ Export ▸ OpenMM Script...` | OpenMM はスクリプトの実行時のみ必要 — **[詳細ページ](./Plugin-OpenMM-Script-Generator-JP)** |
@@ -407,11 +407,11 @@ POSCAR/INCAR/KPOINTS を出力します。タスクプリセット（一点計�
 
 ### MD System Builder
 
-周期系を組み立てます。PDB ファイルからのタンパク質の準備、セルの設定、分子の充填、水とイオンによる溶媒和、セルの編集を、5 つのタブを持つドックパネルで行います。`Tools ▸ MD System Builder...`。追加の依存関係はありません。**[詳細ページ](./Plugin-MD-System-Builder-JP)**
+周期系を組み立てます。PDB ファイルからのタンパク質の準備、セルの設定、分子の充填、水とイオンによる溶媒和、セルの編集を、5 つのタブを持つドックパネルで行います。`MD ▸ MD System Builder...`。追加の依存関係はありません。**[詳細ページ](./Plugin-MD-System-Builder-JP)**
 
 ### Force Field Builder
 
-力場パラメータを割り当て、GROMACS の `.top`/`.itp`、OpenMM ForceField XML、LAMMPS データ、`moleditpy-mdff` JSON を書き出します。同梱の OpenFF Sage 2.3.0 を内蔵の SMIRNOFF エンジンで適用し、タンパク質には同梱の Amber ff14SB を使います。`Tools ▸ Force Field Builder...`。任意：`openff-toolkit`、`openff-nagl`、`openmmforcefields`、`acpype`、AmberTools、`xtb`。**[詳細ページ](./Plugin-Force-Field-Builder-JP)**
+力場パラメータを割り当て、GROMACS の `.top`/`.itp`、OpenMM ForceField XML、LAMMPS データ、`moleditpy-mdff` JSON を書き出します。同梱の OpenFF Sage 2.3.0 を内蔵の SMIRNOFF エンジンで適用し、タンパク質には同梱の Amber ff14SB を使います。`MD ▸ Force Field Builder...`。任意：`openff-toolkit`、`openff-nagl`、`openmmforcefields`、`acpype`、AmberTools、`xtb`。**[詳細ページ](./Plugin-Force-Field-Builder-JP)**
 
 ### GROMACS Input Generator
 
