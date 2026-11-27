@@ -25,10 +25,13 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It is require
 - **Ask before switching**: when a structure above the threshold (2,000 atoms by default) arrives under another style, the plugin asks whether to switch; "Do not ask again" remembers the answer.
 - **Representations**: Ball and Stick, Spacefill, Licorice, Ribbon, Ribbon + Ligands. Ribbons are coloured by secondary structure, rainbow from N to C terminus, by chain, or one colour, with ribbon and atom opacity.
 - **Trajectories**: multi-model PDB, GRO, multi-frame XYZ and multi-record SDF play with first / previous / play / next / last, a slider, frame rate, step and loop. PDB, GRO and XYZ frames are read lazily from a memory-mapped file, so long trajectories are never loaded whole; SDF records are read into memory when the file opens.
+- **Save GIF**: the toolbar and the Frames group write the frames as an animated GIF, with the frames per second, a frame step, a transparent background and High Quality (an adaptive palette per frame), the same options as ORCA Result Analyzer's GIF export.
 - **Linked to MoleditPy**: the paused frame is written into the current molecule, so measurement, 3D image export and other plugins work on it. Files above the view-only limit (50,000 atoms by default) are shown by the plugin alone.
 - **Periodic box**: GRO box lines (triclinic included), PDB `CRYST1` and extended-XYZ `Lattice=` cells are drawn and can be switched off.
 - **MoleditPy appearance**: radii, bond colour, CPK colours, lighting and background follow MoleditPy's 3D settings, or the plugin's own values.
 - **Works with [CIF Viewer](./Plugin-CIF-Viewer)**: large CIF supercells are offered the Fast style and keep the CIF Viewer's cell overlays.
+
+![Acetate in water (3,302 atoms), 1 ns of the MD System Builder tutorial run, a frame every 50 ps, saved with Save GIF](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_large_system_viewer/main/docs/images/water_trajectory.gif)
 
 ![Ribbon + Ligands, rainbow coloured, water hidden](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_large_system_viewer/main/docs/images/protein_ribbon.png)
 
@@ -76,4 +79,4 @@ Projects (`.pmeprj`) remember the trajectory file, frame and representation, and
 
 -----
 
-*This page documents **Large System Viewer v0.2.3**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Large System Viewer v0.3.0**, and was last updated on 2026-11-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

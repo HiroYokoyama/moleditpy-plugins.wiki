@@ -17,6 +17,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 **Tutorial with screenshots**: acetate in water, from drawing to a GROMACS run and the analysis of its trajectory — on the [web page](https://hiroyokoyama.github.io/moleditpy_md_system_builder/docs/tutorial_acetate_in_water.html) or [on GitHub](https://github.com/HiroYokoyama/moleditpy_md_system_builder/blob/main/docs/tutorial_acetate_in_water.md).
 
+![The tutorial's GROMACS run: acetate in water, 1 ns with a frame every 50 ps, played in the Large System Viewer](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_md_system_builder/main/docs/images/water_trajectory.gif)
+
 ![Solvated acetate with counter-ions](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_md_system_builder/main/docs/images/solvate.png)
 
 -----

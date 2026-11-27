@@ -17,6 +17,8 @@
 
 **スクリーンショット付きチュートリアル**（英語）：水中の酢酸イオンを、描画から GROMACS の実行、軌跡の解析まで — [Web ページ](https://hiroyokoyama.github.io/moleditpy_md_system_builder/docs/tutorial_acetate_in_water.html) または [GitHub](https://github.com/HiroYokoyama/moleditpy_md_system_builder/blob/main/docs/tutorial_acetate_in_water.md)。
 
+![チュートリアルの GROMACS 計算：酢酸イオンと水、1 ns を 50 ps ごとに Large System Viewer で再生](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_md_system_builder/main/docs/images/water_trajectory.gif)
+
 ![Solvated acetate with counter-ions](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_md_system_builder/main/docs/images/solvate.png)
 
 -----
