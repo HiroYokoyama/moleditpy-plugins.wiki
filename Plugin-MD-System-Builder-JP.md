@@ -10,7 +10,7 @@
 | 対応 Python | `>=3.10, <3.15` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | `Tools ▸ MD System Builder...`（5 つのタブを持つドックパネル） |
+| メニュー位置 | `MD ▸ MD System Builder...`（5 つのタブを持つドックパネル） |
 | 追加の依存関係 | なし |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
@@ -103,4 +103,4 @@ PDB ファイルから開いたタンパク質を、Amber ff14SB での MD 用�
 
 -----
 
-*このページは **MD System Builder v0.2.1** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MD System Builder v0.2.2** を対象に、2026-11-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

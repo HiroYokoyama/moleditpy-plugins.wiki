@@ -10,7 +10,7 @@
 | Supported Python | `>=3.10, <3.15` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later; bundled Sage under CC-BY-4.0, ff14SB parameters public domain |
-| Menu location | `Tools ▸ Force Field Builder...` |
+| Menu location | `MD ▸ Force Field Builder...` |
 | Extra dependencies | none; optional `openff-toolkit`, `openff-nagl`, `openmmforcefields`, `acpype`, AmberTools, `xtb` |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue, and [MD System Builder](./Plugin-MD-System-Builder) for the whole MD workflow.
@@ -79,7 +79,7 @@ ff14SB has no CMAP and no virtual sites, so the result is complete in every outp
 ## 6. Typical workflow
 
 1. Build or open the system and convert it to 3D (hydrogens explicit); for a protein, prepare it in MD System Builder first.
-2. Open `Tools ▸ Force Field Builder...`, choose the force field, charge method and water model, and press **Assign Parameters**.
+2. Open `MD ▸ Force Field Builder...`, choose the force field, charge method and water model, and press **Assign Parameters**.
 3. Check the molecule types, the per-atom table and the Warnings tab; edit values if needed.
 4. Save the MDFF JSON and load it in an MD input generator, or save GROMACS, OpenMM XML or LAMMPS files directly.
 
@@ -99,4 +99,4 @@ OPC is a 4-site model that version 1 of the mdff format cannot describe; the 3-s
 
 -----
 
-*This page documents **Force Field Builder v0.2.1**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Force Field Builder v0.2.2**, and was last updated on 2026-11-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

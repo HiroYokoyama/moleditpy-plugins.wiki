@@ -10,7 +10,7 @@
 | Supported Python | `>=3.10, <3.15` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Tools ▸ MD System Builder...` (dock panel with five tabs) |
+| Menu location | `MD ▸ MD System Builder...` (dock panel with five tabs) |
 | Extra dependencies | none |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -103,4 +103,4 @@ The cell is kept in the `moleditpy_cell` property (`{"lattice": [[...],[...],[..
 
 -----
 
-*This page documents **MD System Builder v0.2.1**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MD System Builder v0.2.2**, and was last updated on 2026-11-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

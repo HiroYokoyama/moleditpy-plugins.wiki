@@ -10,7 +10,7 @@
 | 対応 Python | `>=3.10, <3.15` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later。同梱の Sage は CC-BY-4.0、ff14SB のパラメータはパブリックドメイン |
-| メニュー位置 | `Tools ▸ Force Field Builder...` |
+| メニュー位置 | `MD ▸ Force Field Builder...` |
 | 追加の依存関係 | なし。任意で `openff-toolkit`、`openff-nagl`、`openmmforcefields`、`acpype`、AmberTools、`xtb` |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を、MD 計算の流れ全体については [MD System Builder](./Plugin-MD-System-Builder-JP) を参照してください。
@@ -79,7 +79,7 @@ ff14SB には CMAP も仮想サイトもないので、どの出力形式でも�
 ## 6. 典型的なワークフロー
 
 1. 系を作るか開いて 3D に変換する（水素は明示）。タンパク質は先に MD System Builder で準備する。
-2. `Tools ▸ Force Field Builder...` を開き、力場、電荷の方式、水モデルを選んで **Assign Parameters** を押す。
+2. `MD ▸ Force Field Builder...` を開き、力場、電荷の方式、水モデルを選んで **Assign Parameters** を押す。
 3. 分子タイプ、原子ごとの表、Warnings タブを確認し、必要なら値を編集する。
 4. MDFF JSON を保存して MD 入力ジェネレーターで読み込むか、GROMACS、OpenMM XML、LAMMPS のファイルを直接保存する。
 
@@ -99,4 +99,4 @@ OPC は仮想サイトを持つ 4 点モデルで、mdff 形式のバージョ�
 
 -----
 
-*このページは **Force Field Builder v0.2.1** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Force Field Builder v0.2.2** を対象に、2026-11-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
