@@ -26,7 +26,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Levels**: a number in the input unit or an expression of compounds — `cat + sub`, `TS1 - cat`, `2*monomer`, `{Pd(PPh3)2} + L`. Values are shown relative to the first level of the first visible pathway, in kcal/mol, kJ/mol, eV or Hartree.
 - **Pathways**: several, each in its own colour and shown or hidden. A new pathway copies the steps of the current one. Levels are minima or transition states, placed in order or at a chosen position so pathways can share or skip steps.
 - **Mouse placement**: drag any label, value, structure or barrier value; right-click it to hide, edit or reset it; click a level to find it in the table.
-- **Style**: fonts, sizes and colours for every text element; IUPAC quantity symbols by default (Δ*G*, Δ*G*‡) and matplotlib math text in labels; number format; dashed, dotted, solid, smooth-curve or no connectors; barrier arrows from the minimum before each transition state; 2D structures drawn from SMILES (or from the molecule loaded in MoleditPy); axes, legend, figure size and background. **Reset Style to Defaults** puts it all back.
+- **No overlapping text**: when pathways have close energies, labels and values left in their default place step out of each other's way (a value moves above its bar, under its label), and a value printed twice by pathways sharing a level is shown once. Dragged items stay where they were put; the Style tab can switch this off.
+- **Undo / Redo**: **Edit ▸ Undo** (`Ctrl+Z`) and **Redo** (`Ctrl+Y` / `Ctrl+Shift+Z`) for every edit, dragged labels included.
+- **Copy Values as Table**: **Edit ▸ Copy Values as Table** copies every level's value and every compound's energy as tab-separated rows, ready for a spreadsheet or an SI table.
+- **Style**: fonts, sizes and colours for every text element; IUPAC quantity symbols by default (Δ*G*, Δ*G*‡) and matplotlib math text in labels; number format; dashed, dotted, solid, smooth-curve or no connectors; barrier arrows from the minimum before each transition state; 2D structures drawn from SMILES (or from the molecule loaded in MoleditPy), with `A + B` (spaces around the plus) drawing several molecules on one scale with a plus between them; axes, legend, figure size and background. **Reset Style to Defaults** puts it all back.
 - The figure on screen has the exported size. SVG keeps text as text; PDF and EPS embed the fonts.
 - **Files**: diagrams save as `.pmeedg`, which MoleditPy opens directly, and optionally inside the `.pmeprj` project. The current diagram is kept between sessions even when never saved.
 
@@ -51,4 +54,4 @@ The window also runs on its own: `python -m energy_diagram [file.pmeedg]`.
 
 -----
 
-*This page documents **Reaction Energy Diagram v0.0.3**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Reaction Energy Diagram v0.1.0**, and was last updated on 2026-12-02. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
