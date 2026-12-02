@@ -74,4 +74,4 @@ CPU とメモリの予算は目安です。ジョブをいつ始めるかを決�
 
 -----
 
-*このページは **Job Server v1.7.5** を対象に、2026-11-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Server v1.7.6** を対象に、2026-12-02 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
