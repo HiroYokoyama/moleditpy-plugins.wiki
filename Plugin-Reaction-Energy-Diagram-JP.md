@@ -10,7 +10,7 @@
 | 対応 Python | `>=3.10, <3.15` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | `Extensions ▸ Reaction Energy Diagram...` + `.pmeedg` のオープナー |
+| メニュー位置 | `Extensions ▸ Reaction Energy Diagram...` + `.pmeedg` のオープナーとドロップハンドラー |
 | 追加の依存関係 | `matplotlib` |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
@@ -31,7 +31,8 @@
 - **値を表としてコピー**：**Edit ▸ Copy Values as Table** で、各準位の値と各化合物のエネルギーをタブ区切りでコピーします。表計算ソフトや SI の表にそのまま貼れます。
 - **スタイル**：すべての文字要素のフォント・サイズ・色。既定は IUPAC の量記号（Δ*G*、Δ*G*‡）で、ラベルには matplotlib の数式も使えます。数値の書式。破線・点線・実線・滑らかな曲線・なしのコネクター。各遷移状態の手前の極小からの障壁の矢印。SMILES（または MoleditPy で読み込んだ分子）から描く 2D 構造。`A + B`（+ の前後に空白）と書くと、複数の分子を同じ縮尺で + でつないで描きます。軸、凡例、図の大きさ、背景。**Reset Style to Defaults** ですべて元に戻せます。
 - 画面の図は書き出しと同じ大きさです。SVG は文字を文字のまま保ち、PDF と EPS はフォントを埋め込みます。
-- **ファイル**：図は `.pmeedg` として保存し、MoleditPy で直接開けます。`.pmeprj` プロジェクトの中にも保存できます。保存していない図もセッション間で保たれます。
+- **ファイル**：図は `.pmeedg` として保存し、MoleditPy で直接開けるほか、メインウィンドウへのドラッグ＆ドロップでも開けます。図のウィンドウに `.pmeedg` をドロップすると開き、出力ファイルをドロップすると化合物として追加されます。`.pmeprj` プロジェクトの中にも保存できます。保存していない図もセッション間で保たれます。
+- **独立したウィンドウ**：図のウィンドウはメインウィンドウに従属せず、どちらも前面にできます。MoleditPy を閉じると一緒に閉じます。
 
 -----
 
@@ -54,4 +55,4 @@
 
 -----
 
-*このページは **Reaction Energy Diagram v0.1.0** を対象に、2026-12-02 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Reaction Energy Diagram v0.2.0** を対象に、2026-12-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
