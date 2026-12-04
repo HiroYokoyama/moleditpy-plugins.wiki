@@ -112,6 +112,14 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 プラグインを再読み込みすると、稼働中のサーバーを停止して再読み込み後のコードで起動し直すため、古いコピーがポートを保持したままになることはありません。
 
+### エージェントスキル（2.3.0）
+
+プラグインにはエージェントスキル `mcp_server/skills/moleditpy-mcp/SKILL.md` が同梱されています。座標は常に表示中の分子から取る、`run_python` で編集した後に Undo チェックポイントを記録する、書き込み前にファイルのサンドボックスを設定する、量子化学計算の入力ファイルやプラグイン作成の手順など、ツールの上手な使い方をアシスタントに教えるものです。
+
+2.3.0 から、サーバーはこのスキルを MCP の Skills 拡張（`skills/list`・`skills/get`・`resources/read`、`server/discover` で宣言）で配信します。対応クライアント（Claude Code 2.1.331 以降など）は稼働中のプラグインからスキルを読み込むため、常にインストール済みのバージョンと一致します。Claude Code では `moleditpy:moleditpy-mcp` として表示されます。この拡張はプロトコル 2026-07-28 の機能なので、**Protocol** は `auto` か `modern` のままにしてください。
+
+拡張に対応していないクライアント（Cursor、Codex、古い Claude Code など）では、引き続きコピーが必要です。インストール先プラグインフォルダー内の `skills/moleditpy-mcp` フォルダーを各クライアントのスキル用ディレクトリ（Claude Code なら `~/.claude/skills/`）にコピーし、プラグインを更新したらコピーし直してください。
+
 -----
 
 ## 利用上の注意
@@ -138,4 +146,4 @@ MCP リクエストには `Authorization: Bearer <token>` を使用します。*
 
 -----
 
-*このページは **MCP Server v2.2.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v2.3.0** を対象に、2026-12-04 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

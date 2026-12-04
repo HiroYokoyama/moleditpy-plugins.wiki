@@ -112,6 +112,14 @@ If another MoleditPy instance is already serving the configured port, starting t
 
 Reloading plugins stops the running server and starts it again with the reloaded code, so the port is never left held by the old copy.
 
+### Agent skill (2.3.0)
+
+The plugin ships an agent skill, `mcp_server/skills/moleditpy-mcp/SKILL.md`, that teaches an assistant how to use these tools well (take coordinates from the live molecule, checkpoint the undo stack after `run_python` edits, set up the file sandbox before writing, recipes for QM inputs and plugin authoring).
+
+Since 2.3.0 the server serves it through the MCP Skills extension (`skills/list`, `skills/get`, `resources/read`, declared in `server/discover`). A client that supports it, such as Claude Code 2.1.331 or later, loads the skill from the running plugin, so it always matches the installed version; in Claude Code it appears as `moleditpy:moleditpy-mcp`. The extension belongs to protocol 2026-07-28, so leave **Protocol** on `auto` or `modern`.
+
+Clients without the extension (Cursor, Codex, older Claude Code, ...) still need a copy: copy the `skills/moleditpy-mcp` folder from the installed plugin folder into their skills directory (for Claude Code, `~/.claude/skills/`), and copy it again after updating the plugin.
+
 -----
 
 ## Usage notes
@@ -138,4 +146,4 @@ Reaction anchors must also belong to a reaction match; an unmatched anchor canno
 
 -----
 
-*This page documents **MCP Server v2.2.2**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v2.3.0**, and was last updated on 2026-12-04. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
