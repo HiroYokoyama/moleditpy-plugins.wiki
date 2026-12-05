@@ -33,8 +33,8 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 - **双極子モーメント**：構造上のベクトルとして表示。向きはプログラムの出力どおりで、**Reverse vector** で反転できます（以前のバージョンで保存した反転設定は引き継ぎます）。**Anchor** で基準点を幾何重心・質量中心・核電荷中心・座標原点から選び、**Position** で矢印の中点（デフォルト）・根元・先端のどれをそこに置くかを選びます。軸の太さ **Width** は Å 単位で一定なので、大きな双極子でも太い矢印が構造を隠しません。
 - **振動数**：IR と Raman 強度付きの基準振動をアニメーション表示。
 - **熱化学**：ZPE、エンタルピー、ギブズエネルギー、エントロピー項。
-- **TD-DFT**：励起状態とシミュレートしたスペクトル。
-- **NMR**：遮蔽定数と J 結合、シミュレートしたスペクトル。
+- **TD-DFT**：励起状態とシミュレートしたスペクトル。1.6.0 から、各状態にラベル（`Singlet-A`、`Triplet-B2`）から読んだ多重度を付けます。三重項を含む閉殻計算では、スペクトルウィンドウに一重項だけを表示します。
+- **NMR**：遮蔽定数と J 結合、シミュレートしたスペクトル。1.6.0 から、ゴースト中心（Bq、NICS の点など）を区別します。ウィンドウには実在の核だけを表示し、組成式から除き、読み取ったデータには各ゴースト点を NICS 値（−σ）付きで載せます。
 - **NBO**：自然軌道と二次摂動 E(2) 相互作用。
 - **post-HF エネルギー**：MP2、CCSD、CCSD(T) の補正と D3 分散。
 
@@ -76,9 +76,12 @@ moleditpy -r gaussian_result_analyzer parse job.log                 # 要約
 moleditpy -r gaussian_result_analyzer parse job.log --json -s thermal -s frequencies
 moleditpy -r gaussian_result_analyzer xyz job.log -o final.xyz      # 最終構造
 moleditpy -r gaussian_result_analyzer xyz job.log --all -o path.xyz # 全ステップ
+moleditpy -r gaussian_result_analyzer parse job.log --job 2         # Link1 の 1 ステップ（1.6.0）
 ```
 
 `parse` は要約（バージョン、終了状態、組成式、電荷と多重度、SCF エネルギー、<S²>、HOMO/LUMO ギャップ、双極子、最適化、振動数、ギブズエネルギー、励起状態、NMR、電荷、NBO）を、`--json` ではウィンドウが読むデータを出力します。`xyz` は最終構造を、`--all` ではスキャン・IRC の各点または最適化の各サイクルを、コメント行にエネルギーを付けて書き出します。プラグインを含むフォルダーから `python -m gaussian_result_analyzer ...` としても同じです。
+
+**Link1 のジョブステップ**（1.6.0）：読み取ったデータに各ステップ（ルート、SCF エネルギー、<S²>、最適化、熱化学、件数）を並べます。最上位の値はこれまでどおりファイル全体から読みます。ステップごとに最終エネルギーが異なるときは、要約の各値に `[job N]` を付けてステップを一覧し、`--job N` で 1 ステップだけを表示します。
 
 -----
 
@@ -95,4 +98,4 @@ moleditpy -r gaussian_result_analyzer xyz job.log --all -o path.xyz # 全ステ�
 
 -----
 
-*このページは **Gaussian Result Analyzer v1.5.1** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Result Analyzer v1.6.0** を対象に、2026-12-06 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

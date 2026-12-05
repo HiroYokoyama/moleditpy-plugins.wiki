@@ -33,8 +33,8 @@ The main window has one button per analysis, enabled when the output holds the d
 - **Dipole moment** as a vector on the structure, pointing the way the program prints it (**Reverse vector** flips it; a reverse saved by an older version is kept). **Anchor** places it at the geometric centroid, center of mass, center of nuclear charge or coordinate origin, and **Position** puts the arrow's middle (default), tail or head there. The shaft **Width** is fixed in Å, so a large dipole does not draw a thick arrow over the structure.
 - **Frequencies**: normal modes with IR intensities, and Raman activities from `RUNTYP=RAMAN`, animated.
 - **Thermochemistry**: ZPE, enthalpy, Gibbs energy and entropy term.
-- **TD-DFT**: excited states with simulated absorption spectra.
-- **NMR**: GIAO shieldings, with a stick spectrum.
+- **TD-DFT**: excited states with simulated absorption spectra. From 1.4.0 each state carries its multiplicity: the run's `$TDDFT MULT` (3 with `TRIPLET = T`) for a closed-shell reference, the ground-state multiplicity for UHF/ROHF.
+- **NMR**: GIAO shieldings, with a stick spectrum. From 1.4.0 ghost centres (nuclear charge 0, e.g. NICS points) are flagged: the window shows real nuclei only, the formula no longer shows them as X, and the parsed data lists each ghost point with its NICS value (−σ).
 - **Bond analysis**: Mayer bond orders.
 - **Post-HF energies**: MP2, SCS-MP2, CCSD and CCSD(T); dispersion corrections.
 
@@ -91,4 +91,4 @@ Every feature is covered by a real GAMESS job in the repository's tests; the orb
 
 -----
 
-*This page documents **GAMESS Result Analyzer v1.3.3**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Result Analyzer v1.4.0**, and was last updated on 2026-12-06. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

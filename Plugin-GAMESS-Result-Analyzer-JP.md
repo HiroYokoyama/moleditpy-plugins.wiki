@@ -33,8 +33,8 @@
 - **双極子モーメント**：構造上のベクトルとして表示。向きはプログラムの出力どおりで、**Reverse vector** で反転できます（以前のバージョンで保存した反転設定は引き継ぎます）。**Anchor** で基準点を幾何重心・質量中心・核電荷中心・座標原点から選び、**Position** で矢印の中点（デフォルト）・根元・先端のどれをそこに置くかを選びます。軸の太さ **Width** は Å 単位で一定なので、大きな双極子でも太い矢印が構造を隠しません。
 - **振動数**：IR 強度付きの基準振動と、`RUNTYP=RAMAN` による Raman 活性をアニメーション表示。
 - **熱化学**：ZPE、エンタルピー、ギブズエネルギー、エントロピー項。
-- **TD-DFT**：励起状態とシミュレートした吸収スペクトル。
-- **NMR**：GIAO 遮蔽定数とスティックスペクトル。
+- **TD-DFT**：励起状態とシミュレートした吸収スペクトル。1.4.0 から、各状態に多重度を付けます。閉殻参照では計算の `$TDDFT MULT`（`TRIPLET = T` なら 3）、UHF/ROHF では基底状態の多重度です。
+- **NMR**：GIAO 遮蔽定数とスティックスペクトル。1.4.0 から、ゴースト中心（核電荷 0、NICS の点など）を区別します。ウィンドウには実在の核だけを表示し、組成式に X として出さず、読み取ったデータには各ゴースト点を NICS 値（−σ）付きで載せます。
 - **結合解析**：Mayer 結合次数。
 - **post-HF エネルギー**：MP2、SCS-MP2、CCSD、CCSD(T) と分散補正。
 
@@ -91,4 +91,4 @@ moleditpy -r gamess_result_analyzer xyz job.log --all -o path.xyz # 全ステッ
 
 -----
 
-*このページは **GAMESS Result Analyzer v1.3.3** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GAMESS Result Analyzer v1.4.0** を対象に、2026-12-06 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

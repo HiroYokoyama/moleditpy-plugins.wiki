@@ -28,7 +28,7 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 
 ## 2. AI に提供される主なツール（Capabilities）
 
-接続した AI アシスタントは、以下の 61 個の構造化ツールを実行できます：
+接続した AI アシスタントは、以下の 53 個の構造化ツールを実行できます。3.0.0 で関連するツールをまとめて数を減らし（以下に記載）、復旧用のツールを追加しました。以前の 15 個の名前（`enter_3d_mode`、`exit_3d_mode`、`refresh_ui`、`refresh_3d_view`、`fit_2d_view`、`reset_3d_camera`、`set_cpk_color_override`、`reset_cpk_color_override`、`set_bond_color_override`、`add_hydrogens`、`remove_hydrogens`、`clear_overlay`、`get_plugin_dir`、`get_file_io_config`、`list_app_source_tree`）は一覧には出ませんが、呼び出せばこれまでどおり動くので、以前のプロンプトやスクリプトもそのまま使えます。
 
 ### 分子の照会
 - `get_current_molecule`: 現在の分子の SMILES、組成式、分子量、原子数・結合数、3D 座標の有無を取得。距離に基づく結合だけで読み込んだ構造でも、組成式と分子量を返します（SMILES なし）。
@@ -37,7 +37,7 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 - `get_mapped_smiles`, `substructure_search`, `get_molecule_descriptors`, `compute_partial_charges`: 原子番号付き SMILES、SMARTS 一致、RDKit 標準の記述子一式、Gasteiger 電荷。
 - `get_molecule_image`: 2D キャンバスまたは 3D ビューアを画像（PNG）として返し、AI が実際に「見る」ことができます。`atom_labels=true` でその 1 枚だけ原子番号を重ねて表示し、`background` でその 1 枚の背景色または透過（`transparent`）を指定できます。
 - `measure_geometry`: 原子番号を指定して距離・角度・二面角を測定（1 回の呼び出しで複数可）。
-- `compare_structures`: 同じ原子順の別構造（貼り付けた XYZ またはファイル、軌跡の任意のフレーム）との RMSD を Kabsch 法で重ね合わせて計算。重原子のみでの比較も可能。`overlay=true` で表示を Stick モデルに切り替えて両方の構造を描画し、炭素の色で見分けます（他の元素は CPK 色のまま）。`clear_overlay` で表示スタイルと色を元に戻します。
+- `compare_structures`: 同じ原子順の別構造（貼り付けた XYZ またはファイル、軌跡の任意のフレーム）との RMSD を Kabsch 法で重ね合わせて計算。重原子のみでの比較も可能。`overlay=true` で表示を Stick モデルに切り替えて両方の構造を描画し、炭素の色で見分けます（他の元素は CPK 色のまま）。`clear_overlay=true` で表示スタイルと色を元に戻します。
 
 ### 分子構造の編集
 - `load_molecule_by_name`: PubChem をオンライン検索（例: 「イブプロフェンを読み込んで」）し、即座にキャンバスへ展開。
@@ -47,16 +47,17 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 - XYZ の読み込みが MoleditPy の電荷ダイアログで止まることはありません。イオンには `charge` を、距離に基づく結合だけでよい場合は `skip_chemistry=true` を渡します。どちらも無く電荷 0 で結合を決められない構造は、距離に基づく結合で読み込まれ、その旨が結果に示されます。読み込むたびにカメラを新しい構造に合わせ直します（フレームを順に送るときは `keep_camera=true` で維持）。
 - RDKit が結合次数を決められない遷移金属・ランタノイド・アクチノイドを含む XYZ は、距離に基づく結合で読み込まれます。MoleditPy 5.3.1 のこの確認ダイアログには自動で答えます（2.2.2）。結果には該当する元素名と、指定した `charge` が適用されなかったことが示されます。
 - XYZ の読み込みは現在の文書を置き換えます。未保存の変更（`edit_bonds` などの MCP からの編集も含む）があると、`show_xyz_in_viewer` と `load_xyz_file` は MoleditPy の「Unsaved Changes」ダイアログで止まらずにエラーを返し、何も読み込みません。先に保存するか、変更を破棄してよければ `discard_unsaved=true` を渡します。MCP の呼び出し中にほかのダイアログが開いた場合も、時間切れではなく、そのダイアログ名を含むエラーで返ります。
-- `apply_reaction_smarts`, `add_hydrogens`, `remove_hydrogens`, `set_atom_charge`, `delete_atoms`: 現在の分子を直接編集。いずれも再サニタイズを行い、不正な構造になる場合は変更を拒否します。
+- `apply_reaction_smarts`, `hydrogens`（`action`: `add` または `remove`）, `set_atom_charge`, `delete_atoms`: 現在の分子を直接編集。いずれも再サニタイズを行い、不正な構造になる場合は変更を拒否します。
 - `edit_bonds`: 原子番号の組で結合を追加・削除。Bond Editor プラグインと同じ方法で、3D 座標は保たれ、Undo 1 回分として記録されます。距離に基づく結合で拾われない長い接触や部分結合に便利です。通常の原子価を超える編集も拒否せずに保持し、その旨を返します。
 - `trigger_3d_conversion`: 3D 座標を生成（ETKDG による埋め込み＋力場最適化）。変換が終わるまで待って結果（失敗時はその理由）を返します。`wait: false` ですぐに戻ります。
 - `optimize_geometry`: 既存の 3D 配座を MMFF94 / UFF で再最適化。
 - `run_python`: MoleditPy のメインスレッド上で、プラグインコンテキスト（`ctx`）に完全にアクセスできる Python / RDKit コードを実行。サンドボックスではなく、コードはこのコンピューターに対するユーザーの全権限で動きます。2.2.0 から **Status & Settings ▸ run_python tool** で利用可否を選べます：**Allowed**（既定）は確認なしで実行、**Ask each time** はコードを MoleditPy のダイアログに表示し Yes のときだけ実行、**Off** は拒否し、ツール一覧にも出しません。下記のファイルアクセス制限がクライアント全体の境界になるのは、Ask each time または Off のときだけです。
-- `clear_canvas`, `check_chemistry`, `refresh_ui`: エディタの消去、原子価チェック、直接編集後の UI 再同期。
+- `clear_canvas`, `check_chemistry`: エディタの消去と原子価チェック。
 
 ### 3D 可視化とカメラ制御
-- `set_cpk_color_override` / `set_bond_color_override`: 3D ビューア上で特定の原子・結合を着色。再描画後も保持され、`reset_cpk_color_override` で解除できます。
-- `reset_3d_camera`, `fit_2d_view`, `refresh_3d_view`, `enter_3d_mode` / `exit_3d_mode`: 表示範囲の調整と 2D/3D モードの切り替え。
+- `set_color_override`: 3D ビューア上の原子（`atom_colors`）と結合（`atom_pair_colors`）を 1 回の呼び出しで着色。再描画後も保持されます。`reset`（`atoms`・`bonds`・`all`）で先に上書きを解除でき、単独でも使えます。
+- `set_view_mode`: 2D エディタと 3D ビューアの切り替え（`mode`: `2d` または `3d`）。
+- `refresh_view`: 直接編集（`run_python` など）の後に 3D 表示を再描画し UI を再同期。`fit_2d=true`・`reset_3d_camera=true` で表示範囲も合わせます。
 - `set_3d_camera` / `get_3d_camera`: カメラを数値で指定（位置、または見る方向と画面の上方向・ズーム）し、読み出すこともできるので、同じ視点を再現できます。原子からも指定でき、2 原子を結ぶ軸に沿って（`direction_atoms`）、環の最良平面を正面から（`plane_atoms`）、原子群の中心に向けて（`focal_atoms`）見られます。`parallel_projection` で平行投影に切り替えます。
 - `set_3d_style`: 3D の表示スタイル（ボール＆スティック、CPK、ワイヤーフレーム、スティック）を切り替え。色の上書きは保持されます。
 - `save_molecule_image`: 2D / 3D の表示を PNG としてベースフォルダに保存（レポートやノート用）。背景はビューアのまま・白・透過から選べます。
@@ -64,15 +65,23 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 ### ファイルと入力ファイル生成
 - `write_file_with_xyz_block`: 量子化学計算の入力ファイル（ORCA, Gaussian, GAMESS, xTB など）を書き出す推奨ツール。座標ブロックは現在の分子からヘッダーとフッターの間に直接挿入されるため、座標を手で書き写すことはありません。
 - `write_text_file`, `read_text_file`, `list_directory`, `delete_file`: 通常のファイル操作。
-- `get_file_io_config` / `set_file_io_config`: すべてのファイルツールが制限されるベースフォルダと拡張子の許可リスト。ベースフォルダが未設定の間、ファイルツールは無効です。AI からの変更は、MoleditPy のダイアログで **Yes** を押したときだけ適用されます。
+- `set_file_io_config`: すべてのファイルツールが制限されるベースフォルダと拡張子の許可リスト。現在の設定は `get_app_info` で確認できます。ベースフォルダが未設定の間、ファイルツールは無効です。AI からの変更は、MoleditPy のダイアログで **Yes** を押したときだけ適用されます。
 - `request_read_folder`: 別のフォルダへの**読み取り専用**アクセスを要求。MoleditPy が Yes/No ダイアログ（既定は No）を表示します。読み取り専用フォルダは `Status & Settings...` でも追加・クリアできます。その中では読み取り系ツールが絶対パスを受け付け、書き込みと削除はベースフォルダ内に限られます。
 - `find_files`, `grep_files`: ベースフォルダ、インストール済みの MoleditPy ソース、またはユーザーのプラグインフォルダを、ファイル名または内容で検索。
 
 ### プラグイン開発と検索
-- `get_plugin_dev_manual`, `list_app_source_tree`, `get_app_source`: プラグイン開発マニュアルとインストール済みの MoleditPy ソースを参照。
-- `get_plugin_dir`, `reload_plugins`: プラグインフォルダにプラグインを書き込み、再起動せずに読み込み（プラグインメニューも再構築され、再読み込み後のコードが呼ばれます）。
+- `get_plugin_dev_manual`, `get_app_source`: プラグイン開発マニュアルとインストール済みの MoleditPy ソースを参照（`get_app_source` に `.` などのディレクトリを渡すと一覧を返します）。
+- `reload_plugins`: プラグインフォルダ（パスは `get_app_info` に表示）に書き込んだプラグインを、再起動せずに読み込み（プラグインメニューも再構築され、再読み込み後のコードが呼ばれます）。
 - `list_available_plugins`, `open_plugin_installer`: 公式プラグインレジストリを検索し、ユーザーのために Plugin Installer を開く。
-- `get_app_info`: MoleditPy と MCP Server のバージョン。
+- `get_app_info`: 最初に呼ぶツール（3.0.0）。MoleditPy と MCP Server のバージョン、開いている文書（ファイル、未保存の変更、2D/3D 表示）、プラグインフォルダ、ファイルアクセスの設定、開いているダイアログ、記録された Qt オブジェクトの「already deleted」エラーの件数を返します。
+
+### 復旧（3.0.0）
+AI の編集でエディターがおかしな状態になったとき（内部の Qt オブジェクトが「already deleted」というエラーが出るなど）、ユーザーが手を出さずに復旧できるツールです。いずれもユーザーに確認してから使う想定です。
+- `close_dialogs`: 開いたままのモーダルダイアログ（止まったエラーボックスや確認など）を閉じます。`title` で絞り込み、`include_modeless=true` でツールウィンドウも閉じます。
+- `reset_document`: 文書を復旧用スナップショットに保存してエディターを作り直し、分子・ファイルパス・未保存フラグ・表示が元どおりか検証します。MoleditPy のエラーダイアログを閉じ、エラー件数をリセットします。Undo 履歴は消えます。
+- `restart_app`: 文書のスナップショットを取って MoleditPy を再起動し、文書を復元して MCP サーバーを再開します。クライアントは数秒で再接続できます。パッケージ版（frozen）も同じように再起動します。復元に失敗したときは、File ▸ Open Project でスナップショットを開けます。
+
+スナップショットはプラグインフォルダと同じ階層の `mcp_recovery/`（`last_snapshot.pmeprj`）に書かれます。ダイアログが開いている間はどちらも実行しないので、先に答えるか閉じてください。
 
 ### 安全性と Undo 統合
 - 分子を編集するツールは MoleditPy 本体の Undo スタックに登録されるため、AI による変更は **Ctrl+Z** で元に戻せます。`push_undo_checkpoint` で任意の時点（例: `run_python` の後）を記録することもできます。
@@ -114,7 +123,7 @@ MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選
 
 ### エージェントスキル（2.3.0）
 
-プラグインにはエージェントスキル `mcp_server/skills/moleditpy-mcp/SKILL.md` が同梱されています。座標は常に表示中の分子から取る、`run_python` で編集した後に Undo チェックポイントを記録する、書き込み前にファイルのサンドボックスを設定する、量子化学計算の入力ファイルやプラグイン作成の手順など、ツールの上手な使い方をアシスタントに教えるものです。
+プラグインにはエージェントスキル `mcp_server/skills/moleditpy-mcp/SKILL.md` が同梱されています。座標は常に表示中の分子から取る、`run_python` で編集した後に Undo チェックポイントを記録する、書き込み前にファイルのサンドボックスを設定する、量子化学計算の入力ファイルやプラグイン作成の手順など、ツールの上手な使い方をアシスタントに教えるものです。3.0.0 から、復旧ツールのトラブルシューティング表も載っています。
 
 2.3.0 から、サーバーはこのスキルを MCP の Skills 拡張（`skills/list`・`skills/get`・`resources/read`、`server/discover` で宣言）で配信します。対応クライアント（Claude Code 2.1.331 以降など）は稼働中のプラグインからスキルを読み込むため、常にインストール済みのバージョンと一致します。Claude Code では `moleditpy:moleditpy-mcp` として表示されます。この拡張はプロトコル 2026-07-28 の機能なので、**Protocol** は `auto` か `modern` のままにしてください。
 
@@ -146,4 +155,4 @@ MCP リクエストには `Authorization: Bearer <token>` を使用します。*
 
 -----
 
-*このページは **MCP Server v2.3.0** を対象に、2026-12-04 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MCP Server v3.0.0** を対象に、2026-12-06 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

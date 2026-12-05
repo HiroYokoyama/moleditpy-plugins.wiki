@@ -67,9 +67,13 @@ Electronic Energy / ZPE / Enthalpy / Gibbs のサマリーで、振動/回転/�
 
 調整可能なσでのガウス幅広げによる吸収・CD スペクトルと、ピークスティック重ね合わせのトグル。
 
+5.4.0 から、三重項を含む TD-DFT/TDA 計算ではすべての状態を多重度付きで読み取ります。4.0.2〜5.3.3 では三重項が落ちていました。閉殻計算の三重項には振動子強度がないため、スペクトルウィンドウは引き続き基底状態と同じ多重度だけを描き、コマンドラインの要約は多重度ごとの状態数を示します。
+
 ### NMR
 
 TMS、CDCl₃、DMSO-d6 などの実験参照標準に対してプロットされる核種別（1H/13C/…）スティックスペクトルで、J カップリング/一次多重度を用いた多重線シミュレーションと調整可能なローレンツ線幅を備えます。**Custom References** ダイアログで独自の δ_ref/σ_ref 標準を追加・管理できます。等価な原子は手動でマージでき、明示的な **Save Merges** ボタンがあります（未保存のマージがある状態で閉じようとすると確認プロンプトが表示されます）。スペクトルのピークと3D原子は双方向に同期しており、一方を選択すると他方がハイライトされます。オプションの「Show shift values」3Dラベルモードでは、マージされた原子について `δ original → merged` が表示されます。
+
+5.4.0 から、ゴースト原子（`H:`、主に NICS のプローブ点）を水素として数えなくなりました。組成式と原子数から除き（以前は、ゴースト 18 個を含む C22H12O4 を C22H30O4 と表示していました）、NMR ウィンドウには実在の核だけを並べ、読み取ったデータには各ゴースト点を NICS 値（−σ）付きで載せます。
 
 ### NICS（オプション）
 
@@ -112,6 +116,7 @@ moleditpy -r orca_result_analyzer parse job.out --json          # 読み取っ�
 moleditpy -r orca_result_analyzer parse job.out --json -s scf_energy -s thermal -o job.json
 moleditpy -r orca_result_analyzer xyz job.out                   # 最終構造（5.2.1）
 moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステップ（5.2.1）
+moleditpy -r orca_result_analyzer parse job.out --job 1         # 複数ジョブのファイルの前のジョブ（5.4.0）
 ```
 
 要約には、ORCA のバージョン、終了状態、組成式、SCF エネルギー、<S²>、HOMO/LUMO ギャップ、双極子、最適化のステップ数と収束したかどうか、振動数（虚振動の数）、Gibbs エネルギー、励起状態、NMR、電荷、NBO を出し、最後にデータの項目名を並べます。`--json` は解析ウィンドウが使うのと同じデータを出力し、`--section`（`-s`、複数指定可）で項目を絞り、`-o` でファイルに書きます。読めないファイルや、何も読み取れなかったファイルは終了コード 1 で終わります。`xyz`（5.2.1）は最終構造を Å 単位の XYZ で書き、コメント行にエネルギーを入れます。`--all` を付けると、スキャンや IRC の各点を、点がなければ最適化の各サイクルを、複数フレームの XYZ で書きます。ウィンドウを作らないので、画面のないサーバーでも動きます。
@@ -122,7 +127,9 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステッ�
 
 ## 利用上の注意
 
-特性、軌道基底、軌跡、Cube の検索は出力内の対応する計算を使用します。取得できないサイクルのエネルギーは欠測として表示します。スペクトル CSV は表示中のスティック値と単位を含めます。NMR の結合シミュレーションは既定でオフで、キャンセルに対応します。カスタム参照値を変更するとシフトを再計算します。
+特性、軌道基底、軌跡、Cube の検索は出力内の対応する計算を使用します。
+
+**複数ジョブの出力**（`$new_job`、compound ジョブ）：5.4.0 から各ジョブを別々に読み取り、ウィンドウの **ジョブ選択** で切り替えられます。解析ウィンドウと最上位のデータは最後のジョブを表します。ORCA 6 はジョブを `$$$ JOB NUMBER n $$$` の見出しで区切りますが、4.1.3〜5.3.3 はこれを認識せず、異なるジョブの値が混ざることがありました（あるジョブの SCF エネルギーと別のジョブの Gibbs エネルギーが並ぶなど）。コマンドラインの要約は値に `[job N]` を付けてジョブを一覧し、`--job N` で前のジョブを表示します。取得できないサイクルのエネルギーは欠測として表示します。スペクトル CSV は表示中のスティック値と単位を含めます。NMR の結合シミュレーションは既定でオフで、キャンセルに対応します。カスタム参照値を変更するとシフトを再計算します。
 
 -----
 
@@ -139,4 +146,4 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステッ�
 
 -----
 
-*このページは **ORCA Result Analyzer v5.3.3** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v5.4.0** を対象に、2026-12-06 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -67,9 +67,13 @@ From 5.3.0 the table has separate **Property**, **Value** and **Unit** columns, 
 
 Absorption and CD spectra with Gaussian broadening (adjustable sigma) and a peak-stick overlay toggle.
 
+From 5.4.0 a TD-DFT/TDA run with triplets returns every state, each labelled with its multiplicity; versions 4.0.2 to 5.3.3 dropped the triplets. Triplets of a closed-shell run carry no oscillator strength, so the spectrum window still plots the ground-state multiplicity only, and the command-line summary counts states per multiplicity.
+
 ### NMR
 
 A nucleus-specific (1H/13C/...) stick spectrum plotted against experimental reference standards (TMS, CDCl₃, DMSO-d6, etc.), with multiplet simulation using J-coupling/first-order multiplicity and an adjustable Lorentzian linewidth. The **Custom References** dialog lets you add and manage your own δ_ref/σ_ref standards. Equivalent atoms can be merged manually, with an explicit **Save Merges** button (a close-without-saving prompt appears if merges are unsaved). Spectrum peaks and 3D atoms stay in sync bidirectionally — select one, and the other highlights — and an optional "Show shift values" 3D label mode shows `δ original → merged` for merged atoms.
+
+From 5.4.0 ghost atoms (`H:`, typically NICS probe points) are recognised instead of being counted as hydrogens: the formula and atom count leave them out (earlier versions reported, for example, C22H30O4 for C22H12O4 with 18 ghosts), the NMR window lists real nuclei only, and the parsed data lists each ghost point with its NICS value (−σ).
 
 ### NICS (optional)
 
@@ -112,6 +116,7 @@ moleditpy -r orca_result_analyzer parse job.out --json          # all parsed dat
 moleditpy -r orca_result_analyzer parse job.out --json -s scf_energy -s thermal -o job.json
 moleditpy -r orca_result_analyzer xyz job.out                   # final structure (5.2.1)
 moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # every step (5.2.1)
+moleditpy -r orca_result_analyzer parse job.out --job 1         # an earlier job of a multi-job file (5.4.0)
 ```
 
 The summary lists the ORCA version, termination, formula, SCF energy, <S²>, HOMO/LUMO gap, dipole, optimisation steps and whether the optimisation converged, frequencies (with the imaginary count), Gibbs energy, excited states, NMR, charges and NBO, and ends with the data sections present. `--json` prints the same data the analysis windows use; `--section` (`-s`, repeatable) keeps only the named sections and `-o` writes to a file. A file that cannot be read, or in which nothing is recognised, exits with status 1. `xyz` (5.2.1) writes the final structure as XYZ in Ångström with the energy in the comment line; with `--all` it writes a multi-frame XYZ of every scan or IRC point, or of every optimisation cycle when there are no points. No window is created, so it also runs on a server without a display.
@@ -122,7 +127,9 @@ The summary lists the ORCA version, termination, formula, SCF energy, <S²>, HOM
 
 ## Usage notes
 
-Properties, orbital bases, trajectories and cube lookup use the corresponding calculation in the output. Missing cycle energies appear as unavailable. Spectrum CSV exports contain the displayed stick values and units. NMR coupling simulation is off by default and supports cancellation. Changing custom references recalculates shifts.
+Properties, orbital bases, trajectories and cube lookup use the corresponding calculation in the output.
+
+**Multi-job outputs** (`$new_job`, compound jobs): from 5.4.0 each job is read on its own, and the window shows a **job selector** to switch between them; the analysis windows and the top-level data hold the last job. ORCA 6 marks jobs with a `$$$ JOB NUMBER n $$$` banner that versions 4.1.3 to 5.3.3 did not recognise, so they could mix values from different jobs (one job's SCF energy beside another's Gibbs energy). The command-line summary tags values with `[job N]` and lists every job; `--job N` reports an earlier one. Missing cycle energies appear as unavailable. Spectrum CSV exports contain the displayed stick values and units. NMR coupling simulation is off by default and supports cancellation. Changing custom references recalculates shifts.
 
 -----
 
@@ -139,4 +146,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v5.3.3**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v5.4.0**, and was last updated on 2026-12-06. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -33,8 +33,8 @@ The main window has one button per analysis, enabled when the output holds the d
 - **Dipole moment** as a vector on the structure, pointing the way the program prints it (**Reverse vector** flips it; a reverse saved by an older version is kept). **Anchor** places it at the geometric centroid, center of mass, center of nuclear charge or coordinate origin, and **Position** puts the arrow's middle (default), tail or head there. The shaft **Width** is fixed in Å, so a large dipole does not draw a thick arrow over the structure.
 - **Frequencies**: normal modes with IR and Raman intensities, animated.
 - **Thermochemistry**: ZPE, enthalpy, Gibbs energy and entropy term.
-- **TD-DFT**: excited states with simulated spectra.
-- **NMR**: shieldings and J couplings, with simulated spectra.
+- **TD-DFT**: excited states with simulated spectra. From 1.6.0 each state carries its multiplicity from its label (`Singlet-A`, `Triplet-B2`); a closed-shell run with triplets shows only its singlets in the spectrum window.
+- **NMR**: shieldings and J couplings, with simulated spectra. From 1.6.0 ghost centres (Bq, e.g. NICS points) are flagged: the window shows real nuclei only, the formula leaves them out, and the parsed data lists each ghost point with its NICS value (−σ).
 - **NBO**: natural orbitals and second-order E(2) interactions.
 - **Post-HF energies**: MP2, CCSD and CCSD(T) corrections; D3 dispersion.
 
@@ -76,9 +76,12 @@ moleditpy -r gaussian_result_analyzer parse job.log                 # summary
 moleditpy -r gaussian_result_analyzer parse job.log --json -s thermal -s frequencies
 moleditpy -r gaussian_result_analyzer xyz job.log -o final.xyz      # final structure
 moleditpy -r gaussian_result_analyzer xyz job.log --all -o path.xyz # every step
+moleditpy -r gaussian_result_analyzer parse job.log --job 2         # one Link1 step (1.6.0)
 ```
 
 `parse` prints a summary (version, termination, formula, charge and multiplicity, SCF energy, <S²>, HOMO/LUMO gap, dipole, optimisation, frequencies, Gibbs energy, excited states, NMR, charges, NBO) or, with `--json`, the data the windows read. `xyz` writes the final structure, or with `--all` every scan/IRC point or optimisation cycle, with the energy in each comment line. `python -m gaussian_result_analyzer ...` works the same from the folder that contains the plugin.
+
+**Link1 job steps** (1.6.0): the parsed data lists every step (route, SCF energy, <S²>, optimisation, thermochemistry, counts). Top-level values are read across the whole file as before. When the steps end on different energies, the summary marks each value with `[job N]` and lists the steps; `--job N` reports one step on its own.
 
 -----
 
@@ -95,4 +98,4 @@ Cartesian g functions are not supported: the orbital window refuses to draw them
 
 -----
 
-*This page documents **Gaussian Result Analyzer v1.5.1**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v1.6.0**, and was last updated on 2026-12-06. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
