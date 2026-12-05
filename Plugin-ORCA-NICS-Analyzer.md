@@ -35,7 +35,7 @@ The plugin adapts its visualization based on probe distribution:
 
 | Probe layout | Display mode | Details |
 | :--- | :--- | :--- |
-| Discrete probes | **Probes Table** | Sortable table of $\mathrm{NICS}_{\mathrm{iso}}$, $\mathrm{NICS}_{zz}$, height above and offset from the nearest ring, and a coarse aromatic/antiaromatic classification. The non-aromatic band is ±2 ppm for $\mathrm{NICS}_{\mathrm{iso}}$ and ±6 ppm for $\mathrm{NICS}_{zz}$, which reads about three times larger for the same ring current. |
+| Discrete probes | **Probes Table** | Sortable table of $\mathrm{NICS}_{\mathrm{iso}}$, $\mathrm{NICS}_{zz}$, height above and offset from the nearest ring, and a coarse aromatic/antiaromatic classification. The non-aromatic band is ±2 ppm for $\mathrm{NICS}_{\mathrm{iso}}$ and ±6 ppm for $\mathrm{NICS}_{zz}$, which reads about three times larger for the same ring current. While this tab is open, each probe is also drawn in the 3D view as a semi-transparent sphere coloured by its NICS value ($\mathrm{NICS}_{zz}$, or $\mathrm{NICS}_{\mathrm{iso}}$ without tensors), with a scale bar; colormap, opacity, radius and colour range are adjustable. |
 | Collinear probes | **1D Scan Profile** | Line plot of NICS along the scan, marking the shielding extremum. A scan along the ring normal is plotted against height above the ring plane; a scan parallel to the ring (an XY-scan) against distance along the line. |
 | Coplanar grid | **2D Contour Map** | Filled 2D isoline map projected onto a designated molecular plane, with color gradients illustrating aromatic shielding regions. |
 | 3D spatial grid | **3D ICSS Surfaces** | Renders positive and negative 3D Iso-Chemical Shielding Surfaces directly inside MoleditPy's 3D PyVista viewport. |
@@ -73,4 +73,4 @@ Shielding tensors and NICS data use the corresponding ORCA calculation. Cube inp
 
 -----
 
-*This page documents **ORCA NICS Analyzer v0.7.3**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA NICS Analyzer v0.8.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

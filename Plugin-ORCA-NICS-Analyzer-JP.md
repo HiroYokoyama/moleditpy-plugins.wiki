@@ -35,7 +35,7 @@
 
 | プローブ配置 | 表示モード | 内容 |
 | :--- | :--- | :--- |
-| 少数・単一のプローブ | **プローブ一覧テーブル (Probes)** | 各プローブの $\mathrm{NICS}_{\mathrm{iso}}$, $\mathrm{NICS}_{zz}$、最寄りの環からの高さと面内のずれ、芳香族性／反芳香族性の簡易判定を並べ替え可能な表で表示。非芳香族とみなす範囲は $\mathrm{NICS}_{\mathrm{iso}}$ で ±2 ppm、$\mathrm{NICS}_{zz}$ で ±6 ppm（同じ環電流でも $\mathrm{NICS}_{zz}$ は約3倍大きく出るため）。 |
+| 少数・単一のプローブ | **プローブ一覧テーブル (Probes)** | 各プローブの $\mathrm{NICS}_{\mathrm{iso}}$, $\mathrm{NICS}_{zz}$、最寄りの環からの高さと面内のずれ、芳香族性／反芳香族性の簡易判定を並べ替え可能な表で表示。非芳香族とみなす範囲は $\mathrm{NICS}_{\mathrm{iso}}$ で ±2 ppm、$\mathrm{NICS}_{zz}$ で ±6 ppm（同じ環電流でも $\mathrm{NICS}_{zz}$ は約3倍大きく出るため）。このタブを開いている間は、各プローブを NICS 値（$\mathrm{NICS}_{zz}$、テンソルがなければ $\mathrm{NICS}_{\mathrm{iso}}$）で色分けした半透明の球として 3D ビューにも表示し、カラーバーを添えます。カラーマップ、不透明度、半径、色の範囲は調整可能。 |
 | 直線状プローブ群 | **1D スキャンプロファイル (1D Scan)** | スキャンに沿った NICS 値の変化を折れ線グラフ化し、遮蔽極値を明示。環の法線方向のスキャンは環平面からの高さに対して、環平面に平行なスキャン（XY スキャン）は線に沿った距離に対してプロット。 |
 | 平面グリッド | **2D 等高線マップ (2D Map)** | 分子骨格を投影した平面上に塗りつぶし等高線マップを描画し、環周囲の遮蔽領域を可視化。 |
 | 3D 空間グリッド | **3D ICSS 曲面 (3D ICSS)** | MoleditPy の 3D PyVista ビューア内に正・負の等化学遮蔽曲面を直接レンダリング。 |
@@ -73,4 +73,4 @@
 
 -----
 
-*このページは **ORCA NICS Analyzer v0.7.3** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA NICS Analyzer v0.8.0** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
