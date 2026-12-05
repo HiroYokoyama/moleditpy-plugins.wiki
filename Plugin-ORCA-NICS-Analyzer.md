@@ -35,10 +35,14 @@ The plugin adapts its visualization based on probe distribution:
 
 | Probe layout | Display mode | Details |
 | :--- | :--- | :--- |
-| Discrete probes | **Probes Table** | Sortable table of $\mathrm{NICS}_{\mathrm{iso}}$, $\mathrm{NICS}_{zz}$, height above and offset from the nearest ring, and a coarse aromatic/antiaromatic classification. The non-aromatic band is ±2 ppm for $\mathrm{NICS}_{\mathrm{iso}}$ and ±6 ppm for $\mathrm{NICS}_{zz}$, which reads about three times larger for the same ring current. While this tab is open, each probe is also drawn in the 3D view as a semi-transparent sphere coloured by its NICS value ($\mathrm{NICS}_{zz}$, or $\mathrm{NICS}_{\mathrm{iso}}$ without tensors), with a scale bar; colormap, opacity, radius and colour range are adjustable. |
+| Discrete probes | **Probes Table** | Sortable table of $\mathrm{NICS}_{\mathrm{iso}}$, $\mathrm{NICS}_{zz}$, height above and offset from the nearest ring, and a coarse aromatic/antiaromatic classification. The non-aromatic band is ±2 ppm for $\mathrm{NICS}_{\mathrm{iso}}$ and ±6 ppm for $\mathrm{NICS}_{zz}$, which reads about three times larger for the same ring current. |
 | Collinear probes | **1D Scan Profile** | Line plot of NICS along the scan, marking the shielding extremum. A scan along the ring normal is plotted against height above the ring plane; a scan parallel to the ring (an XY-scan) against distance along the line. |
 | Coplanar grid | **2D Contour Map** | Filled 2D isoline map projected onto a designated molecular plane, with color gradients illustrating aromatic shielding regions. |
 | 3D spatial grid | **3D ICSS Surfaces** | Renders positive and negative 3D Iso-Chemical Shielding Surfaces directly inside MoleditPy's 3D PyVista viewport. |
+
+**Probe colours and spheres.** Below the Probes Table, a **Colour** row sets one colour scale: the component ($\mathrm{NICS}_{zz}$ or $\mathrm{NICS}_{\mathrm{iso}}$), the colormap and the range (± ppm, or **Auto** from the largest value of that component). It colours the table's NICS cells, with black or white text so dark colours stay readable. While the tab is open, each probe is also drawn in the 3D view as a semi-transparent sphere on the same scale, with a scale bar; the **3D spheres** box holds only what concerns the spheres (show, opacity, radius).
+
+**NICS(iso) or NICS_zz.** The Probes, 2D Contour Map and 3D ICSS tabs each have a component selector: $\mathrm{NICS}_{zz}$ (the default, and the usual ICSS quantity) or $\mathrm{NICS}_{\mathrm{iso}}$. The choice is remembered between sessions, and the cube saved for the 3D view is written per component. The 1D Scan has a checkbox for each, so both curves can be plotted together, and the extremum is marked on each. The Probes Table always lists both. When the output has no shielding tensors, only $\mathrm{NICS}_{\mathrm{iso}}$ exists, so the selectors are disabled rather than guessing.
 
 -----
 
@@ -73,4 +77,4 @@ Shielding tensors and NICS data use the corresponding ORCA calculation. Cube inp
 
 -----
 
-*This page documents **ORCA NICS Analyzer v0.8.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA NICS Analyzer v0.8.1**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
