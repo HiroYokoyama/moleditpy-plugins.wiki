@@ -1,0 +1,54 @@
+# Plugin: Cell Editor
+
+**Cell Editor** edits the current molecule as a crystal: unit-cell parameters, space-group symmetry, symmetry operations and elements, and direct dragging of atoms in MoleditPy's own 3D view. It is a MoleditPy port of CelleditPy. The generated full cell becomes the host's current molecule, with the cell recorded in the `moleditpy_cell` property, so the other cell-aware plugins (the periodic input generators, the Large System Viewer, the MD tools) pick it up.
+
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_cell_editor`](https://github.com/HiroYokoyama/moleditpy_cell_editor) |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.10, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | GPL-3.0-or-later |
+| Menu location | `3D Edit ▸ Cell Editor...` (toggles a panel docked on the right of the main window) |
+| Extra dependencies | `spglib` (without it the editor works but only in P 1) |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+-----
+
+## 1. Features
+
+- **Cell editing**: set a/b/c and α/β/γ directly; atoms keep their Cartesian positions. Auto-fit shrinks or grows the cell to the smallest size containing the atoms (van der Waals aware, angles kept).
+- **Space groups**: all 230 groups from spglib. The editor holds the asymmetric unit and generates the full cell from it; the cell spin boxes enforce the crystal system's constraints (cubic a = b = c, hexagonal γ = 120°, ...).
+- **Symmetry operations**: every operation in xyz notation. Selecting one highlights the atoms it generates; selecting a generated atom names the operation and source atom behind it.
+- **Symmetry elements in 3D** (View tab, off by default): rotation and screw axes, mirror and glide planes, inversion centres and rotoinversion axes, clipped to the cell.
+- **Direct dragging**: grab an atom in the main 3D view and move it in the camera plane. With a space group set, dragging a generated atom moves its source and every equivalent follows. Release commits one undo step; Esc cancels.
+- **Structure operations**: shift or rotate into the cell, fit to an axis, wrap into the cell, complete molecules split by the boundary, delete atoms by clicking.
+- **Atom, bond and group editing**: a table for the asymmetric unit (fractional or Cartesian), a bond editor with distance-based detection, and translation or rotation of one connected molecule.
+- **Supercell display**: tile na × nb × nc for display, or **Apply Supercell as New Cell** to make the tiled structure the working cell in P 1 (up to 10,000 atoms).
+- **CIF**: load (cell, fractional or Cartesian sites, space group by number, name or operation loop) and save with the space group and asymmetric-unit sites.
+- **Undo/redo**: 50 steps in the panel; the host's Ctrl+Z still drives the host's history.
+
+-----
+
+## 2. Typical workflow
+
+1. Open a molecule or crystal in MoleditPy and choose `3D Edit ▸ Cell Editor...`. A molecule that carries a `moleditpy_cell` record uses that cell; otherwise a vacuum cell is fitted around it.
+2. Edit the cell, space group and atoms. Every change goes to the host at once, so the 3D view always shows the full cell.
+3. **Apply to MoleditPy** records a host undo checkpoint and marks the project modified.
+4. Hand the structure to a periodic input generator (VASP, Quantum ESPRESSO, CP2K, Gaussian PBC), which uses the recorded cell, or save it as CIF.
+
+Bonds crossing the cell boundary are not drawn, and displayed positions are not wrapped unless you use **Wrap**. Like any molecule property, `moleditpy_cell` does not survive the host's undo/redo or a project reload.
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [CIF Viewer](./Plugin-CIF-Viewer), [Slab Builder](./Plugin-Slab-Builder), [Large System Viewer](./Plugin-Large-System-Viewer)
+- [VASP Input Generator](./Plugin-VASP-Input-Generator), [Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator), [CP2K Input Generator](./Plugin-CP2K-Input-Generator)
+
+-----
+
+*This page documents **Cell Editor v0.3.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

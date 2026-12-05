@@ -1,0 +1,54 @@
+# Plugin: Cell Editor（日本語）
+
+**Cell Editor** は、現在の分子を結晶として編集します。単位胞パラメーター、空間群の対称性、対称操作と対称要素、MoleditPy 自身の 3D ビューでの原子のドラッグを扱います。CelleditPy を MoleditPy に移植したものです。生成した単位胞全体がホストの現在の分子になり、単位胞は `moleditpy_cell` プロパティに記録されるので、単位胞を扱うほかのプラグイン（周期系の入力ジェネレーター、Large System Viewer、MD ツール）がそのまま使えます。
+
+| | |
+| :--- | :--- |
+| リポジトリ | [`moleditpy_cell_editor`](https://github.com/HiroYokoyama/moleditpy_cell_editor) |
+| 作者 | HiroYokoyama |
+| 対応 OS | Windows, macOS, Linux, WSL |
+| 対応 Python | `>=3.10, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | GPL-3.0-or-later |
+| メニュー位置 | `3D Edit ▸ Cell Editor...`（メインウィンドウ右側のパネルを開閉） |
+| 追加の依存関係 | `spglib`（なくても使えますが P 1 のみ） |
+
+インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+
+-----
+
+## 1. 機能
+
+- **単位胞の編集**：a/b/c と α/β/γ を直接設定します。原子は直交座標の位置を保ちます。自動フィットで、原子を含む最小の大きさ（ファンデルワールス半径を考慮、角度は維持）に単位胞を縮小・拡大します。
+- **空間群**：spglib の 230 の空間群すべて。エディターは非対称単位を持ち、そこから単位胞全体を生成します。単位胞の入力欄は晶系の制約（立方晶の a = b = c、六方晶の γ = 120° など）を守ります。
+- **対称操作**：すべての操作を xyz 表記で表示します。操作を選ぶとそれが生成する原子を強調し、生成された原子を選ぶとその元になった操作と原子を表示します。
+- **3D の対称要素**（View タブ、既定はオフ）：回転軸・らせん軸、鏡映面・映進面、反転中心、回反軸を単位胞内に描きます。
+- **直接ドラッグ**：メインの 3D ビューで原子をつかみ、カメラ面内で動かします。空間群があるときは、生成された原子を動かすと元の原子が動き、等価な原子がすべて追従します。離すと1回の元に戻す操作として確定し、Esc で取り消します。
+- **構造の操作**：単位胞への平行移動・回転、軸への合わせ込み、単位胞内への折り返し、境界で分かれた分子の復元、クリックによる原子の削除。
+- **原子・結合・グループの編集**：非対称単位の表（分率座標または直交座標）、距離による自動検出付きの結合エディター、つながった1分子だけの平行移動と回転。
+- **スーパーセル表示**：na × nb × nc に並べて表示するか、**Apply Supercell as New Cell** で並べた構造を P 1 の作業セルにします（10,000 原子まで）。
+- **CIF**：読み込み（単位胞、分率または直交座標のサイト、番号・名前・操作ループによる空間群）と、空間群と非対称単位のサイトを含めた保存。
+- **元に戻す／やり直し**：パネル内で 50 段階。ホストの Ctrl+Z はホスト側の履歴を操作します。
+
+-----
+
+## 2. 典型的なワークフロー
+
+1. MoleditPy で分子または結晶を開き、`3D Edit ▸ Cell Editor...` を選びます。`moleditpy_cell` の記録がある分子はその単位胞を使い、ない場合は分子のまわりに真空の単位胞を合わせます。
+2. 単位胞、空間群、原子を編集します。変更はすぐにホストへ反映されるので、3D ビューには常に単位胞全体が表示されます。
+3. **Apply to MoleditPy** で、ホストの元に戻す地点を記録し、プロジェクトを変更済みにします。
+4. 記録された単位胞を使う周期系の入力ジェネレーター（VASP、Quantum ESPRESSO、CP2K、Gaussian の PBC）に渡すか、CIF として保存します。
+
+単位胞の境界をまたぐ結合は描かず、**Wrap** を使わない限り表示位置を単位胞内に折り返しません。ほかの分子プロパティと同じく、`moleditpy_cell` はホストの元に戻す／やり直しやプロジェクトの再読み込みでは保たれません。
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
+- [CIF Viewer](./Plugin-CIF-Viewer-JP)、[Slab Builder](./Plugin-Slab-Builder-JP)、[Large System Viewer](./Plugin-Large-System-Viewer-JP)
+- [VASP Input Generator](./Plugin-VASP-Input-Generator-JP)、[Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator-JP)、[CP2K Input Generator](./Plugin-CP2K-Input-Generator-JP)
+
+-----
+
+*このページは **Cell Editor v0.3.0** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

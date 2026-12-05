@@ -1,0 +1,52 @@
+# Plugin: OpenMolcas Input Generator（日本語）
+
+**OpenMolcas Input Generator** は、エディタの分子から [OpenMolcas](https://gitlab.com/Molcas/OpenMolcas) の `.input` ファイルを1つ書き出します。保存前にプレビューでき、設定はプロジェクトと一緒に保存されます。
+
+| | |
+| :--- | :--- |
+| リポジトリ | [`moleditpy_openmolcas_input_generator`](https://github.com/HiroYokoyama/moleditpy_openmolcas_input_generator) |
+| 作者 | HiroYokoyama |
+| 対応 OS | Windows, macOS, Linux, WSL |
+| 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
+| メニュー位置 | `File ▸ Export ▸ OpenMolcas Input (.input)...` |
+| 追加の依存関係 | なし（OpenMolcas は入力の実行にだけ必要） |
+
+インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+
+-----
+
+## 1. 書き出す内容
+
+| ジョブ | モジュール |
+| :--- | :--- |
+| 一点計算 | `&GATEWAY` → `&SEWARD` → `&SCF` / `&RASSCF`（MP2 は `&MBPT2`、RASSCF のあとに `&CASPT2` / `&RASSI`） |
+| 構造最適化 | `&GATEWAY` のあと、`&SEWARD` → 波動関数 → `&SLAPAF` の `>>> Do While` ループ |
+| 振動数 | 一点計算のあと `&MCKINLEY` |
+
+- 座標は `&GATEWAY` に直接書き、対称性は C1。基底関数は ANO-RCC、ANO-S、ANO-L、ANO-R1、cc-pVXZ、aug-cc-pVXZ、Pople 系のプリセット（自由入力も可）。
+- ネイティブの KSDFT 汎関数（B3LYP、PBE、PBE0、M06 系など）による DFT。開殻は UHF ＋ ZSpin。RICD（コレスキー分解）も選べます。
+- PCM 溶媒（マニュアルの21種）、凍結内殻付きの MP2。
+- CASSCF/RASSCF の活性空間と状態平均、IPEA・虚数シフト付きの単一状態または MS-CASPT2、スピン軌道 RASSI、`&SLAPAF` による遷移状態探索。
+
+プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。
+
+-----
+
+## 2. 典型的なワークフロー
+
+1. 分子を読み込むか描き、`File ▸ Export ▸ OpenMolcas Input (.input)...` を開きます。座標と形式電荷は分子から取ります。
+2. ジョブと手法を選びます。プレビューはその都度更新されます。
+3. 保存します（既定は `molcas.input`）。端末からは `moleditpy -r openmolcas_input_generator generate water.xyz --method DFT --job OPT` でも書き出せます。
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
+- [Job Manager](./Plugin-Job-Manager-JP) — 保存した入力をクラスタや Job Server に投入
+
+-----
+
+*このページは **OpenMolcas Input Generator v0.1.1** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

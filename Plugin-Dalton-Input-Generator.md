@@ -1,0 +1,49 @@
+# Plugin: Dalton Input Generator
+
+**Dalton Input Generator** writes the two files a [Dalton](https://gitlab.com/dalton/dalton) calculation needs, sharing one base name: `name.dal` (the keyword file) and `name.mol` (basis-set header and the geometry grouped by element, in Ångström). Both are previewed live.
+
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_dalton_input_generator`](https://github.com/HiroYokoyama/moleditpy_dalton_input_generator) |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
+| Menu location | `File ▸ Export ▸ Dalton Input (.dal/.mol)...` |
+| Extra dependencies | none (Dalton is needed only to run the input) |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+-----
+
+## 1. What it writes
+
+- **Methods**: HF, DFT, MP2, and coupled cluster (CC2, CCSD, CCSD(T)).
+- **DFT functionals** in Dalton's spellings: B3LYP, B3LYP-G, B3P86, BLYP, BP86, BPW91, PBE, PBE0, CAMB3LYP, KT1-KT3, OLYP.
+- **Basis sets** from Dalton's library: Pople, cc-pVXZ, cc-pCVXZ, aug-cc-pVXZ, Ahlrichs and Sadlej-pVTZ.
+- **Jobs**: single point, optimization (`.OPTIMIZE`), frequencies (`.VIBANA`), optimization + frequencies.
+- **Properties** for HF/DFT: NMR shielding, spin-spin coupling, magnetizability, polarizability, quadrupole moment, nuclear quadrupole coupling, dipole gradient.
+- **Excitation energies** by linear response (singlet or triplet), **PCM solvent** (18 solvents or a custom dielectric), `.DIRECT` and `.PARALLEL`.
+- Charge goes into the `.mol` file and the multiplicity into `*SCF INPUT`, with an electron-count check. Combinations Dalton does not support (PCM with CC, properties with MP2, ...) are refused with an explanation.
+
+Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
+
+-----
+
+## 2. Typical workflow
+
+1. Load or build a molecule and open `File ▸ Export ▸ Dalton Input (.dal/.mol)...`.
+2. Pick method, functional or CC model, basis and job; set charge, multiplicity and any properties, solvent or excitations.
+3. **Save Input...** writes `name.dal` and `name.mol` side by side. Run with `dalton name`.
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Job Manager](./Plugin-Job-Manager) — submit the saved input to a cluster or a Job Server
+
+-----
+
+*This page documents **Dalton Input Generator v0.1.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -1,0 +1,52 @@
+# Plugin: OpenMolcas Input Generator
+
+**OpenMolcas Input Generator** writes one [OpenMolcas](https://gitlab.com/Molcas/OpenMolcas) `.input` file from the molecule in the editor, with a live preview before you save. Settings are remembered with the project.
+
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_openmolcas_input_generator`](https://github.com/HiroYokoyama/moleditpy_openmolcas_input_generator) |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
+| Menu location | `File ▸ Export ▸ OpenMolcas Input (.input)...` |
+| Extra dependencies | none (OpenMolcas is needed only to run the input) |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+-----
+
+## 1. What it writes
+
+| Job | Modules |
+| :--- | :--- |
+| Single point | `&GATEWAY` → `&SEWARD` → `&SCF` / `&RASSCF` (+ `&MBPT2` for MP2, `&CASPT2` / `&RASSI` after RASSCF) |
+| Optimization | `&GATEWAY`, then a `>>> Do While` loop over `&SEWARD` → wavefunction → `&SLAPAF` |
+| Frequencies | single point, then `&MCKINLEY` |
+
+- Coordinates inline in `&GATEWAY`, symmetry C1; ANO-RCC, ANO-S, ANO-L, ANO-R1, cc-pVXZ, aug-cc-pVXZ and Pople basis presets (free text accepted).
+- DFT with the native KSDFT functionals (B3LYP, PBE, PBE0, M06 family, ...); UHF + ZSpin for open shells; optional RICD (Cholesky).
+- PCM solvent (the manual's 21 solvents); MP2 with frozen core.
+- CASSCF/RASSCF active spaces and state averaging; single-state or MS-CASPT2 with IPEA and imaginary shifts; spin-orbit RASSI; transition-state search in `&SLAPAF`.
+
+Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
+
+-----
+
+## 2. Typical workflow
+
+1. Load or draw a molecule and open `File ▸ Export ▸ OpenMolcas Input (.input)...`. The coordinates and formal charge come from the molecule.
+2. Choose the job and method; the preview updates as you go.
+3. Save (`molcas.input` by default). From a terminal: `moleditpy -r openmolcas_input_generator generate water.xyz --method DFT --job OPT`.
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Job Manager](./Plugin-Job-Manager) — submit the saved input to a cluster or a Job Server
+
+-----
+
+*This page documents **OpenMolcas Input Generator v0.1.1**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

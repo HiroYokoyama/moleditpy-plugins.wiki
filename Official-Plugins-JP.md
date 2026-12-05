@@ -10,6 +10,7 @@
 
 - [3D Functional Group Replacer (日本語)](./Plugin-3D-Functional-Group-Replacer-JP) — [EN](./Plugin-3D-Functional-Group-Replacer)
 - [3D Molecule on 2D (日本語)](./Plugin-3D-Molecule-on-2D-JP) — [EN](./Plugin-3D-Molecule-on-2D)
+- [ADF Input Generator (日本語)](./Plugin-ADF-Input-Generator-JP) — [EN](./Plugin-ADF-Input-Generator)
 - [Advanced Rendering (日本語)](./Plugin-Advanced-Rendering-JP) — [EN](./Plugin-Advanced-Rendering)
 - [All-Trans Optimizer (日本語)](./Plugin-All-Trans-Optimizer-JP) — [EN](./Plugin-All-Trans-Optimizer)
 - [Animated XYZ Giffer (日本語)](./Plugin-Animated-XYZ-Giffer-JP) — [EN](./Plugin-Animated-XYZ-Giffer)
@@ -20,6 +21,8 @@
 - [Blender Export (日本語)](./Plugin-Blender-Export-JP) — [EN](./Plugin-Blender-Export)
 - [Bond Colorizer (日本語)](./Plugin-Bond-Colorizer-JP) — [EN](./Plugin-Bond-Colorizer)
 - [Bond Editor (日本語)](./Plugin-Bond-Editor-JP) — [EN](./Plugin-Bond-Editor)
+- [Cell Editor (日本語)](./Plugin-Cell-Editor-JP) — [EN](./Plugin-Cell-Editor)
+- [CFOUR Input Generator (日本語)](./Plugin-CFOUR-Input-Generator-JP) — [EN](./Plugin-CFOUR-Input-Generator)
 - [CIF Viewer (日本語)](./Plugin-CIF-Viewer-JP) — [EN](./Plugin-CIF-Viewer)
 - [CP2K Input Generator (日本語)](./Plugin-CP2K-Input-Generator-JP) — [EN](./Plugin-CP2K-Input-Generator)
 - [Camera Position Setter (日本語)](./Plugin-Camera-Position-Setter-JP) — [EN](./Plugin-Camera-Position-Setter)
@@ -33,6 +36,7 @@
 - [Crash Traceback Logger (日本語)](./Plugin-Crash-Traceback-Logger-JP) — [EN](./Plugin-Crash-Traceback-Logger)
 - [Cube File Viewer Advanced (日本語)](./Plugin-Cube-File-Viewer-Advanced-JP) — [EN](./Plugin-Cube-File-Viewer-Advanced)
 - [Cube File Viewer (日本語)](./Plugin-Cube-File-Viewer-JP) — [EN](./Plugin-Cube-File-Viewer)
+- [Dalton Input Generator (日本語)](./Plugin-Dalton-Input-Generator-JP) — [EN](./Plugin-Dalton-Input-Generator)
 - [Dark Mode Theme (日本語)](./Plugin-Dark-Mode-Theme-JP) — [EN](./Plugin-Dark-Mode-Theme)
 - [DECIMER Image Importer (日本語)](./Plugin-DECIMER-Image-Importer-JP) — [EN](./Plugin-DECIMER-Image-Importer)
 - [Dummy Atom Mode (日本語)](./Plugin-Dummy-Atom-Mode-JP) — [EN](./Plugin-Dummy-Atom-Mode)
@@ -55,6 +59,8 @@
 - [Large System Viewer (日本語)](./Plugin-Large-System-Viewer-JP) — [EN](./Plugin-Large-System-Viewer)
 - [MCP Server (日本語)](./Plugin-MCP-Server-JP) — [EN](./Plugin-MCP-Server)
 - [MD System Builder (日本語)](./Plugin-MD-System-Builder-JP) — [EN](./Plugin-MD-System-Builder)
+- [Molden Analyzer (日本語)](./Plugin-Molden-Analyzer-JP) — [EN](./Plugin-Molden-Analyzer)
+- [Molpro Input Generator (日本語)](./Plugin-Molpro-Input-Generator-JP) — [EN](./Plugin-Molpro-Input-Generator)
 - [MOPAC Input Generator (日本語)](./Plugin-MOPAC-Input-Generator-JP) — [EN](./Plugin-MOPAC-Input-Generator)
 - [MS Spectrum Simulation Neo (日本語)](./Plugin-MS-Spectrum-Simulation-Neo-JP) — [EN](./Plugin-MS-Spectrum-Simulation-Neo)
 - [Mapped Cube Viewer (日本語)](./Plugin-Mapped-Cube-Viewer-JP) — [EN](./Plugin-Mapped-Cube-Viewer)
@@ -66,6 +72,7 @@
 - [NMR Predictor (nmrshiftdb2) (日本語)](./Plugin-NMR-Predictor-nmrshiftdb2-JP) — [EN](./Plugin-NMR-Predictor-nmrshiftdb2)
 - [NWChem Input Generator (日本語)](./Plugin-NWChem-Input-Generator-JP) — [EN](./Plugin-NWChem-Input-Generator)
 - [OpenMM Script Generator (日本語)](./Plugin-OpenMM-Script-Generator-JP) — [EN](./Plugin-OpenMM-Script-Generator)
+- [OpenMolcas Input Generator (日本語)](./Plugin-OpenMolcas-Input-Generator-JP) — [EN](./Plugin-OpenMolcas-Input-Generator)
 - [OPSIN Name to Structure (日本語)](./Plugin-OPSIN-Name-to-Structure-JP) — [EN](./Plugin-OPSIN-Name-to-Structure)
 - [ORCA Input Generator Pro (日本語)](./Plugin-ORCA-Input-Generator-Pro-JP) — [EN](./Plugin-ORCA-Input-Generator-Pro)
 - [ORCA NICS Analyzer (日本語)](./Plugin-ORCA-NICS-Analyzer-JP) — [EN](./Plugin-ORCA-NICS-Analyzer)
@@ -87,6 +94,7 @@
 - [PySCF Calculator (日本語)](./Plugin-PySCF-Calculator-JP) — [EN](./Plugin-PySCF-Calculator)
 - [PySCF Input Generator (日本語)](./Plugin-PySCF-Input-Generator-JP) — [EN](./Plugin-PySCF-Input-Generator)
 - [Python Console (日本語)](./Plugin-Python-Console-JP) — [EN](./Plugin-Python-Console)
+- [Q-Chem Input Generator (日本語)](./Plugin-Q-Chem-Input-Generator-JP) — [EN](./Plugin-Q-Chem-Input-Generator)
 - [Quantum ESPRESSO Input Generator (日本語)](./Plugin-Quantum-ESPRESSO-Input-Generator-JP) — [EN](./Plugin-Quantum-ESPRESSO-Input-Generator)
 - [Reaction Energy Diagram (日本語)](./Plugin-Reaction-Energy-Diagram-JP) — [EN](./Plugin-Reaction-Energy-Diagram)
 - [ReShiki Importer (日本語)](./Plugin-ReShiki-Importer-JP) — [EN](./Plugin-ReShiki-Importer)
@@ -98,7 +106,9 @@
 - [Strain Homodesmotic Reaction Generator (日本語)](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP) — [EN](./Plugin-Strain-Homodesmotic-Reaction-Generator)
 - [Structural Updater (日本語)](./Plugin-Structural-Updater-JP) — [EN](./Plugin-Structural-Updater)
 - [Symmetry Analyzer (日本語)](./Plugin-Symmetry-Analyzer-JP) — [EN](./Plugin-Symmetry-Analyzer)
+- [Tblite Calculator (日本語)](./Plugin-Tblite-Calculator-JP) — [EN](./Plugin-Tblite-Calculator)
 - [Trajectory Analysis (日本語)](./Plugin-Trajectory-Analysis-JP) — [EN](./Plugin-Trajectory-Analysis)
+- [TURBOMOLE Input Generator (日本語)](./Plugin-TURBOMOLE-Input-Generator-JP) — [EN](./Plugin-TURBOMOLE-Input-Generator)
 - [VASP Input Generator (日本語)](./Plugin-VASP-Input-Generator-JP) — [EN](./Plugin-VASP-Input-Generator)
 - [VDW Radii Overlay (日本語)](./Plugin-VDW-Radii-Overlay-JP) — [EN](./Plugin-VDW-Radii-Overlay)
 - [Vector Viewer (日本語)](./Plugin-Vector-Viewer-JP) — [EN](./Plugin-Vector-Viewer)
@@ -109,7 +119,7 @@
 
 -----
 
-## 一覧表（98件）
+## 一覧表（108件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -211,6 +221,16 @@
 | [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator-JP) | Generator, MD | `File ▸ Export ▸ OpenMM Script...` | OpenMM はスクリプトの実行時のみ必要 — **[詳細ページ](./Plugin-OpenMM-Script-Generator-JP)** |
 | [Large System Viewer](./Plugin-Large-System-Viewer-JP) | Visualization, File, MD | **Large System (Fast)** 3D スタイル + `.pdb`/`.gro`/`.xyz`/`.sdf` オープナー | リボン表示、大きな MD の箱、軌跡の再生 — **[詳細ページ](./Plugin-Large-System-Viewer-JP)** |
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis-JP) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF、MSD、RMSD/RMSF、回転半径、密度、エネルギー — **[詳細ページ](./Plugin-Trajectory-Analysis-JP)** |
+| [Molden Analyzer](./Plugin-Molden-Analyzer-JP) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` オープナー + `Extensions ▸ Molden Analyzer` | どのプログラムの Molden ファイルでも軌道・基準振動・最適化を表示 — **[詳細ページ](./Plugin-Molden-Analyzer-JP)** |
+| [Cell Editor](./Plugin-Cell-Editor-JP) | Editing, Utility | `3D Edit ▸ Cell Editor...` | 単位胞・空間群・対称性の編集。spglib、GPL-3.0-or-later — **[詳細ページ](./Plugin-Cell-Editor-JP)** |
+| [Tblite Calculator](./Plugin-Tblite-Calculator-JP) | DFT, Analysis | `Extensions ▸ Tblite Calculator...` | GFN-xTB の一点計算：電荷、軌道、結合次数、IP/EA — **[詳細ページ](./Plugin-Tblite-Calculator-JP)** |
+| [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ TURBOMOLE Input...` | `coord` と `control`：HF/DFT、RI、D3/D4、ricc2 と escf の励起状態、COSMO — **[詳細ページ](./Plugin-TURBOMOLE-Input-Generator-JP)** |
+| [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ OpenMolcas Input (.input)...` | `.input`：SCF/DFT、CASSCF/RASSCF、CASPT2、RASSI、SLAPAF の最適化ループ、MCKINLEY の振動数 — **[詳細ページ](./Plugin-OpenMolcas-Input-Generator-JP)** |
+| [Molpro Input Generator](./Plugin-Molpro-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ Molpro Input...` | `.com`：HF/DFT、MP2、CCSD(T)、F12、CASSCF/MRCI、密度フィッティング、COSMO — **[詳細ページ](./Plugin-Molpro-Input-Generator-JP)** |
+| [ADF Input Generator](./Plugin-ADF-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ ADF Input (AMS)...` | AMS ドライバー形式：Slater 型基底、XC と LibXC 汎関数、分散補正、ZORA、TDDFT — **[詳細ページ](./Plugin-ADF-Input-Generator-JP)** |
+| [Dalton Input Generator](./Plugin-Dalton-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ Dalton Input (.dal/.mol)...` | `.dal` ＋ `.mol`：HF/DFT、MP2、CC、応答物性、励起、PCM — **[詳細ページ](./Plugin-Dalton-Input-Generator-JP)** |
+| [CFOUR Input Generator](./Plugin-CFOUR-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ CFOUR Input (ZMAT)...` | `ZMAT`：HF〜CCSDT と CC3、最適化と振動数 — **[詳細ページ](./Plugin-CFOUR-Input-Generator-JP)** |
+| [Q-Chem Input Generator](./Plugin-Q-Chem-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ Q-Chem Input...` | HF/DFT、MP2/RI-MP2、CC、EOM-CCSD、ADC(2)、分散補正、PCM/SMD、TDDFT — **[詳細ページ](./Plugin-Q-Chem-Input-Generator-JP)** |
 
 -----
 
@@ -398,6 +418,32 @@ POSCAR/INCAR/KPOINTS を出力します。タスクプリセット（一点計�
 ### Slab Builder
 
 バルク結晶から表面スラブを切り出し、P1 の CIF として書き戻します — 上記 3 つのジェネレーターがそのまま読み込めます。表面の基底は (hkl) ミラー指数から構成され、a/b が表面内、c が積層方向になります。六方晶のミラー・ブラベー指数 `(hkil)` も受け付け、`(hkl)` に折りたたみます。層数、両面に均等に振り分けられる真空層の厚さ、一定厚さの切り出し窓をバルクセル内でスライドさせる終端シフト（終端を走査しても原子数は変わりません）、でき上がったスラブの a/b/c スーパーセルを指定できます。バルクはディスク上の `.cif` または CIF Viewer パネルから取得します。`Structure ▸ Slab Builder...`。
+
+### Molden Analyzer
+
+ORCA、Psi4、PySCF、Molpro、xtb、Turbomole などが書く Molden ファイル（`.molden`、`.molden.input`、`.mold`）を読みます。分子軌道の等値面、IR 強度付きの基準振動とアニメーション、エネルギー変化付きの最適化ステップを表示します。軌道はファイルの基底関数から計算し、ORCA 自身のキューブファイルと一致します。Molden ファイルには電荷も多重度もなく、推測もしません。ORCA Result Analyzer と軌道計算エンジンを共有しています。メニュー：`.molden`/`.molden.input`/`.mold` オープナー + `Extensions ▸ Molden Analyzer`。**[詳細ページ](./Plugin-Molden-Analyzer-JP)**
+
+### Cell Editor
+
+現在の分子を、ドッキングしたパネルで結晶として編集します。自動フィット付きの単位胞パラメーター、spglib による 230 の空間群すべて（非対称単位から単位胞全体を生成）、3D の対称操作と対称要素、メインの 3D ビューでの原子のドラッグ（対称等価な原子が追従）、スーパーセル、CIF の読み書き。単位胞全体が `moleditpy_cell` の記録付きでホストの分子になるので、周期系の入力ジェネレーターは編集した単位胞をそのまま使います。Python `>=3.10, <3.15`。GPL-3.0-or-later。メニュー：`3D Edit ▸ Cell Editor...`。**[詳細ページ](./Plugin-Cell-Editor-JP)**
+
+### Tblite Calculator
+
+tblite による GFN2-xTB、GFN1-xTB、IPEA1-xTB の一点計算です。エネルギー、力、Mulliken 電荷、双極子・四極子、HOMO-LUMO ギャップ付きの軌道エネルギー、Wiberg 結合次数、垂直 IP/EA、ALPB/GBSA 溶媒和を出します。原子は動かしません（最適化は [xTB Optimizer](#xtb-optimizer)）。依存関係：`tblite`（Windows では conda-forge から）。メニュー：`Extensions ▸ Tblite Calculator...`。**[詳細ページ](./Plugin-Tblite-Calculator-JP)**
+
+### そのほかの量子化学入力ジェネレーター
+
+7つのプラグインが、それぞれのプログラムの公式マニュアルで確認したキーワードだけを使って入力を書き出し、ライブプレビューを表示します。追加の依存関係はなく、計算プログラム自体は入力の実行にだけ必要です。
+
+| プラグイン | 対象 | 書き出す内容 | メニュー |
+| :--- | :--- | :--- | :--- |
+| [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator-JP) | TURBOMOLE | `coord` と `control`：HF/DFT、RI、D3/D4、ricc2 と escf の励起状態、COSMO | `File ▸ Export ▸ TURBOMOLE Input...` |
+| [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator-JP) | OpenMolcas | `.input`：SCF/DFT、CASSCF/RASSCF、CASPT2、RASSI、SLAPAF の最適化ループ、MCKINLEY の振動数 | `File ▸ Export ▸ OpenMolcas Input (.input)...` |
+| [Molpro Input Generator](./Plugin-Molpro-Input-Generator-JP) | Molpro | `.com`：HF/DFT、MP2、CCSD(T)、F12、CASSCF/MRCI、密度フィッティング、COSMO | `File ▸ Export ▸ Molpro Input...` |
+| [ADF Input Generator](./Plugin-ADF-Input-Generator-JP) | AMS/ADF | AMS ドライバー形式：Slater 型基底、XC と LibXC 汎関数、分散補正、ZORA、TDDFT | `File ▸ Export ▸ ADF Input (AMS)...` |
+| [Dalton Input Generator](./Plugin-Dalton-Input-Generator-JP) | Dalton | `.dal` ＋ `.mol`：HF/DFT、MP2、CC、応答物性、励起、PCM | `File ▸ Export ▸ Dalton Input (.dal/.mol)...` |
+| [CFOUR Input Generator](./Plugin-CFOUR-Input-Generator-JP) | CFOUR | `ZMAT`：HF〜CCSDT と CC3、最適化と振動数 | `File ▸ Export ▸ CFOUR Input (ZMAT)...` |
+| [Q-Chem Input Generator](./Plugin-Q-Chem-Input-Generator-JP) | Q-Chem | HF/DFT、MP2/RI-MP2、CC、EOM-CCSD、ADC(2)、分散補正、PCM/SMD、TDDFT | `File ▸ Export ▸ Q-Chem Input...` |
 
 -----
 
@@ -650,6 +696,6 @@ Markdown のノートをプロジェクトファイルの中に保存します�
 
 -----
 
-*このカタログは 2026-11-26 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
+*このカタログは 2026-12-05 時点の内容です。各プラグインの最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) または [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) を参照してください。*
 
 開発・配布処理の共通化は [共通メンテナンスツール](./Shared-Maintenance-Tools-JP) を参照してください。

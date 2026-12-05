@@ -10,6 +10,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 
 - [3D Functional Group Replacer](./Plugin-3D-Functional-Group-Replacer) — [JP](./Plugin-3D-Functional-Group-Replacer-JP)
 - [3D Molecule on 2D](./Plugin-3D-Molecule-on-2D) — [JP](./Plugin-3D-Molecule-on-2D-JP)
+- [ADF Input Generator](./Plugin-ADF-Input-Generator) — [JP](./Plugin-ADF-Input-Generator-JP)
 - [Advanced Rendering](./Plugin-Advanced-Rendering) — [JP](./Plugin-Advanced-Rendering-JP)
 - [All-Trans Optimizer](./Plugin-All-Trans-Optimizer) — [JP](./Plugin-All-Trans-Optimizer-JP)
 - [Animated XYZ Giffer](./Plugin-Animated-XYZ-Giffer) — [JP](./Plugin-Animated-XYZ-Giffer-JP)
@@ -20,6 +21,8 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Blender Export](./Plugin-Blender-Export) — [JP](./Plugin-Blender-Export-JP)
 - [Bond Colorizer](./Plugin-Bond-Colorizer) — [JP](./Plugin-Bond-Colorizer-JP)
 - [Bond Editor](./Plugin-Bond-Editor) — [JP](./Plugin-Bond-Editor-JP)
+- [Cell Editor](./Plugin-Cell-Editor) — [JP](./Plugin-Cell-Editor-JP)
+- [CFOUR Input Generator](./Plugin-CFOUR-Input-Generator) — [JP](./Plugin-CFOUR-Input-Generator-JP)
 - [CIF Viewer](./Plugin-CIF-Viewer) — [JP](./Plugin-CIF-Viewer-JP)
 - [CP2K Input Generator](./Plugin-CP2K-Input-Generator) — [JP](./Plugin-CP2K-Input-Generator-JP)
 - [Camera Position Setter](./Plugin-Camera-Position-Setter) — [JP](./Plugin-Camera-Position-Setter-JP)
@@ -33,6 +36,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Crash Traceback Logger](./Plugin-Crash-Traceback-Logger) — [JP](./Plugin-Crash-Traceback-Logger-JP)
 - [Cube File Viewer Advanced](./Plugin-Cube-File-Viewer-Advanced) — [JP](./Plugin-Cube-File-Viewer-Advanced-JP)
 - [Cube File Viewer](./Plugin-Cube-File-Viewer) — [JP](./Plugin-Cube-File-Viewer-JP)
+- [Dalton Input Generator](./Plugin-Dalton-Input-Generator) — [JP](./Plugin-Dalton-Input-Generator-JP)
 - [Dark Mode Theme](./Plugin-Dark-Mode-Theme) — [JP](./Plugin-Dark-Mode-Theme-JP)
 - [DECIMER Image Importer](./Plugin-DECIMER-Image-Importer) — [JP](./Plugin-DECIMER-Image-Importer-JP)
 - [Dummy Atom Mode](./Plugin-Dummy-Atom-Mode) — [JP](./Plugin-Dummy-Atom-Mode-JP)
@@ -55,6 +59,8 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Large System Viewer](./Plugin-Large-System-Viewer) — [JP](./Plugin-Large-System-Viewer-JP)
 - [MCP Server](./Plugin-MCP-Server) — [JP](./Plugin-MCP-Server-JP)
 - [MD System Builder](./Plugin-MD-System-Builder) — [JP](./Plugin-MD-System-Builder-JP)
+- [Molden Analyzer](./Plugin-Molden-Analyzer) — [JP](./Plugin-Molden-Analyzer-JP)
+- [Molpro Input Generator](./Plugin-Molpro-Input-Generator) — [JP](./Plugin-Molpro-Input-Generator-JP)
 - [MOPAC Input Generator](./Plugin-MOPAC-Input-Generator) — [JP](./Plugin-MOPAC-Input-Generator-JP)
 - [MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — [JP](./Plugin-MS-Spectrum-Simulation-Neo-JP)
 - [Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer) — [JP](./Plugin-Mapped-Cube-Viewer-JP)
@@ -67,6 +73,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2) — [JP](./Plugin-NMR-Predictor-nmrshiftdb2-JP)
 - [NWChem Input Generator](./Plugin-NWChem-Input-Generator) — [JP](./Plugin-NWChem-Input-Generator-JP)
 - [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator) — [JP](./Plugin-OpenMM-Script-Generator-JP)
+- [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator) — [JP](./Plugin-OpenMolcas-Input-Generator-JP)
 - [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) — [JP](./Plugin-OPSIN-Name-to-Structure-JP)
 - [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) — [JP](./Plugin-ORCA-Input-Generator-Pro-JP)
 - [ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — [JP](./Plugin-ORCA-NICS-Analyzer-JP)
@@ -88,6 +95,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [PySCF Calculator](./Plugin-PySCF-Calculator) — [JP](./Plugin-PySCF-Calculator-JP)
 - [PySCF Input Generator](./Plugin-PySCF-Input-Generator) — [JP](./Plugin-PySCF-Input-Generator-JP)
 - [Python Console](./Plugin-Python-Console) — [JP](./Plugin-Python-Console-JP)
+- [Q-Chem Input Generator](./Plugin-Q-Chem-Input-Generator) — [JP](./Plugin-Q-Chem-Input-Generator-JP)
 - [Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator) — [JP](./Plugin-Quantum-ESPRESSO-Input-Generator-JP)
 - [Reaction Energy Diagram](./Plugin-Reaction-Energy-Diagram) — [JP](./Plugin-Reaction-Energy-Diagram-JP)
 - [ReShiki Importer](./Plugin-ReShiki-Importer) — [JP](./Plugin-ReShiki-Importer-JP)
@@ -99,7 +107,9 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Strain Homodesmotic Reaction Generator](./Plugin-Strain-Homodesmotic-Reaction-Generator) — [JP](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP)
 - [Structural Updater](./Plugin-Structural-Updater) — [JP](./Plugin-Structural-Updater-JP)
 - [Symmetry Analyzer](./Plugin-Symmetry-Analyzer) — [JP](./Plugin-Symmetry-Analyzer-JP)
+- [Tblite Calculator](./Plugin-Tblite-Calculator) — [JP](./Plugin-Tblite-Calculator-JP)
 - [Trajectory Analysis](./Plugin-Trajectory-Analysis) — [JP](./Plugin-Trajectory-Analysis-JP)
+- [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator) — [JP](./Plugin-TURBOMOLE-Input-Generator-JP)
 - [VASP Input Generator](./Plugin-VASP-Input-Generator) — [JP](./Plugin-VASP-Input-Generator-JP)
 - [VDW Radii Overlay](./Plugin-VDW-Radii-Overlay) — [JP](./Plugin-VDW-Radii-Overlay-JP)
 - [Vector Viewer](./Plugin-Vector-Viewer) — [JP](./Plugin-Vector-Viewer-JP)
@@ -110,7 +120,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (98 plugins)
+## Summary table (108 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -212,6 +222,16 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator) | Generator, MD | `File ▸ Export ▸ OpenMM Script...` | OpenMM needed only to run the script — **[full page](./Plugin-OpenMM-Script-Generator)** |
 | [Large System Viewer](./Plugin-Large-System-Viewer) | Visualization, File, MD | **Large System (Fast)** 3D style + `.pdb`/`.gro`/`.xyz`/`.sdf` opener | ribbons, large MD boxes, trajectory playback — **[full page](./Plugin-Large-System-Viewer)** |
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF, MSD, RMSD/RMSF, Rg, density, energies — **[full page](./Plugin-Trajectory-Analysis)** |
+| [Molden Analyzer](./Plugin-Molden-Analyzer) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` opener + `Extensions ▸ Molden Analyzer` | orbitals, normal modes and optimization steps from any Molden writer — **[full page](./Plugin-Molden-Analyzer)** |
+| [Cell Editor](./Plugin-Cell-Editor) | Editing, Utility | `3D Edit ▸ Cell Editor...` | unit cell, space group and symmetry editing; spglib; GPL-3.0-or-later — **[full page](./Plugin-Cell-Editor)** |
+| [Tblite Calculator](./Plugin-Tblite-Calculator) | DFT, Analysis | `Extensions ▸ Tblite Calculator...` | GFN-xTB single points: charges, orbitals, bond orders, IP/EA — **[full page](./Plugin-Tblite-Calculator)** |
+| [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator) | DFT, Generator | `File ▸ Export ▸ TURBOMOLE Input...` | `coord` and `control`: HF/DFT, RI, D3/D4, ricc2 and escf excited states, COSMO — **[full page](./Plugin-TURBOMOLE-Input-Generator)** |
+| [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator) | DFT, Generator | `File ▸ Export ▸ OpenMolcas Input (.input)...` | `.input`: SCF/DFT, CASSCF/RASSCF, CASPT2, RASSI, SLAPAF optimization loop, MCKINLEY frequencies — **[full page](./Plugin-OpenMolcas-Input-Generator)** |
+| [Molpro Input Generator](./Plugin-Molpro-Input-Generator) | DFT, Generator | `File ▸ Export ▸ Molpro Input...` | `.com`: HF/DFT, MP2, CCSD(T), F12, CASSCF/MRCI, density fitting, COSMO — **[full page](./Plugin-Molpro-Input-Generator)** |
+| [ADF Input Generator](./Plugin-ADF-Input-Generator) | DFT, Generator | `File ▸ Export ▸ ADF Input (AMS)...` | AMS driver input: Slater basis sets, XC and LibXC functionals, dispersion, ZORA, TDDFT — **[full page](./Plugin-ADF-Input-Generator)** |
+| [Dalton Input Generator](./Plugin-Dalton-Input-Generator) | DFT, Generator | `File ▸ Export ▸ Dalton Input (.dal/.mol)...` | `.dal` + `.mol`: HF/DFT, MP2, CC, response properties, excitations, PCM — **[full page](./Plugin-Dalton-Input-Generator)** |
+| [CFOUR Input Generator](./Plugin-CFOUR-Input-Generator) | DFT, Generator | `File ▸ Export ▸ CFOUR Input (ZMAT)...` | `ZMAT`: HF to CCSDT and CC3, optimization and frequencies — **[full page](./Plugin-CFOUR-Input-Generator)** |
+| [Q-Chem Input Generator](./Plugin-Q-Chem-Input-Generator) | DFT, Generator | `File ▸ Export ▸ Q-Chem Input...` | HF/DFT, MP2/RI-MP2, CC, EOM-CCSD, ADC(2), dispersion, PCM/SMD, TDDFT — **[full page](./Plugin-Q-Chem-Input-Generator)** |
 
 -----
 
@@ -399,6 +419,32 @@ Writes Quickstep inputs for `ENERGY_FORCE`, `GEO_OPT`, `CELL_OPT` and `MD`. MOLO
 ### Slab Builder
 
 Cuts a surface slab out of a bulk crystal and writes it back as a P1 CIF, which any of the three generators above reads straight back in. The surface basis is built from the (hkl) Miller indices so a/b lie in the surface plane and c stacks it; hexagonal Miller-Bravais `(hkil)` indices are accepted and folded to `(hkl)`. Layer count, vacuum thickness split evenly across both faces, a termination shift that slides a constant-thickness cut window through the bulk cell (so the atom count never changes as you scan terminations), and a/b/c supercell repeats of the finished slab. Bulk comes from a `.cif` on disk or from the CIF Viewer panel. `Structure ▸ Slab Builder...`.
+
+### Molden Analyzer
+
+Reads Molden files (`.molden`, `.molden.input`, `.mold`) from ORCA, Psi4, PySCF, Molpro, xtb, Turbomole and others: molecular orbitals as isosurfaces, vibrational modes with IR intensities and animation, and optimization steps with their energy profile. Orbitals are evaluated from the file's basis set and agree with ORCA's own cube files. A Molden file carries no charge or multiplicity, and none is guessed. Shares its orbital engine with the ORCA Result Analyzer. `.molden`/`.molden.input`/`.mold` opener + `Extensions ▸ Molden Analyzer`. **[Full page](./Plugin-Molden-Analyzer)**
+
+### Cell Editor
+
+Edits the current molecule as a crystal in a docked panel: cell parameters with auto-fit, all 230 space groups through spglib (the asymmetric unit generates the full cell), symmetry operations and elements in 3D, atom dragging in the main 3D view with symmetry-equivalent atoms following, supercells and CIF load/save. The full cell becomes the host's molecule with a `moleditpy_cell` record, so the periodic input generators use the cell as edited. Python `>=3.10, <3.15`. GPL-3.0-or-later. `3D Edit ▸ Cell Editor...`. **[Full page](./Plugin-Cell-Editor)**
+
+### Tblite Calculator
+
+Single-point GFN2-xTB, GFN1-xTB and IPEA1-xTB calculations through tblite: energy, forces, Mulliken charges, dipole and quadrupole, orbital energies with the HOMO-LUMO gap, Wiberg bond orders, vertical IP/EA, and ALPB/GBSA solvation. It never moves the atoms; optimization is the [xTB Optimizer](#xtb-optimizer). Dependency: `tblite` (on Windows from conda-forge). `Extensions ▸ Tblite Calculator...`. **[Full page](./Plugin-Tblite-Calculator)**
+
+### Further quantum-chemistry input generators
+
+Seven plugins write input for one program each, using only keywords checked against that program's official manual, with a live preview. None needs anything beyond MoleditPy; the program itself is needed only to run the input.
+
+| Plugin | Program | What it writes | Menu |
+| :--- | :--- | :--- | :--- |
+| [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator) | TURBOMOLE | `coord` and `control`: HF/DFT, RI, D3/D4, ricc2 and escf excited states, COSMO | `File ▸ Export ▸ TURBOMOLE Input...` |
+| [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator) | OpenMolcas | `.input`: SCF/DFT, CASSCF/RASSCF, CASPT2, RASSI, SLAPAF optimization loop, MCKINLEY frequencies | `File ▸ Export ▸ OpenMolcas Input (.input)...` |
+| [Molpro Input Generator](./Plugin-Molpro-Input-Generator) | Molpro | `.com`: HF/DFT, MP2, CCSD(T), F12, CASSCF/MRCI, density fitting, COSMO | `File ▸ Export ▸ Molpro Input...` |
+| [ADF Input Generator](./Plugin-ADF-Input-Generator) | AMS/ADF | AMS driver input: Slater basis sets, XC and LibXC functionals, dispersion, ZORA, TDDFT | `File ▸ Export ▸ ADF Input (AMS)...` |
+| [Dalton Input Generator](./Plugin-Dalton-Input-Generator) | Dalton | `.dal` + `.mol`: HF/DFT, MP2, CC, response properties, excitations, PCM | `File ▸ Export ▸ Dalton Input (.dal/.mol)...` |
+| [CFOUR Input Generator](./Plugin-CFOUR-Input-Generator) | CFOUR | `ZMAT`: HF to CCSDT and CC3, optimization and frequencies | `File ▸ Export ▸ CFOUR Input (ZMAT)...` |
+| [Q-Chem Input Generator](./Plugin-Q-Chem-Input-Generator) | Q-Chem | HF/DFT, MP2/RI-MP2, CC, EOM-CCSD, ADC(2), dispersion, PCM/SMD, TDDFT | `File ▸ Export ▸ Q-Chem Input...` |
 
 -----
 
@@ -652,6 +698,6 @@ The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry 
 
 -----
 
-*This catalogue was written on 2026-11-26. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
+*This catalogue was written on 2026-12-05. For each plugin's current version, see [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) or the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).*
 
 Maintainers: see [Shared maintenance tools](./Shared-Maintenance-Tools) for canonical scripts and release configuration.

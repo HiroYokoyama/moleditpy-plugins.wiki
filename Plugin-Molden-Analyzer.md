@@ -1,0 +1,65 @@
+# Plugin: Molden Analyzer
+
+**Molden Analyzer** reads Molden files (`.molden`, `.molden.input`, `.mold`) and shows them beside the MoleditPy window: molecular orbitals as isosurfaces, vibrational modes as arrows and animation, and optimization geometries step by step. Molden files are written by many programs — ORCA (`orca_2mkl name -molden`), Psi4, PySCF, Molpro, xtb, Turbomole and others — so this is one viewer for all of them. It started as a copy of the [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) and shares its orbital engine and analysis windows.
+
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_molden_analyzer`](https://github.com/HiroYokoyama/moleditpy_molden_analyzer) |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
+| Menu location | `.molden` / `.molden.input` / `.mold` file opener (drag-and-drop or `File ▸ Open`) + `Extensions ▸ Molden Analyzer` |
+| Extra dependencies | none (RDKit, matplotlib and Pillow from the MoleditPy environment) |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+![Molden Analyzer](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_molden_analyzer/main/img/mo.png)
+
+-----
+
+## 1. What it reads
+
+| Section | Used for |
+| :--- | :--- |
+| `[Atoms]` (Angs or AU) | Structure in the 3D view |
+| `[GTO]`, `[5D]`, `[5D7F]`, `[5D10F]`, `[7F]`, `[9G]` | Basis set, spherical or Cartesian, s to g |
+| `[MO]` | Orbital list, energy diagram, cube generation and isosurfaces |
+| `[FREQ]`, `[FR-COORD]`, `[FR-NORM-COORD]`, `[INT]` | Normal modes and IR spectrum |
+| `[GEOCONV]`, `[GEOMETRIES]` (XYZ) | Optimization steps and energy profile |
+
+Orbitals are evaluated from the basis set and coefficients in the file and were checked against cube files ORCA wrote for the same orbitals (restricted and unrestricted, def2-TZVP and def2-QZVP up to g functions); they agree to the precision the cube is printed at. Two writer conventions are handled automatically: contraction coefficients given for normalized primitives or with the primitive norm folded in (as `orca_2mkl` writes them), and the inverted signs `orca_2mkl` uses for the f(±3) and g(±3, ±4) components.
+
+A Molden file records neither the charge nor the multiplicity, and the plugin does not guess them: both are shown as unknown, and no bond orders are assigned for an invented charge.
+
+-----
+
+## 2. Windows
+
+- **MO Analysis**: orbital list and energy diagram; isosurfaces drawn in the MoleditPy 3D view.
+- **Frequencies**: normal modes with IR intensities, displacement arrows and animation.
+- **Geometry steps**: the energy profile across an optimization, with each step's structure.
+
+![Frequencies](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_molden_analyzer/main/img/freq.png)
+
+-----
+
+## 3. Command line
+
+```bash
+moleditpy -r molden_analyzer parse file.molden          # summary
+moleditpy -r molden_analyzer parse file.molden --json   # the parsed data
+moleditpy -r molden_analyzer xyz file.molden --all      # every geometry step
+```
+
+-----
+
+## 4. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer), [Gaussian Result Analyzer](./Plugin-Gaussian-Result-Analyzer), [GAMESS Result Analyzer](./Plugin-GAMESS-Result-Analyzer)
+
+-----
+
+*This page documents **Molden Analyzer v0.1.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
