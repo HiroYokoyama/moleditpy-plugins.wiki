@@ -30,13 +30,15 @@ The main window has one button per analysis, enabled when the output holds the d
 - **Optimisation and scan**: energy against step, or against the scanned coordinate for relaxed scans, with animation and GIF export.
 - **Forces**: gradients for each geometry, rotated into the orientation shown.
 - **Atomic charges**: Mulliken, APT, CHELPG, Merz-Kollman, Hirshfeld, CM5, NPA.
-- **Dipole moment** as a vector on the structure.
+- **Dipole moment** as a vector on the structure, pointing the way the program prints it (**Reverse vector** flips it; a reverse saved by an older version is kept). **Anchor** places it at the geometric centroid, center of mass, center of nuclear charge or coordinate origin, and **Position** puts the arrow's middle (default), tail or head there. The shaft **Width** is fixed in Å, so a large dipole does not draw a thick arrow over the structure.
 - **Frequencies**: normal modes with IR and Raman intensities, animated.
 - **Thermochemistry**: ZPE, enthalpy, Gibbs energy and entropy term.
 - **TD-DFT**: excited states with simulated spectra.
 - **NMR**: shieldings and J couplings, with simulated spectra.
 - **NBO**: natural orbitals and second-order E(2) interactions.
 - **Post-HF energies**: MP2, CCSD and CCSD(T) corrections; D3 dispersion.
+
+**Periodic (PBC) jobs**: the translation vectors in the orientation tables, and a formatted checkpoint's "Translation vectors", are read as the unit cell rather than as three dummy atoms. **File ▸ Attach Unit Cell (PBC)** stores the cell on the loaded molecule (`moleditpy_cell`), so the Large System Viewer draws it and the MD input generators can use it. A job periodic in fewer than three dimensions keeps its atoms but carries no cell.
 
 `.log` and `.out` are shared with other programs, so the header is checked first and another program's output goes on to the plugin that handles it.
 
@@ -93,4 +95,4 @@ Cartesian g functions are not supported: the orbital window refuses to draw them
 
 -----
 
-*This page documents **Gaussian Result Analyzer v1.3.2**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v1.5.1**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

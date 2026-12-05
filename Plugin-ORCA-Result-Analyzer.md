@@ -51,7 +51,7 @@ Mulliken, Löwdin, Hirshfeld, Mayer, CHELPG, MBIS, RESP and NBO population table
 
 ### Dipole Moment
 
-3D vector visualization of the total dipole's magnitude and direction.
+3D vector visualization of the total dipole's magnitude and direction. The arrow points the way ORCA prints the vector; **Reverse vector** flips it (a reverse saved by an older version is kept). **Anchor** places it at the geometric centroid, center of mass, center of nuclear charge or coordinate origin, and **Position** puts the arrow's middle (default), tail or head there. The shaft **Width** is fixed in Å, so a large dipole does not draw a thick arrow over the structure.
 
 ### Frequencies
 
@@ -139,4 +139,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v5.3.2**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v5.3.3**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

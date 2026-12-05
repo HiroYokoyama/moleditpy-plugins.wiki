@@ -51,7 +51,7 @@ Mulliken、Löwdin、Hirshfeld、Mayer、CHELPG、MBIS、RESP、NBO のうち、
 
 ### Dipole Moment
 
-全双極子モーメントの大きさと方向を3Dベクトルで可視化します。
+全双極子モーメントの大きさと方向を3Dベクトルで可視化します。矢印の向きは ORCA の出力どおりで、**Reverse vector** で反転できます（以前のバージョンで保存した反転設定は引き継ぎます）。**Anchor** で基準点を幾何重心・質量中心・核電荷中心・座標原点から選び、**Position** で矢印の中点（デフォルト）・根元・先端のどれをそこに置くかを選びます。軸の太さ **Width** は Å 単位で一定なので、大きな双極子でも太い矢印が構造を隠しません。
 
 ### Frequencies
 
@@ -139,4 +139,4 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステッ�
 
 -----
 
-*このページは **ORCA Result Analyzer v5.3.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v5.3.3** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

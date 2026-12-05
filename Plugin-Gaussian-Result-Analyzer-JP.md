@@ -30,13 +30,15 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 - **最適化とスキャン**：ステップに対するエネルギー、緩和スキャンではスキャン座標に対するエネルギー。アニメーションと GIF 書き出し付き。
 - **力**：各構造の勾配を、表示している向きに回転して示します。
 - **原子電荷**：Mulliken、APT、CHELPG、Merz-Kollman、Hirshfeld、CM5、NPA。
-- **双極子モーメント**：構造上のベクトルとして表示。
+- **双極子モーメント**：構造上のベクトルとして表示。向きはプログラムの出力どおりで、**Reverse vector** で反転できます（以前のバージョンで保存した反転設定は引き継ぎます）。**Anchor** で基準点を幾何重心・質量中心・核電荷中心・座標原点から選び、**Position** で矢印の中点（デフォルト）・根元・先端のどれをそこに置くかを選びます。軸の太さ **Width** は Å 単位で一定なので、大きな双極子でも太い矢印が構造を隠しません。
 - **振動数**：IR と Raman 強度付きの基準振動をアニメーション表示。
 - **熱化学**：ZPE、エンタルピー、ギブズエネルギー、エントロピー項。
 - **TD-DFT**：励起状態とシミュレートしたスペクトル。
 - **NMR**：遮蔽定数と J 結合、シミュレートしたスペクトル。
 - **NBO**：自然軌道と二次摂動 E(2) 相互作用。
 - **post-HF エネルギー**：MP2、CCSD、CCSD(T) の補正と D3 分散。
+
+**周期系（PBC）ジョブ**：orientation の表にある並進ベクトルと、formatted checkpoint の "Translation vectors" を、3つのダミー原子ではなく単位胞として読みます。**File ▸ Attach Unit Cell (PBC)** で単位胞を読み込んだ分子に `moleditpy_cell` として保存するので、Large System Viewer で単位胞を描画でき、MD 入力ジェネレーターでも使えます。3次元未満の周期系は原子を残し、単位胞は付けません。
 
 `.log` と `.out` はほかのプログラムと共通の拡張子なので、まずヘッダーを確認し、ほかのプログラムの出力はそれを扱うプラグインに渡します。
 
@@ -93,4 +95,4 @@ moleditpy -r gaussian_result_analyzer xyz job.log --all -o path.xyz # 全ステ�
 
 -----
 
-*このページは **Gaussian Result Analyzer v1.3.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Result Analyzer v1.5.1** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

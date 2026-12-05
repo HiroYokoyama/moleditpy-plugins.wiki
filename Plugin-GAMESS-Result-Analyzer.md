@@ -30,7 +30,7 @@ The main window has one button per analysis, enabled when the output holds the d
 - **Optimisation**: energy against step, with animation and GIF export.
 - **Forces**: gradients for each geometry.
 - **Atomic charges**: Mulliken, Lowdin, and fitted ESP charges from `$ELPOT`/`$PDC`.
-- **Dipole moment** as a vector on the structure.
+- **Dipole moment** as a vector on the structure, pointing the way the program prints it (**Reverse vector** flips it; a reverse saved by an older version is kept). **Anchor** places it at the geometric centroid, center of mass, center of nuclear charge or coordinate origin, and **Position** puts the arrow's middle (default), tail or head there. The shaft **Width** is fixed in Å, so a large dipole does not draw a thick arrow over the structure.
 - **Frequencies**: normal modes with IR intensities, and Raman activities from `RUNTYP=RAMAN`, animated.
 - **Thermochemistry**: ZPE, enthalpy, Gibbs energy and entropy term.
 - **TD-DFT**: excited states with simulated absorption spectra.
@@ -91,4 +91,4 @@ Every feature is covered by a real GAMESS job in the repository's tests; the orb
 
 -----
 
-*This page documents **GAMESS Result Analyzer v1.3.2**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Result Analyzer v1.3.3**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
