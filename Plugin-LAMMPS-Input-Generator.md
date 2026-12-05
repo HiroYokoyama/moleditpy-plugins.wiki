@@ -43,7 +43,7 @@ Periodic systems with charges use `lj/cut/coul/long` with `pppm` (or `ewald`); n
 
 ## 2. Box
 
-The box is taken from, in this order: the molecule's `moleditpy_cell` property, the cell of the structure open in [CIF Viewer](./Plugin-CIF-Viewer), or a box you set (padding around the molecule, or lengths and angles, periodic or not). Triclinic cells are rotated into the LAMMPS restricted form, tilt factors are reduced where LAMMPS would refuse them, and atoms are wrapped into the box with image flags that keep molecules whole. The plugin keeps the cell in the project, since MoleditPy drops `moleditpy_cell` on undo and save.
+The box is taken from, in this order: the molecule's `moleditpy_cell` property, the cell of the structure open in [CIF Viewer](./Plugin-CIF-Viewer), or a box you set (padding around the molecule, or lengths and angles, periodic or not). Triclinic cells are rotated into the LAMMPS restricted form, tilt factors are reduced where LAMMPS would refuse them, and atoms are wrapped into the box with image flags that keep molecules whole. The plugin keeps the cell in the project, since MoleditPy drops `moleditpy_cell` on undo and save. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at (a bad `pbc` used to be read as fully periodic).
 
 -----
 
@@ -79,4 +79,4 @@ LAMMPS packages used: MOLECULE (always), KSPACE (`pppm`, `ewald`), RIGID (`fix s
 
 -----
 
-*This page documents **LAMMPS Input Generator v0.1.2**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **LAMMPS Input Generator v0.2.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

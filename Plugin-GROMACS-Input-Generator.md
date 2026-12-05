@@ -49,7 +49,7 @@ With position restraints on, a restraint file is written for each restrained mol
 
 Any right-handed cell is rotated into the GROMACS setting (a along x, b in the xy plane) together with the coordinates and reduced to the GROMACS limits. A cut-off longer than half the smallest box width is reported before `grompp` sees it.
 
-MoleditPy drops the `moleditpy_cell` property on undo and on project save. The plugin keeps the last cell it saw, stores it in the project and puts it back after loading when the atom count matches.
+MoleditPy drops the `moleditpy_cell` property on undo and on project save. The plugin keeps the last cell it saw, stores it in the project and puts it back after loading when the atom count matches. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at (a bad `pbc` used to be read as fully periodic).
 
 ![Box and coordinates](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gromacs_input_generator/main/docs/images/dialog_box_gro.png)
 
@@ -81,4 +81,4 @@ If `gmx` (or `gmx_mpi`) is on `PATH`, **Check with gmx grompp** runs `grompp` on
 
 -----
 
-*This page documents **GROMACS Input Generator v0.1.2**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GROMACS Input Generator v0.2.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

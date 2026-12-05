@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9, <3.15` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | selectable optimization method **PMEFF (v1.5.2)** + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
+| Menu location | selectable optimization method **PMEFF (v1.5.2)** + `Analysis ▸ Optimize with PMEFF` + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
 | Extra dependencies | NumPy, RDKit |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue, and [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization) for how MoleditPy's built-in optimization methods compare.
@@ -70,6 +70,7 @@ A modeless window (also reachable directly from `3D Edit ▸ PMEFF Metal Geometr
 
 The optimizer runs a FIRE 2.0 minimizer far from the minimum, handing off to an L-BFGS finisher near convergence, with analytical gradients throughout (including the dihedral and Coulomb terms). It uses an O(N) cell-list pair search with a Verlet list (rebuilt when any atom drifts past half the list skin), a 12&nbsp;Å van der Waals cutoff with a CHARMM-style switching function over the last 2&nbsp;Å, and a per-atom displacement clamp (default 0.20&nbsp;Å per step) to keep FIRE stable on badly strained starting geometries.
 
+- **Optimize with PMEFF** (`Analysis` menu) runs the PMEFF optimization on the loaded 3D structure. It works even when the host's Optimize 3D button is disabled, such as for a structure that failed RDKit sanitization. The result is redrawn and can be undone.
 - **PMEFF Single-Point Energy** (`Analysis` menu) reports a 9-term energy decomposition (bond/angle/torsion/out-of-plane/vdW/electrostatic/H-bond/dispersion/total) without moving any atoms.
 - **PMEFF Minimum Check (Vibrational)** (`Analysis` menu) computes a finite-difference Hessian over the analytical gradient and runs a unit-mass normal-mode analysis, reporting the number of imaginary and zero modes and whether the PMEFF curvature is consistent with a minimum; residual force must also be checked for stationarity. The reported modes classify curvature within PMEFF. Use ORCA/Gaussian/PySCF for physical vibrational frequencies.
 
@@ -103,4 +104,4 @@ The GUI-free standalone **`pmeff`** package requires NumPy and offers optional R
 
 -----
 
-*This page documents **PMEFF v2.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PMEFF v2.0.1**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -50,7 +50,7 @@ python run_system.py --platform CPU --steps 1000 --no-minimize
 
 ## 3. ボックスと計算条件
 
-- **ボックス**：分子の `moleditpy_cell` または CIF Viewer のセル（OpenMM の縮約した向きに回転、三斜晶も可）、余白付きのボックス、長さの直接指定、またはボックスなし。
+- **ボックス**：分子の `moleditpy_cell` または CIF Viewer のセル（OpenMM の縮約した向きに回転、三斜晶も可）、余白付きのボックス、長さの直接指定、またはボックスなし。`moleditpy_cell` の記録は正しい場合にだけ使います：有限で縮退していない 3×3 の格子、`pbc` があればちょうど3つの真偽値（省略時は全方向周期）、`origin` があれば3つの有限値。形式が崩れた記録は推測で補わずに無視します（以前は不正な `pbc` を全方向周期として読んでいました）。
 - **計算条件**：PME、LJ-PME、Ewald、カットオフの静電相互作用、分散補正、拘束、剛体の水、水素質量の再配分（HMR）、Langevin middle または Verlet 積分器、温度、摩擦係数、時間刻み、Monte Carlo 圧力浴、最小化、ステップ数。
 - **出力**：DCD、拡張 XYZ（`Lattice=` 付き）、PDB 軌跡、状態データの CSV、チェックポイント、プラットフォーム（CUDA、OpenCL、CPU、Reference）と精度。
 - **プリセット**：真空での簡易テスト、溶媒和 NVT、溶媒和 NPT、HMR で 4 fs の NPT。自分のプリセットも保存できます。
@@ -80,4 +80,4 @@ python run_system.py --platform CPU --steps 1000 --no-minimize
 
 -----
 
-*このページは **OpenMM Script Generator v0.1.4** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **OpenMM Script Generator v0.2.0** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

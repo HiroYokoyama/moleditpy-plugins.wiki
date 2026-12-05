@@ -19,11 +19,14 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Structure sources
 
-The plugin supports three geometry inputs:
+The plugin supports four geometry inputs:
 
-1. **Current Molecule**: The molecule currently open in MoleditPy's editor, placed into an orthorhombic vacuum box with user-configurable dimensions or automatic margins. Ghost and dummy atoms (`Bq`, `H:` NICS probes, `*`) are left out and counted in a warning: the plane-wave codes have no ghost atoms, and writing them would add real atoms.
+1. **Current Molecule**: The molecule currently open in MoleditPy's editor, placed into an orthorhombic vacuum box with user-configurable dimensions or automatic margins. Ghost and dummy atoms (`Bq`, `H:` NICS probes, `*`) are left out and counted in a warning: the plane-wave codes have no ghost atoms, and writing them would add real atoms. When the molecule carries a recorded cell (`moleditpy_cell`, written by the Cell Editor, the MD System Builder or a result analyzer) that is periodic in all three directions, that cell is used as it stands instead of a vacuum box; the molecule is never stretched, and the summary says the cell came from the molecule. A slab record is not used, as the cell is written fully periodic.
 2. **CIF File**: Load a `.cif` file directly from disk. Asymmetric units are expanded into the full unit cell using the space-group symmetry operations defined in the CIF.
 3. **CIF Viewer Panel**: Directly copies the structure currently active in MoleditPy's CIF Viewer plugin panel without needing to re-open or reload the file.
+4. **Manual cell (typed in)**: Place the open molecule in a lattice whose lengths and angles you type in. Cartesian positions are kept and folded into the cell, so only the periodic images move.
+
+A supercell is limited to 100,000 atoms.
 
 Surfaces and slabs can be prepared using the companion **Slab Builder** plugin, which outputs a CIF that loads seamlessly here.
 
@@ -122,4 +125,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **VASP Input Generator v0.11.0**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **VASP Input Generator v0.12.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

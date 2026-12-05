@@ -25,6 +25,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Durable jobs**: jobs run in detached supervisors tracked by a SQLite ledger, so closing MoleditPy or restarting the daemon does not stop a calculation.
 - **Accounts**: users and administrators, device keys, password changes and resets, enable, disable and delete, with an activity log.
 - **Job folders**: open a job's folder in File Explorer on the server PC, or browse and download it from the Web UI or Job Manager.
+- **Job notes and numbers** (1.8.0): each job gets a server-wide number (the sortable **No.** column) and can carry a free-text note, entered at submission from the Web UI or Job Manager and changed later by its owner or an administrator. Everyone signed in can read notes. Administrators can change a waiting or running job's reserved cores and memory.
+- **Job records** (1.9.0): the server writes `.moleditpy_server_job.json` into each job folder from its database (who submitted it, the account and machine it ran on, its note and note history, every activity row) and keeps it up to date as the job changes. Job Manager reads it back when a list is rebuilt or restored. **Queue ▸ Write job records to job folders...** writes them for jobs from before 1.9.0.
 - **Local by default**: no listener starts until you ask, and it binds `127.0.0.1`. LAN and Tailscale access are explicit opt-ins.
 
 CPU and memory budgets are advisory: they decide when jobs start, not what a job may use, and all jobs share the service OS account.
@@ -74,4 +76,4 @@ The repository's `docs/` folder covers [accounts](https://github.com/HiroYokoyam
 
 -----
 
-*This page documents **Job Server v1.7.6**, and was last updated on 2026-12-02. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Server v1.9.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

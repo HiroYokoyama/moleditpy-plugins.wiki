@@ -49,7 +49,7 @@
 
 右手系のセルは、座標と一緒に GROMACS の向き（a を x 軸、b を xy 平面）へ回転し、GROMACS の制限内に縮約します。カットオフがボックスの最小幅の半分を超える場合は、`grompp` の前に知らせます。
 
-MoleditPy は元に戻す操作とプロジェクト保存で `moleditpy_cell` プロパティを落とします。プラグインは最後に見たセルを覚えてプロジェクトに保存し、読み込み後に原子数が一致すれば分子に戻します。
+MoleditPy は元に戻す操作とプロジェクト保存で `moleditpy_cell` プロパティを落とします。プラグインは最後に見たセルを覚えてプロジェクトに保存し、読み込み後に原子数が一致すれば分子に戻します。`moleditpy_cell` の記録は正しい場合にだけ使います：有限で縮退していない 3×3 の格子、`pbc` があればちょうど3つの真偽値（省略時は全方向周期）、`origin` があれば3つの有限値。形式が崩れた記録は推測で補わずに無視します（以前は不正な `pbc` を全方向周期として読んでいました）。
 
 ![Box and coordinates](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gromacs_input_generator/main/docs/images/dialog_box_gro.png)
 
@@ -81,4 +81,4 @@ MoleditPy は元に戻す操作とプロジェクト保存で `moleditpy_cell` �
 
 -----
 
-*このページは **GROMACS Input Generator v0.1.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GROMACS Input Generator v0.2.0** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

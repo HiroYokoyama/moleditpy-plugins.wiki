@@ -19,11 +19,14 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Structure sources
 
-The plugin supports three structure inputs:
+The plugin supports four structure inputs:
 
-1. **Current Molecule**: The molecule open in MoleditPy, wrapped in an orthorhombic simulation box with configurable vacuum padding. Ghost and dummy atoms (`Bq`, `H:` NICS probes, `*`) are left out and counted in a warning: the plane-wave codes have no ghost atoms, and writing them would add real atoms. Charge and multiplicity read from the molecule apply only to this source; a crystal from a CIF is written neutral and closed-shell. Setting `PERIODIC NONE` or `XY` also writes a matching `&POISSON` section with `PSOLVER MT`, so the electrostatics follow the cell.
+1. **Current Molecule**: The molecule open in MoleditPy, wrapped in an orthorhombic simulation box with configurable vacuum padding. Ghost and dummy atoms (`Bq`, `H:` NICS probes, `*`) are left out and counted in a warning: the plane-wave codes have no ghost atoms, and writing them would add real atoms. Charge and multiplicity read from the molecule apply only to this source; a crystal from a CIF is written neutral and closed-shell. Setting `PERIODIC NONE` or `XY` also writes a matching `&POISSON` section with `PSOLVER MT`, so the electrostatics follow the cell. When the molecule carries a recorded cell (`moleditpy_cell`, written by the Cell Editor, the MD System Builder or a result analyzer) that is periodic in all three directions, that cell is used as it stands instead of a vacuum box; the molecule is never stretched, and the summary says the cell came from the molecule. A slab record is not used, as the cell is written fully periodic.
 2. **CIF File**: Load crystal structures from disk with automatic space-group symmetry expansion.
 3. **CIF Viewer Panel**: Directly import geometry from the active **CIF Viewer** plugin panel without reloading files.
+4. **Manual cell (typed in)**: Place the open molecule in a lattice whose lengths and angles you type in. Cartesian positions are kept and folded into the cell, so only the periodic images move.
+
+A supercell is limited to 100,000 atoms.
 
 Supports supercell multiplication ($a \times b \times c$) and axis-specific vacuum padding for surface slab models prepared with **Slab Builder**.
 
@@ -99,4 +102,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **CP2K Input Generator v0.12.0**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CP2K Input Generator v0.13.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

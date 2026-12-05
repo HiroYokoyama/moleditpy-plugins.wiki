@@ -28,7 +28,7 @@
 - **フレームのタイトル**：各フレームのタイトル（XYZ のコメント行、SDF の分子名）を、ツールバーのフレーム番号の横（長いときは省略し、全文はツールチップ）、Frames グループのフレーム番号の下（選択してコピーできます）、ステータスバーに表示します。
 - **Save GIF**：ツールバーと Frames グループから、フレームをアニメーション GIF に書き出します。設定はフレームレート、フレームの間引き、背景透明、High Quality（フレームごとの適応パレット）で、ORCA Result Analyzer の GIF 書き出しと同じです。
 - **MoleditPy との連携**：一時停止したフレームを現在の分子に書き込むので、計測、3D 画像の書き出し、ほかのプラグインがそのフレームに働きます。表示専用の上限（既定 50,000 原子）を超えるファイルはプラグインだけで表示します。
-- **周期ボックス**：GRO のボックス行（三斜晶も可）、PDB の `CRYST1`、拡張 XYZ の `Lattice=` のセルを描き、オフにもできます。
+- **周期ボックス**：GRO のボックス行（三斜晶も可）、PDB の `CRYST1`、拡張 XYZ の `Lattice=` のセルを描き、オフにもできます。ほかのプラグイン（MD System Builder、Cell Editor、結果解析プラグイン）が分子に記録する `moleditpy_cell` プロパティの単位胞も、記録の原点に描くので、原点から始まらない余白付きの溶媒ボックスも正しい位置に表示されます。記録は正しい場合にだけ使います：有限で縮退していない 3×3 の格子で周期方向が1つ以上あり、`pbc` と `origin` があればそれぞれ3つの真偽値と3つの有限値。それ以外は無視します。
 - **MoleditPy の見た目**：半径、結合色、CPK 色、ライティング、背景は MoleditPy の 3D 設定に従うか、プラグイン独自の値を使います。
 - **[CIF Viewer](./Plugin-CIF-Viewer-JP) との連携**：大きな CIF のスーパーセルにも Fast スタイルを提案し、CIF Viewer のセル表示を保ちます。
 
@@ -80,4 +80,4 @@
 
 -----
 
-*このページは **Large System Viewer v0.3.1** を対象に、2026-11-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Large System Viewer v0.5.0** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

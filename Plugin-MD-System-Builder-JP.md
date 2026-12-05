@@ -82,7 +82,7 @@ PDB ファイルから開いたタンパク質を、Amber ff14SB での MD 用�
 
 結果は現在の分子を **1 回の元に戻す操作** で置き換えます。PDB の残基情報を持つので、後のプラグインで同一の分子を数えられます。**Write a file and open it** をオンにした場合、またはサイズの上限（既定 50,000 原子）を超える場合は、PDB（`CRYST1` 付き）、GRO、拡張 XYZ に書き出して File ▸ Open で開き、Large System Viewer が表示します。時間のかかる処理はバックグラウンドで実行し、進捗バーと **Cancel** があります。
 
-セルは `moleditpy_cell` プロパティ（`{"lattice": [[...],[...],[...]], "origin": [...], "pbc": [...]}`、Å）に保持します。MoleditPy は元に戻す操作とプロジェクト保存で分子プロパティを落とすため、プラグインが元に戻す各状態にセルを記録し、プロジェクトにもセルを保存します。
+セルは `moleditpy_cell` プロパティ（`{"lattice": [[...],[...],[...]], "origin": [...], "pbc": [...]}`、Å）に保持します。MoleditPy は元に戻す操作とプロジェクト保存で分子プロパティを落とすため、プラグインが元に戻す各状態にセルを記録し、プロジェクトにもセルを保存します。`moleditpy_cell` の記録は正しい場合にだけ使います：有限で縮退していない 3×3 の格子、`pbc` があればちょうど3つの真偽値（省略時は全方向周期）、`origin` があれば3つの有限値。形式が崩れた記録は推測で補わずに無視します（以前は不正な `pbc` を全方向周期として読んでいました）。
 
 -----
 
@@ -103,4 +103,4 @@ PDB ファイルから開いたタンパク質を、Amber ff14SB での MD 用�
 
 -----
 
-*このページは **MD System Builder v0.2.2** を対象に、2026-11-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MD System Builder v0.3.0** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

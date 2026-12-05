@@ -79,6 +79,14 @@ The server PC's firewall must allow the port unless you use Tailscale. See the
 [setup guide](https://github.com/HiroYokoyama/moleditpy_job_server/blob/main/docs/LAN_SETUP.md), which also covers trusting the CA in a browser for the
 Web UI. Job Server 0.6.0 or later is needed for a direct LAN connection.
 
+When a Job Server cannot be reached, polling backs off but retries at least
+every 2 minutes (an SSH host waits up to 15), so a brief drop recovers by
+itself; **Refresh Now** (F5) retries at once. From 3.20.0 the error says why
+in plain words: the name did not resolve, the connection was refused, or the
+server did not answer in time. A `myserver.local` name depends on mDNS, which
+is unreliable on Windows and on networks that block it; give the server PC a
+fixed address (a DHCP reservation) and use that in **Server URL**.
+
 **Advanced > Login commands** run on the server PC at the start of each job, in its shell
 (PowerShell on Windows, Bash on Linux), for setup such as `conda activate`. The server's own
 **Commands before each job** run before them, for every user.
@@ -159,7 +167,17 @@ that host, or the host's default preset. Resubmit always starts from the job's
 own settings. The ticks in the submit window — download results
 automatically, download every output file, take cores and memory from the
 input, open the results in MoleditPy — apply to that one job; their starting
-state is set in the same Settings group (from 3.16.0).
+state is set in the same Settings group (from 3.16.0). From 3.20.0 *Download
+results automatically* starts **off**: results stay on the host until you ask
+for them, unless you turn it on in Settings or for the job.
+
+From 3.19.0 the submit window has a **Note** field: free text kept with the
+job, shown in the list's **Note** column (full text in the tooltip) and
+changed later with **Job ▸ Edit Note...**; **Details** lists every change in
+the note history. A note sent to a Job Server is stored there too, read back
+from the server and kept on Resubmit. From 3.19.1 an input dropped on the
+window replaces a preset's cores and memory with the ones the input asks
+for.
 
 From 3.18.4 the submit window lists only enabled hosts. A host switched off in
 the Hosts dialog cannot be picked, and a remembered last host, a Resubmit or a
@@ -417,8 +435,8 @@ of your workspace again. Two deliberate asymmetries:
   this machine is a decision to take deliberately. Clearing the URL *does*
   switch it off, there being nothing left to post to.
 
-When a job ends, outputs are fetched automatically — next to the input file
-by default — and handed to whichever plugin already claims that file type: a
+When a job ends with *Download results automatically* on, outputs are fetched
+by themselves — next to the input file by default — and handed to whichever plugin already claims that file type: a
 finished ORCA run opens straight in the
 [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) with no extra
 configuration. Opening a result clears the editor first, so the molecule you
@@ -647,6 +665,28 @@ record with **File ▸ Rebuild from Folder...**: one entry per directory that ho
 outputs, saved beside them. Nothing in a rebuilt list can be submitted,
 cancelled or polled, since there is no host behind any of it.
 
+From 3.20.0 every job leaves a record of itself, `.moleditpy_job.json`, in its
+directory on the host beside the exit-code sentinel: name, host, queue id,
+preset, the command it ran, who submitted it from which machine and folder,
+and its note with the note history. It comes back with every download, so a
+results folder carries its own history. A Job Server also writes
+`.moleditpy_server_job.json` from its database. Several jobs sharing one
+directory each get their own record (`.moleditpy_job_<id>.json`).
+
+- **Rebuild from Folder...** reads those records, so a job with one comes back
+  whole (name, host, note, outcome) instead of inferred from file names.
+- **File ▸ Restore from Host...** asks a host for every record under its job
+  root (two levels down) and takes those jobs back into the live list, as
+  ordinary jobs that are polled and fetched again: for a lost or cleared list,
+  or a second computer. A finished job comes back finished without a
+  notification or a download; a job already in the list is not added twice.
+  On a Job Server the server's own job list is asked instead.
+- **File ▸ Write Job Records...** writes records for jobs submitted before
+  3.20.0, from any list shown (the live list, an opened file or an archive),
+  into each job's results folder, its directory on the host, or another folder
+  the results were moved to. A record already there is extended, not
+  replaced.
+
 -----
 
 ## 9. Queue and connection scope
@@ -703,4 +743,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.18.5**, and was last updated on 2026-12-02. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.20.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

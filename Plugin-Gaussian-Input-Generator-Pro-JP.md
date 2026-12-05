@@ -35,6 +35,7 @@
 | **Coordinate Format** | 直交座標（XYZ）、Gaussian Z-マトリックス、または `Variables:` セクション付きの Z-マトリックス。 |
 | **Tail / Additional Input** | 座標ブロックの後に続く任意の内容を書く自由記述エリアと、**Insert** テンプレートピッカー：ModRedundant Freeze/Scan、Basis Set（`Gen`）、ECP（`GenECP`）、NBO Analysis（`$NBO`）、Link1 のスタブ、Connectivity。 |
 | **Additional Job (`--Link1--`)** | Job 2 のルート、Tail、座標の取得元を指定します。Checkpoint 選択時は必要に応じて `Geom=Check` を追加し、明示された `Geom=Check` / `Geom=AllCheck` は取得元の選択より優先します。Job 1 の Opt 後に座標をコピーすると初期構造を使うため警告します。 |
+| **Periodic Boundary Conditions** | 「Periodic job (PBC keyword + translation vectors)」チェックボックス。オンにすると周期構造パネルが現れ、現在の分子（3方向すべて周期的な `moleditpy_cell` の記録があればその単位胞、なければ真空ボックス）、CIF ファイル、CIF Viewer パネル、または手入力の単位胞から単位胞を作り、必要ならスーパーセルに展開します。ルートに `PBC` を、原子の後に並進ベクトルの `TV` 行を書き出します。10,000原子を超える単位胞は、巨大な入力を書かずにメッセージで止めます。 |
 | **Input Preview** | 完全な `.gjf` を直接編集可能な形でライブ表示します。**Reset/Refresh Preview** ボタンとグローバルな **Auto Suffix** チェックボックスがあります。 |
 
 ダイアログ右上に **Load Input File...**、下部には **Close** と **Save Gaussian Input File...** があります。自動命名のチェックポイントのみ保存名に合わせ、明示指定・読み込み済みの名前は保持します。Job Manager がある場合は **Submit to Cluster...** も表示されます。
@@ -104,4 +105,4 @@ Bohr 指定の再生成でも物理的な構造と ghost atom を保持します
 
 -----
 
-*このページは **Gaussian Input Generator Pro v2.1.7** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Input Generator Pro v2.4.0** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

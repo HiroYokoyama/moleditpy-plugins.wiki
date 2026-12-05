@@ -10,7 +10,7 @@
 | 対応 Python | `>=3.9, <3.15` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | 選択可能な最適化手法 **PMEFF (v1.5.2)** + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
+| メニュー位置 | 選択可能な最適化手法 **PMEFF (v1.5.2)** + `Analysis ▸ Optimize with PMEFF` + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
 | 追加の依存関係 | NumPy, RDKit |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を、MoleditPy 標準の最適化手法との比較については [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization-JP) を参照してください。
@@ -70,6 +70,7 @@ PMEFF はメインアプリの **Optimize 3D** で選べる最適化手法です
 
 最適化ルーチンは、極小点から遠い領域では FIRE 2.0 ミニマイザーを実行し、収束が近づくと L-BFGS フィニッシャーに引き継ぎます。二面角項とクーロン項を含め、全体を通して解析的勾配を使用します。O(N) のセルリスト探索とベルレリスト（原子がスキン幅の半分を超えて移動すると再構築）、最後の 2&nbsp;Å で CHARMM 型のスイッチング関数を適用した 12&nbsp;Å の van der Waals カットオフ、著しく歪んだ初期構造でも FIRE を安定させるための原子ごとの変位クランプ（デフォルト 1ステップあたり 0.20&nbsp;Å）を使用します。
 
+- **Optimize with PMEFF**（`Analysis` メニュー）は、読み込んだ 3D 構造に PMEFF の最適化を実行します。RDKit のサニタイズに失敗した構造などで本体の Optimize 3D ボタンが無効なときにも使えます。結果は再描画され、元に戻せます。
 - **PMEFF Single-Point Energy**（`Analysis` メニュー）は、原子を一切動かさずに9項のエネルギー内訳（結合/角度/二面角/面外/vdW/静電/水素結合/分散/合計）を報告します。
 - **PMEFF Minimum Check (Vibrational)**（`Analysis` メニュー）は解析的勾配上で有限差分ヘッシアンを計算し、単位質量の基準振動モード解析を実行して、虚数モードとゼロモードの数、および PMEFF の曲率が極小点と整合するかを報告します。停留点の判断には残留力も確認します。表示するモードは PMEFF の曲率を分類する値です。物理的な振動数には ORCA/Gaussian/PySCF の振動解析を使用します。
 
@@ -103,4 +104,4 @@ GUI 非依存の単独 **`pmeff`** パッケージは NumPy が必須で、RDKit
 
 -----
 
-*このページは **PMEFF v2.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PMEFF v2.0.1** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

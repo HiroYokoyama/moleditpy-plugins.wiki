@@ -50,7 +50,7 @@ Before it creates the system, the script names any residue no force field covers
 
 ## 3. Box and simulation settings
 
-- **Box**: the molecule's `moleditpy_cell` or the CIF Viewer cell, rotated into OpenMM's reduced orientation (triclinic included); a padded box; explicit lengths; or no box.
+- **Box**: the molecule's `moleditpy_cell` or the CIF Viewer cell, rotated into OpenMM's reduced orientation (triclinic included); a padded box; explicit lengths; or no box. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at (a bad `pbc` used to be read as fully periodic).
 - **Simulation**: PME, LJ-PME, Ewald or cut-off electrostatics, dispersion correction, constraints, rigid water, hydrogen mass repartitioning, Langevin middle or Verlet integrator, temperature, friction, time step, Monte Carlo barostat, minimisation and number of steps.
 - **Output**: DCD, extended XYZ (with `Lattice=`), PDB trajectory, state-data CSV, checkpoints, and the platform (CUDA, OpenCL, CPU, Reference) with its precision.
 - **Presets**: vacuum quick test, solvated NVT, solvated NPT, and NPT with HMR at 4 fs; your own presets can be saved.
@@ -80,4 +80,4 @@ The settings and the cell are stored with the project.
 
 -----
 
-*This page documents **OpenMM Script Generator v0.1.4**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OpenMM Script Generator v0.2.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -51,7 +51,7 @@ The plugin accepts bulk crystal inputs from two sources:
 
 ## Usage notes
 
-Supercell repeats are applied after slab construction. Use integer Miller indices, a positive layer count and finite vacuum/termination-shift values. Termination previews reflect the current settings. Supercells support up to 100,000 atoms.
+Supercell repeats are applied after slab construction. Use integer Miller indices, a positive layer count and finite vacuum/termination-shift values. Termination previews reflect the current settings. Supercells support up to 100,000 atoms (the shared periodic limit, checked once). A supercell preview is never used as the source of the next build, so changing the repeats does not multiply an already expanded cell.
 
 -----
 
@@ -65,4 +65,4 @@ Supercell repeats are applied after slab construction. Use integer Miller indice
 
 -----
 
-*This page documents **Slab Builder v0.8.1**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Slab Builder v0.9.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

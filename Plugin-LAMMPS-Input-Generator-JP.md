@@ -43,7 +43,7 @@ mdff の項と LAMMPS のスタイルの対応：
 
 ## 2. ボックス
 
-ボックスは次の順に取ります：分子の `moleditpy_cell` プロパティ、[CIF Viewer](./Plugin-CIF-Viewer-JP) で開いている構造のセル、ユーザーが設定したボックス（分子の周りの余白、または長さと角度。周期・非周期）。三斜晶セルは LAMMPS の制限形式に回転し、LAMMPS が受け付けない傾き因子は縮約し、原子は分子が切れないイメージフラグ付きでボックス内に折り返します。MoleditPy は元に戻す操作と保存で `moleditpy_cell` を落とすため、プラグインがセルをプロジェクトに保存します。
+ボックスは次の順に取ります：分子の `moleditpy_cell` プロパティ、[CIF Viewer](./Plugin-CIF-Viewer-JP) で開いている構造のセル、ユーザーが設定したボックス（分子の周りの余白、または長さと角度。周期・非周期）。三斜晶セルは LAMMPS の制限形式に回転し、LAMMPS が受け付けない傾き因子は縮約し、原子は分子が切れないイメージフラグ付きでボックス内に折り返します。MoleditPy は元に戻す操作と保存で `moleditpy_cell` を落とすため、プラグインがセルをプロジェクトに保存します。`moleditpy_cell` の記録は正しい場合にだけ使います：有限で縮退していない 3×3 の格子、`pbc` があればちょうど3つの真偽値（省略時は全方向周期）、`origin` があれば3つの有限値。形式が崩れた記録は推測で補わずに無視します（以前は不正な `pbc` を全方向周期として読んでいました）。
 
 -----
 
@@ -79,4 +79,4 @@ mdff の項と LAMMPS のスタイルの対応：
 
 -----
 
-*このページは **LAMMPS Input Generator v0.1.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **LAMMPS Input Generator v0.2.0** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
