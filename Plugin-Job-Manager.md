@@ -129,7 +129,9 @@ From 3.14.0 a result fetched from a Job Server is checked against the SHA-256 th
 
 `Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average. A Job Server host's card (from 3.10.0) shows the server PC's CPU and memory, its running and waiting jobs, the reserved share of the CPU budget and whether the queue is paused. Hiding or restoring a card applies to the browser page too.
 
-**Checking on it from a phone.** Tick **Serve the Host Monitor to a browser** under **Web Monitor** in **Settings…** and the same cards, meters and job lists are served as a web page — with or without the Host Monitor window open, and from the tray process too once MoleditPy has closed. Hosts are sampled only while someone is looking, and sampling stops six minutes after the last request. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg 8770`, which **Links and Tailscale…** can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The theme button cycles **Auto → Light → Dark**; Auto (the default) follows the device's own light/dark setting, including a switch made while the tab is open. You can also choose how often the page polls. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing.
+From 3.21.0 a host with an NVIDIA GPU also gets a purple GPU meter (the mean use of every GPU; the tooltip lists each one) and a GPU history graph, and the queue line counts reserved GPUs beside cores and memory. GPUs are read with `nvidia-smi`, found even when it is not on `PATH` (WSL's `/usr/lib/wsl/lib`, Windows' NVSMI folder). **View ▸ Show GPUs** hides the GPU display; it changes only what is shown, not what is sampled.
+
+**Checking on it from a phone.** Tick **Serve the Host Monitor to a browser** under **Web Monitor** in **Settings…** and the same cards, meters and job lists are served as a web page — with or without the Host Monitor window open, and from the tray process too once MoleditPy has closed. Hosts are sampled only while someone is looking, and sampling stops six minutes after the last request. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg 8770`, which **Links and Tailscale…** can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The theme button cycles **Auto → Light → Dark**; Auto (the default) follows the device's own light/dark setting, including a switch made while the tab is open. You can also choose how often the page polls. From 3.21.0 its bars use the desktop window's colours — CPU green, memory blue, GPU purple — instead of turning amber and red with the value, and it shows the GPU bar under the same **Show GPUs** setting. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing.
 
 ### Shared login nodes
 
@@ -220,6 +222,10 @@ Some sites need arguments on the submit command itself rather than as `#PBS` / `
 The host's come first. They are split the way a shell would split them and every word is quoted, so a `;` is an argument and never a second command. The **Script preview** tab shows the exact submit line. Hosts with no queue ignore submit options.
 
 The scheduler scripts follow each queue's own conventions: PBS runs the script under `bash` whatever the account's login shell, honours the task count for MPI jobs, and accepts molecule names such as `2-butanol` as job names; memory is written in the form each queue accepts (a bare number means bytes to PBS and SGE, and SLURM and SGE refuse `8GB`); Torque's kept-finished `C` entries are resolved from the job's own exit code rather than left at `COMPLETING`.
+
+### GPUs
+
+From 3.21.0 a preset has a **GPUs** field for NVIDIA GPUs. SLURM gets `#SBATCH --gres=gpu:N`, PBS gets `ngpus=N` on its nodes line, the helper queue reserves them (see [the helper queue](#4-the-helper-queue)), and a Job Server 1.10.0 or later reserves them on the server; an older server refuses the request before anything is uploaded. The submit window refuses a request larger than the host's or the server's GPU budget. Leave it at 0 for a CPU-only job.
 
 ### Reusing another job's file
 
@@ -314,6 +320,14 @@ needs nothing installed, holds the queue in plain numbered shell scripts
 readable over `ssh`, keeps moving with MoleditPy closed, and exits by itself
 once the queue is empty. A slot is released the moment a job writes its exit code, not when its process is finally reaped, so the next job starts at once even in a container whose init never reaps. A chained-lane mode is available too, for hosts
 where nothing at all may be left running unattended.
+
+From 3.21.0 NVIDIA GPUs are a third budget beside cores and memory. Set the
+host's **GPUs available** under `Hosts…`, or let it be detected. A job that
+asks for GPUs waits until that many are free and is pinned to them through
+`CUDA_VISIBLE_DEVICES`; a job that asks for none is not pinned at all, and a
+forced job shares busy ones. Dispatch stays in priority and submission order:
+a job that does not fit — for GPUs as for cores or memory — holds the ones
+behind it.
 
 On a native Windows host, submitting returns at once even while the queue —
 or the job itself — runs for hours. (Before 2.4.0 a Windows submission
@@ -691,7 +705,7 @@ directory each get their own record (`.moleditpy_job_<id>.json`).
 
 ## 9. Queue and connection scope
 
-Each chained job waits for one predecessor. Specify branching scheduler dependencies in *Extra directives*. The helper queue uses FIFO with core and memory budgets and supports **Force run**. The local API uses the same machine’s loopback address.
+Each chained job waits for one predecessor. Specify branching scheduler dependencies in *Extra directives*. The helper queue uses FIFO with core, memory and (from 3.21.0) GPU budgets and supports **Force run**. The local API uses the same machine’s loopback address.
 
 Real-daemon validation passed for SLURM 21.08.5, OpenPBS 23.06.06 and Grid Engine 8.1.9. Verify site-specific behavior on your target cluster and report issues with the scheduler name, version and error text.
 
@@ -743,4 +757,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.20.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.21.0**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
