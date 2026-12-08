@@ -329,6 +329,11 @@ forced job shares busy ones. Dispatch stays in priority and submission order:
 a job that does not fit — for GPUs as for cores or memory — holds the ones
 behind it.
 
+From 3.21.2 a job that asks for **0 CPUs** reserves no cores, as on a Job
+Server: it starts even while a calculation holds every core. That suits a job
+that only waits, and a GPU job whose work is on the device (0 CPUs, 1 GPU still
+waits for its GPU). Before 3.21.2 the helper counted 0 as one core.
+
 On a native Windows host, submitting returns at once even while the queue —
 or the job itself — runs for hours. (Before 2.4.0 a Windows submission
 waited for the helper's queue, or for the job, to finish.)
@@ -757,4 +762,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.21.1**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.21.2**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

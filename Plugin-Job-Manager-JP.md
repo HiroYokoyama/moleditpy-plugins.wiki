@@ -175,6 +175,8 @@ walltime の既定は空欄（時間制限なし）です。Job Server ホスト
 
 3.21.0 からは NVIDIA GPU がコア・メモリに続く 3 つ目の予算になります。ホストの **GPUs available** は `Hosts…` で設定するか、自動検出に任せます。GPU を要求したジョブは必要な数が空くまで待ち、`CUDA_VISIBLE_DEVICES` でその GPU に固定されます。GPU を要求しないジョブは固定されず、強制開始したジョブは使用中の GPU を共有します。ディスパッチは優先度と投入順のままで、収まらないジョブは（コア・メモリと同じく GPU でも）後ろのジョブを止めます。
 
+3.21.2 からは、**CPU 0** を指定したジョブは Job Server と同じくコアを予約せず、計算がすべてのコアを使っていても開始します。待つだけのジョブや、処理を GPU で行う GPU ジョブ向けです（CPU 0・GPU 1 のジョブは GPU が空くのを待ちます）。3.21.2 より前のヘルパーは 0 を 1 コアとして数えていました。
+
 ネイティブ Windows のホストでも、キューやジョブ自体が何時間も走っている間、投入はすぐに戻ります（2.4.0 より前は、Windows への投入はヘルパーのキュー、あるいはジョブそのものが終わるまで待っていました）。
 
 ヘルパー自身のランナースクリプトは、コンテンツハッシュではなくプラグイン自身のバージョンで命名されます（`moleditpy_runner_v<version>.sh` / `.ps1`）— 古いコピーは、より新しいプラグインバージョンから次にジョブが投入されたときに、新しい名前のファイルをアップロードすることで置き換えられます。古いコピーは削除されずホストに残ります — ジョブを実行したスクリプトは保存しておく価値があり、キューがプレーンな `ssh` で読めるのはまさにそのためです。
@@ -408,4 +410,4 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.21.1** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.21.2** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
