@@ -225,7 +225,7 @@ The scheduler scripts follow each queue's own conventions: PBS runs the script u
 
 ### GPUs
 
-From 3.21.0 a preset has a **GPUs** field for NVIDIA GPUs. SLURM gets `#SBATCH --gres=gpu:N`, PBS gets `ngpus=N` on its nodes line, the helper queue reserves them (see [the helper queue](#4-the-helper-queue)), and a Job Server 1.10.0 or later reserves them on the server; an older server refuses the request before anything is uploaded. The submit window refuses a request larger than the host's or the server's GPU budget. Leave it at 0 for a CPU-only job.
+From 3.21.0 a preset has a **GPUs** field for NVIDIA GPUs. SLURM gets `#SBATCH --gres=gpu:N`, PBS gets `ngpus=N` on its nodes line, the helper queue reserves them (see [the helper queue](#4-the-helper-queue)), and a Job Server 1.10.0 or later reserves them on the server; an older server refuses the request before anything is uploaded. The submit window refuses a request larger than the host's or the server's GPU budget. Leave it at 0 for a CPU-only job. From 3.21.1 a script can ask for GPUs too, with `gpus` in the local API or `moleditpy-job submit --gpus N`, and a Job Server host's status reports its GPU budget and how many are reserved.
 
 ### Reusing another job's file
 
@@ -757,4 +757,4 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-*This page documents **Job Manager v3.21.0**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.21.1**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

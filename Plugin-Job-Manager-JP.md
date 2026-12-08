@@ -133,7 +133,7 @@ ORCA、Gaussian、Psi4、NWChem、Q-Chem、GAMESS の入力ファイルは自身
 
 ### GPU
 
-3.21.0 からはプリセットに NVIDIA GPU 用の **GPUs** 欄があります。SLURM には `#SBATCH --gres=gpu:N`、PBS には nodes 行の `ngpus=N` が書かれ、ヘルパーキュー（[ヘルパーキュー](#4-ヘルパーキュー)を参照）と Job Server 1.10.0 以降は GPU を予約します。それより古いサーバーは、何もアップロードする前に要求を拒否します。ホストやサーバーの GPU 予算を超える要求は投入画面で拒否されます。CPU だけのジョブは 0 のままにしてください。
+3.21.0 からはプリセットに NVIDIA GPU 用の **GPUs** 欄があります。SLURM には `#SBATCH --gres=gpu:N`、PBS には nodes 行の `ngpus=N` が書かれ、ヘルパーキュー（[ヘルパーキュー](#4-ヘルパーキュー)を参照）と Job Server 1.10.0 以降は GPU を予約します。それより古いサーバーは、何もアップロードする前に要求を拒否します。ホストやサーバーの GPU 予算を超える要求は投入画面で拒否されます。CPU だけのジョブは 0 のままにしてください。3.21.1 からはスクリプトからも、ローカル API の `gpus` または `moleditpy-job submit --gpus N` で GPU を要求できます。Job Server ホストの状態には GPU の予算と予約数も含まれます。
 
 ### 別ジョブのファイルを再利用する
 
@@ -408,4 +408,4 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.21.0** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.21.1** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
