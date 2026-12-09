@@ -76,4 +76,4 @@ GROMACS の結果は、先にバイナリの軌跡を変換してください（
 
 -----
 
-*このページは **Trajectory Analysis v0.1.2** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Trajectory Analysis v0.1.3** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

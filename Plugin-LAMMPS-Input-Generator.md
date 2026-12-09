@@ -79,4 +79,4 @@ LAMMPS packages used: MOLECULE (always), KSPACE (`pppm`, `ewald`), RIGID (`fix s
 
 -----
 
-*This page documents **LAMMPS Input Generator v0.2.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **LAMMPS Input Generator v0.2.1**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

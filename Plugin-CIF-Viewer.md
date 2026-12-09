@@ -103,6 +103,10 @@ Use positive cell lengths and finite angles between 0° and 180°. Limits are 64
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)
 
+## For plugin developers
+
+From v2.1.0, other plugins can read the loaded structure through `mw.moleditpy_cif_viewer` (`api_version` 1, `structure()`, `path()`). The contract is documented in `cif_viewer/api.py`.
+
 -----
 
-*This page documents **CIF Viewer v2.0.2**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CIF Viewer v2.1.0**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

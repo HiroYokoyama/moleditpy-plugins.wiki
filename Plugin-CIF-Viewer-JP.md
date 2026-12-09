@@ -103,6 +103,10 @@ Thermal Ellipsoids スタイルが選択されている状態で CIF 以外の�
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export-JP)
 
+## プラグイン開発者向け
+
+v2.1.0 から、ほかのプラグインは `mw.moleditpy_cif_viewer`（`api_version` 1、`structure()`、`path()`）を通じて、読み込まれている構造を取得できます。契約の内容は `cif_viewer/api.py` に記載されています。
+
 -----
 
-*このページは **CIF Viewer v2.0.2** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CIF Viewer v2.1.0** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
