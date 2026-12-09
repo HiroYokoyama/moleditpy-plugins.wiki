@@ -52,7 +52,7 @@ The settings are on tabs, in a separate window or the right-hand panel, saved in
 | Box | show box, colour, line width, keep molecules whole across the box |
 | Behaviour | large-structure action (ask / always switch / keep), threshold, restoring the previous style for small structures, view-only limit, where the settings open, toolbar on/off and position |
 
-Projects (`.pmeprj`) remember the trajectory file, frame and representation, and reattach the trajectory on load when the file is still there.
+Projects (`.pmeprj`) remember the trajectory file, frame and representation, and reattach the trajectory on load. Files no longer at their saved paths are looked for in the project's own folder, so a moved project folder keeps its trajectory; a project saved in view-only mode opens its files again.
 
 -----
 
@@ -71,7 +71,7 @@ Projects (`.pmeprj`) remember the trajectory file, frame and representation, and
 - Atom labels, aromatic rings and stereo labels are not drawn in the Fast style. Double and triple bonds known from an SDF file or the MoleditPy molecule are drawn as parallel cylinders; aromatic bonds, and all bonds found by distance, are drawn as single bonds.
 - Bonds come from the first frame (distance test plus PDB `CONECT`), so the structure file should have whole molecules. Molecules split by the periodic box in later frames are made whole again.
 - Secondary structure comes from PDB `HELIX`/`SHEET` records; MD output without them is drawn as coil. Binary trajectories (XTC, TRR, DCD) are read with [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer).
-- Editing coordinates in 3D detaches the structure from its trajectory; reopen the file to play it again.
+- Editing coordinates in 3D detaches the structure from its trajectory, under any 3D style: the edit is kept and playback stops. Reopen the file to play it again.
 
 -----
 
@@ -82,4 +82,4 @@ Projects (`.pmeprj`) remember the trajectory file, frame and representation, and
 
 -----
 
-*This page documents **Large System Viewer v0.6.0**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Large System Viewer v0.6.1**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
