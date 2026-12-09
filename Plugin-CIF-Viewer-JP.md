@@ -105,8 +105,8 @@ Thermal Ellipsoids スタイルが選択されている状態で CIF 以外の�
 
 ## プラグイン開発者向け
 
-v2.1.0 から、ほかのプラグインは `mw.moleditpy_cif_viewer`（`api_version` 1、`structure()`、`path()`）を通じて、読み込まれている構造を取得できます。契約の内容は `cif_viewer/api.py` に記載されています。
+v2.1.0 から、ほかのプラグインは `mw.moleditpy_cif_viewer`（`api_version` 1、`structure()`、`path()`）を通じて、読み込まれている構造を取得できます。契約の内容は `cif_viewer/api.py` に記載されています。v2.1.1 から、File > New（または別のファイルを開くこと）で CIF は読み込み解除され、`structure()` は None を返します。
 
 -----
 
-*このページは **CIF Viewer v2.1.0** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CIF Viewer v2.1.1** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -105,8 +105,8 @@ Use positive cell lengths and finite angles between 0° and 180°. Limits are 64
 
 ## For plugin developers
 
-From v2.1.0, other plugins can read the loaded structure through `mw.moleditpy_cif_viewer` (`api_version` 1, `structure()`, `path()`). The contract is documented in `cif_viewer/api.py`.
+From v2.1.0, other plugins can read the loaded structure through `mw.moleditpy_cif_viewer` (`api_version` 1, `structure()`, `path()`). The contract is documented in `cif_viewer/api.py`. From v2.1.1, File > New (or opening another file) unloads the CIF, and `structure()` returns None.
 
 -----
 
-*This page documents **CIF Viewer v2.1.0**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CIF Viewer v2.1.1**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
