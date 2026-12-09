@@ -59,6 +59,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Large System Viewer](./Plugin-Large-System-Viewer) — [JP](./Plugin-Large-System-Viewer-JP)
 - [MCP Server](./Plugin-MCP-Server) — [JP](./Plugin-MCP-Server-JP)
 - [MD System Builder](./Plugin-MD-System-Builder) — [JP](./Plugin-MD-System-Builder-JP)
+- [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer) — [JP](./Plugin-MD-Trajectory-Viewer-JP)
 - [Molden Analyzer](./Plugin-Molden-Analyzer) — [JP](./Plugin-Molden-Analyzer-JP)
 - [Molpro Input Generator](./Plugin-Molpro-Input-Generator) — [JP](./Plugin-Molpro-Input-Generator-JP)
 - [MOPAC Input Generator](./Plugin-MOPAC-Input-Generator) — [JP](./Plugin-MOPAC-Input-Generator-JP)
@@ -120,7 +121,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (108 plugins)
+## Summary table (109 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -221,6 +222,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [LAMMPS Input Generator](./Plugin-LAMMPS-Input-Generator) | Generator, MD | `File ▸ Export ▸ LAMMPS Input (data + in script)...` | **[full page](./Plugin-LAMMPS-Input-Generator)** |
 | [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator) | Generator, MD | `File ▸ Export ▸ OpenMM Script...` | OpenMM needed only to run the script — **[full page](./Plugin-OpenMM-Script-Generator)** |
 | [Large System Viewer](./Plugin-Large-System-Viewer) | Visualization, File, MD | **Large System (Fast)** 3D style + `.pdb`/`.gro`/`.xyz`/`.sdf` opener | ribbons, large MD boxes, trajectory playback — **[full page](./Plugin-Large-System-Viewer)** |
+| [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer) | MD, Visualization, File | `MD ▸ Open Trajectory...` + `.xtc`/`.trr`/`.dcd` opener | GROMACS XTC/TRR and DCD playback in the Large System Viewer — **[full page](./Plugin-MD-Trajectory-Viewer)** |
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF, MSD, RMSD/RMSF, Rg, density, energies — **[full page](./Plugin-Trajectory-Analysis)** |
 | [Molden Analyzer](./Plugin-Molden-Analyzer) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` opener + `Extensions ▸ Molden Analyzer` | orbitals, normal modes and optimization steps from any Molden writer — **[full page](./Plugin-Molden-Analyzer)** |
 | [Cell Editor](./Plugin-Cell-Editor) | Editing, Utility | `3D Edit ▸ Cell Editor...` | unit cell, space group and symmetry editing; spglib; GPL-3.0-or-later — **[full page](./Plugin-Cell-Editor)** |
@@ -450,7 +452,7 @@ Seven plugins write input for one program each, using only keywords checked agai
 
 ## Molecular dynamics
 
-Seven plugins take a drawn molecule or a PDB file to a ready-to-run GROMACS, LAMMPS or OpenMM simulation and back. **MD System Builder** prepares the periodic system, **Force Field Builder** parameterises it into the neutral `moleditpy-mdff` file, the three input generators write each engine's files from that, and **Large System Viewer** and **Trajectory Analysis** read the results. None of them needs anything beyond MoleditPy for its default path. Python `>=3.10, <3.15`.
+Eight plugins take a drawn molecule or a PDB file to a ready-to-run GROMACS, LAMMPS or OpenMM simulation and back. **MD System Builder** prepares the periodic system, **Force Field Builder** parameterises it into the neutral `moleditpy-mdff` file, the three input generators write each engine's files from that, and **Large System Viewer**, **MD Trajectory Viewer** and **Trajectory Analysis** read the results. None of them needs anything beyond MoleditPy for its default path. Python `>=3.10, <3.15`.
 
 ### MD System Builder
 
@@ -474,7 +476,11 @@ Writes a self-contained OpenMM run script, a PDB with the box and a ForceField X
 
 ### Large System Viewer
 
-Shows proteins as ribbons, solvated boxes of hundreds of thousands of atoms, and multi-frame PDB / GRO / XYZ / SDF trajectories with playback, inside MoleditPy's own 3D view. **Large System (Fast)** 3D style, a toolbar and `Settings ▸ Large System Viewer Settings...`. Needs MoleditPy installed with pip. **[Full page](./Plugin-Large-System-Viewer)**
+Shows proteins as ribbons, solvated boxes of hundreds of thousands of atoms, and multi-frame PDB / GRO / XYZ / SDF trajectories with playback, inside MoleditPy's own 3D view; other plugins add trajectory formats through its Trajectory API. **Large System (Fast)** 3D style, a toolbar and `Settings ▸ Large System Viewer Settings...`. Needs MoleditPy installed with pip. **[Full page](./Plugin-Large-System-Viewer)**
+
+### MD Trajectory Viewer
+
+Plays GROMACS XTC and TRR and CHARMM / NAMD / OpenMM DCD trajectories with their GRO or PDB structure file in the Large System Viewer; the structure file is found beside the trajectory. `MD ▸ Open Trajectory...` and an `.xtc`/`.trr`/`.dcd` opener. Needs Large System Viewer 0.6.0 or later. **[Full page](./Plugin-MD-Trajectory-Viewer)**
 
 ### Trajectory Analysis
 

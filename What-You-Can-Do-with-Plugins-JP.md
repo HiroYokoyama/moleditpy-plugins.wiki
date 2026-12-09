@@ -123,7 +123,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
      - **LAMMPS**: [**`lammps_input_generator`**](./Plugin-LAMMPS-Input-Generator-JP) がデータファイルと対応する `in.*` スクリプトを書き出します。
      - **OpenMM**: [**`openmm_script_generator`**](./Plugin-OpenMM-Script-Generator-JP) が単独で動く Python の実行スクリプト、PDB、ForceField XML を書き出します。
   4. **計算機での実行**: [**`job_manager`**](./Plugin-Job-Manager-JP) でリモートの計算機に投入します。
-  5. **表示と解析**: [**`large_system_viewer`**](./Plugin-Large-System-Viewer-JP) で軌跡を開き（リボン表示、数十万原子、再生）、[**`trajectory_analysis`**](./Plugin-Trajectory-Analysis-JP) で RDF、MSD と拡散係数、RMSD/RMSF、回転半径、密度プロファイルを求めます。
+  5. **表示と解析**: [**`large_system_viewer`**](./Plugin-Large-System-Viewer-JP) で軌跡を開き（リボン表示、数十万原子、再生。XTC、TRR、DCD は [**`md_trajectory_viewer`**](./Plugin-MD-Trajectory-Viewer-JP) で）、[**`trajectory_analysis`**](./Plugin-Trajectory-Analysis-JP) で RDF、MSD と拡散係数、RMSD/RMSF、回転半径、密度プロファイルを求めます。
 
 ---
 
@@ -283,6 +283,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | LAMMPS のデータファイルと `in.*` スクリプトを書き出したい | [**LAMMPS Input Generator**](./Plugin-LAMMPS-Input-Generator-JP) | `lammps_input_generator` | データファイルと対応する実行スクリプトを、ライブプレビューと保存前の確認付きで書き出します。 | 追加不要 |
 | OpenMM の実行スクリプトを書き出したい | [**OpenMM Script Generator**](./Plugin-OpenMM-Script-Generator-JP) | `openmm_script_generator` | 単独で動く Python スクリプト、ボックス付き PDB、ForceField XML。タンパク質は OpenMM の `amber14-all.xml` を使います。 | 追加不要。実行時のみ OpenMM が必要 |
 | タンパク質や大きな溶媒和ボックスを表示し、軌跡を再生したい | [**Large System Viewer**](./Plugin-Large-System-Viewer-JP) | `large_system_viewer` | **Large System (Fast)** 3D スタイル、リボン表示、複数フレームの PDB / GRO / XYZ / SDF の再生。 | MoleditPy を pip でインストールしていること |
+| GROMACS の XTC / TRR や DCD の軌跡を再生したい | [**MD Trajectory Viewer**](./Plugin-MD-Trajectory-Viewer-JP) | `md_trajectory_viewer` | 軌跡を GRO または PDB の構造と組み合わせて Large System Viewer で開きます。GROMACS も MDAnalysis も不要。 | Large System Viewer 0.6.0 以降 |
 | MD の軌跡を解析したい（RDF、MSD、RMSD、密度） | [**Trajectory Analysis**](./Plugin-Trajectory-Analysis-JP) | `trajectory_analysis` | RDF、MSD と拡散係数、RMSD/RMSF、回転半径、密度プロファイル、フレームごとのエネルギー。CSV と PNG に書き出し。 | 追加不要。任意で `matplotlib` |
 
 ---

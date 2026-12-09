@@ -30,6 +30,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It is require
 - **Linked to MoleditPy**: the paused frame is written into the current molecule, so measurement, 3D image export and other plugins work on it. Files above the view-only limit (50,000 atoms by default) are shown by the plugin alone.
 - **Periodic box**: GRO box lines (triclinic included), PDB `CRYST1` and extended-XYZ `Lattice=` cells are drawn and can be switched off. So is the `moleditpy_cell` property other plugins record on a molecule (the MD System Builder, the Cell Editor, the result analyzers), drawn at the record's own origin, so a padded solvation box that does not start at zero sits where it belongs. A record is used only when it is valid: a finite, non-degenerate 3×3 lattice with at least one periodic direction, and `pbc` / `origin`, when given, as three true/false flags / three finite numbers; anything else is ignored.
 - **MoleditPy appearance**: radii, bond colour, CPK colours, lighting and background follow MoleditPy's 3D settings, or the plugin's own values.
+- **Molecules kept whole**: MD programs write atoms wrapped into the box, which splits molecules. Atoms are shifted by whole box vectors so every bond is drawn inside one molecule, never across the cell (Box tab, on by default).
+- **Trajectory API for other plugins**: plugins register readers for more trajectory formats, open a structure with a trajectory, ask what is shown and subscribe to frame changes, without importing this plugin. [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer) uses it for XTC, TRR and DCD. Specification: [`docs/TRAJECTORY_API.md`](https://github.com/HiroYokoyama/moleditpy_large_system_viewer/blob/main/docs/TRAJECTORY_API.md).
 - **Works with [CIF Viewer](./Plugin-CIF-Viewer)**: large CIF supercells are offered the Fast style and keep the CIF Viewer's cell overlays.
 
 ![Acetate in water (3,302 atoms), 1 ns of the MD System Builder tutorial run, a frame every 50 ps, saved with Save GIF](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_large_system_viewer/main/docs/images/water_trajectory.gif)
@@ -47,7 +49,7 @@ The settings are on tabs, in a separate window or the right-hand panel, saved in
 | Structure | representation, frames per second, step, loop, play back and forth |
 | Appearance | MoleditPy appearance on/off, atom and bond sizes, bond colours, specular, hydrogens, water, atom opacity, ligand style for Ribbon + Ligands |
 | Ribbon | colouring, helix / sheet / coil and single colours, widths, smoothness, opacity |
-| Box | show box, colour, line width |
+| Box | show box, colour, line width, keep molecules whole across the box |
 | Behaviour | large-structure action (ask / always switch / keep), threshold, restoring the previous style for small structures, view-only limit, where the settings open, toolbar on/off and position |
 
 Projects (`.pmeprj`) remember the trajectory file, frame and representation, and reattach the trajectory on load when the file is still there.
@@ -67,8 +69,8 @@ Projects (`.pmeprj`) remember the trajectory file, frame and representation, and
 
 - STL/OBJ export needs real meshes, which the Fast style does not create for atoms and bonds; switch to a standard style to export (a pure ribbon exports). 3D image export works.
 - Atom labels, aromatic rings and stereo labels are not drawn in the Fast style. Double and triple bonds known from an SDF file or the MoleditPy molecule are drawn as parallel cylinders; aromatic bonds, and all bonds found by distance, are drawn as single bonds.
-- Bonds come from the first frame (distance test plus PDB `CONECT`); bonds across periodic boundaries are not drawn.
-- Secondary structure comes from PDB `HELIX`/`SHEET` records; MD output without them is drawn as coil. Binary trajectories (XTC, DCD) are not read; convert them, for example with `gmx trjconv -o traj.gro`.
+- Bonds come from the first frame (distance test plus PDB `CONECT`), so the structure file should have whole molecules. Molecules split by the periodic box in later frames are made whole again.
+- Secondary structure comes from PDB `HELIX`/`SHEET` records; MD output without them is drawn as coil. Binary trajectories (XTC, TRR, DCD) are read with [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer).
 - Editing coordinates in 3D detaches the structure from its trajectory; reopen the file to play it again.
 
 -----
@@ -76,8 +78,8 @@ Projects (`.pmeprj`) remember the trajectory file, frame and representation, and
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
-- [MD System Builder](./Plugin-MD-System-Builder), [Trajectory Analysis](./Plugin-Trajectory-Analysis), [CIF Viewer](./Plugin-CIF-Viewer)
+- [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer), [MD System Builder](./Plugin-MD-System-Builder), [Trajectory Analysis](./Plugin-Trajectory-Analysis), [CIF Viewer](./Plugin-CIF-Viewer)
 
 -----
 
-*This page documents **Large System Viewer v0.5.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Large System Viewer v0.6.0**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

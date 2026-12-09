@@ -59,6 +59,7 @@
 - [Large System Viewer (日本語)](./Plugin-Large-System-Viewer-JP) — [EN](./Plugin-Large-System-Viewer)
 - [MCP Server (日本語)](./Plugin-MCP-Server-JP) — [EN](./Plugin-MCP-Server)
 - [MD System Builder (日本語)](./Plugin-MD-System-Builder-JP) — [EN](./Plugin-MD-System-Builder)
+- [MD Trajectory Viewer (日本語)](./Plugin-MD-Trajectory-Viewer-JP) — [EN](./Plugin-MD-Trajectory-Viewer)
 - [Molden Analyzer (日本語)](./Plugin-Molden-Analyzer-JP) — [EN](./Plugin-Molden-Analyzer)
 - [Molpro Input Generator (日本語)](./Plugin-Molpro-Input-Generator-JP) — [EN](./Plugin-Molpro-Input-Generator)
 - [MOPAC Input Generator (日本語)](./Plugin-MOPAC-Input-Generator-JP) — [EN](./Plugin-MOPAC-Input-Generator)
@@ -119,7 +120,7 @@
 
 -----
 
-## 一覧表（108件）
+## 一覧表（109件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -220,6 +221,7 @@
 | [LAMMPS Input Generator](./Plugin-LAMMPS-Input-Generator-JP) | Generator, MD | `File ▸ Export ▸ LAMMPS Input (data + in script)...` | **[詳細ページ](./Plugin-LAMMPS-Input-Generator-JP)** |
 | [OpenMM Script Generator](./Plugin-OpenMM-Script-Generator-JP) | Generator, MD | `File ▸ Export ▸ OpenMM Script...` | OpenMM はスクリプトの実行時のみ必要 — **[詳細ページ](./Plugin-OpenMM-Script-Generator-JP)** |
 | [Large System Viewer](./Plugin-Large-System-Viewer-JP) | Visualization, File, MD | **Large System (Fast)** 3D スタイル + `.pdb`/`.gro`/`.xyz`/`.sdf` オープナー | リボン表示、大きな MD の箱、軌跡の再生 — **[詳細ページ](./Plugin-Large-System-Viewer-JP)** |
+| [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer-JP) | MD, Visualization, File | `MD ▸ Open Trajectory...` + `.xtc`/`.trr`/`.dcd` オープナー | GROMACS の XTC/TRR と DCD を Large System Viewer で再生 — **[詳細ページ](./Plugin-MD-Trajectory-Viewer-JP)** |
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis-JP) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF、MSD、RMSD/RMSF、回転半径、密度、エネルギー — **[詳細ページ](./Plugin-Trajectory-Analysis-JP)** |
 | [Molden Analyzer](./Plugin-Molden-Analyzer-JP) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` オープナー + `Extensions ▸ Molden Analyzer` | どのプログラムの Molden ファイルでも軌道・基準振動・最適化を表示 — **[詳細ページ](./Plugin-Molden-Analyzer-JP)** |
 | [Cell Editor](./Plugin-Cell-Editor-JP) | Editing, Utility | `3D Edit ▸ Cell Editor...` | 単位胞・空間群・対称性の編集。spglib、GPL-3.0-or-later — **[詳細ページ](./Plugin-Cell-Editor-JP)** |
@@ -449,7 +451,7 @@ tblite による GFN2-xTB、GFN1-xTB、IPEA1-xTB の一点計算です。エネ�
 
 ## 分子動力学（MD）
 
-描いた分子や PDB ファイルから、そのまま実行できる GROMACS・LAMMPS・OpenMM の計算までを 7 つのプラグインで扱います。**MD System Builder** が周期系を準備し、**Force Field Builder** が中立形式の `moleditpy-mdff` ファイルにパラメータ化し、3 つの入力ジェネレーターがそこから各エンジンのファイルを書き出し、**Large System Viewer** と **Trajectory Analysis** が結果を読みます。既定の使い方では MoleditPy 以外に何も要りません。Python `>=3.10, <3.15`。
+描いた分子や PDB ファイルから、そのまま実行できる GROMACS・LAMMPS・OpenMM の計算までを 8 つのプラグインで扱います。**MD System Builder** が周期系を準備し、**Force Field Builder** が中立形式の `moleditpy-mdff` ファイルにパラメータ化し、3 つの入力ジェネレーターがそこから各エンジンのファイルを書き出し、**Large System Viewer**、**MD Trajectory Viewer**、**Trajectory Analysis** が結果を読みます。既定の使い方では MoleditPy 以外に何も要りません。Python `>=3.10, <3.15`。
 
 ### MD System Builder
 
@@ -473,7 +475,11 @@ LAMMPS のデータファイルと対応する `in.*` スクリプトを、ラ�
 
 ### Large System Viewer
 
-リボン表示のタンパク質、数十万原子の溶媒和した箱、再生できる複数フレームの PDB / GRO / XYZ / SDF 軌跡を、MoleditPy 自身の 3D 表示で扱います。**Large System (Fast)** 3D スタイル、ツールバー、`Settings ▸ Large System Viewer Settings...`。MoleditPy を pip でインストールしている必要があります。**[詳細ページ](./Plugin-Large-System-Viewer-JP)**
+リボン表示のタンパク質、数十万原子の溶媒和した箱、再生できる複数フレームの PDB / GRO / XYZ / SDF 軌跡を、MoleditPy 自身の 3D 表示で扱います。ほかのプラグインは Trajectory API で軌跡の形式を追加できます。**Large System (Fast)** 3D スタイル、ツールバー、`Settings ▸ Large System Viewer Settings...`。MoleditPy を pip でインストールしている必要があります。**[詳細ページ](./Plugin-Large-System-Viewer-JP)**
+
+### MD Trajectory Viewer
+
+GROMACS の XTC と TRR、CHARMM / NAMD / OpenMM の DCD 軌跡を、GRO または PDB の構造ファイルと組み合わせて Large System Viewer で再生します。構造ファイルは軌跡と同じフォルダから見つけます。`MD ▸ Open Trajectory...` と `.xtc`/`.trr`/`.dcd` のオープナー。Large System Viewer 0.6.0 以降が必要です。**[詳細ページ](./Plugin-MD-Trajectory-Viewer-JP)**
 
 ### Trajectory Analysis
 

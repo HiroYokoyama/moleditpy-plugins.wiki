@@ -123,7 +123,7 @@ This guide is organized into two parts:
      - **LAMMPS**: [**`lammps_input_generator`**](./Plugin-LAMMPS-Input-Generator) writes a data file and a matching `in.*` script.
      - **OpenMM**: [**`openmm_script_generator`**](./Plugin-OpenMM-Script-Generator) writes a self-contained Python run script, a PDB and a ForceField XML.
   4. **Cluster Execution**: Submit the run to a remote host with [**`job_manager`**](./Plugin-Job-Manager).
-  5. **Viewing and Analysis**: Open the trajectory with [**`large_system_viewer`**](./Plugin-Large-System-Viewer) (ribbons, hundreds of thousands of atoms, playback), and compute RDF, MSD and diffusion, RMSD/RMSF, radius of gyration and density profiles with [**`trajectory_analysis`**](./Plugin-Trajectory-Analysis).
+  5. **Viewing and Analysis**: Open the trajectory with [**`large_system_viewer`**](./Plugin-Large-System-Viewer) (ribbons, hundreds of thousands of atoms, playback; XTC, TRR and DCD through [**`md_trajectory_viewer`**](./Plugin-MD-Trajectory-Viewer)), and compute RDF, MSD and diffusion, RMSD/RMSF, radius of gyration and density profiles with [**`trajectory_analysis`**](./Plugin-Trajectory-Analysis).
 
 ---
 
@@ -283,6 +283,7 @@ This guide is organized into two parts:
 | Write a LAMMPS data file and `in.*` script | [**LAMMPS Input Generator**](./Plugin-LAMMPS-Input-Generator) | `lammps_input_generator` | Data file and matching run script, with a live preview and checks before saving. | Built-in |
 | Write an OpenMM run script | [**OpenMM Script Generator**](./Plugin-OpenMM-Script-Generator) | `openmm_script_generator` | Self-contained Python script, PDB with the box and ForceField XML; proteins use OpenMM's `amber14-all.xml`. | Built-in; OpenMM needed only to run it |
 | View a protein or a large solvated box and play back a trajectory | [**Large System Viewer**](./Plugin-Large-System-Viewer) | `large_system_viewer` | **Large System (Fast)** 3D style, ribbons, multi-frame PDB / GRO / XYZ / SDF playback. | MoleditPy installed with pip |
+| Play a GROMACS XTC / TRR or a DCD trajectory | [**MD Trajectory Viewer**](./Plugin-MD-Trajectory-Viewer) | `md_trajectory_viewer` | Opens the trajectory with its GRO or PDB structure in the Large System Viewer; no GROMACS or MDAnalysis needed. | Large System Viewer 0.6.0+ |
 | Analyse an MD trajectory (RDF, MSD, RMSD, density) | [**Trajectory Analysis**](./Plugin-Trajectory-Analysis) | `trajectory_analysis` | RDF, MSD and diffusion, RMSD/RMSF, radius of gyration, density profiles, per-frame energies; CSV and PNG export. | Built-in; optional `matplotlib` |
 
 ---
