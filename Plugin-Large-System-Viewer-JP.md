@@ -31,7 +31,7 @@
 - **周期ボックス**：GRO のボックス行（三斜晶も可）、PDB の `CRYST1`、拡張 XYZ の `Lattice=` のセルを描き、オフにもできます。ほかのプラグイン（MD System Builder、Cell Editor、結果解析プラグイン）が分子に記録する `moleditpy_cell` プロパティの単位胞も、記録の原点に描くので、原点から始まらない余白付きの溶媒ボックスも正しい位置に表示されます。記録は正しい場合にだけ使います：有限で縮退していない 3×3 の格子で周期方向が1つ以上あり、`pbc` と `origin` があればそれぞれ3つの真偽値と3つの有限値。それ以外は無視します。
 - **MoleditPy の見た目**：半径、結合色、CPK 色、ライティング、背景は MoleditPy の 3D 設定に従うか、プラグイン独自の値を使います。
 - **分子をつなげて表示**：MD プログラムは原子を箱の中に折り返して書くため、分子が箱の両側に分かれます。原子を箱ベクトルの整数倍だけ動かしてつなげ直すので、セルを横切る結合は描かれません（Box タブ、既定でオン）。
-- **ほかのプラグイン向けの Trajectory API**：ほかのプラグインは、このプラグインを import せずに、軌跡の形式の読み込み関数を登録し、構造と軌跡を開き、表示中のものを調べ、フレームの変化の通知を受けられます。[MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer-JP) はこれを使って XTC、TRR、DCD を読みます。仕様：[`docs/TRAJECTORY_API.md`](https://github.com/HiroYokoyama/moleditpy_large_system_viewer/blob/main/docs/TRAJECTORY_API.md)。
+- **ほかのプラグイン向けの Trajectory API**：ほかのプラグインは、このプラグインを import せずに、軌跡の形式の読み込み関数を登録し、構造と軌跡を開き、表示中のものを調べ、フレームの変化の通知を受けられます。[MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer-JP) はこれを使って XTC、TRR、DCD を読みます。この API は v1.0.0 から安定版です。パッチリリースは修正だけ、マイナーリリースは追加だけで、何かを削除・変更するときは次のメジャーバージョンにします。仕様：[`docs/TRAJECTORY_API.md`](https://github.com/HiroYokoyama/moleditpy_large_system_viewer/blob/main/docs/TRAJECTORY_API.md)。
 - **[CIF Viewer](./Plugin-CIF-Viewer-JP) との連携**：大きな CIF のスーパーセルにも Fast スタイルを提案し、CIF Viewer のセル表示を保ちます。
 
 ![酢酸イオンと水（3,302 原子）、MD System Builder チュートリアルの 1 ns の計算を 50 ps ごとに Save GIF で書き出したもの](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_large_system_viewer/main/docs/images/water_trajectory.gif)
@@ -82,4 +82,4 @@
 
 -----
 
-*このページは **Large System Viewer v0.6.1** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Large System Viewer v1.0.0** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
