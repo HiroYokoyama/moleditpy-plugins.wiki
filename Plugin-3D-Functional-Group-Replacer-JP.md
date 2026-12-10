@@ -39,7 +39,7 @@
 
 1. MoleditPy で分子を開き、`3D Edit ▸ 3D Functional Group Replacer...` を開きます。
 2. カテゴリや検索欄で置換先の官能基を選びます。
-3. **Replace terminal hydrogen** は既定でオンです。水素をクリックして結合方向を選ぶか、重原子をクリックして付属する末端水素を対象にします。明示的な末端水素がない場合は、その旨が表示されます。
+3. **Replace terminal hydrogen** は既定でオンです。水素をクリックして結合方向を選ぶか、重原子をクリックして付属する末端水素を対象にします。末端水素がなくても空いた原子価がある重原子（Bond Editor や XYZ Editor で C-H 結合を削除して生じたラジカルなど）には官能基を直接結合します。どちらもない場合は、その旨が表示されます。
 4. 原子自体を置換したい場合は、このチェックを外します。重原子を置換すると付属する末端水素も削除します。
 5. **Click to select** では対象を選び、**Replace Selected Atom** を押します。**Click to replace** では選んだ官能基をクリックごとに即時適用します。
 6. **Relax group 3D geometry (MMFF/UFF)** で親分子を固定した緩和を行います。各置換は **Ctrl+Z** で戻せます。
@@ -48,7 +48,7 @@
 
 ## 利用上の注意
 
-**Replace terminal hydrogen** は既定でオンです。重原子をクリックすると、結合している末端水素のうち原子インデックスが最小のものを対象にします。結合方向を選ぶには明示的な水素をクリックし、クリックした原子を置換するには設定をオフにします。
+**Replace terminal hydrogen** は既定でオンです。重原子をクリックすると、結合している末端水素のうち原子インデックスが最小のものを対象にします。末端水素がなく空いた原子価がある重原子には、隣接原子と反対の方向へ官能基を結合し、ステータスバーに「Attached <group> to atom N」と表示します。結合方向を選ぶには明示的な水素をクリックし、クリックした原子を置換するには設定をオフにします。
 
 **Click to select** で対象を選んで **Replace Selected Atom** を押すか、**Click to replace** で官能基を即時適用します。設定を変えると選択を解除します。官能基、クリックモード、水素、緩和の設定は `settings.json` に保存します。
 
@@ -63,4 +63,4 @@
 
 -----
 
-*このページは **3D Functional Group Replacer v2.0.1** を対象に、2026-10-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **3D Functional Group Replacer v2.1.0** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

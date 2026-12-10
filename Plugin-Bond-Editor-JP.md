@@ -30,7 +30,7 @@
 - **3Dクリックモード**（Interactive モードが無効のとき）:
   - **Select bond**: 3D画面上の結合を直接クリックすると、テーブル内の該当結合が選択・ハイライトされます。
   - **Create bond**: 3D画面上の2つの原子を順番にクリックすることで、新規結合を即座に生成します。
-- **構造ツール**: **Adjust H** は原子価を超えた原子から水素を除き不足分を補います。**Estimate Bonds** は3D座標から結合と結合次数を推定し直し、**Kekulize** / **Aromatize** は芳香族表記を切り替えます。
+- **構造ツール**: **Adjust H** は原子価を超えた原子から水素を除き不足分を補います（C-H 結合の削除で生じたラジカルにも水素を戻し、切り離された水素原子は重複させずに削除します。ラジカル原子はすべて飽和されます）。**Estimate Bonds** は3D座標から結合と結合次数を推定し直し、**Kekulize** / **Aromatize** は芳香族表記を切り替えます。
 - **結合の削除**:
   - テーブルで選択した結合を削除（または `Delete` キー）することで、原子そのものを残したまま結合のみを切断できます。
 
@@ -61,4 +61,4 @@
 
 -----
 
-*このページは **Bond Editor v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Bond Editor v2026.12.10** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

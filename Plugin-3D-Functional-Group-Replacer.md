@@ -39,7 +39,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 1. Open a molecule and choose `3D Edit ▸ 3D Functional Group Replacer...`.
 2. Choose the desired group using the category and search controls.
-3. **Replace terminal hydrogen** starts checked. Click an explicit hydrogen to choose its bond direction, or a heavy atom to target an attached terminal hydrogen. A missing explicit terminal hydrogen is reported.
+3. **Replace terminal hydrogen** starts checked. Click an explicit hydrogen to choose its bond direction, or a heavy atom to target an attached terminal hydrogen. If the heavy atom has no terminal hydrogen but a free valence (for example a radical left after deleting its C-H bond in the Bond or XYZ Editor), the group is attached to it directly; otherwise the missing hydrogen is reported.
 4. Uncheck this option to replace the clicked atom itself; replacing a heavy atom removes its attached terminal hydrogens too.
 5. In **Click to select**, pick the target and press **Replace Selected Atom**. In **Click to replace**, each viewport click immediately applies the chosen group.
 6. Keep **Relax group 3D geometry (MMFF/UFF)** enabled for relaxation with the parent molecule fixed. Each replacement can be undone with **Ctrl+Z**.
@@ -48,7 +48,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## Usage notes
 
-**Replace terminal hydrogen** is on by default. Clicking a heavy atom targets its attached terminal hydrogen with the lowest atom index. Click an explicit hydrogen to choose its bond direction, or turn off the option to replace the clicked atom.
+**Replace terminal hydrogen** is on by default. Clicking a heavy atom targets its attached terminal hydrogen with the lowest atom index. A heavy atom with no terminal hydrogen but a free valence gets the group bonded to it, pointing away from its neighbours, and the status bar reads "Attached <group> to atom N". Click an explicit hydrogen to choose its bond direction, or turn off the option to replace the clicked atom.
 
 **Click to select** chooses a target for **Replace Selected Atom**; **Click to replace** applies the selected group immediately. Changing these options clears the selection. Group, click-mode, hydrogen and relaxation preferences are saved in `settings.json`.
 
@@ -63,4 +63,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **3D Functional Group Replacer v2.0.1**, and was last updated on 2026-10-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **3D Functional Group Replacer v2.1.0**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

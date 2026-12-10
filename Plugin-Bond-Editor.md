@@ -30,7 +30,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **3D click modes** (when Interactive mode is off):
   - **Select bond**: Click directly on any bond cylinder in the 3D viewport to select and highlight the corresponding row in the table.
   - **Create bond**: Sequentially click two atoms in the 3D viewport to instantly create a new bond between them.
-- **Structure tools**: **Adjust H** removes hydrogens from over-valent atoms and adds missing ones, **Estimate Bonds** re-derives bonds and bond orders from the 3D coordinates, and **Kekulize** / **Aromatize** toggles the aromatic representation.
+- **Structure tools**: **Adjust H** removes hydrogens from over-valent atoms and adds missing ones (including the hydrogen of a deleted C-H bond, whose detached H atom is removed instead of duplicated; any radical atom is saturated), **Estimate Bonds** re-derives bonds and bond orders from the 3D coordinates, and **Kekulize** / **Aromatize** toggles the aromatic representation.
 - **Bond deletion & management**:
   - Delete selected bonds from the table or press `Delete` to break connectivity without deleting the constituent atoms.
   - Visual halo highlights the selected bond in the 3D view.
@@ -62,4 +62,4 @@ Bond lengths must be finite and positive. Moving atoms requires a defined bond d
 
 -----
 
-*This page documents **Bond Editor v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Bond Editor v2026.12.10**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

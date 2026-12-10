@@ -29,7 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
   - Modify element symbols or specify custom labels (e.g. ghost atoms, labeled dummy centers).
   - Click **Apply to View** to commit table modifications back to the active 3D model.
 - **Immediate structural transformations**:
-  - **Adjust H**: Intelligently adds missing hydrogens with realistic 3D geometries or removes excess hydrogens from selected atoms (or the whole structure).
+  - **Adjust H**: Intelligently adds missing hydrogens with realistic 3D geometries or removes excess hydrogens from selected atoms (or the whole structure). An atom left as a radical by a deleted C-H bond gets its hydrogen back, and the detached hydrogen still sitting at bonding distance is removed rather than duplicated. Note that any radical atom in scope is saturated, so select only the atoms you want adjusted.
   - **Duplicate with offset**: Clone selected atoms or the whole molecule with user-defined $\Delta X, \Delta Y, \Delta Z$ coordinate translations.
   - **Delete Atoms**: Immediately remove chosen atoms and clean up dangling bonds.
 - **Import / Export**:
@@ -63,4 +63,4 @@ Coordinate edits preserve the molecule’s atom properties and require finite va
 
 -----
 
-*This page documents **XYZ Editor v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **XYZ Editor v2026.12.10**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
