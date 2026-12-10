@@ -32,7 +32,7 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 - **原子電荷**：Mulliken、APT、CHELPG、Merz-Kollman、Hirshfeld、CM5、NPA。
 - **双極子モーメント**：構造上のベクトルとして表示。向きはプログラムの出力どおりで、**Reverse vector** で反転できます（以前のバージョンで保存した反転設定は引き継ぎます）。**Anchor** で基準点を幾何重心・質量中心・核電荷中心・座標原点から選び、**Position** で矢印の中点（デフォルト）・根元・先端のどれをそこに置くかを選びます。軸の太さ **Width** は Å 単位で一定なので、大きな双極子でも太い矢印が構造を隠しません。
 - **振動数**：IR と Raman 強度付きの基準振動をアニメーション表示。
-- **熱化学**：ZPE、エンタルピー、ギブズエネルギー、エントロピー項。
+- **熱化学**：ZPE、エンタルピー、ギブズエネルギー、エントロピー項。**虚振動**（1.7.0）：負の振動数はすべて虚振動として数え、Gaussian は振動モードだけを出力するのでそのまま数えます。値は表・ステータス表示・CLI の要約に一覧します。10 cm⁻¹ より小さいものも数えたうえで、数値誤差の可能性がある旨を添えます。0.1.1〜1.6.1 はこれを黙って除いていたため、小さな虚振動のある構造が極小と表示されていました。これらの版で読んだ極小構造は確認し直してください。
 - **TD-DFT**：励起状態とシミュレートしたスペクトル。1.6.0 から、各状態にラベル（`Singlet-A`、`Triplet-B2`）から読んだ多重度を付けます。三重項を含む閉殻計算では、スペクトルウィンドウに一重項だけを表示します。
 - **NMR**：遮蔽定数と J 結合、シミュレートしたスペクトル。1.6.0 から、ゴースト中心（Bq、NICS の点など）を区別します。ウィンドウには実在の核だけを表示し、組成式から除き、読み取ったデータには各ゴースト点を NICS 値（−σ）付きで載せます。
 - **NBO**：自然軌道と二次摂動 E(2) 相互作用。
@@ -98,4 +98,4 @@ moleditpy -r gaussian_result_analyzer parse job.log --job 2         # Link1 の 
 
 -----
 
-*このページは **Gaussian Result Analyzer v1.6.1** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Result Analyzer v1.7.0** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

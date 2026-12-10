@@ -61,6 +61,8 @@ Mulliken、Löwdin、Hirshfeld、Mayer、CHELPG、MBIS、RESP、NBO のうち、
 
 Electronic Energy / ZPE / Enthalpy / Gibbs のサマリーで、振動/回転/並進成分の内訳もオプションで表示できます。
 
+**虚振動**（5.5.0）：負の振動数はすべて虚振動として数え、ORCA 自身の `***imaginary mode***` の表示と一致させます（射影された並進・回転は 0.00 と出力されるので数えません）。値は表・ステータス表示・CLI の要約に一覧します。10 cm⁻¹ より小さいものも数えたうえで、数値誤差の可能性がある旨を添えます。3.11.0〜5.4.1 はこれを黙って除いていたため、小さな虚振動のある構造が極小と表示されていました。これらの版で読んだ極小構造は確認し直してください。
+
 5.3.0 からは、表が **Property**・**Value**・**Unit** の列に分かれ、値を表計算ソフトに数値として貼り付けられます。**Ctrl+C** または右クリックの **Copy Selection** で、選んだセルだけをタブ区切りでコピーします。**Copy All**、またはセルを 1 つ以下しか選んでいないときの **Copy to Clipboard** は、見出し付きで表全体をコピーします。**Energy unit**（Eh、kcal/mol、kJ/mol、eV。CODATA 2018 の換算係数）で、詳細な補正項とエントロピー項を含むすべてのエネルギー行を換算します。温度は K のままです。コピーと CSV 出力は表示中の単位に従い、選んだ単位は他の熱化学の設定と一緒に保存されます。
 
 ### TDDFT
@@ -119,7 +121,7 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステッ�
 moleditpy -r orca_result_analyzer parse job.out --job 1         # 複数ジョブのファイルの前のジョブ（5.4.0）
 ```
 
-要約には、ORCA のバージョン、終了状態、組成式、SCF エネルギー、<S²>、HOMO/LUMO ギャップ、双極子、最適化のステップ数と収束したかどうか、振動数（虚振動の数）、Gibbs エネルギー、励起状態、NMR、電荷、NBO を出し、最後にデータの項目名を並べます。`--json` は解析ウィンドウが使うのと同じデータを出力し、`--section`（`-s`、複数指定可）で項目を絞り、`-o` でファイルに書きます。読めないファイルや、何も読み取れなかったファイルは終了コード 1 で終わります。`xyz`（5.2.1）は最終構造を Å 単位の XYZ で書き、コメント行にエネルギーを入れます。`--all` を付けると、スキャンや IRC の各点を、点がなければ最適化の各サイクルを、複数フレームの XYZ で書きます。ウィンドウを作らないので、画面のないサーバーでも動きます。
+要約には、ORCA のバージョン、終了状態、組成式、SCF エネルギー、<S²>、HOMO/LUMO ギャップ、双極子、最適化のステップ数と収束したかどうか、振動数（虚振動の数とすべての値）、Gibbs エネルギー、励起状態、NMR、電荷、NBO を出し、最後にデータの項目名を並べます。`--json` は解析ウィンドウが使うのと同じデータを出力し、`--section`（`-s`、複数指定可）で項目を絞り、`-o` でファイルに書きます。読めないファイルや、何も読み取れなかったファイルは終了コード 1 で終わります。`xyz`（5.2.1）は最終構造を Å 単位の XYZ で書き、コメント行にエネルギーを入れます。`--all` を付けると、スキャンや IRC の各点を、点がなければ最適化の各サイクルを、複数フレームの XYZ で書きます。ウィンドウを作らないので、画面のないサーバーでも動きます。
 
 `-r` は `--run-plugin` の短縮形で、`moleditpy --list-plugins` でこの方法で実行できるプラグインの一覧を表示できます。`python -m orca_result_analyzer parse job.out` でも動きます。MoleditPy をインストールした Python で、`orca_result_analyzer` フォルダーを含むフォルダー（プラグインフォルダー、またはリポジトリのチェックアウト）から実行してください。MoleditPy のランチャーは不要です。
 
@@ -146,4 +148,4 @@ moleditpy -r orca_result_analyzer parse job.out --job 1         # 複数ジョ�
 
 -----
 
-*このページは **ORCA Result Analyzer v5.4.1** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v5.5.0** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
