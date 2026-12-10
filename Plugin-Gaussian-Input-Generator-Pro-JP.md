@@ -34,7 +34,7 @@
 | **Molecular Specification** | 電荷と多重度。 |
 | **Coordinate Format** | 直交座標（XYZ）、Gaussian Z-マトリックス、または `Variables:` セクション付きの Z-マトリックス。 |
 | **Tail / Additional Input** | 座標ブロックの後に続く任意の内容を書く自由記述エリアと、**Insert** テンプレートピッカー：ModRedundant Freeze/Scan、Basis Set（`Gen`）、ECP（`GenECP`）、NBO Analysis（`$NBO`）、Link1 のスタブ、Connectivity。 |
-| **ONIOM** | メインジョブ用の2層または3層 ONIOM で、設定欄の一番下、Link1 ジョブの直前にあります。**Assign Layers...** で High 層を選ぶダイアログが開きます。High 層はルートの手法/基底で計算するモデル系で、通常は QM 領域です。MM 側を選ぶのではありません。選ばなかった原子はすべて Low 層になります（既定は `UFF`）。UFF の原子タイプは Gaussian が割り当てますが、Amber は原子タイプが必須で、このプラグインは書き出しません。Medium 層の手法を入力すると3層になり、ダイアログの **Assign to** で Medium も選べます。ピッキングと High/Med ラベルは、ダイアログを開いている間だけ有効です。クリックでつながる分子全体（Move Group）または原子1つ（Move Selected Atoms）を追加・解除します。**Color by Layer** で 3D ビューを色分けし（High 赤、Medium 橙、Low 青）、**Reset Colors** で色を戻します。`ONIOM(High[:Medium]:Low)[=オプション]`、マニュアルの順番どおりの3組または6組の電荷・多重度、全座標行の `H`/`M`/`L`、各層境界の下位層原子への H リンク原子を書き出します。直交座標が必要で、PBC やチェックポイント座標とは併用できません。ONIOM 入力を読み込むと、これらの設定がすべて戻ります。 |
+| **ONIOM** | メインジョブ用の2層または3層 ONIOM で、設定欄の一番下、Link1 ジョブの直前にあります。**Assign Layers...** で High 層を選ぶダイアログが開きます。High 層はルートの手法/基底で計算するモデル系で、通常は QM 領域です。MM 側を選ぶのではありません。選ばなかった原子はすべて Low 層になります（既定は `UFF`）。UFF の原子タイプは Gaussian が割り当てますが、Amber は原子タイプが必須で、このプラグインは書き出しません。Medium 層の手法を入力すると3層になり、ダイアログの **Assign to** で Medium も選べます。ピッキングと High/Med ラベルは、ダイアログを開いている間だけ有効です。クリックでつながる分子全体（Move Group）または原子1つ（Move Selected Atoms）を追加・解除します。**Box Selection: ON** にすると、矩形をドラッグして中の原子をまとめて選択中の層に追加できます（Molecule モードではその分子全体）。**Color by Layer** で 3D ビューを色分けし（High 赤、Medium 橙、Low 青）、**Reset Colors** で色を戻します。`ONIOM(High[:Medium]:Low)[=オプション]`、マニュアルの順番どおりの3組または6組の電荷・多重度、全座標行の `H`/`M`/`L`、各層境界の下位層原子への H リンク原子を書き出します。直交座標が必要で、PBC やチェックポイント座標とは併用できません。ONIOM 入力を読み込むと、これらの設定がすべて戻ります。 |
 | **Additional Job (`--Link1--`)** | Job 2 のルート、Tail、座標の取得元を指定します。Checkpoint 選択時は必要に応じて `Geom=Check` を追加し、明示された `Geom=Check` / `Geom=AllCheck` は取得元の選択より優先します。Job 1 の Opt 後に座標をコピーすると初期構造を使うため警告します。 |
 | **Periodic Boundary Conditions** | 「Periodic job (PBC keyword + translation vectors)」チェックボックス。オンにすると周期構造パネルが現れ、現在の分子（3方向すべて周期的な `moleditpy_cell` の記録があればその単位胞、なければ真空ボックス）、CIF ファイル、CIF Viewer パネル、または手入力の単位胞から単位胞を作り、必要ならスーパーセルに展開します。ルートに `PBC` を、原子の後に並進ベクトルの `TV` 行を書き出します。10,000原子を超える単位胞は、巨大な入力を書かずにメッセージで止めます。 |
 | **Input Preview** | 完全な `.gjf` を直接編集可能な形でライブ表示します。**Reset/Refresh Preview** ボタンとグローバルな **Auto Suffix** チェックボックスがあります。 |
@@ -106,4 +106,4 @@ Bohr 指定の再生成でも物理的な構造と ghost atom を保持します
 
 -----
 
-*このページは **Gaussian Input Generator Pro v2.5.1** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Input Generator Pro v2.5.2** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
