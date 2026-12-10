@@ -62,4 +62,4 @@ moleditpy -r molden_analyzer xyz file.molden --all      # every geometry step
 
 -----
 
-*This page documents **Molden Analyzer v0.1.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molden Analyzer v0.2.0**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

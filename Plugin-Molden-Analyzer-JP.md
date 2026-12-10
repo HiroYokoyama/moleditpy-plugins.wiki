@@ -62,4 +62,4 @@ moleditpy -r molden_analyzer xyz file.molden --all      # すべての構造ス�
 
 -----
 
-*このページは **Molden Analyzer v0.1.0** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Molden Analyzer v0.2.0** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
