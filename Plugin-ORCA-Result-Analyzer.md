@@ -57,11 +57,13 @@ Mulliken, Löwdin, Hirshfeld, Mayer, CHELPG, MBIS, RESP and NBO population table
 
 IR/Raman stick and Gaussian-broadened spectra with interactive peak labels, plus animated normal-mode vibration shown as vector arrows on the 3D structure. The 3D Vector Appearance box has two tabs: **Mode Vectors** for the displacement arrows, and **Dipole Change** for each IR-active mode's transition dipole derivative — the direction the dipole moves as that mode is walked, drawn once from the molecule's centroid (its length going as the square root of the magnitude so weak modes stay visible), with its own show/scale/resolution/colour/alpha controls independent of the mode vectors.
 
+The mode list hides only the leading modes ORCA prints as exactly 0.00 (its projected translations and rotations) and lists every vibration, a small imaginary one included (5.5.1; earlier versions hid the first six or five modes whenever all were within 20 cm⁻¹, which could hide the lowest vibration of a linear molecule).
+
 ### Thermochemistry
 
 Electronic Energy / ZPE / Enthalpy / Gibbs summary, with an optional breakdown of vibrational/rotational/translational contributions.
 
-**Imaginary frequencies** (5.5.0): every negative frequency is counted as imaginary, matching ORCA's own `***imaginary mode***` flag (its projected translations and rotations are printed as 0.00), and the values are listed in the table, the status label and the CLI summary. Those smaller than 10 cm⁻¹ are still counted, only marked as likely numerical noise. Versions 3.11.0 to 5.4.1 silently dropped them, so a structure with a small imaginary mode was reported as a minimum; recheck minima read with those versions.
+**Imaginary frequencies** (5.5.0): every negative frequency is counted as imaginary, matching ORCA's own `***imaginary mode***` flag (its projected translations and rotations are printed as 0.00), and the values are listed in the table, the status label and the CLI summary. Those smaller than 10 cm⁻¹ are still counted, only marked as possibly numerical noise, to check against the mode itself. Versions 3.11.0 to 5.4.1 silently dropped them, so a structure with a small imaginary mode was reported as a minimum; recheck minima read with those versions.
 
 From 5.3.0 the table has separate **Property**, **Value** and **Unit** columns, so values paste into a spreadsheet as numbers. **Ctrl+C** or right-click **Copy Selection** copies exactly the selected cells as tab-separated text; **Copy All**, or **Copy to Clipboard** with at most one cell selected, copies the whole table with its header. An **Energy unit** selector (Eh, kcal/mol, kJ/mol, eV; CODATA 2018 factors) converts every energy row, including the detailed corrections and entropy terms; temperature stays in K. Copying and CSV export follow the unit shown, and the choice is saved with the other thermochemistry settings.
 
@@ -148,4 +150,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v5.5.0**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v5.5.1**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

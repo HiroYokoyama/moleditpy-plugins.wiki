@@ -31,8 +31,8 @@ The main window has one button per analysis, enabled when the output holds the d
 - **Forces**: gradients for each geometry, rotated into the orientation shown.
 - **Atomic charges**: Mulliken, APT, CHELPG, Merz-Kollman, Hirshfeld, CM5, NPA.
 - **Dipole moment** as a vector on the structure, pointing the way the program prints it (**Reverse vector** flips it; a reverse saved by an older version is kept). **Anchor** places it at the geometric centroid, center of mass, center of nuclear charge or coordinate origin, and **Position** puts the arrow's middle (default), tail or head there. The shaft **Width** is fixed in Å, so a large dipole does not draw a thick arrow over the structure.
-- **Frequencies**: normal modes with IR and Raman intensities, animated.
-- **Thermochemistry**: ZPE, enthalpy, Gibbs energy and entropy term. **Imaginary frequencies** (1.7.0): every negative frequency is counted as imaginary, as Gaussian prints only the vibrations, and the values are listed in the table, the status label and the CLI summary. Those smaller than 10 cm⁻¹ are still counted, only marked as likely numerical noise. Versions 0.1.1 to 1.6.1 silently dropped them, so a structure with a small imaginary mode was reported as a minimum; recheck minima read with those versions.
+- **Frequencies**: normal modes with IR and Raman intensities, animated. Every vibration is listed, a small imaginary one included (1.7.1; earlier versions hid the first six or five modes whenever all were within 20 cm⁻¹, which could hide real low vibrations of a floppy molecule).
+- **Thermochemistry**: ZPE, enthalpy, Gibbs energy and entropy term. **Imaginary frequencies** (1.7.0): every negative frequency is counted as imaginary, as Gaussian prints only the vibrations, and the values are listed in the table, the status label and the CLI summary. Those smaller than 10 cm⁻¹ are still counted, only marked as possibly numerical noise, to check against the mode itself. Versions 0.1.1 to 1.6.1 silently dropped them, so a structure with a small imaginary mode was reported as a minimum; recheck minima read with those versions.
 - **TD-DFT**: excited states with simulated spectra. From 1.6.0 each state carries its multiplicity from its label (`Singlet-A`, `Triplet-B2`); a closed-shell run with triplets shows only its singlets in the spectrum window.
 - **NMR**: shieldings and J couplings, with simulated spectra. From 1.6.0 ghost centres (Bq, e.g. NICS points) are flagged: the window shows real nuclei only, the formula leaves them out, and the parsed data lists each ghost point with its NICS value (−σ).
 - **NBO**: natural orbitals and second-order E(2) interactions.
@@ -98,4 +98,4 @@ Cartesian g functions are not supported: the orbital window refuses to draw them
 
 -----
 
-*This page documents **Gaussian Result Analyzer v1.7.0**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v1.7.1**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
