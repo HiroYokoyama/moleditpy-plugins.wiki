@@ -32,6 +32,7 @@
 | **Link 0 Commands** | `%nprocshared`（**Auto** ボタン付き）、`%mem` の値と単位（**Auto** 付き）、`%chk`（保存ファイル名から自動命名）、任意の `%oldchk`。**Use Job Manager relay tag** チェックボックスを使うと、`%oldchk` にリテラルなファイル名の代わりに編集可能なタグ（既定値 `[prevfile:.chk]`）を入れられます — 入力を提出する際に [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインがこれを、選択したジョブの実際のチェックポイントに解決します。**Save as Default** でタグ文字列を新規ドキュメント用の既定値として保存できます。 |
 | **Route Section (#)** | 直接編集可能なルートテキスト、または **Builder...** ボタン（§3）で組み立てます。 |
 | **Molecular Specification** | 電荷と多重度。 |
+| **ONIOM** | メインジョブ用の2層 ONIOM。**Pick High-Layer Atoms** で 3D ビュー上の High 層を選びます。*Molecule* モードではクリックした原子がつながる分子全体を、*Atom* モードでは原子1つを追加・解除します（ホストの Move Group / Move Selected Atoms と同じ動作）。選択は積み重なり、**Clear** で空にします。ルートの手法/基底が `ONIOM(High:Low)` の High 層になり、Low 層の既定は `UFF` です（原子タイプは Gaussian が割り当てます。Amber の原子タイプは書き出しません）。3組の電荷・多重度、全座標行の `H`/`L` 指定、High 層と結合する Low 原子への H リンク原子を書き出します。モデル系の電荷・多重度は ONIOM を最初に有効にしたときに上の値から引き継ぎ、パネルには High 原子の形式電荷を表示します。直交座標が必要で、PBC やチェックポイント座標とは併用できません。 |
 | **Coordinate Format** | 直交座標（XYZ）、Gaussian Z-マトリックス、または `Variables:` セクション付きの Z-マトリックス。 |
 | **Tail / Additional Input** | 座標ブロックの後に続く任意の内容を書く自由記述エリアと、**Insert** テンプレートピッカー：ModRedundant Freeze/Scan、Basis Set（`Gen`）、ECP（`GenECP`）、NBO Analysis（`$NBO`）、Link1 のスタブ、Connectivity。 |
 | **Additional Job (`--Link1--`)** | Job 2 のルート、Tail、座標の取得元を指定します。Checkpoint 選択時は必要に応じて `Geom=Check` を追加し、明示された `Geom=Check` / `Geom=AllCheck` は取得元の選択より優先します。Job 1 の Opt 後に座標をコピーすると初期構造を使うため警告します。 |
@@ -105,4 +106,4 @@ Bohr 指定の再生成でも物理的な構造と ghost atom を保持します
 
 -----
 
-*このページは **Gaussian Input Generator Pro v2.4.1** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Input Generator Pro v2.5.0** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -34,6 +34,7 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 | **Resources (`%pal`, `%maxcore`)** | プロセス数とコアあたりのメモリ（MB）を指定するフィールドで、それぞれ推奨値を自動入力する **Auto** ボタンがあります。 |
 | **Simple Input Line (`!`)** | ORCA のルートライン — 直接編集するか、**Builder...** ボタン（[§3](#3-キーワードビルダー) を参照）から対話的に組み立てます。 |
 | **Molecular Specification** | 電荷とスピン多重度のフィールド。 |
+| **ONIOM (QM/QM2)** | 2層の減算型 ONIOM。**Pick QM Atoms** で 3D ビュー上の QM 領域を選びます。*Molecule* モードではクリックした原子がつながる分子全体を、*Atom* モードでは原子1つを追加・解除します（ホストの Move Group / Move Selected Atoms と同じ動作）。選択は積み重なり、**Clear** で空にします。0始まりの番号を直接入力することもできます。QM2 法（`QM/XTB`、`QM/HF-3C`、`QM/PM3` など、またはカスタム法の `QM/QM2`）を選ぶと、`!` 行に `QM/...` キーワードを、`%qmmm` ブロックに `QMATOMS`、`Charge_Total`、`Mult_Total` を書き出します。ONIOM 有効時、上の電荷・多重度は QM 領域のものです。系全体の値は ONIOM を最初に有効にしたときに上の値から引き継ぎ、パネルには QM 原子の形式電荷を表示します。解析的ヘシアンはないため `NumFreq` を使ってください。 |
 | **Coordinate Format** | 座標ブロックの書式（例：プレーンな xyz）を選択します。「XYZ File (xyzfile)」を選ぶと **Use Job Manager relay tag** チェックボックスが現れ、ファイル名にリテラルな名前の代わりに編集可能なタグ（既定値 `[prevfile:.xyz]`）を入れられます — 入力を提出する際に [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインがこれを、選択したジョブの実際の座標ファイルに解決します。**Save as Default** でタグ文字列を新規ドキュメント用の既定値として保存できます。 |
 | **Advanced Blocks** | ブロックテンプレートのドロップダウンと **Insert** ボタン — 24 種類の ORCA テンプレート（`%output`、`%eprnmr`、`%scf`、`%geom`、`%elprop`、`%plots`、`%tddft`、`%cis`、`%rocis`、`%mrci`、`%casscf`、`%mdci`、`%neb`、`%md`、`%compound`、`%basis`、`%cpcm`、`%rel`、`%mp2`、`DFT Grid (DefGrid2)`、`%frag`、`%freq`、`%loc`、`%esd`）のうち1つについて、対応する入力を挿入します。DFT Grid は `%dft` ブロックではなく `! DefGrid2` を出力します。一部のブロックは座標ブロックより前に、それ以外は後に置く必要があるため、サブタブで生のブロックエディタが **Pre-Coord** と **Post-Coord** の2つのタブに分かれています。 |
 | **Second Job (`$new_job`)** | ORCA の複合マルチジョブ構文用の、完全に独立したミニフォーム — 独自のリソース/`%maxcore`、独自の Simple Input Line、独自の Coordinates グループ、独自の任意 `%` ブロックを持ちます。ジョブ2が `* xyzfile` でジョブ1の構造を読み、ファイル名が空欄の場合は、ORCA がその構造を書き出す名前（保存した `.inp` の名前に `.xyz`）を使います。 |
@@ -131,4 +132,4 @@ ORCA の初期 Hessian は `%geom Calc_Hess true`、MD は `Initvel` / `Thermost
 
 -----
 
-*このページは **ORCA Input Generator Pro v4.2.0** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v4.3.0** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
