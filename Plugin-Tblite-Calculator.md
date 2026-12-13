@@ -37,4 +37,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Tblite Calculator v0.1.2**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Tblite Calculator v0.1.3**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
