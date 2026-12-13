@@ -99,4 +99,4 @@ OPC is a 4-site model that version 1 of the mdff format cannot describe; the 3-s
 
 -----
 
-*This page documents **Force Field Builder v0.2.3**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Force Field Builder v0.2.4**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

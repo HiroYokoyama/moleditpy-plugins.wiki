@@ -99,4 +99,4 @@ OPC は仮想サイトを持つ 4 点モデルで、mdff 形式のバージョ�
 
 -----
 
-*このページは **Force Field Builder v0.2.3** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Force Field Builder v0.2.4** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
