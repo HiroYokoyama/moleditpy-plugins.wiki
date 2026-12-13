@@ -1,5 +1,8 @@
 # Plugin: GAMESS Result Analyzer（日本語）
 
+> [!WARNING]
+> **v1.x 以前をお使いの方は v2.0.0 へ更新してください。** 以前のバージョンには、画面上ではもっともらしい見た目になり目視では気づけない不具合（Wrong results）がありました。デカルト `f`/`g` 軌道の規格化・順序の誤り、小さな虚振動の黙殺、未収束最適化・DRC・IRC における座標・軌道の取り違えなどが含まれます。**v2.0.0** へ更新し、旧版で作成した MO キューブ・図・エクスポートを確認・再生成してください。現在は実際の GAMESS 2024 R2 出力および PySCF クロスチェックによる自動回帰テストを全機能に追加しています。
+
 **GAMESS Result Analyzer** は、GAMESS (US) の出力（`.log`、`.out`）を読み、軌道、基準振動、スペクトル、電荷、最適化経路を解析ウィンドウで表示します。MoleditPy のウィンドウの隣で動き、軌道・基準振動・最適化ステップを選ぶと MoleditPy の 3D 表示が追従します。パーサーと軌道エンジンは GAMESS 2024 R2 の実際の出力で確認しています。
 
 このプラグインは独立したプロジェクトで、アイオワ州立大学の Gordon グループとの提携や承認はありません。読み込むファイルを作るには GAMESS が必要です。
@@ -26,7 +29,7 @@
 メインウィンドウには解析ごとのボタンがあり、出力にそのデータがあるときに有効になります。
 
 - **SCF の推移**：ジョブ中のすべての SCF（RHF、UHF、ROHF）について、反復回数に対するエネルギー。
-- **分子軌道**：HOMO/LUMO を示したエネルギー準位と、制限・非制限波動関数の 3D 等値面（s から g 殻）。**Compare MOs** で最大 4 つの軌道を並べられます。
+- **分子軌道**：HOMO/LUMO を示したエネルギー準位と、制限・非制限波動関数の 3D 等値面（デカルト `s`〜`i` 殻、`21H`/`28I` および GAMESS の番号なしラベル対応、2.0.0 から PySCF と照合済み）。**Compare MOs** で最大 4 つの軌道を並べられます。
 - **最適化**：ステップに対するエネルギー。アニメーションと GIF 書き出し付き。
 - **力**：各構造の勾配。
 - **原子電荷**：Mulliken、Lowdin、`$ELPOT`/`$PDC` によるフィット ESP 電荷。
@@ -91,4 +94,4 @@ moleditpy -r gamess_result_analyzer xyz job.log --all -o path.xyz # 全ステッ
 
 -----
 
-*このページは **GAMESS Result Analyzer v1.5.2** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GAMESS Result Analyzer v2.0.0** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -1,5 +1,8 @@
 # Plugin: PySCF Calculator
 
+> [!WARNING]
+> **Upgrade to v5.1.0 if you used v5.0.3 or earlier.** Earlier versions had silent calculation bugs ("Wrong results"): `def2`, `ma-def2`, and `LANL2` basis sets ran without their effective core potentials (giving meaningless energies and geometries on heavy atoms from Rb onward), and unconverged geometry optimizations were reported as converged. Versions up to 5.0.4 also had several display issues in the results window (fixed in 5.1.0). Jobs with heavy atoms using those basis sets, or optimizations that hit the step limit, should be recomputed with **v5.1.0**.
+
 **PySCF Calculator** runs real quantum-chemistry calculations directly inside MoleditPy, using [PySCF](https://pyscf.org/) as the backend: single-point energies, geometry optimization, transition-state search, frequency analysis, TD-DFT, and rigid/relaxed potential-energy surface scans — plus an interactive 3D viewer for the resulting molecular orbitals, density, and electrostatic potential.
 
 | | |
@@ -64,7 +67,7 @@ For the two scan job types, **Configure Scan** opens a dialog that asks you to c
 ## 3. Visualization tab
 
 - **Result Folder** — read-only path plus **Load Result Folder...**, which auto-detects either a checkpoint-based result (`pyscf.chk` / `checkpoint.chk`) or a scan result folder (`scan_results.csv` + `scan_trajectory.xyz`).
-- **Load Optimized Structure** — pulls the optimized geometry back into the main 2D/3D editor.
+- **Load Optimized Structure** — pulls the optimized geometry back into the main 2D/3D editor (shown only for optimizations from 5.1.0; single-point, frequency, and TD-DFT jobs no longer overwrite edits in the editor).
 - **Post-Calculation Analysis** group: an auto-populated list of orbitals/properties (occupied/virtual MOs, HOMO/LUMO, density options), a manual MO-index entry for custom orbitals, **Generate & Visualize Selected** (builds cube files on demand), **Show Orbital Energy Diagram**, and **Show Thermodynamic Properties** (enabled only after a Frequency job).
 - **Visualization Controls** (for MO/density cubes): isovalue (0.0001–10.0, default 0.04), separate positive/negative color pickers, and an opacity slider (default 40%).
 - **ESP Mapping Controls** (shown only for mapped/ESP surfaces): surface isovalue (default 0.004), min/max color-range with a **Fit** button (auto-fits to the surface's value distribution), a colormap dropdown (jet, jet_r, bwr, bwr_r, seismic, seismic_r, coolwarm, coolwarm_r, viridis, viridis_r — default jet_r), and opacity.
@@ -103,4 +106,4 @@ Calculation and scan cancellation may wait for native routines to finish. Geomet
 
 -----
 
-*This page documents **PySCF Calculator v5.0.3**, and was last updated on 2026-11-03. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PySCF Calculator v5.1.0**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

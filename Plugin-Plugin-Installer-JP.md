@@ -131,4 +131,4 @@ moleditpy -r plugin_installer install pyscf_calculator
 
 -----
 
-*このページは **Plugin Installer v2026.11.22** を対象に、2026-11-22 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Plugin Installer v2026.12.12** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

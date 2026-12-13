@@ -1,5 +1,8 @@
 # Plugin: Gaussian Result Analyzer
 
+> [!WARNING]
+> **Upgrade to v2.0.0 if you used v1.x or earlier.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — including wrong `f`/`g` MO cube signs and Cartesian normalization/ordering errors, silent dropping of small imaginary frequencies, and misparsed open-shell NBO / multi-step frequency geometries. Please upgrade to **v2.0.0** and regenerate any MO cubes, figures, or exports made with older versions. Full automated regression tests against real Gaussian 16 outputs are now in place.
+
 **Gaussian Result Analyzer** reads Gaussian output (`.log`, `.out`) and formatted checkpoints (`.fchk`, `.fch`) and presents them as analysis windows: orbitals, vibrational modes, spectra, charges and optimisation paths. It works beside the MoleditPy window: pick an orbital, a normal mode or a scan point, and MoleditPy's 3D view follows. The parsers and the orbital engine are checked against real Gaussian 16 output.
 
 Gaussian is a registered trademark of Gaussian, Inc. This plugin is an independent project, not affiliated with or endorsed by Gaussian, Inc.; you need your own licensed copy of Gaussian to produce the files it reads.
@@ -26,7 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It replaces t
 The main window has one button per analysis, enabled when the output holds the data.
 
 - **SCF trace**: energy against iteration for every SCF in the job.
-- **Molecular orbitals**: energy levels with HOMO/LUMO marked, and 3D isosurfaces for restricted and unrestricted wavefunctions; pure and Cartesian d and f shells and pure g shells. Up to four orbitals side by side in **Compare MOs**.
+- **Molecular orbitals**: energy levels with HOMO/LUMO marked (1-based numbering matching Gaussian from 2.0.0), and 3D isosurfaces for restricted and unrestricted wavefunctions; pure (spherical) and Cartesian `s` through `i` shells (`5D`/`6D`, `7F`/`10F`, `9G`/`15G`, `11H`/`21H`, `13I`/`28I`, from both `.fchk` and `.log`). Up to four orbitals side by side in **Compare MOs**.
 - **Optimisation and scan**: energy against step, or against the scanned coordinate for relaxed scans, with animation and GIF export.
 - **Forces**: gradients for each geometry, rotated into the orientation shown.
 - **Atomic charges**: Mulliken, APT, CHELPG, Merz-Kollman, Hirshfeld, CM5, NPA.
@@ -87,7 +90,7 @@ moleditpy -r gaussian_result_analyzer parse job.log --job 2         # one Link1 
 
 ## Usage notes
 
-Cartesian g functions are not supported: the orbital window refuses to draw them rather than show a wrong orbital. Every feature is covered by a real Gaussian 16 job in the repository's tests.
+Every feature — including spherical and Cartesian `s`–`i` orbitals (checked against Gaussian `cubegen` outputs) — is covered by real Gaussian 16 jobs in the repository's automated tests.
 
 -----
 
@@ -98,4 +101,4 @@ Cartesian g functions are not supported: the orbital window refuses to draw them
 
 -----
 
-*This page documents **Gaussian Result Analyzer v1.7.2**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v2.0.0**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -1,5 +1,8 @@
 # Plugin: GAMESS Result Analyzer
 
+> [!WARNING]
+> **Upgrade to v2.0.0 if you used v1.x or earlier.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — including Cartesian `f`/`g` orbital normalization and ordering errors, silent dropping of small imaginary frequencies, and unconverged optimization / DRC / IRC geometry and orbital mismatches. Please upgrade to **v2.0.0** and regenerate any MO cubes, figures, or exports made with older versions. Full automated regression tests against real GAMESS 2024 R2 outputs (and PySCF cross-checks) are now in place.
+
 **GAMESS Result Analyzer** reads GAMESS (US) output (`.log`, `.out`) and presents it as analysis windows: orbitals, vibrational modes, spectra, charges and optimisation paths. It works beside the MoleditPy window: pick an orbital, a normal mode or an optimisation step, and MoleditPy's 3D view follows. The parsers and the orbital engine are checked against real output from GAMESS 2024 R2.
 
 This plugin is an independent project, not affiliated with or endorsed by the Gordon Group at Iowa State University; you need your own copy of GAMESS to produce the files it reads.
@@ -26,7 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 The main window has one button per analysis, enabled when the output holds the data.
 
 - **SCF trace**: energy against iteration for every SCF in the job (RHF, UHF, ROHF).
-- **Molecular orbitals**: energy levels with HOMO/LUMO marked, and 3D isosurfaces for restricted and unrestricted wavefunctions, s to g shells. Up to four orbitals side by side in **Compare MOs**.
+- **Molecular orbitals**: energy levels with HOMO/LUMO marked, and 3D isosurfaces for restricted and unrestricted wavefunctions, Cartesian `s` through `i` shells (`21H`/`28I` including GAMESS's numberless labels, verified against PySCF from 2.0.0). Up to four orbitals side by side in **Compare MOs**.
 - **Optimisation**: energy against step, with animation and GIF export.
 - **Forces**: gradients for each geometry.
 - **Atomic charges**: Mulliken, Lowdin, and fitted ESP charges from `$ELPOT`/`$PDC`.
@@ -91,4 +94,4 @@ Every feature is covered by a real GAMESS job in the repository's tests; the orb
 
 -----
 
-*This page documents **GAMESS Result Analyzer v1.5.2**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Result Analyzer v2.0.0**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -97,6 +97,7 @@
 - [Python Console (日本語)](./Plugin-Python-Console-JP) — [EN](./Plugin-Python-Console)
 - [Q-Chem Input Generator (日本語)](./Plugin-Q-Chem-Input-Generator-JP) — [EN](./Plugin-Q-Chem-Input-Generator)
 - [Quantum ESPRESSO Input Generator (日本語)](./Plugin-Quantum-ESPRESSO-Input-Generator-JP) — [EN](./Plugin-Quantum-ESPRESSO-Input-Generator)
+- [Quantum ESPRESSO Result Analyzer (日本語)](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP) — [EN](./Plugin-Quantum-ESPRESSO-Result-Analyzer)
 - [Reaction Energy Diagram (日本語)](./Plugin-Reaction-Energy-Diagram-JP) — [EN](./Plugin-Reaction-Energy-Diagram)
 - [ReShiki Importer (日本語)](./Plugin-ReShiki-Importer-JP) — [EN](./Plugin-ReShiki-Importer)
 - [Reaction Sketcher (日本語)](./Plugin-Reaction-Sketcher-JP) — [EN](./Plugin-Reaction-Sketcher)
@@ -120,7 +121,7 @@
 
 -----
 
-## 一覧表（109件）
+## 一覧表（110件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -201,6 +202,7 @@
 | [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | ローカル Python/RDKit、10 種の溶媒 |
 | [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | 周期系 |
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | 周期系 |
+| [Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP) | Analysis, DFT, File | `.out`/`.log`/`.pwo` オープナー + `Extensions ▸ Quantum ESPRESSO Result Analyzer` | `pw.x` およびポストプロセス（バンド、DOS/PDOS、フォノン、MD、誘電関数） — **[詳細ページ](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP)** |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | 周期系 |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | (hkl) 面のスラブを切り出して CIF で出力 |
 | [Project Notes](./Plugin-Project-Notes-JP) | Utility | `View ▸ Note Editor...` | プロジェクトに保存する Markdown ノート — **[詳細ページ](./Plugin-Project-Notes-JP)** |

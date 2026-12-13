@@ -1,5 +1,8 @@
 # Plugin: PySCF Calculator（日本語）
 
+> [!WARNING]
+> **v5.0.3 以前をお使いの方は v5.1.0 へ更新してください。** 以前のバージョンには、画面上では気づきにくい不具合（Wrong results）がありました。`def2`・`ma-def2`・`LANL2` 基底で有効内殻ポテンシャル（ECP）が適用されず重原子（Rb 以降）のエネルギーと構造が誤っていたほか、未収束の構造最適化が収束済みとして報告されていました。5.0.4 以前の結果ウィンドウの表示不具合も 5.1.0 で修正済みです。該当する重原子の計算やステップ上限に達した最適化は **v5.1.0** で再計算してください。
+
 **PySCF Calculator** は [PySCF](https://pyscf.org/) をバックエンドとして、MoleditPy 内で実際の量子化学計算を実行します：一点エネルギー、構造最適化、遷移状態探索、振動数解析、TD-DFT、剛体/緩和ポテンシャルエネルギー面スキャンに加え、得られた分子軌道・電子密度・静電ポテンシャルを見るための対話的な3Dビューアを備えます。
 
 | | |
@@ -64,7 +67,7 @@
 ## 3. Visualization タブ
 
 - **Result Folder** — 読み取り専用のパスと **Load Result Folder...** ボタン。チェックポイントベースの結果（`pyscf.chk` / `checkpoint.chk`）とスキャン結果フォルダ（`scan_results.csv` + `scan_trajectory.xyz`）のどちらであるかを自動判定します。
-- **Load Optimized Structure** — 最適化されたジオメトリをメインの2D/3Dエディタに読み戻します。
+- **Load Optimized Structure** — 最適化されたジオメトリをメインの2D/3Dエディタに読み戻します（5.1.0 から最適化ジョブのみに表示。一点・振動数・TD-DFT ジョブがエディタ上の編集を上書きしなくなりました）。
 - **Post-Calculation Analysis** グループ：自動生成された軌道/プロパティのリスト（占有/仮想 MO、HOMO/LUMO、密度オプション）、任意軌道のための手動 MO インデックス入力、**Generate & Visualize Selected**（オンデマンドで cube ファイルを構築）、**Show Orbital Energy Diagram**、**Show Thermodynamic Properties**（Frequency ジョブの後にのみ有効）。
 - **Visualization Controls**（MO/密度 cube 用）：等値（0.0001–10.0、デフォルト 0.04）、正/負を別々に指定できるカラーピッカー、不透明度スライダー（デフォルト 40%）。
 - **ESP Mapping Controls**（マッピング済み/ESP 表面の場合のみ表示）：表面等値（デフォルト 0.004）、**Fit** ボタン付きの最小/最大カラーレンジ（表面の値分布に自動フィット）、カラーマップのドロップダウン（jet, jet_r, bwr, bwr_r, seismic, seismic_r, coolwarm, coolwarm_r, viridis, viridis_r — デフォルト jet_r）、不透明度。
@@ -103,4 +106,4 @@ Frequency 系ジョブの後にのみ有効になる独立したウィンドウ�
 
 -----
 
-*このページは **PySCF Calculator v5.0.3** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PySCF Calculator v5.1.0** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

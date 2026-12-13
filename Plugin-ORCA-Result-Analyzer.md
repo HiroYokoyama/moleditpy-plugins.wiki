@@ -1,5 +1,8 @@
 # Plugin: ORCA Result Analyzer
 
+> [!WARNING]
+> **Upgrade to v6.0.0 if you used v5.x or earlier.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — most notably wrong `f(±3)` / `g(±3, ±4)` spherical harmonic signs in MO cube generation (shifting MO values by ~2–3% even on ordinary organic molecules with polarized basis sets and severely distorting virtual orbitals), plus silent dropping of small imaginary frequencies and mixed multi-job values. Please upgrade to **v6.0.0** and regenerate any MO cubes, figures, or exports made with older versions. Full automated regression tests against real ORCA 6 outputs are now in place.
+
 **ORCA Result Analyzer** is a comprehensive analyzer for ORCA output files (`.out`): a single hub window with one button per analysis category — SCF convergence, molecular orbitals, geometry optimization/scan trajectories, forces, atomic charges, dipole moment, vibrational frequencies, thermochemistry, TD-DFT, NMR, bond analysis, and post-HF energies — each opening its own modeless window so you can compare several at once.
 
 | | |
@@ -33,7 +36,7 @@ A single concatenated plot of SCF-cycle energy across the entire output file, wi
 
 ### MO Analysis
 
-An orbital-energy/occupancy table with HOMO/LUMO tagging. Generates 3D cube isosurfaces (smooth shading, adjustable opacity) and lets you save/manage visualization presets (colors, isovalue, style). Warns if the `.out` is missing the keywords needed for cube generation (e.g. `Print[P_Basis] 2`). Supports S/P/D/F/G(L=4) shells.
+An orbital-energy/occupancy table with HOMO/LUMO tagging. Generates 3D cube isosurfaces (smooth shading, adjustable opacity) and lets you save/manage visualization presets (colors, isovalue, style). Warns if the `.out` is missing the keywords needed for cube generation (e.g. `Print[P_Basis] 2`). Supports spherical `s`, `p`, `d`, `f`, `g`, `h`, and `i` (`L=0..6`) shells (6.0.0), with exact ORCA `m=±3, ±4, ±5, ±6` sign conventions verified against `orca_plot` cube outputs.
 
 **Compare MOs** (reachable from the MO table's right-click menu, or by selecting a row) shows up to 4 orbitals at once, each with its own lobe colors, isovalue, opacity, and style; defaults to HOMO/LUMO/LUMO+1/HOMO-1; generates missing cubes on demand; a **Sync Iso** button matches all slots to the first slot's contour level.
 
@@ -150,4 +153,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v5.5.1**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.0.0**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

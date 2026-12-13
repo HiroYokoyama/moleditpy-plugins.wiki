@@ -1,5 +1,8 @@
 # Plugin: ORCA Result Analyzer（日本語）
 
+> [!WARNING]
+> **v5.x 以前をお使いの方は v6.0.0 へ更新してください。** 以前のバージョンには、画面上ではもっともらしい見た目になり目視では気づけない不具合（Wrong results）がありました。特に MO キューブ生成の `f(±3)`・`g(±3, ±4)` 球面調和関数の符号誤り（分極基底を含む通常の有機分子でも軌道値が約 2〜3% ずれ、仮想軌道は大きく歪む）のほか、小さな虚振動の黙殺、複数ジョブの混在などが含まれます。**v6.0.0** へ更新し、旧版で作成した MO キューブ・図・エクスポートを確認・再生成してください。現在は実際の ORCA 6 出力に対する自動回帰テストを全機能に追加しています。
+
 **ORCA Result Analyzer** は ORCA の出力ファイル（`.out`）を解析する総合ツールです。SCF 収束、分子軌道、構造最適化/スキャン軌跡、力、原子電荷、双極子モーメント、振動数、熱化学、TD-DFT、NMR、結合解析、post-HF エネルギーといった解析カテゴリごとに1つずつボタンを備えたハブウィンドウを持ち、各ボタンはモードレスウィンドウを開くので複数の結果を同時に見比べられます。
 
 | | |
@@ -33,7 +36,7 @@ ORCA の `.out` ファイルを MoleditPy にドロップする（または Exte
 
 ### MO Analysis
 
-HOMO/LUMO タグ付きの軌道エネルギー/占有数テーブル。3D の cube 等値面（スムーズシェーディング、不透明度調整可能）を生成し、可視化プリセット（色、等値、スタイル）の保存/管理ができます。cube 生成に必要なキーワード（例：`Print[P_Basis] 2`）が `.out` に無い場合は警告します。S/P/D/F/G(L=4) シェルに対応。
+HOMO/LUMO タグ付きの軌道エネルギー/占有数テーブル。3D の cube 等値面（スムーズシェーディング、不透明度調整可能）を生成し、可視化プリセット（色、等値、スタイル）の保存/管理ができます。cube 生成に必要なキーワード（例：`Print[P_Basis] 2`）が `.out` に無い場合は警告します。球面 `s`〜`i`（`L=0..6`）シェルに対応し（6.0.0）、ORCA の `m=±3, ±4, ±5, ±6` 符号規約を `orca_plot` の cube 出力と照合済みです。
 
 **Compare MOs**（MO テーブルの右クリックメニューまたは行選択から到達）は最大4軌道を同時に表示し、それぞれ独自のローブカラー、等値、不透明度、スタイルを持ちます。デフォルトは HOMO/LUMO/LUMO+1/HOMO-1、不足している cube はオンデマンドで生成、**Sync Iso** ボタンですべてのスロットを最初のスロットの等値レベルに合わせられます。
 
@@ -150,4 +153,4 @@ moleditpy -r orca_result_analyzer parse job.out --job 1         # 複数ジョ�
 
 -----
 
-*このページは **ORCA Result Analyzer v5.5.1** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v6.0.0** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -1,5 +1,8 @@
 # Plugin: Molden Analyzer（日本語）
 
+> [!WARNING]
+> **v0.x をお使いの方は v1.0.0 へ更新してください。** 以前のバージョンには、画面上ではもっともらしい見た目になり目視では気づけない不具合（Wrong results）がありました。`orca_2mkl` 出力での `f`/`g` 球面符号誤り、Turbomole/CFOUR/Psi4 のデカルト規約の不一致、対称性順の `[MO]` における HOMO/LUMO 誤判定、ECP 使用時の元素誤認識などが含まれます。**v1.0.0** へ更新し、旧版で作成した MO キューブや図を確認・再生成してください。現在は自動回帰テストを全機能に追加しています。
+
 **Molden Analyzer** は Molden ファイル（`.molden`、`.molden.input`、`.mold`）を読み、MoleditPy のウィンドウの横に表示します。分子軌道は等値面で、基準振動は矢印とアニメーションで、構造最適化はステップごとの構造で見られます。Molden ファイルは ORCA（`orca_2mkl name -molden`）、Psi4、PySCF、Molpro、xtb、Turbomole など多くのプログラムが書くので、それらを1つのビューアーで扱えます。[ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) を元に作られ、軌道計算エンジンと解析ウィンドウを共有しています。
 
 | | |
@@ -24,12 +27,12 @@
 | セクション | 用途 |
 | :--- | :--- |
 | `[Atoms]`（Angs または AU） | 3D ビューの構造 |
-| `[GTO]`、`[5D]`、`[5D7F]`、`[5D10F]`、`[7F]`、`[9G]` | 基底関数（球面またはデカルト、s〜g） |
+| `[GTO]`、`[5D]`、`[5D7F]`、`[5D10F]`、`[7F]`、`[9G]`、`[11H]`、`[13I]` | 基底関数（球面 `s`〜`i` またはデカルト `s`〜`g`） |
 | `[MO]` | 軌道一覧、エネルギー準位図、キューブの生成と等値面 |
 | `[FREQ]`、`[FR-COORD]`、`[FR-NORM-COORD]`、`[INT]` | 基準振動と IR スペクトル |
 | `[GEOCONV]`、`[GEOMETRIES]`（XYZ） | 最適化のステップとエネルギー変化 |
 
-軌道はファイル内の基底関数と係数から計算します。同じ軌道について ORCA が書いたキューブファイル（制限・非制限、def2-TZVP と def2-QZVP、g 関数まで）と照合し、キューブの印字精度で一致することを確認しています。書き出し側の2つの流儀を自動で扱います：規格化した原始関数に対する縮約係数か、原始関数のノルムを掛け込んだ係数か（`orca_2mkl` は後者）、そして `orca_2mkl` が f(±3) と g(±3, ±4) 成分に使う符号の反転です。
+軌道はファイル内の基底関数と係数から計算します。同じ軌道について ORCA が書いたキューブファイル（制限・非制限、`i` 関数まで）と照合し、キューブの印字精度で一致することを確認しています。1.0.0 では書き出し側の流儀を自動で扱います：規格化した原始関数に対する縮約係数か原始関数のノルムを掛け込んだ係数か（`orca_2mkl` は後者）、`orca_2mkl` が `l=3..6`（`f`〜`i`）成分に使う符号反転、Turbomole・CFOUR・Psi4 のデカルト規格化と順序規約に対応します。対称性順に並んだ `[MO]` の HOMO/LUMO 判定、基準振動での `[FR-COORD]` 優先、ECP 核電荷での元素誤認識も修正しました。
 
 Molden ファイルには電荷も多重度も記録されておらず、プラグインはこれらを推測しません。どちらも不明と表示し、推測した電荷で結合次数を割り当てることもしません。
 
@@ -62,4 +65,4 @@ moleditpy -r molden_analyzer xyz file.molden --all      # すべての構造ス�
 
 -----
 
-*このページは **Molden Analyzer v0.2.0** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Molden Analyzer v1.0.0** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

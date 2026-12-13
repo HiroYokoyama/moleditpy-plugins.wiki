@@ -98,6 +98,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Python Console](./Plugin-Python-Console) — [JP](./Plugin-Python-Console-JP)
 - [Q-Chem Input Generator](./Plugin-Q-Chem-Input-Generator) — [JP](./Plugin-Q-Chem-Input-Generator-JP)
 - [Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator) — [JP](./Plugin-Quantum-ESPRESSO-Input-Generator-JP)
+- [Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer) — [JP](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP)
 - [Reaction Energy Diagram](./Plugin-Reaction-Energy-Diagram) — [JP](./Plugin-Reaction-Energy-Diagram-JP)
 - [ReShiki Importer](./Plugin-ReShiki-Importer) — [JP](./Plugin-ReShiki-Importer-JP)
 - [Reaction Sketcher](./Plugin-Reaction-Sketcher) — [JP](./Plugin-Reaction-Sketcher-JP)
@@ -121,7 +122,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 -----
 
-## Summary table (109 plugins)
+## Summary table (110 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -202,6 +203,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | offline Python/RDKit; ten solvents |
 | [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | periodic |
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | periodic |
+| [Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer) | Analysis, DFT, File | `.out`/`.log`/`.pwo` opener + `Extensions ▸ Quantum ESPRESSO Result Analyzer` | `pw.x` + post-processing (bands, DOS/PDOS, phonons, MD, epsilon) — **[full page](./Plugin-Quantum-ESPRESSO-Result-Analyzer)** |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | periodic |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | cuts (hkl) surface slabs, writes CIF |
 | [Project Notes](./Plugin-Project-Notes) | Utility | `View ▸ Note Editor...` | Markdown notes saved in the project — **[full page](./Plugin-Project-Notes)** |

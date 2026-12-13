@@ -133,4 +133,4 @@ The installed list includes disabled plugins. The project-page button opens an H
 
 -----
 
-*This page documents **Plugin Installer v2026.11.22**, and was last updated on 2026-11-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Plugin Installer v2026.12.12**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

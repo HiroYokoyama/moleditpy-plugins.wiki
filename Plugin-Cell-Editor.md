@@ -25,9 +25,11 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Symmetry elements in 3D** (View tab, off by default): rotation and screw axes, mirror and glide planes, inversion centres and rotoinversion axes, clipped to the cell.
 - **Direct dragging**: grab an atom in the main 3D view and move it in the camera plane. With a space group set, dragging a generated atom moves its source and every equivalent follows. Release commits one undo step; Esc cancels.
 - **Structure operations**: shift or rotate into the cell, fit to an axis, wrap into the cell, complete molecules split by the boundary, delete atoms by clicking.
-- **Atom, bond and group editing**: a table for the asymmetric unit (fractional or Cartesian), a bond editor with distance-based detection, and translation or rotation of one connected molecule.
+- **Atom, bond and group editing**: a table for the asymmetric unit (fractional or Cartesian, selecting a row highlights the atom and its symmetry equivalents in 3D from 0.5.0), element replacement (**Replace Element**), a bond editor with distance-based detection, and translation or rotation of one connected molecule.
+- **Build tab** (0.4.0): crystal prototypes (sc, fcc, bcc, hcp, diamond, rocksalt, zincblende, CsCl, fluorite, wurtzite, perovskite, rutile, graphene, h-BN), **Find Symmetry** (spglib), primitive/Niggli cells, integer supercell matrices, and `(hkl)` slabs with vacuum along any axis.
 - **Supercell display**: tile na × nb × nc for display, or **Apply Supercell as New Cell** to make the tiled structure the working cell in P 1 (up to 10,000 atoms).
-- **CIF**: load (cell, fractional or Cartesian sites, space group by number, name or operation loop) and save with the space group and asymmetric-unit sites.
+- **Formats**: load CIF, POSCAR/CONTCAR and extended XYZ; export CIF (with space group and asymmetric-unit sites), POSCAR, Quantum ESPRESSO cards and extended XYZ (0.4.0).
+- **Project persistence** (0.5.1): saves and restores the cell, asymmetric unit, space group and bonds inside MoleditPy project files (`.pmeprj`).
 - **Undo/redo**: 50 steps in the panel; the host's Ctrl+Z still drives the host's history.
 
 -----
@@ -39,7 +41,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 3. **Apply to MoleditPy** records a host undo checkpoint and marks the project modified.
 4. Hand the structure to a periodic input generator (VASP, Quantum ESPRESSO, CP2K, Gaussian PBC), which uses the recorded cell, or save it as CIF.
 
-Bonds crossing the cell boundary are not drawn, and displayed positions are not wrapped unless you use **Wrap**. Like any molecule property, `moleditpy_cell` does not survive the host's undo/redo or a project reload.
+Bonds crossing the cell boundary are not drawn, and displayed positions are not wrapped unless you use **Wrap**. From 0.5.1 the cell and space group are saved inside MoleditPy project files (`.pmeprj`) and restored when the project is reopened.
 
 -----
 
@@ -51,4 +53,4 @@ Bonds crossing the cell boundary are not drawn, and displayed positions are not 
 
 -----
 
-*This page documents **Cell Editor v0.3.2**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Cell Editor v0.5.1**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

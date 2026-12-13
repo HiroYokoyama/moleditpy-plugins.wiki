@@ -1,0 +1,53 @@
+# Plugin: Quantum ESPRESSO Result Analyzer
+
+> [!WARNING]
+> **Upgrade to v0.4.1 if you used v0.3.2 or earlier.** Earlier versions had silent bugs ("Wrong results") including counting fixed-atom (`if_pos`) force components in RMS/max forces and arrows, marking converged damped-dynamics relaxations as unconverged, and using starting-cell k-point weights for `vc-relax` DOS/bands. Versions up to 0.4.0 also had display issues fixed in 0.4.1.
+
+**Quantum ESPRESSO Result Analyzer** reads Quantum ESPRESSO `pw.x` output (`.out`, `.log`, `.pwo`) and presents it in modeless analysis windows beside MoleditPy's 3D view: structure and unit cell, supercell display, SCF trace, band structure and band gap, DOS, forces, optimization/MD trajectories, and post-processing outputs (`projwfc.x`, `dos.x`, `bands.x`, `matdyn.x`, `ph.x`/`dynmat.x`, `epsilon.x`). The parsers and displays are checked against real Quantum ESPRESSO 7.4.1 outputs.
+
+| | |
+| :--- | :--- |
+| Repository | [`moleditpy_quantum_espresso_result_analyzer`](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer) |
+| Author | HiroYokoyama |
+| Supported OS | Windows, macOS, Linux, WSL |
+| Supported Python | `>=3.9, <3.15` |
+| Supported MoleditPy | `>=5.0.0, <6.0.0` |
+| First-party plugin license | LGPL-3.0-or-later |
+| Menu location | `.out` / `.log` / `.pwo` opener + `Extensions ▸ Quantum ESPRESSO Result Analyzer` |
+| Extra dependencies | RDKit, PySide6-Essentials, matplotlib, Pillow |
+
+See [Official Plugins](./Official-Plugins) for the full catalogue.
+
+![MoleditPy with the analyzer open on a silicon vc-relax run, shown as a 3 x 3 x 3 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/main.png)
+
+-----
+
+## 1. Analyses
+
+- **Structure, unit cell and supercell**: loads the final structure and unit cell box into MoleditPy's 3D view, stores `moleditpy_cell` on the molecule (**File ▸ Attach Unit Cell**), and repeats up to `10 × 10 × 10` as a supercell.
+- **Properties**: calculation type, QE version, termination status, MPI processes / OpenMP threads, energies, BFGS steps, k-points, Fermi energy / highest occupied level, and timing.
+- **SCF trace**: total energy, estimated accuracy, and magnetization per SCF iteration across every SCF in the run.
+- **Bands, band gap and DOS**: eigenvalues along the k-path (with automatic high-symmetry labels from the sibling `.in` `K_POINTS` `!` comments or cubic `ibrav` defaults), direct/indirect band gap with VBM/CBM markers, and broadened spin-resolved DOS.
+- **Forces**: per-atom forces in Ry/Bohr (respecting `if_pos` fixed components) and a convergence threshold graph (`etot_conv_thr`, `forc_conv_thr`, `press_conv_thr`).
+- **Optimization / MD**: energy against step for `relax`, `vc-relax`, `md`, and `vc-md` with 3D playback and GIF export; **Cell** tab (lengths, angles, volume) for `vc-relax`; **MD** tab (temperature, kinetic/potential/conserved energy, drift per ps) for MD runs.
+- **Post-processing**: auto-discovers sibling files from `projwfc.x` (PDOS, fat bands, Löwdin charges), `dos.x` (DOS + integrated DOS), `bands.x` (band symmetry representations), `matdyn.x` (phonon dispersion, phonon DOS, and `flvec`/`fleig` supercell mode animation with `exp(iq·R)` phase), `ph.x`/`dynmat.x` (Γ-point IR/Raman modes), and `epsilon.x` (dielectric function and EELS).
+- **Export**: CSV from tables and plots, PNG graphs, GIF animations, and CIF (P1) / POSCAR (preserving `if_pos` as Selective dynamics) via **File ▸ Export Structure** or **Save Frame**.
+
+`.out` and `.log` are shared with other programs, so the header is checked first and another program's output goes on to the plugin that handles it.
+
+-----
+
+## 2. Usage notes
+
+There is no molecular orbital window: `pw.x` uses a plane-wave basis and does not print orbital coefficients. Generate volumetric orbitals/densities as `.cube` files with `pp.x` and open them with Cube File Viewer.
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator), [Cell Editor](./Plugin-Cell-Editor), [Large System Viewer](./Plugin-Large-System-Viewer)
+
+-----
+
+*This page documents **Quantum ESPRESSO Result Analyzer v0.4.1**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

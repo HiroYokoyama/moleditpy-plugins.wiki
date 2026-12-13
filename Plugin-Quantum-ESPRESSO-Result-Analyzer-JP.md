@@ -1,0 +1,53 @@
+# Plugin: Quantum ESPRESSO Result Analyzer（日本語）
+
+> [!WARNING]
+> **v0.3.2 以前をお使いの方は v0.4.1 へ更新してください。** 以前のバージョンには、`if_pos` で固定した原子の力成分を RMS/最大力や矢印に含めていた問題、減衰動力学（damped）relax の収束を未収束と判定していた問題、`vc-relax` の DOS/バンドで初期セルの k 点重みを使っていた問題（Wrong results）がありました。0.4.0 以前の表示不具合も 0.4.1 で修正済みです。
+
+**Quantum ESPRESSO Result Analyzer** は、Quantum ESPRESSO の `pw.x` 出力（`.out`、`.log`、`.pwo`）を読み込み、MoleditPy の 3D ビューの横にモードレスの解析ウィンドウで表示します。構造と単位胞、スーパーセル表示、SCF 推移、バンド構造とバンドギャップ、DOS、力、最適化/MD 軌跡、およびポストプロセス出力（`projwfc.x`、`dos.x`、`bands.x`、`matdyn.x`、`ph.x`/`dynmat.x`、`epsilon.x`）に対応し、実際の Quantum ESPRESSO 7.4.1 出力で検証しています。
+
+| | |
+| :--- | :--- |
+| リポジトリ | [`moleditpy_quantum_espresso_result_analyzer`](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer) |
+| 作者 | HiroYokoyama |
+| 対応 OS | Windows, macOS, Linux, WSL |
+| 対応 Python | `>=3.9, <3.15` |
+| 対応MoleditPy | `>=5.0.0, <6.0.0` |
+| プラグイン本体のライセンス | LGPL-3.0-or-later |
+| メニュー位置 | `.out` / `.log` / `.pwo` のオープナー + `Extensions ▸ Quantum ESPRESSO Result Analyzer` |
+| 追加の依存関係 | RDKit, PySide6-Essentials, matplotlib, Pillow |
+
+インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+
+![MoleditPy with the analyzer open on a silicon vc-relax run, shown as a 3 x 3 x 3 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/main.png)
+
+-----
+
+## 1. 解析機能
+
+- **構造・単位胞・スーパーセル**：最終構造と単位胞ボックスを MoleditPy の 3D ビューに表示し、`moleditpy_cell` として分子に記録します（**File ▸ Attach Unit Cell**）。最大 `10 × 10 × 10` のスーパーセル表示に対応します。
+- **Properties**：計算種別、QE バージョン、終了状態、MPI プロセス数 / OpenMP スレッド数、エネルギー内訳、BFGS ステップ数、k 点、フェルミ準位 / 最高占有準位、計算時間。
+- **SCF の推移**：ジョブ中のすべての SCF について、反復ごとの全エネルギー・推定精度・磁化をプロットします。
+- **バンド・バンドギャップ・DOS**：k 経路に沿った固有値（隣接する `.in` の `K_POINTS` の `!` コメントや立方晶 `ibrav` 既定値から高対称点ラベルを自動付与）、VBM/CBM マーカー付きの直接・間接バンドギャップ、スピン分解対応の幅広げ DOS。
+- **力**：原子ごとの力（Ry/Bohr、`if_pos` で固定された成分を除外）と、エネルギー・力・圧力の収束しきい値グラフ（`etot_conv_thr`、`forc_conv_thr`、`press_conv_thr`）。
+- **最適化 / MD**：`relax`、`vc-relax`、`md`、`vc-md` のステップごとのエネルギー推移・3D 再生・GIF 出力。`vc-relax` の **Cell** タブ（格子定数・角度・体積）および MD 用の **MD** タブ（温度、運動・ポテンシャル・保存エネルギー、1 ps あたりのドリフト）。
+- **ポストプロセス**：同じフォルダにある `projwfc.x`（PDOS、ファットバンド、Löwdin 電荷）、`dos.x`（DOS と積分 DOS）、`bands.x`（バンド対称性表現）、`matdyn.x`（フォノン分散、フォノン DOS、`flvec`/`fleig` による位相 `exp(iq·R)` 付きスーパーセル振動アニメーション）、`ph.x`/`dynmat.x`（Γ 点の IR/Raman モード）、`epsilon.x`（誘電関数・EELS）の出力を自動検出して表示します。
+- **エクスポート**：表・グラフの CSV、グラフ PNG、GIF アニメーション、および **File ▸ Export Structure** / **Save Frame** からの CIF（P1）・POSCAR（`if_pos` を Selective dynamics として保持）出力。
+
+`.out` と `.log` はほかのプログラムと共通の拡張子なので、まずヘッダーを確認し、ほかのプログラムの出力はそれを扱うプラグインに渡します。
+
+-----
+
+## 2. 利用上の注意
+
+分子軌道（MO）ウィンドウはありません。`pw.x` は平面波基底を用いるため軌道係数を出力しないため、軌道や電荷密度を可視化する場合は `pp.x` で `.cube` ファイルを生成して Cube File Viewer で開いてください。
+
+-----
+
+## 3. See also
+
+- [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
+- [Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator-JP)、[Cell Editor](./Plugin-Cell-Editor-JP)、[Large System Viewer](./Plugin-Large-System-Viewer-JP)
+
+-----
+
+*このページは **Quantum ESPRESSO Result Analyzer v0.4.1** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

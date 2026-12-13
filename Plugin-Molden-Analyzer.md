@@ -1,5 +1,8 @@
 # Plugin: Molden Analyzer
 
+> [!WARNING]
+> **Upgrade to v1.0.0 if you used v0.x.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — including wrong `f`/`g` spherical signs for `orca_2mkl` files, Cartesian convention mismatches for Turbomole/CFOUR/Psi4 files, wrong HOMO/LUMO detection on symmetry-ordered `[MO]` blocks, and ECP nuclear-charge element misidentification. Please upgrade to **v1.0.0** and regenerate any MO cubes or figures made with older versions. Full automated regression tests are now in place.
+
 **Molden Analyzer** reads Molden files (`.molden`, `.molden.input`, `.mold`) and shows them beside the MoleditPy window: molecular orbitals as isosurfaces, vibrational modes as arrows and animation, and optimization geometries step by step. Molden files are written by many programs — ORCA (`orca_2mkl name -molden`), Psi4, PySCF, Molpro, xtb, Turbomole and others — so this is one viewer for all of them. It started as a copy of the [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) and shares its orbital engine and analysis windows.
 
 | | |
@@ -24,12 +27,12 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 | Section | Used for |
 | :--- | :--- |
 | `[Atoms]` (Angs or AU) | Structure in the 3D view |
-| `[GTO]`, `[5D]`, `[5D7F]`, `[5D10F]`, `[7F]`, `[9G]` | Basis set, spherical or Cartesian, s to g |
+| `[GTO]`, `[5D]`, `[5D7F]`, `[5D10F]`, `[7F]`, `[9G]`, `[11H]`, `[13I]` | Basis set, spherical (`s`–`i`) or Cartesian (`s`–`g`) |
 | `[MO]` | Orbital list, energy diagram, cube generation and isosurfaces |
 | `[FREQ]`, `[FR-COORD]`, `[FR-NORM-COORD]`, `[INT]` | Normal modes and IR spectrum |
 | `[GEOCONV]`, `[GEOMETRIES]` (XYZ) | Optimization steps and energy profile |
 
-Orbitals are evaluated from the basis set and coefficients in the file and were checked against cube files ORCA wrote for the same orbitals (restricted and unrestricted, def2-TZVP and def2-QZVP up to g functions); they agree to the precision the cube is printed at. Two writer conventions are handled automatically: contraction coefficients given for normalized primitives or with the primitive norm folded in (as `orca_2mkl` writes them), and the inverted signs `orca_2mkl` uses for the f(±3) and g(±3, ±4) components.
+Orbitals are evaluated from the basis set and coefficients in the file and were checked against cube files ORCA wrote for the same orbitals (restricted and unrestricted, up to `i` functions); they agree to the precision the cube is printed at. Writer conventions are handled automatically (1.0.0): contraction coefficients given for normalized primitives or with the primitive norm folded in (as `orca_2mkl` writes them), the inverted signs `orca_2mkl` uses for `l=3..6` (`f`–`i`), and Cartesian normalization/ordering conventions for Turbomole, CFOUR, and Psi4. Symmetry-ordered `[MO]` blocks sort by energy for HOMO/LUMO detection, `[FR-COORD]` is preferred over `[Atoms]` for normal modes, and ECP nuclear charges no longer misidentify elements.
 
 A Molden file records neither the charge nor the multiplicity, and the plugin does not guess them: both are shown as unknown, and no bond orders are assigned for an invented charge.
 
@@ -62,4 +65,4 @@ moleditpy -r molden_analyzer xyz file.molden --all      # every geometry step
 
 -----
 
-*This page documents **Molden Analyzer v0.2.0**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molden Analyzer v1.0.0**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
