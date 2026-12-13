@@ -53,4 +53,4 @@ Bonds crossing the cell boundary are not drawn, and displayed positions are not 
 
 -----
 
-*This page documents **Cell Editor v0.5.1**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Cell Editor v0.5.2**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

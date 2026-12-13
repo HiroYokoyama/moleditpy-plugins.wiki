@@ -109,4 +109,4 @@ v2.1.0 から、ほかのプラグインは `mw.moleditpy_cif_viewer`（`api_ver
 
 -----
 
-*このページは **CIF Viewer v2.1.1** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CIF Viewer v2.1.2** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
