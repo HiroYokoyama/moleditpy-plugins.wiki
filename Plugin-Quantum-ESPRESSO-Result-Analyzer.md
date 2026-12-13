@@ -1,7 +1,7 @@
 # Plugin: Quantum ESPRESSO Result Analyzer
 
 > [!WARNING]
-> **Upgrade to v0.4.1 if you used v0.3.2 or earlier.** Earlier versions had silent bugs ("Wrong results") including counting fixed-atom (`if_pos`) force components in RMS/max forces and arrows, marking converged damped-dynamics relaxations as unconverged, and using starting-cell k-point weights for `vc-relax` DOS/bands. Versions up to 0.4.0 also had display issues fixed in 0.4.1.
+> **Upgrade to v0.4.2 if you used v0.4.1 or earlier.** Earlier versions had silent bugs ("Wrong results") including treating non-magnetic spin-orbit (`lspinorb = .true.`) runs as 2 electrons per band, reporting negative band gaps on overlapping bands, merging different-$l$ SOC PDOS curves by $j$ under Element/Atom grouping, failing on SOC `projwfc.x` fat-bands, dropping `fleig` mass-weighting on quoted `/` paths or default filenames, and fixed-atom (`if_pos`) force / `vc-relax` k-point bugs (<= 0.3.2).
 
 **Quantum ESPRESSO Result Analyzer** reads Quantum ESPRESSO `pw.x` output (`.out`, `.log`, `.pwo`) and presents it in modeless analysis windows beside MoleditPy's 3D view: structure and unit cell, supercell display, SCF trace, band structure and band gap, DOS, forces, optimization/MD trajectories, and post-processing outputs (`projwfc.x`, `dos.x`, `bands.x`, `matdyn.x`, `ph.x`/`dynmat.x`, `epsilon.x`). The parsers and displays are checked against real Quantum ESPRESSO 7.4.1 outputs.
 
@@ -50,4 +50,4 @@ There is no molecular orbital window: `pw.x` uses a plane-wave basis and does no
 
 -----
 
-*This page documents **Quantum ESPRESSO Result Analyzer v0.4.1**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Result Analyzer v0.4.2**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

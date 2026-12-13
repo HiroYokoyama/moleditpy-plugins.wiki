@@ -1,7 +1,7 @@
 # Plugin: Quantum ESPRESSO Result Analyzer（日本語）
 
 > [!WARNING]
-> **v0.3.2 以前をお使いの方は v0.4.1 へ更新してください。** 以前のバージョンには、`if_pos` で固定した原子の力成分を RMS/最大力や矢印に含めていた問題、減衰動力学（damped）relax の収束を未収束と判定していた問題、`vc-relax` の DOS/バンドで初期セルの k 点重みを使っていた問題（Wrong results）がありました。0.4.0 以前の表示不具合も 0.4.1 で修正済みです。
+> **v0.4.1 以前をお使いの方は v0.4.2 へ更新してください。** 以前のバージョンには、非磁性のスピン軌道相互作用（`lspinorb = .true.`）計算を 1 バンド 2 電子として扱う問題、バンド重なり系で負のバンドギャップを出す問題、SOC PDOS の Element/Atom 合算時に $j$ で分割される問題、SOC `projwfc.x` fat-bands の失敗、`/` を含む引用符パスやデフォルト名での `fleig` 質量重み付け抜け、および `if_pos` 固定原子の力や `vc-relax` の k 点重みの不具合（0.3.2 以前）などの `Wrong results` がありました。
 
 **Quantum ESPRESSO Result Analyzer** は、Quantum ESPRESSO の `pw.x` 出力（`.out`、`.log`、`.pwo`）を読み込み、MoleditPy の 3D ビューの横にモードレスの解析ウィンドウで表示します。構造と単位胞、スーパーセル表示、SCF 推移、バンド構造とバンドギャップ、DOS、力、最適化/MD 軌跡、およびポストプロセス出力（`projwfc.x`、`dos.x`、`bands.x`、`matdyn.x`、`ph.x`/`dynmat.x`、`epsilon.x`）に対応し、実際の Quantum ESPRESSO 7.4.1 出力で検証しています。
 
@@ -50,4 +50,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Result Analyzer v0.4.1** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Result Analyzer v0.4.2** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
