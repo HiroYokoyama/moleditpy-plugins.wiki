@@ -82,4 +82,4 @@ The full specification is [`docs/TRAJECTORY_API.md`](https://github.com/HiroYoko
 
 -----
 
-*This page documents **MD Trajectory Viewer v0.1.1**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MD Trajectory Viewer v0.1.2**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
