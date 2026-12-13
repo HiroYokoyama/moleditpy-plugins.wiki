@@ -77,4 +77,4 @@ Shielding tensors and NICS data use the corresponding ORCA calculation. Cube inp
 
 -----
 
-*This page documents **ORCA NICS Analyzer v0.8.2**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA NICS Analyzer v0.8.3**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
