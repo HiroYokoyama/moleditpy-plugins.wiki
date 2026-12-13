@@ -76,4 +76,4 @@ For a GROMACS run, convert the binary trajectory first, for example `gmx trjconv
 
 -----
 
-*This page documents **Trajectory Analysis v0.1.3**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Trajectory Analysis v0.1.4**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
