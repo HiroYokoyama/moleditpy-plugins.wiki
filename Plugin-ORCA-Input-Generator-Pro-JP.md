@@ -35,7 +35,7 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 | **Simple Input Line (`!`)** | ORCA のルートライン — 直接編集するか、**Builder...** ボタン（[§3](#3-キーワードビルダー) を参照）から対話的に組み立てます。 |
 | **Molecular Specification** | 電荷とスピン多重度のフィールド。 |
 | **Coordinate Format** | 座標ブロックの書式（例：プレーンな xyz）を選択します。「XYZ File (xyzfile)」を選ぶと **Use Job Manager relay tag** チェックボックスが現れ、ファイル名にリテラルな名前の代わりに編集可能なタグ（既定値 `[prevfile:.xyz]`）を入れられます — 入力を提出する際に [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインがこれを、選択したジョブの実際の座標ファイルに解決します。**Save as Default** でタグ文字列を新規ドキュメント用の既定値として保存できます。 |
-| **Advanced Blocks** | ブロックテンプレートのドロップダウンと **Insert** ボタン — 24 種類の ORCA テンプレート（`%output`、`%eprnmr`、`%scf`、`%geom`、`%elprop`、`%plots`、`%tddft`、`%cis`、`%rocis`、`%mrci`、`%casscf`、`%mdci`、`%neb`、`%md`、`%compound`、`%basis`、`%cpcm`、`%rel`、`%mp2`、`DFT Grid (DefGrid2)`、`%frag`、`%freq`、`%loc`、`%esd`）のうち1つについて、対応する入力を挿入します。DFT Grid は `%dft` ブロックではなく `! DefGrid2` を出力します。一部のブロックは座標ブロックより前に、それ以外は後に置く必要があるため、サブタブで生のブロックエディタが **Pre-Coord** と **Post-Coord** の2つのタブに分かれています。 |
+| **Advanced Blocks** | 一部のブロックは座標ブロックより前に、それ以外は後に置く必要があるため、生のブロックエディタが **Pre-Coord** と **Post-Coord** の2つのタブに分かれています。v4.4.0 からブロックテンプレート一覧はキーワードビルダーの **Blocks** タブへ統合され、Apply 時にメインダイアログへ同期されます。 |
 | **ONIOM (QM/QM2)** | 2層の減算型 ONIOM で、設定欄の一番下、Second Job の直前にあります。**Assign QM Region...** で QM 領域（高レベル側）を選ぶダイアログが開きます。選ぶのは QM 側で、MM/QM2 側ではありません。選ばなかった原子はすべて QM2 で計算されます。3D ビューでのピッキングと「QM」ラベルは、このダイアログを開いている間だけ有効です。*Molecule* モードではクリックした原子がつながる分子全体を、*Atom* モードでは原子1つを追加・解除します（Move Group / Move Selected Atoms と同じ動作）。選択は積み重なり、**Clear** で空にします。**Box Selection: ON** にすると、矩形をドラッグして中の原子をまとめて追加できます（*Molecule* モードではその分子全体。Move Selected Atoms と同じ操作）。0始まりの番号を直接入力することもできます。**Color by Layer** で 3D ビューを色分けし（QM 赤、QM2 青）、以後のピッキングにも追従します。**Reset Colors** で色を戻します。QM2 法は `QM/XTB`、`QM/HF-3C`、`QM/PM3` など、またはカスタムの `QM/QM2`（`QM2CUSTOMMETHOD` と `QM2CUSTOMBASIS`）から選びます。ORCA 6.1 マニュアルの形式どおり、`QM/...` キーワードと、`QMAtoms {0:1 3:8} end`、`Charge_Total`、`Mult_Total` を含む `%qmmm` ブロックを書き出します。ONIOM 有効時、上の電荷・多重度は QM 領域のものです。系全体の値は ONIOM を最初に有効にしたときに上の値から引き継ぎます。振動計算には `NumFreq` を使ってください。 |
 | **Second Job (`$new_job`)** | ORCA の複合マルチジョブ構文用の、完全に独立したミニフォーム — 独自のリソース/`%maxcore`、独自の Simple Input Line、独自の Coordinates グループ、独自の任意 `%` ブロックを持ちます。ジョブ2が `* xyzfile` でジョブ1の構造を読み、ファイル名が空欄の場合は、ORCA がその構造を書き出す名前（保存した `.inp` の名前に `.xyz`）を使います。 |
 | **Input Preview** | 完全な `.inp` テキストを直接編集できます。読み込み・直接編集した原文を優先し、**Reset/Refresh Preview** を押した場合に設定と表示構造から再生成します。 |
@@ -46,7 +46,7 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 
 ## 3. キーワードビルダー
 
-Simple Input Line の **Builder...** をクリックすると、`!` ルートラインを部品ごとに組み立てるタブ付きサブダイアログが開きます。下部には組み立て中の行を表示する **Keyword Preview** ストリップがあります。ビルダーを閉じると、結果はメインダイアログに書き戻されます。既存のルートのうちビルダーに対応するコントロールがないもの — `D3`、`UKS`、`DefGrid3` などのキーワードや、`MaxIter 500` などの `%` ブロック行 — は削除されずにそのまま引き継がれます。
+Simple Input Line の **Builder...** をクリックすると、`!` ルートラインと `%` ブロックを部品ごとに組み立てるタブ付きサブダイアログが開きます。上部には **ORCA バージョンセレクタ**（`ORCA 7` / `6` / `5` / `4`、既定は `7`）、下部には組み立て中の行を表示する **Keyword Preview** ストリップがあります。選択バージョンで未対応のキーワードやブロックテンプレートはグレー表示・対応範囲ラベル付きになり、バージョン切替時も既存のルートキーワードは削除されずに保持されます。v4.4.2 からは、グローバル設定（ORCA バージョン、Auto Suffix）は変更の都度ではなくメインダイアログを閉じるときに一度だけ `settings.json` へ保存されます。Apply でルートと Blocks タブの内容がメインダイアログへ書き戻され、Cancel では変更されません。既存のルートのうちビルダーに対応するコントロールがないもの — `D3`、`UKS`、`DefGrid3` などのキーワードや、`MaxIter 500` などの `%` ブロック行 — は削除されずにそのまま引き継がれます。
 
 ### 3.1 Job Type
 
@@ -97,6 +97,11 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 
 プロパティ・出力トグル：NBO、NPA、ChElPG、Hirshfeld/CM5、UCO、UNO、FOD、Polarizability と Hyperpolarizability（`%elprop` として出力）、EPR g テンソルと ZFS（`%eprnmr` として出力）、RI-SOMF(1X) スピン軌道相互作用、NoRI、FrozenCore/NoFrozenCore、LargePrint/MiniPrint/PrintBasis、KeepDens/KeepInts。
 
+### 3.7 Blocks・Search
+
+- **Blocks** タブ（v4.4.0–4.4.1）：ORCA 7 テンプレート（`%method (GPU)`、`%moist`、`%dhs`、`GhostFrags` 対応の `%frag`）、ORCA 6 テンプレート（`%goat`、`%docker`、`%solvator`、`%compound`）、さらに `%irc`、`%nbo`、`%symmetry`、`%xtb`、`%vpt2`、`%mecp`、`%conical`、`%eda` を含む全ブロックテンプレート一覧を備え、手編集を上書きせずに Pre-Coord / Post-Coord 欄へ追記します。Job Type で NEB / MD / IRC を選ぶと対応テンプレートが一度だけ自動追記されます。
+- **Search** タブ：ORCA 4〜7 の全シンプルキーワードとブロックテンプレートをバージョン対応表示付きで検索できます。
+
 -----
 
 ## 4. 典型的なワークフロー
@@ -132,4 +137,4 @@ ORCA の初期 Hessian は `%geom Calc_Hess true`、MD は `Initvel` / `Thermost
 
 -----
 
-*このページは **ORCA Input Generator Pro v4.3.2** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v4.4.2** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

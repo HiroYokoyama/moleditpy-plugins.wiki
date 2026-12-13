@@ -35,7 +35,7 @@ Opening `Export ▸ ORCA Input...` shows a single window with these sections, to
 | **Simple Input Line (`!`)** | The ORCA route line — directly editable, or built interactively via the **Builder...** button (see [§3](#3-the-keyword-builder)). |
 | **Molecular Specification** | Charge and multiplicity fields. |
 | **Coordinate Format** | Selects how the geometry block is written (e.g. plain xyz). Choosing "XYZ File (xyzfile)" reveals a **Use Job Manager relay tag** checkbox that fills the filename with an editable tag (`[prevfile:.xyz]` by default) instead of a literal name — the [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) plugin resolves it to the real geometry from whichever job you pick when the input is submitted, and **Save as Default** remembers the tag text for new documents. |
-| **Advanced Blocks** | A block-template dropdown + **Insert** button that inserts one of 24 ORCA input templates: `%output`, `%eprnmr`, `%scf`, `%geom`, `%elprop`, `%plots`, `%tddft`, `%cis`, `%rocis`, `%mrci`, `%casscf`, `%mdci`, `%neb`, `%md`, `%compound`, `%basis`, `%cpcm`, `%rel`, `%mp2`, `DFT Grid (DefGrid2)`, `%frag`, `%freq`, `%loc`, `%esd`. DFT Grid emits `! DefGrid2` instead of a `%dft` block. A sub-tab widget splits the raw block editor into **Pre-Coord** and **Post-Coord** tabs, since some blocks must appear before the coordinate block and others after. |
+| **Advanced Blocks** | Raw block editor split into **Pre-Coord** and **Post-Coord** tabs (since some blocks must appear before the coordinate block and others after). From v4.4.0, the block template library lives in the Keyword Builder's **Blocks** tab and syncs back on Apply. |
 | **ONIOM (QM/QM2)** | Two-layer subtractive ONIOM, at the bottom of the settings just above Second Job. **Assign QM Region...** opens a dialog for picking the QM region (the high level). You pick the QM side, not the MM/QM2 side: every atom you do not pick is computed at QM2. Picking and the "QM" labels in the 3D view are active only while that dialog is open. In *Molecule* mode a click adds or removes the clicked atom's whole connected molecule (as in Move Group); in *Atom* mode it adds or removes one atom (as in Move Selected Atoms). Selections accumulate, and **Clear** empties them. **Box Selection: ON** lets you drag a rectangle to add every atom inside it (in *Molecule* mode, their whole molecules), as in Move Selected Atoms. The 0-based indices can also be typed. **Color by Layer** colors the 3D view (QM red, QM2 blue) and follows later picks; **Reset Colors** removes the colors. Choose the QM2 method: `QM/XTB`, `QM/HF-3C`, `QM/PM3`, ..., or `QM/QM2` with `QM2CUSTOMMETHOD` and `QM2CUSTOMBASIS`. The generator writes the `QM/...` keyword and a `%qmmm` block with `QMAtoms {0:1 3:8} end`, `Charge_Total` and `Mult_Total`, as in the ORCA 6.1 manual. With ONIOM on, the Charge/Mult above are the QM region's; the whole-system values are taken from them when ONIOM is first enabled. Use `NumFreq`. |
 | **Second Job (`$new_job`)** | A full parallel mini-form — its own resources/`%maxcore`, its own Simple Input Line, its own Coordinates group, and its own optional `%` blocks — for ORCA's compound multi-job syntax. When Job 2 reads Job 1's geometry through `* xyzfile` and no filename is given, it uses the name ORCA writes that geometry to: the saved `.inp` name with `.xyz`. |
 | **Input Preview** | Editable view of the complete `.inp` text. Loaded or directly edited text takes priority; **Reset/Refresh Preview** explicitly rebuilds it from controls and the displayed structure. |
@@ -46,7 +46,7 @@ Opening `Export ▸ ORCA Input...` shows a single window with these sections, to
 
 ## 3. The Keyword Builder
 
-Clicking **Builder...** on the Simple Input Line opens a tabbed sub-dialog that assembles the `!` route line piece by piece, with a **Keyword Preview** strip at the bottom showing the line as it's built. Closing the builder writes the result back into the main dialog. Anything in the existing route that the builder has no control for — a keyword such as `D3`, `UKS` or `DefGrid3`, or a `%`-block line such as `MaxIter 500` — is carried through unchanged rather than dropped.
+Clicking **Builder...** on the Simple Input Line opens a tabbed sub-dialog that assembles the `!` route line and `%` blocks piece by piece, with an **ORCA version selector** (`ORCA 7` / `6` / `5` / `4`, default `7`) at the top and a **Keyword Preview** strip at the bottom. Version-gated keywords and block templates outside the selected version are greyed and labelled with their valid range, while existing route keywords are always preserved on version switches. From v4.4.2, global preferences (ORCA version, Auto Suffix) are saved to `settings.json` once when the main dialog closes rather than on every toggle. Closing the builder with Apply writes the route and Blocks tab texts back into the main dialog; Cancel leaves both unchanged. Anything in the existing route that the builder has no control for — a keyword such as `D3`, `UKS` or `DefGrid3`, or a `%`-block line such as `MaxIter 500` — is carried through unchanged rather than dropped.
 
 ### 3.1 Job Type
 
@@ -97,6 +97,11 @@ A table (columns: Type, Indices, Value, Scan?, Start, End, Steps) built by **cli
 
 Property and print toggles: NBO, NPA, ChElPG, Hirshfeld/CM5, UCO, UNO, FOD, Polarizability and Hyperpolarizability (written as `%elprop`), EPR g-tensor and ZFS (written as `%eprnmr`), RI-SOMF(1X) spin–orbit coupling, NoRI, FrozenCore/NoFrozenCore, LargePrint/MiniPrint/PrintBasis, and KeepDens/KeepInts.
 
+### 3.7 Blocks & Search
+
+- **Blocks** tab (v4.4.0–4.4.1): houses the full ORCA block template library — including ORCA 7 templates (`%method (GPU)`, `%moist`, `%dhs`, updated `%frag` with `GhostFrags`), ORCA 6 templates (`%goat`, `%docker`, `%solvator`, `%compound`), and `%irc`, `%nbo`, `%symmetry`, `%xtb`, `%vpt2`, `%mecp`, `%conical`, `%eda` — inserting into editable Pre-Coord / Post-Coord boxes without overwriting manual edits. Choosing NEB, MD, or IRC in Job Type appends its corresponding template once.
+- **Search** tab: searches the full ORCA 4–7 simple-keyword and block-template catalog with version compatibility labels.
+
 -----
 
 ## 4. Typical workflow
@@ -132,4 +137,4 @@ Generated charge/spin, CPU and memory settings, and automatic references chosen 
 
 -----
 
-*This page documents **ORCA Input Generator Pro v4.3.2**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v4.4.2**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
