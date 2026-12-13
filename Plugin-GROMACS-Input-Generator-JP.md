@@ -24,7 +24,7 @@
 - `conf.gro`：ボックスは分子の `moleditpy_cell`（三斜晶も可）、CIF Viewer のセル、余白付きの外接ボックス、または長さと角度の直接指定から取ります。
 - `topol.top` と、分子タイプごとの `.itp`。
 - `em.mdp`、`nvt.mdp`、`npt.mdp`、`md.mdp`。
-- `index.ndx`：System、Protein、Water、Ion、Water_and_ions、Other、non-Water の各グループ。
+- `index.ndx`：System、Protein、Water、Ion、Water_and_ions、non-Water_and_ions、Other、non-Water の各グループ。
 - `run.sh` と `run.bat`：`gmx grompp` と `gmx mdrun` を段階ごとに順に実行します。
 
 **Save files...** でフォルダーに保存します。

@@ -24,7 +24,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue, and [MD Syste
 - `conf.gro` with the box: the molecule's `moleditpy_cell` (triclinic cells included), the CIF Viewer cell, a padded bounding box, or explicit lengths and angles.
 - `topol.top` and one `.itp` per molecule type.
 - `em.mdp`, `nvt.mdp`, `npt.mdp`, `md.mdp`.
-- `index.ndx` with System, Protein, Water, Ion, Water_and_ions, Other and non-Water groups.
+- `index.ndx` with System, Protein, Water, Ion, Water_and_ions, non-Water_and_ions, Other and non-Water groups.
 - `run.sh` and `run.bat`, which chain `gmx grompp` and `gmx mdrun` through the stages.
 
 **Save files...** writes them to a folder.
