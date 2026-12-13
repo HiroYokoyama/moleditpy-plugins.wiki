@@ -30,8 +30,9 @@
 - **バンド・バンドギャップ・DOS**：k 経路に沿った固有値（隣接する `.in` の `K_POINTS` の `!` コメントや立方晶 `ibrav` 既定値から高対称点ラベルを自動付与）、VBM/CBM マーカー付きの直接・間接バンドギャップ、スピン分解対応の幅広げ DOS。
 - **力**：原子ごとの力（Ry/Bohr、`if_pos` で固定された成分を除外）と、エネルギー・力・圧力の収束しきい値グラフ（`etot_conv_thr`、`forc_conv_thr`、`press_conv_thr`）。
 - **最適化 / MD**：`relax`、`vc-relax`、`md`、`vc-md` のステップごとのエネルギー推移・3D 再生・GIF 出力。`vc-relax` の **Cell** タブ（格子定数・角度・体積）および MD 用の **MD** タブ（温度、運動・ポテンシャル・保存エネルギー、1 ps あたりのドリフト）。
-- **ポストプロセス**：同じフォルダにある `projwfc.x`（PDOS、ファットバンド、Löwdin 電荷）、`dos.x`（DOS と積分 DOS）、`bands.x`（バンド対称性表現）、`matdyn.x`（フォノン分散、フォノン DOS、`flvec`/`fleig` による位相 `exp(iq·R)` 付きスーパーセル振動アニメーション）、`ph.x`/`dynmat.x`（Γ 点の IR/Raman モード）、`epsilon.x`（誘電関数・EELS）の出力を自動検出して表示します。
+- **ポストプロセス**：同じフォルダにある `projwfc.x`（PDOS、ファットバンド、Löwdin 電荷）、`dos.x`（DOS と積分 DOS）、`bands.x`（バンド対称性表現）、`matdyn.x`（フォノン分散、フォノン DOS、全 QE `ibrav` ブラベー格子対応の位相 `exp(iq·R)` 付きスーパーセル振動アニメーション）、`ph.x`/`dynmat.x`（Γ 点の IR/Raman モード）、`epsilon.x`（誘電関数・EELS）の出力を自動検出して表示します。
 - **エクスポート**：表・グラフの CSV、グラフ PNG、GIF アニメーション、および **File ▸ Export Structure** / **Save Frame** からの CIF（P1）・POSCAR（`if_pos` を Selective dynamics として保持）出力。
+- **コマンドライン（ヘッドレス）**：`moleditpy -r quantum_espresso_result_analyzer parse FILE [--json] [-s SECTION]` および `xyz FILE [--all] [-o PATH]` により、GUI を開かずにサマリー・JSON 出力や XYZ 軌跡の抽出ができます。
 
 `.out` と `.log` はほかのプログラムと共通の拡張子なので、まずヘッダーを確認し、ほかのプログラムの出力はそれを扱うプラグインに渡します。
 
@@ -50,4 +51,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Result Analyzer v0.4.2** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Result Analyzer v0.5.0** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

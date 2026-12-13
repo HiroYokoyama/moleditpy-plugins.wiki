@@ -30,8 +30,9 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Bands, band gap and DOS**: eigenvalues along the k-path (with automatic high-symmetry labels from the sibling `.in` `K_POINTS` `!` comments or cubic `ibrav` defaults), direct/indirect band gap with VBM/CBM markers, and broadened spin-resolved DOS.
 - **Forces**: per-atom forces in Ry/Bohr (respecting `if_pos` fixed components) and a convergence threshold graph (`etot_conv_thr`, `forc_conv_thr`, `press_conv_thr`).
 - **Optimization / MD**: energy against step for `relax`, `vc-relax`, `md`, and `vc-md` with 3D playback and GIF export; **Cell** tab (lengths, angles, volume) for `vc-relax`; **MD** tab (temperature, kinetic/potential/conserved energy, drift per ps) for MD runs.
-- **Post-processing**: auto-discovers sibling files from `projwfc.x` (PDOS, fat bands, Löwdin charges), `dos.x` (DOS + integrated DOS), `bands.x` (band symmetry representations), `matdyn.x` (phonon dispersion, phonon DOS, and `flvec`/`fleig` supercell mode animation with `exp(iq·R)` phase), `ph.x`/`dynmat.x` (Γ-point IR/Raman modes), and `epsilon.x` (dielectric function and EELS).
+- **Post-processing**: auto-discovers sibling files from `projwfc.x` (PDOS, fat bands, Löwdin charges), `dos.x` (DOS + integrated DOS), `bands.x` (band symmetry representations), `matdyn.x` (phonon dispersion, phonon DOS, and `flvec`/`fleig` supercell mode animation with `exp(iq·R)` phase across all QE `ibrav` Bravais lattices), `ph.x`/`dynmat.x` (Γ-point IR/Raman modes), and `epsilon.x` (dielectric function and EELS).
 - **Export**: CSV from tables and plots, PNG graphs, GIF animations, and CIF (P1) / POSCAR (preserving `if_pos` as Selective dynamics) via **File ▸ Export Structure** or **Save Frame**.
+- **Command line (headless)**: `moleditpy -r quantum_espresso_result_analyzer parse FILE [--json] [-s SECTION]` and `xyz FILE [--all] [-o PATH]` inspect outputs or extract XYZ trajectories without opening a GUI window.
 
 `.out` and `.log` are shared with other programs, so the header is checked first and another program's output goes on to the plugin that handles it.
 
@@ -50,4 +51,4 @@ There is no molecular orbital window: `pw.x` uses a plane-wave basis and does no
 
 -----
 
-*This page documents **Quantum ESPRESSO Result Analyzer v0.4.2**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Result Analyzer v0.5.0**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
