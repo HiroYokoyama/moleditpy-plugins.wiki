@@ -410,4 +410,6 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.2.0 では、空白を含むディレクトリから旧 SCP で結果を取得できない不具合と、PBS/SGE の予定開始が PC と接続先の時差でずれる不具合を修正しました。予定日時は接続先で、その日付のタイムゾーン規則に従って生成します。別の[実スケジューラ検証ワークフロー](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md)では、使い捨ての SLURM・OpenPBS・Grid Engine と実際の SSH 接続で合成ジョブを検証できます。**手動専用**で、起動スクリプトも保持しており、通常の push・PR・リリースでは実行されません。単一ノードでの結果は、全 Torque／商用 UGE の版や MPI・GPU・施設固有の設定を保証するものではありません。
 
-*このページは **Job Manager v3.21.3** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+3.22.0 からは **Hosts... → Export...** / **Import...** でホスト設定（および任意のプリセット一式）を `.pmejhst` 形式の JSON ファイルとして共有できます。ローカル固有パスや認証情報（`key_path`、`equal_path`、`server_id`、`server_key_path`、`server_ca_file`）はエクスポート時に除外・インポート時に無視されます。任意の文字列欄に `{{ASK}}` / `{{ASK:ラベル}}` / `{{ASK:ラベル|既定値}}` を書いておくと、インポート時に 1 枚のダイアログでまとめて入力を尋ね（同じラベルは 1 回だけ）、空欄は空欄のまま維持されます。
+
+*このページは **Job Manager v3.22.0** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
