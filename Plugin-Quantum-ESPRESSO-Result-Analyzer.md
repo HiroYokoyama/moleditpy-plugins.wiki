@@ -24,7 +24,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Analyses
 
-- **Structure, unit cell and supercell**: loads the final structure and unit cell box into MoleditPy's 3D view, stores `moleditpy_cell` on the molecule (**File ▸ Attach Unit Cell**), and repeats up to `10 × 10 × 10` as a supercell (`2x2x2` / `3x3x3` shortcuts; the box stays the original cell, and **Box: cell / Box: whole** switches to one box around the whole supercell).
+- **Structure, unit cell and supercell**: loads the final structure and unit cell box into MoleditPy's 3D view, stores `moleditpy_cell` on the molecule (**File ▸ Attach Unit Cell**), and repeats up to `10 × 10 × 10` as a supercell (`1x1x1` / `2x2x2` / `3x3x3` shortcuts; the box stays the original cell, and **Box: cell / Box: whole** switches to one box around the whole supercell).
 - **Properties**: calculation type, QE version, termination status, MPI processes / OpenMP threads, energies, BFGS steps, k-points, Fermi energy / highest occupied level, and timing.
 - **SCF trace**: total energy, estimated accuracy, and magnetization per SCF iteration across every SCF in the run.
 - **Bands, band gap and DOS**: eigenvalues along the k-path (with automatic high-symmetry labels from the sibling `.in` `K_POINTS` `!` comments or cubic `ibrav` defaults), direct/indirect band gap with VBM/CBM markers, and broadened spin-resolved DOS.
@@ -51,4 +51,4 @@ There is no molecular orbital window: `pw.x` uses a plane-wave basis and does no
 
 -----
 
-*This page documents **Quantum ESPRESSO Result Analyzer v1.1.0**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Result Analyzer v1.1.1**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

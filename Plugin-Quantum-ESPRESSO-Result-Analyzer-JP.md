@@ -24,7 +24,7 @@
 
 ## 1. 解析機能
 
-- **構造・単位胞・スーパーセル**：最終構造と単位胞ボックスを MoleditPy の 3D ビューに表示し、`moleditpy_cell` として分子に記録します（**File ▸ Attach Unit Cell**）。最大 `10 × 10 × 10` のスーパーセル表示に対応します（`2x2x2` / `3x3x3` のショートカット付き。ボックスは元の単位胞のままで、**Box: cell / Box: whole** でスーパーセル全体のボックスに切り替えられます）。
+- **構造・単位胞・スーパーセル**：最終構造と単位胞ボックスを MoleditPy の 3D ビューに表示し、`moleditpy_cell` として分子に記録します（**File ▸ Attach Unit Cell**）。最大 `10 × 10 × 10` のスーパーセル表示に対応します（`1x1x1` / `2x2x2` / `3x3x3` のショートカット付き。ボックスは元の単位胞のままで、**Box: cell / Box: whole** でスーパーセル全体のボックスに切り替えられます）。
 - **Properties**：計算種別、QE バージョン、終了状態、MPI プロセス数 / OpenMP スレッド数、エネルギー内訳、BFGS ステップ数、k 点、フェルミ準位 / 最高占有準位、計算時間。
 - **SCF の推移**：ジョブ中のすべての SCF について、反復ごとの全エネルギー・推定精度・磁化をプロットします。
 - **バンド・バンドギャップ・DOS**：k 経路に沿った固有値（隣接する `.in` の `K_POINTS` の `!` コメントや立方晶 `ibrav` 既定値から高対称点ラベルを自動付与）、VBM/CBM マーカー付きの直接・間接バンドギャップ、スピン分解対応の幅広げ DOS。
@@ -51,4 +51,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Result Analyzer v1.1.0** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Result Analyzer v1.1.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
