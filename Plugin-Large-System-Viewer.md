@@ -5,12 +5,12 @@
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_large_system_viewer`](https://github.com/HiroYokoyama/moleditpy_large_system_viewer) |
-| Author | HiroYokoyama |
+| Author | HiroYokoyama, co-authored with 13ray0914 (Rei Hamaguchi) |
 | Supported OS | Windows, macOS, Linux, WSL (MoleditPy installed with pip; not the packaged exe/app builds) |
 | Supported Python | `>=3.10, <3.15` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | **Large System (Fast)** 3D style + toolbar + `Settings ▸ Large System Viewer Settings...`; opener for `.pdb`, `.ent`, `.gro`, `.xyz`, `.sdf` |
+| Menu location | **Large System (Fast)** 3D style + toolbar + `Settings ▸ Large System Viewer Settings...`; `View ▸ Along Axis ▸ From +X / +Y / +Z`, `View ▸ Toggle Orthographic Projection`; opener for `.pdb`, `.ent`, `.gro`, `.xyz`, `.sdf` |
 | Extra dependencies | none |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue. It is required by [MD System Builder](./Plugin-MD-System-Builder), whose solvated boxes are too large for MoleditPy's standard styles.
@@ -23,7 +23,9 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It is require
 
 - **Large System (Fast) style**: atoms and bonds are drawn by VTK's impostor mapper on the GPU, so 100,000 atoms open in under a second and rotate smoothly. It can be chosen from the 3D Style menu for any structure.
 - **Ask before switching**: when a structure above the threshold (2,000 atoms by default) arrives under another style, the plugin asks whether to switch; "Do not ask again" remembers the answer.
-- **Representations**: Ball and Stick, Spacefill, Licorice, Ribbon, Ribbon + Ligands. Ribbons are coloured by secondary structure, rainbow from N to C terminus, by chain, or one colour, with ribbon and atom opacity.
+- **Representations**: Ball and Stick, Spacefill, Licorice, Surface, Ribbon, Ribbon + Ligands. Ribbons are coloured by secondary structure, rainbow from N to C terminus, by chain, or one colour, with ribbon and atom opacity. **Surface** (from 1.1.0) is a sampled van der Waals envelope, recomputed for each frame and on a coarser grid for large boxes.
+- **Named selections** (from 1.1.0): on the **Selections** tab, type an expression such as `resname POPC`, `water`, `chain A and resid 12-20` or `element N`, optionally followed by `as <name>`. Each group can be shown or hidden and given its own representation, opacity and colour, so the solvent can be made translucent or a Surface, or a ligand drawn as coloured spacefill over a ribbon. When groups overlap, the most recently customised one wins. In Ribbon mode a new group without protein atoms (water, ligands, ions) starts in the ligand style so it is visible at once. Projects remember the groups.
+- **Camera views** (from 1.1.0): **View ▸ Along Axis ▸ From +X / +Y / +Z** looks at the current centre from a positive axis, keeping the zoom. **View ▸ Toggle Orthographic Projection** switches MoleditPy's own Projection Mode setting (Settings ▸ 3D), so the choice survives redraws, stays in step with the settings dialog and is saved.
 - **Trajectories**: multi-model PDB, GRO, multi-frame XYZ and multi-record SDF play with first / previous / play / next / last, a slider, frame rate, step and loop (with dark-mode-adapted playback icons from 1.0.2–1.0.3). PDB, GRO and XYZ frames are read lazily from a memory-mapped file, so long trajectories are never loaded whole; SDF records are read into memory when the file opens.
 - **Frame titles**: each frame's title, the XYZ comment line or the SDF molecule name, is shown beside the frame counter in the toolbar (shortened, with the full text in its tooltip), below the frame number in the Frames group (selectable) and in the status bar.
 - **Save GIF**: the toolbar and the Frames group write the frames as an animated GIF, with the frames per second, a frame step, a transparent background and High Quality (an adaptive palette per frame), the same options as ORCA Result Analyzer's GIF export.
@@ -47,12 +49,13 @@ The settings are on tabs, in a separate window or the right-hand panel, saved in
 | Tab | Settings |
 | :--- | :--- |
 | Structure | representation, frames per second, step, loop, play back and forth |
+| Selections | named groups: expression, show/hide, representation, opacity, colour |
 | Appearance | MoleditPy appearance on/off, atom and bond sizes, bond colours, specular, hydrogens, water, atom opacity, ligand style for Ribbon + Ligands |
 | Ribbon | colouring, helix / sheet / coil and single colours, widths, smoothness, opacity |
 | Box | show box, colour, line width, keep molecules whole across the box |
 | Behaviour | large-structure action (ask / always switch / keep), threshold, restoring the previous style for small structures, view-only limit, where the settings open, toolbar on/off and position |
 
-Projects (`.pmeprj`) remember the trajectory file, frame and representation, and reattach the trajectory on load. Files no longer at their saved paths are looked for in the project's own folder, so a moved project folder keeps its trajectory; a project saved in view-only mode opens its files again.
+Projects (`.pmeprj`) remember the trajectory file, frame, representation and named selections, and reattach the trajectory on load. Files no longer at their saved paths are looked for in the project's own folder, so a moved project folder keeps its trajectory; a project saved in view-only mode opens its files again.
 
 -----
 
@@ -61,13 +64,15 @@ Projects (`.pmeprj`) remember the trajectory file, frame and representation, and
 1. Open a `.pdb`, `.ent`, `.gro`, `.xyz` or `.sdf` file (File ▸ Open, File ▸ Import, the command line or drag and drop). Small single-frame files open as before.
 2. For a large structure, answer **Yes** to use the Fast style; the toolbar appears and the settings open beside the 3D view.
 3. Choose a representation and play the frames from the toolbar.
-4. To leave the Fast style, choose another style from MoleditPy's **3D Style** menu.
+4. Optionally add named selections on the **Selections** tab, for example `water as Solvent` with 15% opacity, to see a protein inside its solvent box.
+5. To leave the Fast style, choose another style from MoleditPy's **3D Style** menu.
 
 -----
 
 ## Usage notes
 
-- STL/OBJ export needs real meshes, which the Fast style does not create for atoms and bonds; switch to a standard style to export (a pure ribbon exports). 3D image export works.
+- STL/OBJ export needs real meshes, which the Fast style does not create for atoms and bonds; switch to a standard style to export. With the Ribbon representation the ribbon exports, together with any Surface groups, unless a named selection is drawn as atoms; hide those groups first. 3D image export works.
+- A Surface is recomputed for every frame, so playback with large surfaces is slower.
 - Atom labels, aromatic rings and stereo labels are not drawn in the Fast style. Double and triple bonds known from an SDF file or the MoleditPy molecule are drawn as parallel cylinders; aromatic bonds, and all bonds found by distance, are drawn as single bonds.
 - Bonds come from the first frame (distance test plus PDB `CONECT`), so the structure file should have whole molecules. Molecules split by the periodic box in later frames are made whole again.
 - Secondary structure comes from PDB `HELIX`/`SHEET` records; MD output without them is drawn as coil. Binary trajectories (XTC, TRR, DCD) are read with [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer).
@@ -82,4 +87,4 @@ Projects (`.pmeprj`) remember the trajectory file, frame and representation, and
 
 -----
 
-*This page documents **Large System Viewer v1.0.3**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Large System Viewer v1.1.0**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
