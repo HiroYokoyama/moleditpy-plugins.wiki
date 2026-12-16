@@ -10,7 +10,7 @@
 | Repository | [`moleditpy_quantum_espresso_result_analyzer`](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `.out` / `.log` / `.pwo` opener + `Extensions ▸ Quantum ESPRESSO Result Analyzer` |
@@ -51,4 +51,4 @@ There is no molecular orbital window: `pw.x` uses a plane-wave basis and does no
 
 -----
 
-*This page documents **Quantum ESPRESSO Result Analyzer v1.0.0**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Result Analyzer v1.0.4**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -7,7 +7,7 @@
 | Repository | [`moleditpy_large_system_viewer`](https://github.com/HiroYokoyama/moleditpy_large_system_viewer) |
 | Author | HiroYokoyama, co-authored with 13ray0914 (Rei Hamaguchi) |
 | Supported OS | Windows, macOS, Linux, WSL (MoleditPy installed with pip; not the packaged exe/app builds) |
-| Supported Python | `>=3.10, <3.15` |
+| Supported Python | `>=3.10` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | **Large System (Fast)** 3D style + toolbar + `Settings ▸ Large System Viewer Settings...`; `View ▸ Along Axis ▸ From +X / +Y / +Z`, `View ▸ Toggle Orthographic Projection`; opener for `.pdb`, `.ent`, `.gro`, `.xyz`, `.sdf` |

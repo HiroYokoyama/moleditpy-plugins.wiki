@@ -7,7 +7,7 @@
 | リポジトリ | [`moleditpy_cell_editor`](https://github.com/HiroYokoyama/moleditpy_cell_editor) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.10, <3.15` |
+| 対応 Python | `>=3.10` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | GPL-3.0-or-later |
 | メニュー位置 | `3D Edit ▸ Cell Editor...`（メインウィンドウ右側のパネルを開閉） |
@@ -53,4 +53,4 @@
 
 -----
 
-*このページは **Cell Editor v0.5.2** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Cell Editor v0.5.5** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

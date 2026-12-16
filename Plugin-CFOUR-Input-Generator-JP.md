@@ -7,7 +7,7 @@
 | リポジトリ | [`moleditpy_cfour_input_generator`](https://github.com/HiroYokoyama/moleditpy_cfour_input_generator) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `File ▸ Export ▸ CFOUR Input (ZMAT)...` + `Extensions ▸ CFOUR Input Generator` |
@@ -47,4 +47,4 @@ CFOUR のマニュアルでは、デカルト座標の入力は一点計算に�
 
 -----
 
-*このページは **CFOUR Input Generator v0.1.0** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CFOUR Input Generator v0.1.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

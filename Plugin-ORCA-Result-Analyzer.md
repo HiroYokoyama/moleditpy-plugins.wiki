@@ -10,7 +10,7 @@
 | Repository | [`moleditpy_orca_result_analyzer_plugin`](https://github.com/HiroYokoyama/moleditpy_orca_result_analyzer_plugin) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `.out` file opener (drag-and-drop or `File ▸ Import`) + `Extensions ▸ ORCA Result Analyzer` |
@@ -153,4 +153,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.0.1**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.0.4**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

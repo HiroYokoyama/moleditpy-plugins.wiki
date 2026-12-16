@@ -7,7 +7,7 @@ Records Python tracebacks when MoleditPy crashes in native code, including when 
 | Repository | [`moleditpy_crash_traceback_logger`](https://github.com/HiroYokoyama/moleditpy_crash_traceback_logger) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | None; starts automatically during plugin initialization |
@@ -31,4 +31,4 @@ See [Official Plugins](./Official-Plugins) and the [project README](https://gith
 
 -----
 
-*This page documents **Crash Traceback Logger v1.0.0**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Crash Traceback Logger v1.0.1**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

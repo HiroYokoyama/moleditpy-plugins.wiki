@@ -7,7 +7,7 @@
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/Plugin_Installer`) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー配置 | `Plugin ▸ Plugin Installer...` (メニュー先頭ヘッダー部に固定配置) |
@@ -131,4 +131,4 @@ moleditpy -r plugin_installer install pyscf_calculator
 
 -----
 
-*このページは **Plugin Installer v2026.12.12** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Plugin Installer v2026.12.16** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

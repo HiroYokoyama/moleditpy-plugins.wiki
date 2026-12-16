@@ -7,7 +7,7 @@
 | Repository | [`moleditpy_cif_viewer`](https://github.com/HiroYokoyama/moleditpy_cif_viewer) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `View ▸ CIF Viewer Panel` (dock panel) + `.cif` file opener + **Thermal Ellipsoids** 3D style |
@@ -109,4 +109,4 @@ From v2.1.0, other plugins can read the loaded structure through `mw.moleditpy_c
 
 -----
 
-*This page documents **CIF Viewer v2.1.2**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CIF Viewer v2.1.3**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

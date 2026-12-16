@@ -12,7 +12,7 @@
 | リポジトリ | [`moleditpy_gamess_result_analyzer`](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `.log` / `.out` のオープナー + `Extensions ▸ GAMESS Result Analyzer` |
@@ -94,4 +94,4 @@ moleditpy -r gamess_result_analyzer xyz job.log --all -o path.xyz # 全ステッ
 
 -----
 
-*このページは **GAMESS Result Analyzer v2.0.0** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GAMESS Result Analyzer v2.0.3** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

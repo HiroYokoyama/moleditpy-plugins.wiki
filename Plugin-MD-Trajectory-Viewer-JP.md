@@ -7,7 +7,7 @@
 | リポジトリ | [`moleditpy_md_trajectory_viewer`](https://github.com/HiroYokoyama/moleditpy_md_trajectory_viewer) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL（Large System Viewer と同じく、pip でインストールした MoleditPy） |
-| 対応 Python | `>=3.10, <3.15` |
+| 対応 Python | `>=3.10` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `MD ▸ Open Trajectory...`。`.xtc`、`.trr`、`.dcd` のオープナー（`File ▸ Import`、ドラッグ＆ドロップ、コマンドライン） |
@@ -82,4 +82,4 @@
 
 -----
 
-*このページは **MD Trajectory Viewer v0.1.2** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MD Trajectory Viewer v0.1.5** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

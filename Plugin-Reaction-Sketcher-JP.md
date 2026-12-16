@@ -7,7 +7,7 @@
 | リポジトリ | [`moleditpy_reaction_sketcher_plugin`](https://github.com/HiroYokoyama/moleditpy_reaction_sketcher_plugin) |
 | 作者 | HiroYokoyama |
 | 対応OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `Extensions ▸ Reaction Sketcher...`（2D キャンバス上部に専用ツールバーが追加されます） |
@@ -41,7 +41,7 @@
 
 - **括弧**: 遷移状態や繰り返し単位を囲む角括弧 `[...]`、丸括弧 `(...)`、波括弧 `{...}` を配置でき、電荷や注釈を付加できます。
 - **幾何図形**: 官能基や反応中心を強調するための円や楕円の描画。
-- **グループ化 (Ctrl+G / Ctrl+U)**: 複数の原子、結合、テキスト、矢印を選択して **Ctrl+G** で1つのグループにまとめ、まとめて移動・回転できます。**Ctrl+U** でグループ解除。
+- **グループ化 (Ctrl+G / Ctrl+U)**: 複数の原子、結合、テキスト、矢印を選択して **Ctrl+G** で1つのグループにまとめ、まとめて移動・回転できます。**Ctrl+U** でグループ解除。**Ctrl+G** は反応モードの中だけで効き、テキストを編集中は同じ **Ctrl+U** が下線になります。4.1.0 からは **Copy 2D Image** が **Ctrl+Alt+C** です（Ctrl+Shift+C は MoleditPy の Clear All のため）。反応モードを抜けるとこのショートカットは外れます。
 - **整列・均等配置**: 選択したアイテムを上端・下端・左右・中央に揃える整列機能や、等間隔に並べる均等配置機能を備えています。
 - **その場での反転**: 選択範囲をその重心まわりに左右／上下反転します。矢印やフリーハンドは厳密に鏡映され、片側括弧は向きが入れ替わり（`[` → `]`）、テキストは読める向きのまま保たれます。
 
@@ -72,4 +72,4 @@
 
 -----
 
-*このページは **Reaction Sketcher v4.0.1** を対象に、2026-10-28 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Reaction Sketcher v4.1.0** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

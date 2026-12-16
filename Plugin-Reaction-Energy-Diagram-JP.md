@@ -7,7 +7,7 @@
 | リポジトリ | [`moleditpy_energy_diagram`](https://github.com/HiroYokoyama/moleditpy_energy_diagram) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.10, <3.15` |
+| 対応 Python | `>=3.10` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `Extensions ▸ Reaction Energy Diagram...` + `.pmeedg` のオープナーとドロップハンドラー |
@@ -56,4 +56,4 @@
 
 -----
 
-*このページは **Reaction Energy Diagram v0.3.0** を対象に、2026-12-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Reaction Energy Diagram v0.3.2** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

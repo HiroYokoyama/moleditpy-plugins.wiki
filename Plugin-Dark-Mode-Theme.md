@@ -7,7 +7,7 @@
 | Source | [`plugins/Dark_Mode_Theme`](https://github.com/HiroYokoyama/moleditpy-plugins/tree/main/plugins/Dark_Mode_Theme) in moleditpy-plugins |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | none — applies automatically |

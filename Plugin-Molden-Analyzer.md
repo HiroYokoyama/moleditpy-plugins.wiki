@@ -10,7 +10,7 @@
 | Repository | [`moleditpy_molden_analyzer`](https://github.com/HiroYokoyama/moleditpy_molden_analyzer) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `.molden` / `.molden.input` / `.mold` file opener (drag-and-drop or `File ▸ Open`) + `Extensions ▸ Molden Analyzer` |
@@ -65,4 +65,4 @@ moleditpy -r molden_analyzer xyz file.molden --all      # every geometry step
 
 -----
 
-*This page documents **Molden Analyzer v1.0.0**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molden Analyzer v1.0.5**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

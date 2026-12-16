@@ -7,7 +7,7 @@
 | Repository | [`moleditpy_nics_placer`](https://github.com/HiroYokoyama/moleditpy_nics_placer) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `3D Edit ▸ NICS Placer...` and `3D Edit ▸ NICS Grid (2D, 3D)...` |

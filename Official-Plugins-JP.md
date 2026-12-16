@@ -117,11 +117,11 @@
 - [XYZ Editor (日本語)](./Plugin-XYZ-Editor-JP) — [EN](./Plugin-XYZ-Editor)
 - [xTB Optimizer (日本語)](./Plugin-xTB-Optimizer-JP) — [EN](./Plugin-xTB-Optimizer)
 
-特に断りのない限り、以下のすべてのプラグインは Windows、macOS、Linux、WSL および Python `>=3.9, <3.15` に対応しており、作者は HiroYokoyama です。
+特に断りのない限り、以下のすべてのプラグインは Windows、macOS、Linux、WSL および Python `>=3.9` に対応しており、作者は HiroYokoyama です。より新しい Python を必要とするプラグインは、各項目にそう書いてあります。
 
 -----
 
-## 一覧表（110件）
+## 一覧表（112件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -227,7 +227,9 @@
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis-JP) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF、MSD、RMSD/RMSF、回転半径、密度、エネルギー — **[詳細ページ](./Plugin-Trajectory-Analysis-JP)** |
 | [Molden Analyzer](./Plugin-Molden-Analyzer-JP) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` オープナー + `Extensions ▸ Molden Analyzer` | どのプログラムの Molden ファイルでも軌道・基準振動・最適化を表示 — **[詳細ページ](./Plugin-Molden-Analyzer-JP)** |
 | [Cell Editor](./Plugin-Cell-Editor-JP) | Editing, Utility | `3D Edit ▸ Cell Editor...` | 単位胞・空間群・対称性の編集。spglib、GPL-3.0-or-later — **[詳細ページ](./Plugin-Cell-Editor-JP)** |
-| [Tblite Calculator](./Plugin-Tblite-Calculator-JP) | DFT, Analysis | `Extensions ▸ Tblite Calculator...` | GFN-xTB の一点計算：電荷、軌道、結合次数、IP/EA — **[詳細ページ](./Plugin-Tblite-Calculator-JP)** |
+| [AIMNet2 Calculator](#aimnet2-calculator) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | 機械学習ポテンシャルによる DFT に近い精度のエネルギー・力・最適化・振動数。Python 3.11 以上 |
+| [OrbMol Calculator](#orbmol-calculator) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | H から Bi まで、任意の電荷・スピンに使える機械学習ポテンシャル。Python 3.12 のみ |
+| [Tblite Calculator](./Plugin-Tblite-Calculator-JP) | DFT, Analysis | `Extensions ▸ Tblite Calculator...` | GFN-xTB の一点計算・構造最適化・振動数：電荷、軌道、結合次数、IP/EA — **[詳細ページ](./Plugin-Tblite-Calculator-JP)** |
 | [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ TURBOMOLE Input...` | `coord` と `control`：HF/DFT、RI、D3/D4、ricc2 と escf の励起状態、COSMO — **[詳細ページ](./Plugin-TURBOMOLE-Input-Generator-JP)** |
 | [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ OpenMolcas Input (.input)...` | `.input`：SCF/DFT、CASSCF/RASSCF、CASPT2、RASSI、SLAPAF の最適化ループ、MCKINLEY の振動数 — **[詳細ページ](./Plugin-OpenMolcas-Input-Generator-JP)** |
 | [Molpro Input Generator](./Plugin-Molpro-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ Molpro Input...` | `.com`：HF/DFT、MP2、CCSD(T)、F12、CASSCF/MRCI、密度フィッティング、COSMO — **[詳細ページ](./Plugin-Molpro-Input-Generator-JP)** |
@@ -433,7 +435,15 @@ ORCA、Psi4、PySCF、Molpro、xtb、Turbomole などが書く Molden ファイ�
 
 ### Tblite Calculator
 
-tblite による GFN2-xTB、GFN1-xTB、IPEA1-xTB の一点計算です。エネルギー、力、Mulliken 電荷、双極子・四極子、HOMO-LUMO ギャップ付きの軌道エネルギー、Wiberg 結合次数、垂直 IP/EA、ALPB/GBSA 溶媒和を出します。原子は動かしません（最適化は [xTB Optimizer](#xtb-optimizer)）。依存関係：`tblite`（Windows では conda-forge から）。メニュー：`Extensions ▸ Tblite Calculator...`。**[詳細ページ](./Plugin-Tblite-Calculator-JP)**
+tblite による GFN2-xTB、GFN1-xTB、IPEA1-xTB の計算です。エネルギー、力、Mulliken 電荷、双極子・四極子、HOMO-LUMO ギャップ付きの軌道エネルギー、Wiberg 結合次数、垂直 IP/EA、ALPB/GBSA 溶媒和を出します。v0.2.0 からは構造最適化（LBFGS / BFGS / FIRE）と、ZPE・IR 強度付きの振動数計算もでき、Vibrations タブでモードを動かせます（この 2 つのモードには `ase` が必要）。一点計算は原子を動かしません。専用の最適化プラグインは [xTB Optimizer](#xtb-optimizer) です。依存関係：`tblite`（Windows では conda-forge から）。メニュー：`Extensions ▸ Tblite Calculator...`。**[詳細ページ](./Plugin-Tblite-Calculator-JP)**
+
+### AIMNet2 Calculator
+
+[AIMNet2](https://github.com/isayevlab/aimnetcentral) の ASE 計算機を通した、機械学習ポテンシャルの計算です。有機分子（H、B、C、N、O、F、Si、P、S、Cl、As、Se、Br、I）に対し、DFT に近い精度（ωB97M-D3 / B97-3c）のエネルギーと力を、ノート PC の CPU でも動く速さで出します。一点計算、構造最適化（LBFGS / BFGS / FIRE、リアルタイムのグラフと Cancel 付き）、調和振動数、最適化に続く振動数計算ができ、Vibrations タブでモードを動かし、近似的な IR のスティックスペクトルも描きます。公開されているすべての AIMNet2 モデルを選べ、開殻分子を既定のモデルで実行すると AIMNet2-NSE に自動で切り替わります。CPU でも CUDA でも動きます。メニュー：`Extensions ▸ AIMNet2 Calculator...`。依存関係：`aimnet`、`ase`（`pip install "aimnet[ase]"`）。Python `>=3.11, <3.15`。リポジトリ：[`moleditpy_aimnet2_calculator`](https://github.com/HiroYokoyama/moleditpy_aimnet2_calculator)。
+
+### OrbMol Calculator
+
+[OrbMol](https://github.com/orbital-materials/orb-models) の ASE 計算機を通した、機械学習ポテンシャルの計算です。OMol25 で学習したモデルで、H から Bi までの分子に対し、任意の電荷と多重度で、DFT に近い精度（ωB97M-V/def2-TZVPD）のエネルギーと力を出します。金属錯体、イオン、開殻種も扱えます。構成は AIMNet2 Calculator と同じで、一点計算、構造最適化、調和振動数、最適化に続く振動数計算ができ、Vibrations タブがあります。モデルは OrbMol-v2（既定）、OrbMol-v1 conservative、OrbMol-v1 direct です。CPU でも CUDA でも動きます。メニュー：`Extensions ▸ OrbMol Calculator...`。依存関係：`orb-models`、`ase`（`pip install orb-models`）。**Python 3.12 のみ**（`>=3.12, <3.13`）。リポジトリ：[`moleditpy_orbmol_calculator`](https://github.com/HiroYokoyama/moleditpy_orbmol_calculator)。
 
 ### そのほかの量子化学入力ジェネレーター
 

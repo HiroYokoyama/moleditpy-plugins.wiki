@@ -1,5 +1,8 @@
 # Plugin: Job Manager
 
+> [!WARNING]
+> **Upgrade to v3.22.5 if you used an earlier version** and either of the following applies; both gave wrong results without any error message. With a chain or slot limit in force, a job relayed from a source job that was still running could start before the source finished and read its files half written, because only the chain predecessor was waited for; rerun relayed jobs whose source was still running when they started. And a GAMESS input with `MWORDS` was booked as the memory of the whole job, though `MWORDS` is per compute process, so a multi-process run asked the scheduler for a fraction of what it used; check the memory of GAMESS jobs submitted without a preset memory figure.
+
 **Job Manager** submits calculations to a remote HPC cluster over SSH — or runs
 them right on this machine, with no SSH at all — tracks their queue status, and
 fetches the results back into MoleditPy. It is the piece between an input
@@ -11,7 +14,7 @@ watch, fetch, open.
 | Repository | [`moleditpy_job_manager`](https://github.com/HiroYokoyama/moleditpy_job_manager) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Extensions ▸ Job Manager ▸ Job Monitor` / `▸ Host Monitor` / `▸ Submit Job...` / `▸ Settings...` / `▸ Local API...` |
@@ -131,7 +134,7 @@ From 3.14.0 a result fetched from a Job Server is checked against the SHA-256 th
 
 From 3.21.0 a host with an NVIDIA GPU also gets a purple GPU meter (the mean use of every GPU; the tooltip lists each one) and a GPU history graph, and the queue line counts reserved GPUs beside cores and memory. GPUs are read with `nvidia-smi`, found even when it is not on `PATH` (WSL's `/usr/lib/wsl/lib`, Windows' NVSMI folder). **View ▸ Show GPUs** hides the GPU display; it changes only what is shown, not what is sampled.
 
-**Checking on it from a phone.** Tick **Serve the Host Monitor to a browser** under **Web Monitor** in **Settings…** and the same cards, meters and job lists are served as a web page — with or without the Host Monitor window open, and from the tray process too once MoleditPy has closed. Hosts are sampled only while someone is looking, and sampling stops six minutes after the last request. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg 8770`, which **Links and Tailscale…** can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The theme button cycles **Auto → Light → Dark**; Auto (the default) follows the device's own light/dark setting, including a switch made while the tab is open. You can also choose how often the page polls. From 3.21.0 its bars use the desktop window's colours — CPU green, memory blue, GPU purple — instead of turning amber and red with the value, and it shows the GPU bar under the same **Show GPUs** setting. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing.
+**Checking on it from a phone.** Tick **Serve the Host Monitor to a browser** under **Web Monitor** in **Settings…** and the same cards, meters and job lists are served as a web page — with or without the Host Monitor window open, and from the tray process too once MoleditPy has closed. Hosts are sampled only while someone is looking, and sampling stops six minutes after the last request. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg --https=8770 8770`, which **Links and Tailscale…** can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The theme button cycles **Auto → Light → Dark**; Auto (the default) follows the device's own light/dark setting, including a switch made while the tab is open. You can also choose how often the page polls. From 3.21.0 its bars use the desktop window's colours — CPU green, memory blue, GPU purple — instead of turning amber and red with the value, and it shows the GPU bar under the same **Show GPUs** setting. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing. From 3.22.5 the page is published on its own tailnet HTTPS port — the same number as its local port, 8770 by default — rather than on 443, where a Job Server on the same machine is published; **Unpublish** withdraws only that port, and whether it is published is read from Tailscale when the dialog opens.
 
 ### Shared login nodes
 
@@ -164,8 +167,9 @@ whether that setting is on, and starring a preset while it is off tells you
 what to change.
 
 What a new submission fills in is set under **Settings ▸ Submit ▸ New
-submission starts from**: an empty form (the default), the preset last used on
-that host, or the host's default preset. Resubmit always starts from the job's
+submission starts from**: the host's default preset (the default from 3.22.3; a host
+with no starred preset still opens an empty form), an empty form, or the
+preset last used on that host. Resubmit always starts from the job's
 own settings. The ticks in the submit window — download results
 automatically, download every output file, take cores and memory from the
 input, open the results in MoleditPy — apply to that one job; their starting
@@ -186,10 +190,14 @@ the Hosts dialog cannot be picked, and a remembered last host, a Resubmit or a
 mirror match that names one falls back to an enabled host. With every host
 switched off, the window says so instead of asking for a new host profile.
 
-ORCA, Gaussian, Psi4, NWChem, Q-Chem and GAMESS inputs are read for their own
+ORCA, Gaussian, Psi4, NWChem and Q-Chem inputs are read for their own
 memory and core requests, so the wizard fills those fields in on its own —
 ORCA's `%maxcore` is *per core* and gets multiplied out — without overwriting
-anything already typed by hand.
+anything already typed by hand. GAMESS inputs are not read: `MWORDS` is per
+compute process and the process count is on the `rungms` command line rather
+than in the input, so the preset's figure applies (from 3.22.5; before, `MWORDS`
+was booked as the memory of the whole job). From 3.22.5 Psi4's `KiB`, `MiB`,
+`GiB` and `TiB` units are understood too.
 
 ### Commands, templates and placeholders
 
@@ -248,7 +256,7 @@ The source job need not have finished yet: picking an active job chains the
 new submission to start only once it succeeds, and the copy is written
 directly into the generated wrapper script — run after whatever already
 gates the job's start — so it is only ever attempted once the file actually
-exists.
+exists. From 3.22.5, with a chain or slot limit in force, the new job also waits for the source itself — it joins the source's lane or waits on it directly — and the submission is refused when it can do neither, so a relayed job never reads a file the source is still writing.
 
 ### Work that is already on the host
 
@@ -632,7 +640,7 @@ prints the options and exits, instead of opening or raising a window.
 A `.bat` wrapping `pythonw -m job_manager` (so no console window stays open)
 makes either one a double-click desktop shortcut on Windows. Only one
 standalone Job Manager runs at a time: starting another brings the running
-one's monitor forward instead. From 3.11.1 this also holds when two start at the same moment: the running process holds an operating-system lock, which is released if it crashes. **Open in MoleditPy** buttons are hidden in the standalone app.
+one's monitor forward instead. From 3.11.1 this also holds when two start at the same moment: the running process holds an operating-system lock, which is released if it crashes. **Open in MoleditPy** buttons are hidden in the standalone app. From 3.22.4, starting MoleditPy while a standalone monitor is running closes the standalone one, takes over tracking and reopens the monitor inside MoleditPy, as it already did for the background tray process; before, both tracked the same jobs and fought over the local API (8765) and web monitor (8770) ports.
 
 From 3.3.1, instance liveness uses a stdlib loopback responder with a random
 per-start token. The registration is written once and removed on exit; there
@@ -762,6 +770,6 @@ Batch resource scanning reads each input separately and checks every job against
 
 Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-From 3.22.0, **Hosts... → Export...** and **Import...** share host profiles (and optional bundled presets) as `.pmejhst` JSON files. Local-only paths and auth material (`key_path`, `equal_path`, `server_id`, `server_key_path`, `server_ca_file`) are stripped on export and ignored on import. Any string field can include `{{ASK}}`, `{{ASK:Label}}`, or `{{ASK:Label|default}}` placeholders so the importer is prompted once per label in a single dialog, while blank fields stay blank without prompting.
+From 3.22.0, **Hosts... → Export...** and **Import...** share host profiles (and optional bundled presets) as `.pmejhst` JSON files. Local-only paths and auth material (`key_path`, `equal_path`, `server_id`, `server_key_path`, `server_ca_file`) are stripped on export and ignored on import. Any string field can include `{{ASK}}`, `{{ASK:Label}}`, or `{{ASK:Label|default}}` placeholders so the importer is prompted once per label in a single dialog, while blank fields stay blank without prompting. From 3.22.5 a shared host file cannot run commands on the importing computer: ssh options that run or load something locally, and a jump host starting with `-`, are refused, and a host with login commands or a local or WSL backend is listed for confirmation and imported switched off.
 
-*This page documents **Job Manager v3.22.1**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.22.5**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

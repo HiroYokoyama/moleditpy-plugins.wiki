@@ -7,7 +7,7 @@
 | Repository | [`moleditpy_3d-molecule-on-2d`](https://github.com/HiroYokoyama/moleditpy_3d-molecule-on-2d) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Settings ▸ 3D Molecule on 2D...` |

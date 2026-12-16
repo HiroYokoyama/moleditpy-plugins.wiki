@@ -7,7 +7,7 @@ MoleditPy がネイティブコード内でクラッシュした際に、Python 
 | リポジトリ | [`moleditpy_crash_traceback_logger`](https://github.com/HiroYokoyama/moleditpy_crash_traceback_logger) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー配置 | なし。プラグイン初期化時に自動実行 |
@@ -31,4 +31,4 @@ Plugin Installer から **Crash Traceback Logger** を導入するか、[リリ�
 
 -----
 
-*このページは **Crash Traceback Logger v1.0.0** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Crash Traceback Logger v1.0.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -7,7 +7,7 @@
 | Repository | [`moleditpy_energy_diagram`](https://github.com/HiroYokoyama/moleditpy_energy_diagram) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.10, <3.15` |
+| Supported Python | `>=3.10` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Extensions ▸ Reaction Energy Diagram...` + `.pmeedg` opener and drop handler |
@@ -56,4 +56,4 @@ The window also runs on its own: `python -m energy_diagram [file.pmeedg]`.
 
 -----
 
-*This page documents **Reaction Energy Diagram v0.3.0**, and was last updated on 2026-12-03. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Reaction Energy Diagram v0.3.2**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

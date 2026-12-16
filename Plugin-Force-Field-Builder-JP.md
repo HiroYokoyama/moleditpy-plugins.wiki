@@ -7,7 +7,7 @@
 | リポジトリ | [`moleditpy_force_field_builder`](https://github.com/HiroYokoyama/moleditpy_force_field_builder) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.10, <3.15` |
+| 対応 Python | `>=3.10` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later。同梱の Sage は CC-BY-4.0、ff14SB のパラメータはパブリックドメイン |
 | メニュー位置 | `MD ▸ Force Field Builder...` |
@@ -99,4 +99,4 @@ OPC は仮想サイトを持つ 4 点モデルで、mdff 形式のバージョ�
 
 -----
 
-*このページは **Force Field Builder v0.2.4** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Force Field Builder v0.2.7** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

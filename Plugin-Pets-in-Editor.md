@@ -46,7 +46,7 @@ Personal settings live in `pets_in_editor/settings.json` inside the plugin direc
 | | |
 | :--- | :--- |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | First-party plugin license | LGPL-3.0-or-later |
 
 -----

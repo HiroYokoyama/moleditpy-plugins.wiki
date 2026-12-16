@@ -7,7 +7,7 @@
 | リポジトリ | [`moleditpy_encrypted_project_pro`](https://github.com/HiroYokoyama/moleditpy_encrypted_project_pro) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.10, <3.15` |
+| 対応 Python | `>=3.10` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `File ▸ Export ▸ Encrypted Project Pro (.pmeecp)...` + `.pmeecp` のオープナー + `File ▸ Generate encryption key file...` |
@@ -55,4 +55,4 @@ AES-256-GCM で暗号化したプロジェクトとヘッダーを認証し、�
 
 -----
 
-*このページは **Encrypted Project Pro v1.0.0** を対象に、2026-11-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Encrypted Project Pro v1.0.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -7,7 +7,7 @@
 | Repository | [`moleditpy_adf_input_generator`](https://github.com/HiroYokoyama/moleditpy_adf_input_generator) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `File ▸ Export ▸ ADF Input (AMS)...` + Plugins menu |
@@ -46,4 +46,4 @@ Only keywords checked against the program's official manual are written; the rep
 
 -----
 
-*This page documents **ADF Input Generator v0.1.0**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ADF Input Generator v0.1.1**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

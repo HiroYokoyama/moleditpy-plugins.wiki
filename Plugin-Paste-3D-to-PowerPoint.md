@@ -7,7 +7,7 @@
 | Repository | [`moleditpy_paste_3d_to_powerpoint`](https://github.com/HiroYokoyama/moleditpy_paste_3d_to_powerpoint) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL (the clipboard copy is Windows-only; see §5) |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Export ▸ Copy 3D to PowerPoint`, `Export ▸ Export 3D Scene as glTF (.glb)...`, `Settings ▸ Paste 3D to PowerPoint...` |
@@ -92,4 +92,4 @@ Colors are converted from sRGB to the linear values glTF requires. Without this 
 
 -----
 
-*This page documents **Paste 3D to PowerPoint v1.0.0**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Paste 3D to PowerPoint v1.0.1**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

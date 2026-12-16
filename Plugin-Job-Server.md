@@ -29,6 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Job records** (1.9.0): the server writes `.moleditpy_server_job.json` into each job folder from its database (who submitted it, the account and machine it ran on, its note and note history, every activity row) and keeps it up to date as the job changes. Job Manager reads it back when a list is rebuilt or restored. **Queue ▸ Write job records to job folders...** writes them for jobs from before 1.9.0.
 - **Start times** (1.9.1): the dashboard and the Web UI job lists show when each job started beside when it was submitted, sortable like the other columns; a job that has not started shows a dash. The Web UI opens the shared queue by default.
 - **NVIDIA GPUs** (1.10.0): a job can ask for GPUs and the administrator sets how many the server may hand out. A job that starts is pinned to free devices through `CUDA_VISIBLE_DEVICES`; a waiting job holds until enough are free, and a forced job shares busy ones. `nvidia-smi` is found even when it is not on `PATH` (System32, NVSMI, WSL). On a server with GPUs the dashboard and web page add GPU cards: a dial with the mean use of every GPU and a graph with one line per GPU. Requesting GPUs from [Job Manager](./Plugin-Job-Manager) needs 3.21.0 or later.
+- **Quota and uploads** (1.10.3): the user input storage quota counts only jobs still uploading, waiting or running, so a user who reached it once can submit again as jobs finish. Uploads left unfinished for 24 hours are cancelled and their staging folders removed. A file that a running job is still writing can be downloaded. Behind Tailscale Serve every sign-in arrives from the loopback address, so sign-ins there are rate-limited per account and per device, with a shared limit of 200 a minute.
 - **Local by default**: no listener starts until you ask, and it binds `127.0.0.1`. LAN and Tailscale access are explicit opt-ins.
 
 CPU, memory and GPU budgets are advisory: they decide when jobs start, not what a job may use, and all jobs share the service OS account.
@@ -78,4 +79,4 @@ The repository's `docs/` folder covers [accounts](https://github.com/HiroYokoyam
 
 -----
 
-*This page documents **Job Server v1.10.0**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Server v1.10.3**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -7,7 +7,7 @@
 | リポジトリ | [`moleditpy_gltf_exporter`](https://github.com/HiroYokoyama/moleditpy_gltf_exporter) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9` |
 | 対応 MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニューの場所 | `Export ▸ Export 3D Scene as glTF...` |
@@ -75,4 +75,4 @@ glTF の 1 単位は 1 Å です。別の大きさが必要なら、読み込み
 
 -----
 
-*このページは **glTF Exporter v1.0.0** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **glTF Exporter v1.0.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

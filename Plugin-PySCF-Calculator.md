@@ -2,6 +2,8 @@
 
 > [!WARNING]
 > **Upgrade to v5.1.0 if you used v5.0.3 or earlier.** Earlier versions had silent calculation bugs ("Wrong results"): `def2`, `ma-def2`, and `LANL2` basis sets ran without their effective core potentials (giving meaningless energies and geometries on heavy atoms from Rb onward), and unconverged geometry optimizations were reported as converged. Versions up to 5.0.4 also had several display issues in the results window (fixed in 5.1.0). Jobs with heavy atoms using those basis sets, or optimizations that hit the step limit, should be recomputed with **v5.1.0**.
+>
+> **Upgrade to v5.1.2 if you used v5.1.1 or earlier** and either of the following applies. With an isotope label (D, ¹³C, ...) and an ECP basis (`def2-*` from Rb, `ma-def2-*`, `lanl2dz`), every unlabeled atom that carries an ECP got the mass of another element in frequencies and thermochemistry (lanl2dz Cl got nitrogen's mass, def2 I manganese's); frequency jobs that combined both should be redone. And running a job while the frequency viewer showed a mode, or played its animation, submitted the displaced geometry; **Run** now closes the viewer first and puts the editor's structure back.
 
 **PySCF Calculator** runs real quantum-chemistry calculations directly inside MoleditPy, using [PySCF](https://pyscf.org/) as the backend: single-point energies, geometry optimization, transition-state search, frequency analysis, TD-DFT, and rigid/relaxed potential-energy surface scans — plus an interactive 3D viewer for the resulting molecular orbitals, density, and electrostatic potential.
 
@@ -106,4 +108,4 @@ Calculation and scan cancellation may wait for native routines to finish. Geomet
 
 -----
 
-*This page documents **PySCF Calculator v5.1.1**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PySCF Calculator v5.1.2**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

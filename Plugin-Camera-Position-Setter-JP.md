@@ -7,7 +7,7 @@
 | リポジトリ | [`moleditpy_camera_position_setter`](https://github.com/HiroYokoyama/moleditpy_camera_position_setter) |
 | 作者 | HiroYokoyama |
 | 対応 OS | Windows, macOS, Linux, WSL |
-| 対応 Python | `>=3.9, <3.15` |
+| 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `View ▸ Camera Position Setter...` |
@@ -147,4 +147,4 @@
 
 -----
 
-*このページは **Camera Position Setter v2.0.1** について、2026-10-20 に記述されたものです。最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Camera Position Setter v2.0.2** について、2026-12-16 に記述されたものです。最新バージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

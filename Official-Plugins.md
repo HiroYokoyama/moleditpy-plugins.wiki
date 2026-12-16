@@ -118,11 +118,11 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [XYZ Editor](./Plugin-XYZ-Editor) — [JP](./Plugin-XYZ-Editor-JP)
 - [xTB Optimizer](./Plugin-xTB-Optimizer) — [JP](./Plugin-xTB-Optimizer-JP)
 
-Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and WSL, and Python `>=3.9, <3.15`, and is authored by HiroYokoyama.
+Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and WSL, and Python `>=3.9`, and is authored by HiroYokoyama; a plugin that needs a newer Python says so on its own entry.
 
 -----
 
-## Summary table (110 plugins)
+## Summary table (112 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -228,7 +228,9 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF, MSD, RMSD/RMSF, Rg, density, energies — **[full page](./Plugin-Trajectory-Analysis)** |
 | [Molden Analyzer](./Plugin-Molden-Analyzer) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` opener + `Extensions ▸ Molden Analyzer` | orbitals, normal modes and optimization steps from any Molden writer — **[full page](./Plugin-Molden-Analyzer)** |
 | [Cell Editor](./Plugin-Cell-Editor) | Editing, Utility | `3D Edit ▸ Cell Editor...` | unit cell, space group and symmetry editing; spglib; GPL-3.0-or-later — **[full page](./Plugin-Cell-Editor)** |
-| [Tblite Calculator](./Plugin-Tblite-Calculator) | DFT, Analysis | `Extensions ▸ Tblite Calculator...` | GFN-xTB single points: charges, orbitals, bond orders, IP/EA — **[full page](./Plugin-Tblite-Calculator)** |
+| [AIMNet2 Calculator](#aimnet2-calculator) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | near-DFT machine-learning potential: energy, forces, optimisation, frequencies; Python 3.11+ |
+| [OrbMol Calculator](#orbmol-calculator) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | near-DFT machine-learning potential for H to Bi, with any charge and spin; Python 3.12 only |
+| [Tblite Calculator](./Plugin-Tblite-Calculator) | DFT, Analysis | `Extensions ▸ Tblite Calculator...` | GFN-xTB single points, optimisation and frequencies: charges, orbitals, bond orders, IP/EA — **[full page](./Plugin-Tblite-Calculator)** |
 | [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator) | DFT, Generator | `File ▸ Export ▸ TURBOMOLE Input...` | `coord` and `control`: HF/DFT, RI, D3/D4, ricc2 and escf excited states, COSMO — **[full page](./Plugin-TURBOMOLE-Input-Generator)** |
 | [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator) | DFT, Generator | `File ▸ Export ▸ OpenMolcas Input (.input)...` | `.input`: SCF/DFT, CASSCF/RASSCF, CASPT2, RASSI, SLAPAF optimization loop, MCKINLEY frequencies — **[full page](./Plugin-OpenMolcas-Input-Generator)** |
 | [Molpro Input Generator](./Plugin-Molpro-Input-Generator) | DFT, Generator | `File ▸ Export ▸ Molpro Input...` | `.com`: HF/DFT, MP2, CCSD(T), F12, CASSCF/MRCI, density fitting, COSMO — **[full page](./Plugin-Molpro-Input-Generator)** |
@@ -434,7 +436,15 @@ Edits the current molecule as a crystal in a docked panel: cell parameters with 
 
 ### Tblite Calculator
 
-Single-point GFN2-xTB, GFN1-xTB and IPEA1-xTB calculations through tblite: energy, forces, Mulliken charges, dipole and quadrupole, orbital energies with the HOMO-LUMO gap, Wiberg bond orders, vertical IP/EA, and ALPB/GBSA solvation. It never moves the atoms; optimization is the [xTB Optimizer](#xtb-optimizer). Dependency: `tblite` (on Windows from conda-forge). `Extensions ▸ Tblite Calculator...`. **[Full page](./Plugin-Tblite-Calculator)**
+GFN2-xTB, GFN1-xTB and IPEA1-xTB calculations through tblite: energy, forces, Mulliken charges, dipole and quadrupole, orbital energies with the HOMO-LUMO gap, Wiberg bond orders, vertical IP/EA, and ALPB/GBSA solvation. Since v0.2.0 it also optimises the geometry (LBFGS / BFGS / FIRE) and computes frequencies with ZPE and IR intensities, with a Vibrations tab that plays the modes; those two modes need `ase`. Single points never move the atoms. A dedicated optimiser is the [xTB Optimizer](#xtb-optimizer). Dependency: `tblite` (on Windows from conda-forge). `Extensions ▸ Tblite Calculator...`. **[Full page](./Plugin-Tblite-Calculator)**
+
+### AIMNet2 Calculator
+
+Machine-learning potential calculations with [AIMNet2](https://github.com/isayevlab/aimnetcentral) through its ASE calculator: near-DFT (ωB97M-D3 / B97-3c) energies and forces for organic molecules (H, B, C, N, O, F, Si, P, S, Cl, As, Se, Br, I), fast enough for a laptop CPU. It runs a single point, a geometry optimisation (LBFGS / BFGS / FIRE with a live graph and Cancel), harmonic frequencies, or an optimisation followed by frequencies; a Vibrations tab animates the modes and draws an approximate IR stick spectrum. Every released AIMNet2 model is offered, and an open-shell molecule run with the default model switches to AIMNet2-NSE automatically. Runs on CPU or CUDA. `Extensions ▸ AIMNet2 Calculator...`. Dependencies: `aimnet`, `ase` (`pip install "aimnet[ase]"`). Python `>=3.11, <3.15`. Repository: [`moleditpy_aimnet2_calculator`](https://github.com/HiroYokoyama/moleditpy_aimnet2_calculator).
+
+### OrbMol Calculator
+
+Machine-learning potential calculations with [OrbMol](https://github.com/orbital-materials/orb-models) through its ASE calculator: near-DFT (ωB97M-V/def2-TZVPD) energies and forces, trained on OMol25, for molecules of elements H to Bi with any charge and multiplicity, including metal complexes, ions and open-shell species. It has the same layout as the AIMNet2 Calculator: single point, geometry optimisation, harmonic frequencies, and optimisation plus frequencies, with the Vibrations tab; the models are OrbMol-v2 (default), OrbMol-v1 conservative and OrbMol-v1 direct. Runs on CPU or CUDA. `Extensions ▸ OrbMol Calculator...`. Dependencies: `orb-models`, `ase` (`pip install orb-models`). **Python 3.12 only** (`>=3.12, <3.13`). Repository: [`moleditpy_orbmol_calculator`](https://github.com/HiroYokoyama/moleditpy_orbmol_calculator).
 
 ### Further quantum-chemistry input generators
 

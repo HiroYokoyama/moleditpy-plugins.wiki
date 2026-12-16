@@ -7,7 +7,7 @@
 | Repository | [`moleditpy_md_system_builder`](https://github.com/HiroYokoyama/moleditpy_md_system_builder) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.10, <3.15` |
+| Supported Python | `>=3.10` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `MD ▸ MD System Builder...` (dock panel with five tabs) |
@@ -103,4 +103,4 @@ The cell is kept in the `moleditpy_cell` property (`{"lattice": [[...],[...],[..
 
 -----
 
-*This page documents **MD System Builder v0.3.2**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MD System Builder v0.3.5**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

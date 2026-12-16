@@ -7,7 +7,7 @@
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Paste_from_ChemDraw`) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL (requires ChemDraw on clipboard source) |
-| Supported Python | `>=3.9, <3.15` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Edit ▸ Paste from ChemDraw` (`Ctrl+Shift+V`) |

@@ -1,6 +1,6 @@
 # Plugin: Tblite Calculator（日本語）
 
-**Tblite Calculator** は、[tblite](https://github.com/tblite/tblite) ライブラリで GFN-xTB の一点計算を行います。原子は動かしません。同じエンジンによる構造最適化は別プラグインの [xTB Optimizer](./Plugin-xTB-Optimizer-JP) で、こちらは1つの構造について tblite が出せるそれ以外の量を扱います。
+**Tblite Calculator** は、[tblite](https://github.com/tblite/tblite) ライブラリで GFN-xTB の計算（一点計算、構造最適化、振動数）を行います。既定の一点計算は原子を動かしません。構造最適化と振動数のモード（v0.2.0 から）には ASE が必要です。同じエンジンによる専用の最適化プラグインとして [xTB Optimizer](./Plugin-xTB-Optimizer-JP) もあります。
 
 | | |
 | :--- | :--- |
@@ -11,7 +11,7 @@
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `Extensions ▸ Tblite Calculator...` |
-| 追加の依存関係 | `tblite` — Windows では conda-forge から入れてください（`mamba install -c conda-forge tblite-python`）。PyPI には Windows 用の wheel がありません |
+| 追加の依存関係 | `tblite` — Windows では conda-forge から入れてください（`mamba install -c conda-forge tblite-python`）。PyPI には Windows 用の wheel がありません。`ase`（`pip install ase`）は構造最適化と振動数にだけ必要です |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
 
@@ -25,8 +25,13 @@
 - **物性**：全エネルギー、力（最大値・RMS）、Mulliken 電荷、原子ごとのエネルギー、双極子・四極子モーメント、HOMO/LUMO とギャップ付きの軌道エネルギー、Wiberg 結合次数。
 - **垂直 IP / EA**：xtb プログラムの `--vipea` と同じ手順による IPEA1-xTB（ΔSCC のエネルギー差から経験的 IPEA シフト 4.8455 eV を引いた値）。
 - **溶媒和**：ALPB と GBSA。溶媒の一覧は編集でき、tblite が知っている溶媒名なら入力できます。CPCM/COSMO/PCM は ddX 対応の tblite ビルドが必要で、標準のパッケージには含まれないため選べません。
+- **構造最適化**（v0.2.0 から、ASE が必要）：LBFGS、BFGS、FIRE を選べ、ステップの表と収束のグラフをリアルタイムに表示し、Cancel ボタンで中止できます。最適化した座標は、元に戻す操作 1 回分としてエディタに戻ります。
+- **振動数**（v0.2.0 から、ASE が必要）：数値ヘッシアンから調和振動数を求め、ZPE と IR 強度も出します。**Vibrations** タブにモードの一覧とスペクトルを表示し、選んだモードを 3D 表示で動かします。構造最適化と振動数は続けて実行できます。
+- **結果の概要パネル**：エネルギーを上に大きく出し、そのほかの値をラベル付きの表に並べます。最適化が収束していないときや虚振動があるときは警告を出し、Copy ボタンで概要をテキストとしてコピーできます。このパネルは AIMNet2 Calculator、OrbMol Calculator と共通で、3 つとも同じ見た目になります。
 - **電荷とスピン**：分子（RDKit の形式電荷とラジカル電子）から読むか、手で設定します。Advanced では一様電場とスピン分極も使えます。
 - 計算はバックグラウンドのスレッドで行い、ダイアログは操作できるままです。
+
+**振動数について**：tblite の力の差分（0.005 Å の刻み、6N 回の一点計算）から求めるので、最適化した構造で実行してください。停留点でない構造だと、概要に警告が出ます。IR 強度は tblite の双極子を使った二重調和近似で、イオンでは質量中心まわりの双極子を使います。
 
 -----
 
@@ -37,4 +42,4 @@
 
 -----
 
-*このページは **Tblite Calculator v0.1.3** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Tblite Calculator v0.2.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -7,7 +7,7 @@
 | Repository | [`moleditpy_force_field_builder`](https://github.com/HiroYokoyama/moleditpy_force_field_builder) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.10, <3.15` |
+| Supported Python | `>=3.10` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later; bundled Sage under CC-BY-4.0, ff14SB parameters public domain |
 | Menu location | `MD ▸ Force Field Builder...` |
@@ -99,4 +99,4 @@ OPC is a 4-site model that version 1 of the mdff format cannot describe; the 3-s
 
 -----
 
-*This page documents **Force Field Builder v0.2.4**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Force Field Builder v0.2.7**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

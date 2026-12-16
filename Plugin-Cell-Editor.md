@@ -7,7 +7,7 @@
 | Repository | [`moleditpy_cell_editor`](https://github.com/HiroYokoyama/moleditpy_cell_editor) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.10, <3.15` |
+| Supported Python | `>=3.10` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | GPL-3.0-or-later |
 | Menu location | `3D Edit ▸ Cell Editor...` (toggles a panel docked on the right of the main window) |
@@ -53,4 +53,4 @@ Bonds crossing the cell boundary are not drawn, and displayed positions are not 
 
 -----
 
-*This page documents **Cell Editor v0.5.2**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Cell Editor v0.5.5**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
