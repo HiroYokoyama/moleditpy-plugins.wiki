@@ -12,6 +12,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [3D Molecule on 2D](./Plugin-3D-Molecule-on-2D) — [JP](./Plugin-3D-Molecule-on-2D-JP)
 - [ADF Input Generator](./Plugin-ADF-Input-Generator) — [JP](./Plugin-ADF-Input-Generator-JP)
 - [Advanced Rendering](./Plugin-Advanced-Rendering) — [JP](./Plugin-Advanced-Rendering-JP)
+- [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator) — [JP](./Plugin-AIMNet2-Calculator-JP)
 - [All-Trans Optimizer](./Plugin-All-Trans-Optimizer) — [JP](./Plugin-All-Trans-Optimizer-JP)
 - [Animated XYZ Giffer](./Plugin-Animated-XYZ-Giffer) — [JP](./Plugin-Animated-XYZ-Giffer-JP)
 - [Atom Colorizer](./Plugin-Atom-Colorizer) — [JP](./Plugin-Atom-Colorizer-JP)
@@ -82,6 +83,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [OpenBabel Conversion Tool](./Plugin-OpenBabel-Conversion-Tool) — [JP](./Plugin-OpenBabel-Conversion-Tool-JP)
 - [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer) — [JP](./Plugin-Open-Babel-Optimizer-JP)
 - [Orbital Comparator](./Plugin-Orbital-Comparator) — [JP](./Plugin-Orbital-Comparator-JP)
+- [OrbMol Calculator](./Plugin-OrbMol-Calculator) — [JP](./Plugin-OrbMol-Calculator-JP)
 - [PMEFF](./Plugin-PMEFF) — [JP](./Plugin-PMEFF-JP)
 - [POV-Ray Export](./Plugin-POV-Ray-Export) — [JP](./Plugin-POV-Ray-Export-JP)
 - [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint) — [JP](./Plugin-Paste-3D-to-PowerPoint-JP)
@@ -228,8 +230,8 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF, MSD, RMSD/RMSF, Rg, density, energies — **[full page](./Plugin-Trajectory-Analysis)** |
 | [Molden Analyzer](./Plugin-Molden-Analyzer) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` opener + `Extensions ▸ Molden Analyzer` | orbitals, normal modes and optimization steps from any Molden writer — **[full page](./Plugin-Molden-Analyzer)** |
 | [Cell Editor](./Plugin-Cell-Editor) | Editing, Utility | `3D Edit ▸ Cell Editor...` | unit cell, space group and symmetry editing; spglib; GPL-3.0-or-later — **[full page](./Plugin-Cell-Editor)** |
-| [AIMNet2 Calculator](#aimnet2-calculator) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | near-DFT machine-learning potential: energy, forces, optimisation, frequencies; Python 3.11+ |
-| [OrbMol Calculator](#orbmol-calculator) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | near-DFT machine-learning potential for H to Bi, with any charge and spin; Python 3.12 only |
+| [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | near-DFT machine-learning potential: energy, forces, optimisation, frequencies; Python 3.11+ |
+| [OrbMol Calculator](./Plugin-OrbMol-Calculator) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | near-DFT machine-learning potential for H to Bi, with any charge and spin; Python 3.12 only |
 | [Tblite Calculator](./Plugin-Tblite-Calculator) | DFT, Analysis | `Extensions ▸ Tblite Calculator...` | GFN-xTB single points, optimisation and frequencies: charges, orbitals, bond orders, IP/EA — **[full page](./Plugin-Tblite-Calculator)** |
 | [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator) | DFT, Generator | `File ▸ Export ▸ TURBOMOLE Input...` | `coord` and `control`: HF/DFT, RI, D3/D4, ricc2 and escf excited states, COSMO — **[full page](./Plugin-TURBOMOLE-Input-Generator)** |
 | [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator) | DFT, Generator | `File ▸ Export ▸ OpenMolcas Input (.input)...` | `.input`: SCF/DFT, CASSCF/RASSCF, CASPT2, RASSI, SLAPAF optimization loop, MCKINLEY frequencies — **[full page](./Plugin-OpenMolcas-Input-Generator)** |

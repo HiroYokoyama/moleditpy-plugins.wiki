@@ -12,6 +12,7 @@
 - [3D Molecule on 2D (日本語)](./Plugin-3D-Molecule-on-2D-JP) — [EN](./Plugin-3D-Molecule-on-2D)
 - [ADF Input Generator (日本語)](./Plugin-ADF-Input-Generator-JP) — [EN](./Plugin-ADF-Input-Generator)
 - [Advanced Rendering (日本語)](./Plugin-Advanced-Rendering-JP) — [EN](./Plugin-Advanced-Rendering)
+- [AIMNet2 Calculator (日本語)](./Plugin-AIMNet2-Calculator-JP) — [EN](./Plugin-AIMNet2-Calculator)
 - [All-Trans Optimizer (日本語)](./Plugin-All-Trans-Optimizer-JP) — [EN](./Plugin-All-Trans-Optimizer)
 - [Animated XYZ Giffer (日本語)](./Plugin-Animated-XYZ-Giffer-JP) — [EN](./Plugin-Animated-XYZ-Giffer)
 - [Atom Colorizer (日本語)](./Plugin-Atom-Colorizer-JP) — [EN](./Plugin-Atom-Colorizer)
@@ -81,6 +82,7 @@
 - [OpenBabel Conversion Tool (日本語)](./Plugin-OpenBabel-Conversion-Tool-JP) — [EN](./Plugin-OpenBabel-Conversion-Tool)
 - [Open Babel Optimizer (日本語)](./Plugin-Open-Babel-Optimizer-JP) — [EN](./Plugin-Open-Babel-Optimizer)
 - [Orbital Comparator (日本語)](./Plugin-Orbital-Comparator-JP) — [EN](./Plugin-Orbital-Comparator)
+- [OrbMol Calculator (日本語)](./Plugin-OrbMol-Calculator-JP) — [EN](./Plugin-OrbMol-Calculator)
 - [PMEFF (日本語)](./Plugin-PMEFF-JP) — [EN](./Plugin-PMEFF)
 - [POV-Ray Export (日本語)](./Plugin-POV-Ray-Export-JP) — [EN](./Plugin-POV-Ray-Export)
 - [Paste 3D to PowerPoint (日本語)](./Plugin-Paste-3D-to-PowerPoint-JP) — [EN](./Plugin-Paste-3D-to-PowerPoint)
@@ -227,8 +229,8 @@
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis-JP) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF、MSD、RMSD/RMSF、回転半径、密度、エネルギー — **[詳細ページ](./Plugin-Trajectory-Analysis-JP)** |
 | [Molden Analyzer](./Plugin-Molden-Analyzer-JP) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` オープナー + `Extensions ▸ Molden Analyzer` | どのプログラムの Molden ファイルでも軌道・基準振動・最適化を表示 — **[詳細ページ](./Plugin-Molden-Analyzer-JP)** |
 | [Cell Editor](./Plugin-Cell-Editor-JP) | Editing, Utility | `3D Edit ▸ Cell Editor...` | 単位胞・空間群・対称性の編集。spglib、GPL-3.0-or-later — **[詳細ページ](./Plugin-Cell-Editor-JP)** |
-| [AIMNet2 Calculator](#aimnet2-calculator) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | 機械学習ポテンシャルによる DFT に近い精度のエネルギー・力・最適化・振動数。Python 3.11 以上 |
-| [OrbMol Calculator](#orbmol-calculator) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | H から Bi まで、任意の電荷・スピンに使える機械学習ポテンシャル。Python 3.12 のみ |
+| [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator-JP) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | 機械学習ポテンシャルによる DFT に近い精度のエネルギー・力・最適化・振動数。Python 3.11 以上 |
+| [OrbMol Calculator](./Plugin-OrbMol-Calculator-JP) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | H から Bi まで、任意の電荷・スピンに使える機械学習ポテンシャル。Python 3.12 のみ |
 | [Tblite Calculator](./Plugin-Tblite-Calculator-JP) | DFT, Analysis | `Extensions ▸ Tblite Calculator...` | GFN-xTB の一点計算・構造最適化・振動数：電荷、軌道、結合次数、IP/EA — **[詳細ページ](./Plugin-Tblite-Calculator-JP)** |
 | [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ TURBOMOLE Input...` | `coord` と `control`：HF/DFT、RI、D3/D4、ricc2 と escf の励起状態、COSMO — **[詳細ページ](./Plugin-TURBOMOLE-Input-Generator-JP)** |
 | [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ OpenMolcas Input (.input)...` | `.input`：SCF/DFT、CASSCF/RASSCF、CASPT2、RASSI、SLAPAF の最適化ループ、MCKINLEY の振動数 — **[詳細ページ](./Plugin-OpenMolcas-Input-Generator-JP)** |
