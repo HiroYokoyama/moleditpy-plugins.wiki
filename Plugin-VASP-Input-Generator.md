@@ -42,25 +42,37 @@ Surfaces and slabs can be prepared using the companion **Slab Builder** plugin, 
 
 ## 3. Calculation presets and INCAR control
 
-Pre-configured task presets configure standard INCAR parameters for common calculation types:
+Pre-configured task presets configure standard INCAR parameters for common calculation types. The tags were compared with inputs that ran with VASP 6.5.1.
 
 - **Single point energy** (`NSW = 0`, `IBRION = -1`)
-- **Ionic relaxation** (`IBRION = 2`, `ISIF = 2`, conjugate gradient relaxation of internal coordinates)
-- **Ionic + Cell relaxation** (`IBRION = 2`, `ISIF = 3`, full geometry and cell optimization)
-- **Density of States (DOS)** (`ICHARG = 11`, static calculation with dense k-point mesh)
-- **Band Structure** (non-SCF calculation with high-symmetry k-path)
-- **Molecular Dynamics (NVT)** (`IBRION = 0`, `MDALGO = 2`, Nosé-Hoover thermostat)
+- **Ionic relaxation** (`IBRION = 2`, `ISIF = 2`)
+- **Ionic + Cell relaxation** (`IBRION = 2`, `ISIF = 3`)
+- **Density of States (DOS)** (`LORBIT = 11`, `NEDOS = 3001`; self-consistent on its own; the workflow's DOS step reads the SCF's CHGCAR with `ICHARG = 11`)
+- **Band Structure** (`ICHARG = 11` with the line-mode path; for a hybrid functional a self-consistent run with zero-weight path points, since a hybrid density cannot be held fixed)
+- **Molecular Dynamics (NVT)** (`IBRION = 0`, `MDALGO = 2`, Nosé-Hoover thermostat, `ISYM = 0`)
+- **Molecular Dynamics (NVE)** (`MDALGO = 1`, `ANDERSEN_PROB = 0`)
+- **Molecular Dynamics (NPT)** (Langevin on atoms and lattice: `MDALGO = 3`, `ISIF = 3`, `LANGEVIN_GAMMA` per species, `LANGEVIN_GAMMA_L`, `PMASS`, `PSTRESS`)
+- **Phonons (finite differences)** (`IBRION = 5`, `POTIM = 0.015`, `NFREE = 2`, `EDIFF` 1E-8) and **Phonons + dielectric (DFPT)** (`IBRION = 8`, `LEPSILON`, `LREAL = .FALSE.`): Γ-point modes of the cell
+- **Optical properties** (`LOPTICS`, `CSHIFT = 0.1`, `NEDOS = 2000`; raise `NBANDS` in the additional tags)
+- **Transition state (improved dimer)** (`IBRION = 44`) and **Reaction path (IRC)** (`IBRION = 40`), both `ISYM = 0`. The starting direction is written as POSCAR's velocity block, taken from a **mode source**: an end structure (POSCAR, CONTCAR or CIF; end minus start through the nearest image) or the largest imaginary mode in the OUTCAR of a frequency run, matched to the atoms by position.
+- **Nudged elastic band (NEB)** (`IMAGES`, `SPRING = -5`, `IBRION = 1`; no VTST tags): images interpolated between the cell and the end structure (see section 7).
 
 ### Key INCAR settings
 
-- **XC Functional**: PBE, PBEsol, RPBE, LDA (`GGA = PE / PS / RP / --`). For LDA the POTCAR command points at the LDA set (`potpaw_LDA`), not the PBE one.
-- **Plane-wave cutoff (`ENCUT`)**: User-defined or auto-recommended based on elements present.
+- **XC Functional**: PBE, PBEsol, RPBE, LDA (`GGA = PE / PS / RP / CA`; for LDA the POTCAR command points at `potpaw_LDA`), the hybrids HSE06 (`LHFCALC`, `HFSCREEN = 0.2`) and PBE0, both with `ALGO = Damped`, `TIME = 0.4`, and the meta-GGAs SCAN and r2SCAN (`METAGGA`, `LASPH`).
+- **Plane-wave cutoff (`ENCUT`)**: user-defined; with a POTCAR library it is checked against the largest ENMAX (and 1.3 × ENMAX for variable-cell runs).
 - **Convergence criteria**: Electronic convergence (`EDIFF`) and ionic force convergence (`EDIFFG`).
 - **Smearing**: Gaussian (`ISMEAR = 0`), Fermi-Dirac (`ISMEAR = -1`), Methfessel-Paxton (`ISMEAR = 1`), or Tetrahedron method (`ISMEAR = -5`), with configurable `SIGMA`.
-- **Spin Polarization (`ISPIN = 2`)**: Automatically sets initial magnetic moment guesses (`MAGMOM`) based on total charge and spin multiplicity.
+- **Spin**: none, collinear (`ISPIN = 2`), noncollinear (`LNONCOLLINEAR`) or spin-orbit coupling (`LSORBIT`); the two noncollinear modes write `GGA_COMPAT = .FALSE.` and a MAGMOM with three components per atom, and need `vasp_ncl`. Initial moments can be typed per species (`Fe=3 O=0`); species left out take a guess (5 µB for d metals, 0.6 otherwise) or zero.
 - **Van der Waals dispersion**: DFT-D2 (`IVDW = 1`), DFT-D3 zero damping (`IVDW = 11`), DFT-D3(BJ) (`IVDW = 12`), or Tkatchenko-Scheffler (`IVDW = 2`).
 - **Performance parameters**: `PREC`, `ALGO`, `LREAL`, `NELM`, `NCORE`.
 - **Custom INCAR tags**: Free-form text area to supply site-specific or advanced tags appended directly to the INCAR file.
+
+### Corrections tab
+
+- **DFT+U** (Dudarev, `LDAUTYPE = 2`): an effective U per species (`Fe=4.0`). The shell follows the element (f for lanthanides and actinides, d for transition metals, p otherwise); species without a U get `LDAUL = -1`. `LMAXMIX` is raised to 4 (d) or 6 (f), as it is for band runs that read CHGCAR and for noncollinear runs.
+- **Dipole correction**: slab along c (`IDIPOL = 3`) or a molecule in a box (`IDIPOL = 4`), with `LDIPOL` and `DIPOL` at the atoms' centre (averaged around each periodic axis, so a slab across c = 0 is found).
+- **Charge**: the molecule's formal charge, or a typed value. `NELECT` (valence electrons minus the charge) is written when a POTCAR library is set.
 
 -----
 
@@ -71,6 +83,8 @@ Generates a standard `KPOINTS` file using one of several schemes:
 - **Automatic reciprocal spacing**: Calculates an appropriate $k_a \times k_b \times k_c$ grid given a target resolution in reciprocal space ($\mathrm{\AA}^{-1}$). The spacing is given **without** the $2\pi$ factor, $n_i = \lceil |\mathbf{b}_i| / \Delta k \rceil$; VASP's `KSPACING` and pymatgen include $2\pi$, so their 0.2 corresponds to about 0.032 here.
 - **Monkhorst-Pack / Gamma-centered mesh**: Explicit grid subdivisions with optional coordinate shifts.
 - **Gamma-only**: Single $\Gamma$-point calculation ($1 \times 1 \times 1$) for large supercells or isolated molecules.
+- **Line-mode band path**: the Setyawan-Curtarolo high-symmetry path chosen from the cell (cubic, fcc, bcc, hexagonal, tetragonal, orthorhombic, and a 2D path for slabs; a generic path, marked as such, otherwise), with labelled corners. It is picked automatically for the band task.
+- **Mesh + zero-weight path**: for a hybrid band structure, the SCF mesh as an explicit list (k and −k paired) followed by the path at weight 0.
 - **Slab-aware mesh**: Automatically sets $k_z = 1$ when an isolated slab with vacuum padding along $c$ is detected.
 
 -----
@@ -83,27 +97,45 @@ Freeze specific atomic coordinates during geometric relaxation:
 
 -----
 
-## 6. POTCAR guidance
+## 6. POTCAR
 
-Because VASP pseudopotentials (`POTCAR` files) are proprietary licensed data, the plugin does not ship or generate pseudopotential files.
+Because VASP pseudopotentials (`POTCAR` files) are proprietary licensed data, the plugin does not ship any.
 
-Instead, the plugin inspects the elements present and provides a **copyable `cat` command** matching the VASP-recommended PAW PBE datasets in the exact element order of the generated `POSCAR`:
+**With your own library**: choose the folder that holds your potentials (`<name>/POTCAR`, or `potpaw_PBE.64` / `potpaw_LDA.64` sets inside it, matched to the functional). POTCAR is assembled in POSCAR order and copied byte for byte, `POTCAR.readme` lists each TITEL with its ENMAX and ZVAL, ENCUT is checked against ENMAX, and NELECT is written for a charged cell. A missing potential writes no partial POTCAR and is named in the warnings.
+
+**Without a library**, the plugin writes a **copyable `cat` command** using the VASP-recommended PAW datasets in the element order of the generated `POSCAR`:
 
 ```bash
-cat /path/to/potcar/PAW_PBE/C/POTCAR \
-    /path/to/potcar/PAW_PBE/H/POTCAR \
-    /path/to/potcar/PAW_PBE/O/POTCAR > POTCAR
+cat "$VASP_PP_PATH/potpaw_PBE/C/POTCAR" \
+    "$VASP_PP_PATH/potpaw_PBE/H/POTCAR" \
+    "$VASP_PP_PATH/potpaw_PBE/O/POTCAR" > POTCAR
 ```
 
 -----
 
-## 7. Input validation and warnings
+## 7. Workflows and NEB
+
+The **Workflow** tab chains an optional relaxation, the SCF, a band structure and a DOS. Save then writes `run_vasp.sh` with one INCAR and KPOINTS per step (`INCAR.scf`, `KPOINTS.bands`, ...), flat beside POSCAR and POTCAR. The script runs each step in its own directory (`01_relax`, `02_scf`, `03_bands`, `04_dos`):
+
+- the relaxed CONTCAR becomes every later step's POSCAR, and the script stops if the relaxation did not converge;
+- bands and DOS read the SCF's CHGCAR (`ICHARG = 11`); the DOS uses a denser mesh with the tetrahedron method, and the SCF writes CHGCAR with the `LMAXMIX` its readers need;
+- with a hybrid functional, bands and DOS are self-consistent, and the band run's KPOINTS is rebuilt from the SCF's IBZKPT plus the zero-weight path;
+- `vasp_gam`, `vasp_std` or `vasp_ncl` is chosen per step (override with `VASP_STD`, `VASP_GAM`, `VASP_NCL`), and the MPI count comes from `NP`, the scheduler, or the default on the tab.
+
+The **NEB** task interpolates the images between the cell and the end structure, writes `POSCAR.00` ... and a script that makes the `00` … `N+1` folders, checks that the MPI count is a multiple of `IMAGES`, and runs VASP once from the parent directory.
+
+Each step keeps VASP's own output names in its folder, which is what the [VASP Result Analyzer](./Plugin-VASP-Result-Analyzer) reads.
+
+-----
+
+## 8. Input validation and warnings
 
 The plugin includes an active warning banner that alerts you to common pitfalls:
 - Too little vacuum in an isolated molecule or slab (risking artificial dipole interactions).
 - Dense k-point sampling along a non-periodic vacuum axis.
 - High k-point density for an isolated molecule in a large supercell (wasting compute).
 - Incompatible smearing choices for semiconductor or insulating systems.
+- ENCUT below the POTCAR's ENMAX, a charged cell without NELECT, a hybrid band run without zero-weight points, NPT on a molecule or slab, LOPTICS without extra bands, and a dimer or IRC run without a starting direction.
 
 -----
 
@@ -111,18 +143,19 @@ The plugin includes an active warning banner that alerts you to common pitfalls:
 
 DOS tasks use the selected smearing. Valid additional INCAR tags override generated values, and validation uses the effective `ISMEAR`. Tetrahedron settings require a suitable k-point mesh. Additional tags must have unique, valid top-level definitions.
 
-With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It writes INCAR, KPOINTS, POSCAR and POTCAR.readme to a directory you choose (skipping the write when they are already current) and hands the four files to Job Manager as one job named after the directory, then closes the dialog. Without Job Manager the button is not shown.
+With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It writes the files to a directory you choose (skipping the write when they are already current) and hands them to Job Manager as one job named after the directory, then closes the dialog. A single run goes INCAR first; a workflow or NEB run goes `run_vasp.sh` first, so Job Manager runs it as a Bash script. Without Job Manager the button is not shown.
 
 -----
 
-## 8. See also
+## 9. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator) — plane-wave DFT alternative
 - [Plugin: CP2K Input Generator](./Plugin-CP2K-Input-Generator) — mixed Gaussian and plane-wave DFT
 - [Plugin: Slab Builder](./Plugin-Slab-Builder) — construct surface slabs from bulk crystals
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer) — visual inspection of crystallographic structures
+- [Plugin: VASP Result Analyzer](./Plugin-VASP-Result-Analyzer) — reads the outputs back
 
 -----
 
-*This page documents **VASP Input Generator v0.13.0**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **VASP Input Generator v0.14.0**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
