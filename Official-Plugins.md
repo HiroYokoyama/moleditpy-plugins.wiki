@@ -115,6 +115,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Trajectory Analysis](./Plugin-Trajectory-Analysis) — [JP](./Plugin-Trajectory-Analysis-JP)
 - [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator) — [JP](./Plugin-TURBOMOLE-Input-Generator-JP)
 - [VASP Input Generator](./Plugin-VASP-Input-Generator) — [JP](./Plugin-VASP-Input-Generator-JP)
+- [VASP Result Analyzer](./Plugin-VASP-Result-Analyzer) — [JP](./Plugin-VASP-Result-Analyzer-JP)
 - [VDW Radii Overlay](./Plugin-VDW-Radii-Overlay) — [JP](./Plugin-VDW-Radii-Overlay-JP)
 - [Vector Viewer](./Plugin-Vector-Viewer) — [JP](./Plugin-Vector-Viewer-JP)
 - [XYZ Editor](./Plugin-XYZ-Editor) — [JP](./Plugin-XYZ-Editor-JP)
@@ -206,6 +207,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | periodic |
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | periodic |
 | [Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer) | Analysis, DFT, File | `.out`/`.log`/`.pwo` opener + `Extensions ▸ Quantum ESPRESSO Result Analyzer` | `pw.x` + post-processing (bands, DOS/PDOS, phonons, MD, epsilon) — **[full page](./Plugin-Quantum-ESPRESSO-Result-Analyzer)** |
+| [VASP Result Analyzer](./Plugin-VASP-Result-Analyzer) | Analysis, DFT, File | `vasprun.xml` opener + `Extensions ▸ VASP Result Analyzer` | `vasprun.xml` + post-processing (bands, DOS/PDOS, fat bands, phonon modes, MD, dielectric function) — **[full page](./Plugin-VASP-Result-Analyzer)** |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | periodic |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | cuts (hkl) surface slabs, writes CIF |
 | [Project Notes](./Plugin-Project-Notes) | Utility | `View ▸ Note Editor...` | Markdown notes saved in the project — **[full page](./Plugin-Project-Notes)** |

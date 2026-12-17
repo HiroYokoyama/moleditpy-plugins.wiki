@@ -1,6 +1,16 @@
 # Plugin: Quantum ESPRESSO Result Analyzer（日本語）
 
 > [!WARNING]
+> **v1.1.1 以前をお使いの方は v1.1.2 へ更新してください。** v1.1.1 以前には、エラーを出さずに誤った値を表示する不具合（`Wrong results`）がありました。
+> - FIRE や減衰セル動力学の計算が収束と判定されませんでした。
+> - `max_seconds` や exit ファイルで停止した計算を「正常終了」と表示していました。
+> - スピン分極系のスピン間ギャップを「直接」と表示していました。
+> - ファットバンド・`bands.x`・フォノンのウィンドウで経路の飛びが抜けていました。
+> - `*****` で桁あふれしたフィールドにより、ポストプロセスの行が抜けたりずれたりしていました。
+> - リスタートした MD・relax 計算を SCF として読んでいました。
+> - `dynmat.x` のモードを別の振動数に対応づけていました。
+> - フェルミ準位が 2 つある `dos.x` で両スピンをずらしていました。
+>
 > **v0.4.1 以前をお使いの方は v0.4.2 へ更新してください。** 以前のバージョンには、非磁性のスピン軌道相互作用（`lspinorb = .true.`）計算を 1 バンド 2 電子として扱う問題、バンド重なり系で負のバンドギャップを出す問題、SOC PDOS の Element/Atom 合算時に $j$ で分割される問題、SOC `projwfc.x` fat-bands の失敗、`/` を含む引用符パスやデフォルト名での `fleig` 質量重み付け抜け、および `if_pos` 固定原子の力や `vc-relax` の k 点重みの不具合（0.3.2 以前）などの `Wrong results` がありました。
 
 **Quantum ESPRESSO Result Analyzer** は、Quantum ESPRESSO の `pw.x` 出力（`.out`、`.log`、`.pwo`）を読み込み、MoleditPy の 3D ビューの横にモードレスの解析ウィンドウで表示します。構造と単位胞、スーパーセル表示、SCF 推移、バンド構造とバンドギャップ、DOS、力、最適化/MD 軌跡、およびポストプロセス出力（`projwfc.x`、`dos.x`、`bands.x`、`matdyn.x`、`ph.x`/`dynmat.x`、`epsilon.x`）に対応し、実際の Quantum ESPRESSO 7.4.1 出力で検証しています。
@@ -27,14 +37,14 @@
 - **構造・単位胞・スーパーセル**：最終構造と単位胞ボックスを MoleditPy の 3D ビューに表示し、`moleditpy_cell` として分子に記録します（**File ▸ Attach Unit Cell**）。最大 `10 × 10 × 10` のスーパーセル表示に対応します（`1x1x1` / `2x2x2` / `3x3x3` のショートカット付き。ボックスは元の単位胞のままで、**Box: cell / Box: whole** でスーパーセル全体のボックスに切り替えられます）。
 - **Properties**：計算種別、QE バージョン、終了状態、MPI プロセス数 / OpenMP スレッド数、エネルギー内訳、BFGS ステップ数、k 点、フェルミ準位 / 最高占有準位、計算時間。
 - **SCF の推移**：ジョブ中のすべての SCF について、反復ごとの全エネルギー・推定精度・磁化をプロットします。
-- **バンド・バンドギャップ・DOS**：k 経路に沿った固有値（隣接する `.in` の `K_POINTS` の `!` コメントや立方晶 `ibrav` 既定値から高対称点ラベルを自動付与）、VBM/CBM マーカー付きの直接・間接バンドギャップ、スピン分解対応の幅広げ DOS。
+- **バンド・バンドギャップ・DOS**：k 経路に沿った固有値（隣接する `.in` の `K_POINTS` の `!` コメントや立方晶 `ibrav` 既定値から高対称点ラベルを自動付与）、VBM/CBM マーカー付きの直接・間接バンドギャップ（スピン分極系ではスピン間ギャップも表示）、スピン分解対応の幅広げ DOS。
 - **力**：原子ごとの力（Ry/Bohr、`if_pos` で固定された成分を除外）と、エネルギー・力・圧力の収束しきい値グラフ（`etot_conv_thr`、`forc_conv_thr`、`press_conv_thr`）。
 - **最適化 / MD**：`relax`、`vc-relax`、`md`、`vc-md` のステップごとのエネルギー推移・3D 再生・GIF 出力。`vc-relax` の **Cell** タブ（格子定数・角度・体積）および MD 用の **MD** タブ（温度、運動・ポテンシャル・保存エネルギー、1 ps あたりのドリフト）。
 - **ポストプロセス**：同じフォルダにある `projwfc.x`（PDOS、ファットバンド、Löwdin 電荷）、`dos.x`（DOS と積分 DOS）、`bands.x`（バンド対称性表現）、`matdyn.x`（フォノン分散、フォノン DOS、全 QE `ibrav` ブラベー格子対応の位相 `exp(iq·R)` 付きスーパーセル振動アニメーション）、`ph.x`/`dynmat.x`（Γ 点の IR/Raman モード）、`epsilon.x`（誘電関数・EELS）の出力を自動検出して表示します。
 - **エクスポート**：表・グラフの CSV、グラフ PNG、GIF アニメーション、および **File ▸ Export Structure** / **Save Frame** からの CIF（P1）・POSCAR（`if_pos` を Selective dynamics として保持）出力。
 - **コマンドライン（ヘッドレス）**：`moleditpy -r quantum_espresso_result_analyzer parse FILE [--json] [-s SECTION]` および `xyz FILE [--all] [-o PATH]` により、GUI を開かずにサマリー・JSON 出力や XYZ 軌跡の抽出ができます。
 
-`.out` と `.log` はほかのプログラムと共通の拡張子なので、まずヘッダーを確認し、ほかのプログラムの出力はそれを扱うプラグインに渡します。
+大きな出力は、キャンセル可能な進捗ダイアログを表示しつつ、バックグラウンドのスレッドで読み込みます。`.out` と `.log` はほかのプログラムと共通の拡張子なので、まずヘッダーを確認し、ほかのプログラムの出力はそれを扱うプラグインに渡します。
 
 -----
 
@@ -51,4 +61,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Result Analyzer v1.1.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Result Analyzer v1.1.2** を対象に、2026-12-17 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

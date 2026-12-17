@@ -114,6 +114,7 @@
 - [Trajectory Analysis (日本語)](./Plugin-Trajectory-Analysis-JP) — [EN](./Plugin-Trajectory-Analysis)
 - [TURBOMOLE Input Generator (日本語)](./Plugin-TURBOMOLE-Input-Generator-JP) — [EN](./Plugin-TURBOMOLE-Input-Generator)
 - [VASP Input Generator (日本語)](./Plugin-VASP-Input-Generator-JP) — [EN](./Plugin-VASP-Input-Generator)
+- [VASP Result Analyzer (日本語)](./Plugin-VASP-Result-Analyzer-JP) — [EN](./Plugin-VASP-Result-Analyzer)
 - [VDW Radii Overlay (日本語)](./Plugin-VDW-Radii-Overlay-JP) — [EN](./Plugin-VDW-Radii-Overlay)
 - [Vector Viewer (日本語)](./Plugin-Vector-Viewer-JP) — [EN](./Plugin-Vector-Viewer)
 - [XYZ Editor (日本語)](./Plugin-XYZ-Editor-JP) — [EN](./Plugin-XYZ-Editor)
@@ -205,6 +206,7 @@
 | [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | 周期系 |
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | 周期系 |
 | [Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP) | Analysis, DFT, File | `.out`/`.log`/`.pwo` オープナー + `Extensions ▸ Quantum ESPRESSO Result Analyzer` | `pw.x` およびポストプロセス（バンド、DOS/PDOS、フォノン、MD、誘電関数） — **[詳細ページ](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP)** |
+| [VASP Result Analyzer](./Plugin-VASP-Result-Analyzer-JP) | Analysis, DFT, File | `vasprun.xml` オープナー + `Extensions ▸ VASP Result Analyzer` | `vasprun.xml` およびポストプロセス（バンド、DOS/PDOS、ファットバンド、フォノンモード、MD、誘電関数） — **[詳細ページ](./Plugin-VASP-Result-Analyzer-JP)** |
 | [CP2K Input Generator](#cp2k-input-generator) | DFT, Generator | `Export ▸ CP2K Input (Quickstep)...` | 周期系 |
 | [Slab Builder](#slab-builder) | Utility | `Structure ▸ Slab Builder...` | (hkl) 面のスラブを切り出して CIF で出力 |
 | [Project Notes](./Plugin-Project-Notes-JP) | Utility | `View ▸ Note Editor...` | プロジェクトに保存する Markdown ノート — **[詳細ページ](./Plugin-Project-Notes-JP)** |
