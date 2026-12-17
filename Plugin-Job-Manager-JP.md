@@ -160,7 +160,7 @@ OpenPBS 23.06 では、`afterok` を満たせなくなった子ジョブをス�
 
 ### バッチのドラッグ＆ドロップ
 
-複数の入力ファイルを Job Monitor にドロップすると、ファイルごとに投入ウィンドウが開き、それぞれに別のコマンドや設定を指定できます。11 個以上のときは先に確認します。**Shift** を押しながらドロップすると、1 つのウィンドウで全ファイルを 1 つのジョブにアップロードします — 複数の入力を必要とするコマンド向けです。先頭のファイルがジョブ名と `{input}` になるため、入力らしいファイルを先頭に置きます。順番は **Move up / Move down** で変更できます。開いている投入ウィンドウにドロップしたファイルは、そのジョブに追加されます。同じコマンドを多数のファイルに実行するときは、**Add files...** で追加して **Submit each file as its own job** をオンにします。
+複数の入力ファイルを Job Monitor にドロップすると、ファイルごとに投入ウィンドウが開き、それぞれに別のコマンドや設定を指定できます。11 個以上のときは先に確認します。**Shift** を押しながらドロップすると、1 つのウィンドウで全ファイルを 1 つのジョブにアップロードします — 複数の入力を必要とするコマンド向けです。先頭のファイルがジョブ名と `{input}` になるため、入力らしいファイルを先頭に置きます。順番は **Move up / Move down** で変更できます。開いている投入ウィンドウにドロップしたファイルは、そのジョブに追加されます。3.23.0 からは、ファイルのアップロード中のジョブもジョブ一覧の最後の番号で表示されます（以前は No. 1 と表示されていました）。同じコマンドを多数のファイルに実行するときは、**Add files...** で追加して **Submit each file as its own job** をオンにします。
 
 ドロップは常にコピーです。ファイルマネージャーからのドラッグ中に **Shift** を押していても、元のファイルはそのまま残ります。
 
@@ -258,6 +258,13 @@ python -m job_manager.api_client submit h2o.inp \
     --command "/opt/orca/orca {input} > {stem}.out" --cpus 8 --memory 16GB
 
 python -m job_manager.api_client wait <job id> --download
+```
+
+1 つのジョブで複数のファイルをアップロードでき、指定した順番が保たれます。`{1}`、`{2}`、... がその順にファイルを指し、`{input}` は先頭、`{all}` はすべてのファイルです。SSH・helper・Job Server のどのホストでも同じです（`JobManagerClient.submit` では `files=[...]`）。3.23.0 からは `GET /ping` の `files_order` と `command_placeholders` でこれを示し、`moleditpy-job submit --help` にも複数ファイルの例があります。
+
+```bash
+python -m job_manager.api_client submit opt.inp guess.gbw \
+    --host mycluster --command "prog {1} --restart {2}"
 ```
 
 3.17.0 からは、インストール方法にかかわらず同じコマンドを使えます。
@@ -415,4 +422,4 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.22.0 からは **Hosts... → Export...** / **Import...** でホスト設定（および任意のプリセット一式）を `.pmejhst` 形式の JSON ファイルとして共有できます。ローカル固有パスや認証情報（`key_path`、`equal_path`、`server_id`、`server_key_path`、`server_ca_file`）はエクスポート時に除外・インポート時に無視されます。任意の文字列欄に `{{ASK}}` / `{{ASK:ラベル}}` / `{{ASK:ラベル|既定値}}` を書いておくと、インポート時に 1 枚のダイアログでまとめて入力を尋ね（同じラベルは 1 回だけ）、空欄は空欄のまま維持されます。3.22.5 からは、共有されたホストファイルがインポート先の PC でコマンドを実行することはできません。ローカルで何かを実行・読み込む ssh オプションと、`-` で始まる踏み台ホストは拒否され、ログインコマンドやローカル／WSL バックエンドを持つホストは確認用に一覧表示され、オフの状態でインポートされます。
 
-*このページは **Job Manager v3.22.5** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.23.0** を対象に、2026-12-17 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

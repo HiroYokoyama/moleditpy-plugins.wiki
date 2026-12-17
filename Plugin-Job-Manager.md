@@ -302,7 +302,7 @@ first. Hold **Shift** while dropping to get one window and one job with every
 file uploaded to it, for a command that wants more than one input. The likeliest
 input goes first, because the first file names the job and fills `{input}`;
 **Move up / Move down** changes that. Files dropped on an open submit window join
-that job. To run the same command on many files, add them with **Add files...**
+that job. From 3.23.0 a job being submitted is numbered last in the job list while its files upload, rather than No. 1. To run the same command on many files, add them with **Add files...**
 and tick **Submit each file as its own job**.
 
 A drop always copies: the original file stays where it is, even when **Shift** is
@@ -534,6 +534,13 @@ python -m job_manager.api_client submit h2o.inp \
     --command "/opt/orca/orca {input} > {stem}.out" --cpus 8 --memory 16GB
 
 python -m job_manager.api_client wait <job id> --download
+```
+
+Several files can go up with one job, and they keep the order they are listed in: `{1}`, `{2}`, ... name them in that order, `{input}` is the first and `{all}` is every one of them, on SSH, helper and Job Server hosts alike (`files=[...]` in `JobManagerClient.submit`). From 3.23.0 `GET /ping` states this in `files_order` and `command_placeholders`, and `moleditpy-job submit --help` shows a multi-file example:
+
+```bash
+python -m job_manager.api_client submit opt.inp guess.gbw \
+    --host mycluster --command "prog {1} --restart {2}"
 ```
 
 From 3.17.0 the same commands run however Job Manager was installed:
@@ -772,4 +779,4 @@ Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and 
 
 From 3.22.0, **Hosts... → Export...** and **Import...** share host profiles (and optional bundled presets) as `.pmejhst` JSON files. Local-only paths and auth material (`key_path`, `equal_path`, `server_id`, `server_key_path`, `server_ca_file`) are stripped on export and ignored on import. Any string field can include `{{ASK}}`, `{{ASK:Label}}`, or `{{ASK:Label|default}}` placeholders so the importer is prompted once per label in a single dialog, while blank fields stay blank without prompting. From 3.22.5 a shared host file cannot run commands on the importing computer: ssh options that run or load something locally, and a jump host starting with `-`, are refused, and a host with login commands or a local or WSL backend is listed for confirmation and imported switched off.
 
-*This page documents **Job Manager v3.22.5**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.23.0**, and was last updated on 2026-12-17. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
