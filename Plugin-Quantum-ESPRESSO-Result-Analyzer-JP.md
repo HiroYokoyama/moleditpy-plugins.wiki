@@ -61,4 +61,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Result Analyzer v1.1.2** を対象に、2026-12-17 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Result Analyzer v1.1.3** を対象に、2026-12-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
