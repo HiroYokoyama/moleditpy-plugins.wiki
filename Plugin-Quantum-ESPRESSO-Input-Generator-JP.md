@@ -2,6 +2,9 @@
 
 **Quantum ESPRESSO Input Generator** は、分子や結晶構造から [Quantum ESPRESSO](https://www.quantum-espresso.org/) の **pw.x** プログラム用入力ファイルを生成するプラグインです。入力ファイルのリアルタイムプレビュー、擬ポテンシャルファイルの自動マッチング、詳細な物理パラメータ設定を提供します。
 
+> [!WARNING]
+> 0.17.4 より前のバージョンは、ICSD の CIF ファイルをエラーなしで誤って読み込んでいました。ICSD は 0 を `.` と書くため、そのサイトが捨てられ、原点や座標面上の原子がすべて消えていました（KMnF3 が K 1 個になる）。また、`Wat` というラベルのサイトが酸素ではなくタングステンとして読まれていました。古いバージョンで ICSD の CIF から入力を作った場合は、0.17.4 以降で CIF を読み直して入力を作り直してください。 また 0.17.4 より前は、対称性のある結晶の `md` と `vc-md` の入力が pw.x の 2 ステップ目（`checkallsym`）で停止していました。現在は `nosym = .true.` を書き出します。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_quantum_espresso_input_generator`](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_input_generator) |
@@ -113,4 +116,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Input Generator v0.17.3** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Input Generator v0.17.4** を対象に、2026-12-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

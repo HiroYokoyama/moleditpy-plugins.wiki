@@ -2,6 +2,9 @@
 
 **Quantum ESPRESSO Input Generator** generates input files for the **pw.x** program of the [Quantum ESPRESSO](https://www.quantum-espresso.org/) suite from molecules or crystal structures, featuring live input file preview, automatic pseudopotential filename resolution, and comprehensive calculation controls.
 
+> [!WARNING]
+> Versions before 0.17.4 read ICSD CIF files wrongly without any error. ICSD writes 0 as `.`, and those sites were dropped, so every atom at the origin or on a coordinate plane disappeared (KMnF3 came out as a lone K). A site labelled `Wat` was read as tungsten instead of oxygen. If you built an input from an ICSD CIF with an older version, load the CIF again in 0.17.4 or later and regenerate the input. Also before 0.17.4, `md` and `vc-md` inputs for a symmetric crystal stopped at the second step in pw.x (`checkallsym`); they now write `nosym = .true.`.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_quantum_espresso_input_generator`](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_input_generator) |
@@ -113,4 +116,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v0.17.3**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Input Generator v0.17.4**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

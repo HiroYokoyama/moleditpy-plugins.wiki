@@ -2,6 +2,9 @@
 
 **CP2K Input Generator** は、分子や周期構造から [CP2K](https://www.cp2k.org/) の **Quickstep** 電子状態計算モジュール用入力ファイルを生成するプラグインです。MOLOPT 基底関数と GTH 擬ポテンシャルの自動ペアリング、絶縁体・金属に応じた2種類の SCF 戦略、リアルタイム入力プレビューを提供します。
 
+> [!WARNING]
+> 0.14.1 より前のバージョンは、ICSD の CIF ファイルをエラーなしで誤って読み込んでいました。ICSD は 0 を `.` と書くため、そのサイトが捨てられ、原点や座標面上の原子がすべて消えていました（KMnF3 が K 1 個になる）。また、`Wat` というラベルのサイトが酸素ではなくタングステンとして読まれていました。古いバージョンで ICSD の CIF から入力を作った場合は、0.14.1 以降で CIF を読み直して入力を作り直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_cp2k_input_generator`](https://github.com/HiroYokoyama/moleditpy_cp2k_input_generator) |
@@ -102,4 +105,4 @@
 
 -----
 
-*このページは **CP2K Input Generator v0.14.0** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CP2K Input Generator v0.14.1** を対象に、2026-12-09 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

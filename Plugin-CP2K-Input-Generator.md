@@ -2,6 +2,9 @@
 
 **CP2K Input Generator** creates input files for the **Quickstep** electronic structure module of [CP2K](https://www.cp2k.org/) from molecules or periodic systems, featuring automatic basis set and GTH potential pairings, dual SCF strategies, and real-time input preview.
 
+> [!WARNING]
+> Versions before 0.14.1 read ICSD CIF files wrongly without any error. ICSD writes 0 as `.`, and those sites were dropped, so every atom at the origin or on a coordinate plane disappeared (KMnF3 came out as a lone K). A site labelled `Wat` was read as tungsten instead of oxygen. If you built an input from an ICSD CIF with an older version, load the CIF again in 0.14.1 or later and regenerate the input.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_cp2k_input_generator`](https://github.com/HiroYokoyama/moleditpy_cp2k_input_generator) |
@@ -102,4 +105,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **CP2K Input Generator v0.14.0**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CP2K Input Generator v0.14.1**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

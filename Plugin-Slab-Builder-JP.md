@@ -2,6 +2,9 @@
 
 **Slab Builder** は、3次元バルク結晶構造から任意の $(hkl)$ ミラー指数に沿って表面スラブを切り出し、標準的な P1 CIF ファイルとして書き出すプラグインです。切り出されたスラブは、VASP, Quantum ESPRESSO, CP2K などの周期境界 DFT 入力生成プラグインへそのまま渡すことができます。
 
+> [!WARNING]
+> 0.10.4 より前のバージョンは、ICSD の CIF ファイルをエラーなしで誤って読み込んでいました。ICSD は 0 を `.` と書くため、そのサイトが捨てられ、原点や座標面上の原子がすべて消えていました（KMnF3 が K 1 個になる）。また、`Wat` というラベルのサイトが酸素ではなくタングステンとして読まれていました。古いバージョンで ICSD の CIF から入力を作った場合は、0.10.4 以降で CIF を読み直して入力を作り直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_slab_builder`](https://github.com/HiroYokoyama/moleditpy_slab_builder) |
@@ -65,4 +68,4 @@
 
 -----
 
-*このページは **Slab Builder v0.10.3** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Slab Builder v0.10.4** を対象に、2026-12-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -2,6 +2,9 @@
 
 **VASP Input Generator** writes `POSCAR`, `INCAR`, and `KPOINTS` files for Vienna Ab initio Simulation Package (VASP) calculations directly from a molecular structure or crystal geometry, complete with live previews and sanity checks.
 
+> [!WARNING]
+> Versions before 0.14.1 read ICSD CIF files wrongly without any error. ICSD writes 0 as `.`, and those sites were dropped, so every atom at the origin or on a coordinate plane disappeared (KMnF3 came out as a lone K). A site labelled `Wat` was read as tungsten instead of oxygen. If you built an input from an ICSD CIF with an older version, load the CIF again in 0.14.1 or later and regenerate the input.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_vasp_input_generator`](https://github.com/HiroYokoyama/moleditpy_vasp_input_generator) |
@@ -158,4 +161,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **VASP Input Generator v0.14.0**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **VASP Input Generator v0.14.1**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

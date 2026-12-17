@@ -2,6 +2,9 @@
 
 **Slab Builder** cuts oriented surface slabs from 3D bulk crystal structures along arbitrary $(hkl)$ Miller indices and exports them as standard P1 CIF files, ready for periodic DFT calculations in VASP, Quantum ESPRESSO, or CP2K.
 
+> [!WARNING]
+> Versions before 0.10.4 read ICSD CIF files wrongly without any error. ICSD writes 0 as `.`, and those sites were dropped, so every atom at the origin or on a coordinate plane disappeared (KMnF3 came out as a lone K). A site labelled `Wat` was read as tungsten instead of oxygen. If you built an input from an ICSD CIF with an older version, load the CIF again in 0.10.4 or later and regenerate the input.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_slab_builder`](https://github.com/HiroYokoyama/moleditpy_slab_builder) |
@@ -65,4 +68,4 @@ Supercell repeats are applied after slab construction. Use integer Miller indice
 
 -----
 
-*This page documents **Slab Builder v0.10.3**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Slab Builder v0.10.4**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
