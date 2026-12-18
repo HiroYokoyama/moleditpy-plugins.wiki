@@ -28,6 +28,7 @@
 - **構造最適化**（v0.2.0 から、ASE が必要）：LBFGS、BFGS、FIRE を選べ、ステップの表と収束のグラフをリアルタイムに表示し、Cancel ボタンで中止できます。最適化した座標は、元に戻す操作 1 回分としてエディタに戻ります。
 - **振動数**（v0.2.0 から、ASE が必要）：数値ヘッシアンから調和振動数を求め、ZPE と IR 強度も出します。**Vibrations** タブにモードの一覧とスペクトルを表示し、選んだモードを 3D 表示で動かします。構造最適化と振動数は続けて実行できます。
 - **分子軌道**（v0.3.0 から）：**Orbitals** タブで軌道を選んで **Show orbital** を押す（または行をダブルクリックする）と、その軌道の +/− の等値面を 3D 表示に描きます。**Save cube…** で Gaussian cube ファイルとして保存できます。等値面の値、不透明度、色、グリッド点数、余白を変えられ、スピン分極した計算では α と β の軌道を分けて一覧・表示します。軌道の評価には ORCA / Gaussian / GAMESS / Molden Result Analyzer と同じエンジンを使います。
+- **結果の保存**（v0.4.0 から）：tblite は MoleditPy の中で動き、自分ではファイルを書かないため、**Save results…** で指定した名前に結果を書き出します。`<名前>.txt` は設定・概要・原子ごとの電荷/エネルギー/力・軌道・結合次数・最適化のステップ・IR 強度付きの振動数・最終構造をまとめたテキストのレポート、`<名前>_orbitals.csv` は軌道エネルギーと占有数、`<名前>.molden` は基底関数と MO 係数で、[Molden Analyzer](./Plugin-Molden-Analyzer-JP)、Jmol、Avogadro、Multiwfn、PySCF で開けます。Molden ファイルは、軌道表示と同じ基底関数のチェックを通ったときだけ書き出します。
 - **結果の概要パネル**：エネルギーを上に大きく出し、そのほかの値をラベル付きの表に並べます。最適化が収束していないときや虚振動があるときは警告を出し、Copy ボタンで概要をテキストとしてコピーできます。このパネルは AIMNet2 Calculator、OrbMol Calculator と共通で、3 つとも同じ見た目になります。
 - **電荷とスピン**：分子（RDKit の形式電荷とラジカル電子）から読むか、手で設定します。Advanced では一様電場とスピン分極も使えます。
 - 計算はバックグラウンドのスレッドで行い、ダイアログは操作できるままです。
@@ -45,4 +46,4 @@
 
 -----
 
-*このページは **Tblite Calculator v0.3.0** を対象に、2026-12-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Tblite Calculator v0.4.0** を対象に、2026-12-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

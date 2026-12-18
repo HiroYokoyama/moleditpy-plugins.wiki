@@ -233,7 +233,7 @@
 | [Cell Editor](./Plugin-Cell-Editor-JP) | Editing, Utility | `3D Edit ▸ Cell Editor...` | 単位胞・空間群・対称性の編集。spglib、GPL-3.0-or-later — **[詳細ページ](./Plugin-Cell-Editor-JP)** |
 | [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator-JP) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | 機械学習ポテンシャルによる DFT に近い精度のエネルギー・力・最適化・振動数。Python 3.11 以上 |
 | [OrbMol Calculator](./Plugin-OrbMol-Calculator-JP) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | H から Bi まで、任意の電荷・スピンに使える機械学習ポテンシャル。Python 3.12 のみ |
-| [Tblite Calculator](./Plugin-Tblite-Calculator-JP) | DFT, Analysis | `Extensions ▸ Tblite Calculator...` | GFN-xTB の一点計算・構造最適化・振動数：電荷、軌道と分子軌道の表示、結合次数、IP/EA — **[詳細ページ](./Plugin-Tblite-Calculator-JP)** |
+| [Tblite Calculator](./Plugin-Tblite-Calculator-JP) | DFT, Analysis | `Extensions ▸ Tblite Calculator...` | GFN-xTB の一点計算・構造最適化・振動数：電荷、軌道と分子軌道の表示、結合次数、IP/EA、テキスト/CSV/Molden での結果保存 — **[詳細ページ](./Plugin-Tblite-Calculator-JP)** |
 | [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ TURBOMOLE Input...` | `coord` と `control`：HF/DFT、RI、D3/D4、ricc2 と escf の励起状態、COSMO — **[詳細ページ](./Plugin-TURBOMOLE-Input-Generator-JP)** |
 | [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ OpenMolcas Input (.input)...` | `.input`：SCF/DFT、CASSCF/RASSCF、CASPT2、RASSI、SLAPAF の最適化ループ、MCKINLEY の振動数 — **[詳細ページ](./Plugin-OpenMolcas-Input-Generator-JP)** |
 | [Molpro Input Generator](./Plugin-Molpro-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ Molpro Input...` | `.com`：HF/DFT、MP2、CCSD(T)、F12、CASSCF/MRCI、密度フィッティング、COSMO — **[詳細ページ](./Plugin-Molpro-Input-Generator-JP)** |
@@ -439,7 +439,7 @@ ORCA、Psi4、PySCF、Molpro、xtb、Turbomole などが書く Molden ファイ�
 
 ### Tblite Calculator
 
-tblite による GFN2-xTB、GFN1-xTB、IPEA1-xTB の計算です。エネルギー、力、Mulliken 電荷、双極子・四極子、HOMO-LUMO ギャップ付きの軌道エネルギー、Wiberg 結合次数、垂直 IP/EA、ALPB/GBSA 溶媒和を出します。v0.2.0 からは構造最適化（LBFGS / BFGS / FIRE）と、ZPE・IR 強度付きの振動数計算もでき、Vibrations タブでモードを動かせます（この 2 つのモードには `ase` が必要）。v0.3.0 からは Orbitals タブで、選んだ分子軌道を 3D 表示に等値面として描き、cube ファイルとして保存できます。一点計算は原子を動かしません。専用の最適化プラグインは [xTB Optimizer](#xtb-optimizer) です。依存関係：`tblite`（Windows では conda-forge から）。メニュー：`Extensions ▸ Tblite Calculator...`。**[詳細ページ](./Plugin-Tblite-Calculator-JP)**
+tblite による GFN2-xTB、GFN1-xTB、IPEA1-xTB の計算です。エネルギー、力、Mulliken 電荷、双極子・四極子、HOMO-LUMO ギャップ付きの軌道エネルギー、Wiberg 結合次数、垂直 IP/EA、ALPB/GBSA 溶媒和を出します。v0.2.0 からは構造最適化（LBFGS / BFGS / FIRE）と、ZPE・IR 強度付きの振動数計算もでき、Vibrations タブでモードを動かせます（この 2 つのモードには `ase` が必要）。v0.3.0 からは Orbitals タブで、選んだ分子軌道を 3D 表示に等値面として描き、cube ファイルとして保存できます。v0.4.0 からは Save results で、テキストのレポート、軌道の CSV、Molden ファイルを書き出せます。一点計算は原子を動かしません。専用の最適化プラグインは [xTB Optimizer](#xtb-optimizer) です。依存関係：`tblite`（Windows では conda-forge から）。メニュー：`Extensions ▸ Tblite Calculator...`。**[詳細ページ](./Plugin-Tblite-Calculator-JP)**
 
 ### AIMNet2 Calculator
 
