@@ -35,12 +35,12 @@
 ## 1. 解析機能
 
 - **構造・単位胞・スーパーセル**：最終構造と単位胞ボックスを MoleditPy の 3D ビューに表示し、`moleditpy_cell` として分子に記録します（**File ▸ Attach Unit Cell**）。最大 `10 × 10 × 10` のスーパーセル表示に対応します（`1x1x1` / `2x2x2` / `3x3x3` のショートカット付き。ボックスは元の単位胞のままで、**Box: cell / Box: whole** でスーパーセル全体のボックスに切り替えられます）。
-- **Properties**：計算種別、QE バージョン、終了状態、MPI プロセス数 / OpenMP スレッド数、エネルギー内訳、BFGS ステップ数、k 点、フェルミ準位 / 最高占有準位、計算時間。
+- **Properties**：計算種別、QE バージョン、終了状態、MPI プロセス数 / OpenMP スレッド数、エネルギー内訳、BFGS ステップ数、k 点、フェルミ準位 / 最高占有準位、計算時間、空間群（オプションの spglib がある場合）。
 - **SCF の推移**：ジョブ中のすべての SCF について、反復ごとの全エネルギー・推定精度・磁化をプロットします。
-- **バンド・バンドギャップ・DOS**：k 経路に沿った固有値（隣接する `.in` の `K_POINTS` の `!` コメントや立方晶 `ibrav` 既定値から高対称点ラベルを自動付与）、VBM/CBM マーカー付きの直接・間接バンドギャップ（スピン分極系ではスピン間ギャップも表示）、スピン分解対応の幅広げ DOS。
+- **バンド・バンドギャップ・DOS**：k 経路に沿った固有値（隣接する `.in` の `K_POINTS` の `!` コメントや立方晶 `ibrav` 既定値から高対称点ラベルを自動付与）、VBM/CBM マーカー付きの直接・間接バンドギャップ（スピン分極系ではスピン間ギャップも表示）、`bands` 計算の VBM・CBM の有効質量（端の両側のバンドの曲率から）、スピン分解対応の幅広げ DOS。
 - **力**：原子ごとの力（Ry/Bohr、`if_pos` で固定された成分を除外）と、エネルギー・力・圧力の収束しきい値グラフ（`etot_conv_thr`、`forc_conv_thr`、`press_conv_thr`）。
-- **最適化 / MD**：`relax`、`vc-relax`、`md`、`vc-md` のステップごとのエネルギー推移・3D 再生・GIF 出力。`vc-relax` の **Cell** タブ（格子定数・角度・体積）および MD 用の **MD** タブ（温度、運動・ポテンシャル・保存エネルギー、1 ps あたりのドリフト）。
-- **ポストプロセス**：同じフォルダにある `projwfc.x`（PDOS、ファットバンド、Löwdin 電荷）、`dos.x`（DOS と積分 DOS）、`bands.x`（バンド対称性表現）、`matdyn.x`（フォノン分散、フォノン DOS、全 QE `ibrav` ブラベー格子対応の位相 `exp(iq·R)` 付きスーパーセル振動アニメーション）、`ph.x`/`dynmat.x`（Γ 点の IR/Raman モード）、`epsilon.x`（誘電関数・EELS）の出力を自動検出して表示します。
+- **最適化 / MD**：`relax`、`vc-relax`、`md`、`vc-md` のステップごとのエネルギー推移・3D 再生・GIF 出力。`vc-relax` の **Cell** タブ（格子定数・角度・体積）および MD 用の **MD** タブ（温度、運動・ポテンシャル・保存エネルギー、1 ps あたりのドリフト）と **RDF / MSD** タブ（任意の元素対の g(r) と配位数、元素ごとの平均二乗変位と拡散係数）。
+- **ポストプロセス**：同じフォルダにある `projwfc.x`（PDOS、ファットバンド、Löwdin 電荷）、`dos.x`（DOS と積分 DOS）、`bands.x`（バンド対称性表現）、`matdyn.x`（フォノン分散、フォノン DOS、全 QE `ibrav` ブラベー格子対応の位相 `exp(iq·R)` 付きスーパーセル振動アニメーション）、`ph.x`/`dynmat.x`（Γ 点の IR/Raman モード）、`epsilon.x`（誘電関数・EELS）、`pp.x` の cube / XSF（面平均、積分、スラブの真空準位と仕事関数、電荷密度差、cube 出力）、`neb.x`（反応座標に沿った各像のエネルギーを直線で結んで表示、最も高い像からの障壁、各像の 3D 表示）の出力を自動検出して表示します。
 - **エクスポート**：表・グラフの CSV、グラフ PNG、GIF アニメーション、および **File ▸ Export Structure** / **Save Frame** からの CIF（P1）・POSCAR（`if_pos` を Selective dynamics として保持）出力。
 - **コマンドライン（ヘッドレス）**：`moleditpy -r quantum_espresso_result_analyzer parse FILE [--json] [-s SECTION]` および `xyz FILE [--all] [-o PATH]` により、GUI を開かずにサマリー・JSON 出力や XYZ 軌跡の抽出ができます。
 
@@ -50,7 +50,7 @@
 
 ## 2. 利用上の注意
 
-分子軌道（MO）ウィンドウはありません。`pw.x` は平面波基底を用いるため軌道係数を出力しないため、軌道や電荷密度を可視化する場合は `pp.x` で `.cube` ファイルを生成して Cube File Viewer で開いてください。
+分子軌道（MO）ウィンドウはありません。`pw.x` は平面波基底を用いるため軌道係数を出力しないため、軌道や電荷密度を可視化する場合は `pp.x` で `.cube` ファイルを生成してください。ポストプロセスのウィンドウで解析でき、Cube File Viewer で描画できます。
 
 -----
 
@@ -61,4 +61,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Result Analyzer v1.1.3** を対象に、2026-12-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Result Analyzer v1.2.0** を対象に、2026-12-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
