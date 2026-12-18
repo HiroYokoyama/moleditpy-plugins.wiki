@@ -1,6 +1,6 @@
 # Plugin: Tblite Calculator（日本語）
 
-**Tblite Calculator** は、[tblite](https://github.com/tblite/tblite) ライブラリで GFN-xTB の計算（一点計算、構造最適化、振動数）を行います。既定の一点計算は原子を動かしません。構造最適化と振動数のモード（v0.2.0 から）には ASE が必要です。同じエンジンによる専用の最適化プラグインとして [xTB Optimizer](./Plugin-xTB-Optimizer-JP) もあります。
+**Tblite Calculator** は、[tblite](https://github.com/tblite/tblite) ライブラリで GFN-xTB の計算（一点計算、構造最適化、振動数、分子軌道の表示）を行います。既定の一点計算は原子を動かしません。構造最適化と振動数のモード（v0.2.0 から）には ASE が必要です。同じエンジンによる専用の最適化プラグインとして [xTB Optimizer](./Plugin-xTB-Optimizer-JP) もあります。
 
 | | |
 | :--- | :--- |
@@ -27,11 +27,14 @@
 - **溶媒和**：ALPB と GBSA。溶媒の一覧は編集でき、tblite が知っている溶媒名なら入力できます。CPCM/COSMO/PCM は ddX 対応の tblite ビルドが必要で、標準のパッケージには含まれないため選べません。
 - **構造最適化**（v0.2.0 から、ASE が必要）：LBFGS、BFGS、FIRE を選べ、ステップの表と収束のグラフをリアルタイムに表示し、Cancel ボタンで中止できます。最適化した座標は、元に戻す操作 1 回分としてエディタに戻ります。
 - **振動数**（v0.2.0 から、ASE が必要）：数値ヘッシアンから調和振動数を求め、ZPE と IR 強度も出します。**Vibrations** タブにモードの一覧とスペクトルを表示し、選んだモードを 3D 表示で動かします。構造最適化と振動数は続けて実行できます。
+- **分子軌道**（v0.3.0 から）：**Orbitals** タブで軌道を選んで **Show orbital** を押す（または行をダブルクリックする）と、その軌道の +/− の等値面を 3D 表示に描きます。**Save cube…** で Gaussian cube ファイルとして保存できます。等値面の値、不透明度、色、グリッド点数、余白を変えられ、スピン分極した計算では α と β の軌道を分けて一覧・表示します。軌道の評価には ORCA / Gaussian / GAMESS / Molden Result Analyzer と同じエンジンを使います。
 - **結果の概要パネル**：エネルギーを上に大きく出し、そのほかの値をラベル付きの表に並べます。最適化が収束していないときや虚振動があるときは警告を出し、Copy ボタンで概要をテキストとしてコピーできます。このパネルは AIMNet2 Calculator、OrbMol Calculator と共通で、3 つとも同じ見た目になります。
 - **電荷とスピン**：分子（RDKit の形式電荷とラジカル電子）から読むか、手で設定します。Advanced では一様電場とスピン分極も使えます。
 - 計算はバックグラウンドのスレッドで行い、ダイアログは操作できるままです。
 
 **振動数について**：tblite の力の差分（0.005 Å の刻み、6N 回の一点計算）から求めるので、最適化した構造で実行してください。停留点でない構造だと、概要に警告が出ます。IR 強度は tblite の双極子を使った二重調和近似で、イオンでは質量中心まわりの双極子を使います。
+
+**分子軌道について**：tblite は基底関数を返さないため、プラグインが tblite 0.8.0 のパラメータ表から GFN2 / GFN1 / IPEA1 の基底関数を組み立て直し、描く前に tblite 自身の重なり行列と照合します。将来の tblite で基底関数やその約束が変わった場合は、間違った軌道を出さずにメッセージを出して表示を止めます。IPEA1 には広がった拡散 s 関数があるため、空軌道が既定の余白 4 Å からはみ出すことがあります。等値面が途中で切れて見えるときは余白を広げてください。
 
 -----
 
@@ -42,4 +45,4 @@
 
 -----
 
-*このページは **Tblite Calculator v0.2.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Tblite Calculator v0.3.0** を対象に、2026-12-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -172,6 +172,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | :--- | :--- | :--- | :--- | :--- |
 | 高精度な半経験的量子化学計算法 (GFN2-xTB) で高速最適化したい | [**xTB Optimizer**](./Plugin-xTB-Optimizer-JP) | `xtb_optimizer` | tblite/ASE による GFN2-xTB / GFN1-xTB バックグラウンド最適化（エネルギー遷移ログ付）。 | `tblite`, `ase` |
 | 全周期表 ($Z=1..118$) に対応するユニバーサル力場で最適化したい | [**PMEFF Plugin**](./Plugin-PMEFF-JP) | `pmeff_plugin` | 外部プログラム不要の独自力場。項別エネルギー分解、振動極小判定を搭載。 | 標準機能 |
+| GFN-xTB の一点計算・構造最適化・振動数・分子軌道の表示をアプリ内で行いたい | [**Tblite Calculator**](./Plugin-Tblite-Calculator-JP) | `tblite_calculator` | GFN2/GFN1/IPEA1-xTB のエネルギー、電荷、結合次数、垂直 IP/EA、ALPB/GBSA 溶媒和、構造最適化と IR 振動数、分子軌道の 3D 等値面表示と cube 保存。 | `tblite`（構造最適化と振動数には `ase`） |
 | 非経験的 Hartree-Fock や DFT でアプリ内直接構造最適化を行いたい | [**PySCF Calculator**](./Plugin-PySCF-Calculator-JP) | `pyscf_calculator` | アプリ内 QM 計算（単一エネルギー、GeomeTRIC 構造最適化、振動解析、軌道可視化）。 | `pyscf`, `geometric` |
 | 複雑に重なり合ったり絡まった立体構造の立体衝突を解消したい | [**Complex Molecule Untangler**](./Plugin-Complex-Molecule-Untangler-JP) | `complex_molecule_untangler` | モンテカルロ衝突解消法により、重なり合った環や側鎖を自動で引き離す。 | 標準機能 |
 | 柔軟な分子の低エネルギー配座群を自動探索したい | [**Conformational Search**](./Plugin-Conformational-Search-JP) | `conformational_search` | RDKit による配座生成、エネルギー最小化、低エネルギー配座のフィルタリング。 | 標準機能 |

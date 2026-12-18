@@ -1,6 +1,6 @@
 # Plugin: Tblite Calculator
 
-**Tblite Calculator** runs GFN-xTB calculations through the [tblite](https://github.com/tblite/tblite) library: single points, geometry optimisation and vibrational frequencies. Single points are the default and never move the atoms; the optimisation and frequency modes (from v0.2.0) need ASE. A dedicated optimiser with the same engine is also available as the [xTB Optimizer](./Plugin-xTB-Optimizer).
+**Tblite Calculator** runs GFN-xTB calculations through the [tblite](https://github.com/tblite/tblite) library: single points, geometry optimisation, vibrational frequencies and molecular orbital plots. Single points are the default and never move the atoms; the optimisation and frequency modes (from v0.2.0) need ASE. A dedicated optimiser with the same engine is also available as the [xTB Optimizer](./Plugin-xTB-Optimizer).
 
 | | |
 | :--- | :--- |
@@ -27,11 +27,14 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Solvation**: ALPB and GBSA, with an editable solvent list (any solvent name tblite knows can be typed in). CPCM/COSMO/PCM need a ddX-enabled tblite build that the standard packages do not ship, so they are not offered.
 - **Geometry optimisation** (from v0.2.0, needs ASE): LBFGS, BFGS or FIRE, with a live step table and convergence graph and a Cancel button. The optimised coordinates go back to the editor as one undo step.
 - **Frequencies** (from v0.2.0, needs ASE): harmonic frequencies from a numerical Hessian, with ZPE and IR intensities. The **Vibrations** tab lists the modes, draws the spectrum and plays the selected mode in the 3D view. Optimisation and frequencies can run back to back.
+- **Molecular orbitals** (from v0.3.0): in the **Orbitals** tab, select an orbital and press **Show orbital** (or double-click it) to draw its +/− isosurfaces in the 3D view; **Save cube…** writes it as a Gaussian cube file. Isovalue, opacity, colours, grid points and margin are adjustable, and spin-polarized runs list and plot alpha and beta orbitals separately. The orbitals are evaluated with the same engine as the ORCA / Gaussian / GAMESS / Molden Result Analyzers.
 - **Summary panel**: the energy stands out on top and the other values sit in a labelled grid, with warnings for an unconverged optimisation or imaginary frequencies and a Copy button that copies the summary as plain text. The panel is shared with the AIMNet2 and OrbMol Calculators, so all three read the same way.
 - **Charge and spin**: read from the molecule (RDKit formal charge and radical electrons) or set by hand; a uniform electric field and spin polarisation are under Advanced.
 - Calculations run on a background thread; the dialog stays responsive.
 
 **Frequencies**: they come from finite differences of tblite forces (0.005 Å steps, 6N single points), so run them at an optimised geometry; the summary warns when the structure is not a stationary point. IR intensities use the double-harmonic approximation with tblite's dipole, taken about the centre of mass for ions.
+
+**Orbitals**: tblite does not report its basis set, so the plugin rebuilds the GFN2 / GFN1 / IPEA1 basis from tblite 0.8.0's parameter tables and checks it against tblite's own overlap matrix before drawing. If a tblite release changes the basis or its conventions, plotting is refused with a message instead of showing a wrong orbital. IPEA1 adds diffuse s functions, so its virtual orbitals can reach beyond the default 4 Å margin; increase the margin if a lobe looks cut off.
 
 -----
 
@@ -42,4 +45,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Tblite Calculator v0.2.1**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Tblite Calculator v0.3.0**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
