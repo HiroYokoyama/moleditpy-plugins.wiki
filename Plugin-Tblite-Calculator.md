@@ -29,6 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Frequencies** (from v0.2.0, needs ASE): harmonic frequencies from a numerical Hessian, with ZPE and IR intensities. The **Vibrations** tab lists the modes, draws the spectrum and plays the selected mode in the 3D view. Optimisation and frequencies can run back to back.
 - **Molecular orbitals** (from v0.3.0): in the **Orbitals** tab, select an orbital and press **Show orbital** (or double-click it) to draw its +/− isosurfaces in the 3D view; **Save cube…** writes it as a Gaussian cube file. Isovalue, opacity, colours, grid points and margin are adjustable, and spin-polarized runs list and plot alpha and beta orbitals separately. The orbitals are evaluated with the same engine as the ORCA / Gaussian / GAMESS / Molden Result Analyzers.
 - **Save results** (from v0.4.0): tblite runs inside MoleditPy and writes no files of its own, so **Save results…** writes the run under a name you choose: `<name>.txt`, a text report (settings, summary, per-atom charges/energies/forces, orbitals, bond orders, optimisation steps, frequencies with IR intensities, final geometry); `<name>_orbitals.csv`, orbital energies and occupations; and `<name>.molden`, the basis and MO coefficients, which open in [Molden Analyzer](./Plugin-Molden-Analyzer), Jmol, Avogadro, Multiwfn or PySCF. The Molden file is written only after the basis passes the same check as the orbital plots.
+- **Layout** (v0.4.1): settings in a scrolling left column, results on the right; the mouse wheel scrolls the settings without changing values.
 - **Summary panel**: the energy stands out on top and the other values sit in a labelled grid, with warnings for an unconverged optimisation or imaginary frequencies and a Copy button that copies the summary as plain text. The panel is shared with the AIMNet2 and OrbMol Calculators, so all three read the same way.
 - **Charge and spin**: read from the molecule (RDKit formal charge and radical electrons) or set by hand; a uniform electric field and spin polarisation are under Advanced.
 - Calculations run on a background thread; the dialog stays responsive.
@@ -46,4 +47,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Tblite Calculator v0.4.0**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Tblite Calculator v0.4.1**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
