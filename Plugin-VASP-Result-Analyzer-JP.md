@@ -60,18 +60,20 @@
   - 実行中：書き込み途中のファイルでも、完了したイオンステップはすべて読み込みます。
 
   improved dimer（IBRION 44）は鞍点探索として扱い、OUTCAR が収束を示した場合のみ収束とします。IRC（IBRION 40）は経路として表示します。
-- **Properties**：計算設定、エネルギー、エネルギー内訳、k 点と重み、OUTCAR のサイトごとの電荷と磁気モーメント。
+- **Properties**：計算設定、エネルギー、エネルギー内訳、k 点と重み、OUTCAR のサイトごとの電荷と磁気モーメント、空間群（オプションの spglib がある場合）。
 - **SCF の推移**：イオンステップごとに、各電子ステップのエネルギーを表示します。OSZICAR とステップ単位で一致します。
 - **最適化 / MD**：
   - イオンステップごとのエネルギー、最大力（非直交セルの selective dynamics を含め、VASP の EDIFFG 判定と同じ方法）、セル
   - MD の温度と保存エネルギー
   - 3D 再生と GIF 出力
   - 単位は eV・kJ/mol・kcal/mol・Hartree から選べます。
+  - MD では **RDF / MSD** タブ：任意の元素対の g(r) と配位数、元素ごとの平均二乗変位と、その傾きからの拡散係数。
 - **力**：原子ごとの力（eV/Å）。selective dynamics で固定された成分も示します。
 - **バンド・バンドギャップ・DOS**：
   - 固有値と k 点の重みからバンドを描きます。同じフォルダの line-mode `KPOINTS` から経路ラベル（L、Γ、X など）を付けます。
   - ハイブリッド（HSE）計算の重み 0 の経路点と、VASP 6 の `KPOINTS_OPT` の経路もバンド構造として描きます。
   - VBM/CBM マーカー付きで直接・間接ギャップを表示します。ISPIN = 2 ではスピン間ギャップも表示します。
+  - 経路に沿ったバンドの曲率から、VBM・CBM の有効質量を端の両側について表示します。経路が粗すぎる値は括弧付きです。
   - DOS はスピン分解で表示します。
 - **ポストプロセス**（ファイルにデータがあれば有効）：
   - **射影 DOS**（LORBIT）：原子・元素・軌道ごと、スピンごと。
@@ -84,6 +86,13 @@
     - 方向ごとの ε1・ε2・損失関数
     - IBRION 7/8 のイオンの ε(ω)（cm⁻¹ 軸）
     - ALGO=CHI の screened Coulomb のブロック（ε⁻¹ − 1 として表示）
+  - **体積データ**（`vasprun.xml` と同じフォルダの CHGCAR・AECCAR0/2・PARCHG・LOCPOT・ELFCAR）：
+    - 任意のセルベクトル方向の面平均と、電子数としての積分
+    - LOCPOT では、スラブの真空準位と仕事関数（真空にプラトーがない場合や SCF 未収束の場合は警告）
+    - 電荷密度差（全体 − 部分）と、Bader 解析用の AECCAR0 + AECCAR2
+    - Gaussian cube 形式・VASP 形式でのエクスポート
+  - **弾性定数**（IBRION 6、ISIF 3）：OUTCAR の全体・イオン固定・イオン緩和寄与のテンソル（GPa、Voigt 順）、Voigt / Reuss / Hill の体積弾性率と剛性率、ヤング率、ポアソン比、異方性指数、Born の安定性。
+  - **NEB**：計算フォルダ（像のフォルダ 00、01、…）を開くと、反応座標に沿った各像のエネルギー、接線方向の力、最も高い像からの順・逆方向の障壁を表示し、各像を 3D ビューに表示できます。
 - **エクスポート**：表・グラフの CSV、グラフ PNG、GIF アニメーション、および **File ▸ Export Structure** からの構造出力。
 - **コマンドライン（ヘッドレス）**：`moleditpy -r vasp_result_analyzer parse vasprun.xml [--json]` でサマリーまたは解析データを出力し、`xyz vasprun.xml` で構造を書き出します。
 
@@ -92,7 +101,8 @@
 ## 2. 利用上の注意
 
 - 開くのは `vasprun.xml` です。OUTCAR・OSZICAR などのほかの出力ファイルは、`vasprun.xml` を補うためだけに読み込みます。これらのファイルをドロップすると、同じフォルダの `vasprun.xml` を開きます。
-- 分子軌道（MO）ウィンドウはありません（VASP は平面波基底です）。CHGCAR・PARCHG などの体積データは、普段お使いのツールで `.cube` に変換して Cube File Viewer で開いてください。
+- 分子軌道（MO）ウィンドウはありません（VASP は平面波基底です）。CHGCAR・PARCHG などの体積データは、体積データのウィンドウから `.cube` に出力して Cube File Viewer で開けます。
+- 体積データのファイルは VASP が書いたままの形で読みます。gzip で圧縮したものは先に展開してください。
 - POTCAR は VASP のライセンスデータです。このプラグインは POTCAR を必要とせず、読み込みもしません。
 
 -----
@@ -104,4 +114,4 @@
 
 -----
 
-*このページは **VASP Result Analyzer v0.3.2** を対象に、2026-12-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **VASP Result Analyzer v0.4.0** を対象に、2026-12-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -57,18 +57,20 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
   - still running: a file VASP is still writing keeps every complete ionic step.
 
   Improved dimer runs (IBRION 44) are a saddle-point search, converged only when OUTCAR says so. IRC runs (IBRION 40) are shown as a path.
-- **Properties**: run settings, energies, energy terms, k points and their weights, and the per-site charge and magnetic moment from OUTCAR.
+- **Properties**: run settings, energies, energy terms, k points and their weights, the per-site charge and magnetic moment from OUTCAR, and the space group (with the optional spglib).
 - **SCF trace**: the energy of each electronic step, per ionic step. It matches OSZICAR step for step.
 - **Optimization / MD**:
   - energy, largest force (as VASP tests EDIFFG, including selective dynamics on non-orthogonal cells) and the cell per ionic step;
   - temperature and conserved energy for MD;
   - 3D playback and GIF export;
-  - eV, kJ/mol, kcal/mol or Hartree.
+  - eV, kJ/mol, kcal/mol or Hartree;
+  - for MD, an **RDF / MSD** tab: g(r) of any pair of species with the coordination number, and the mean squared displacement per species with a diffusion coefficient from its slope.
 - **Forces**: per atom in eV/Å, with the components fixed by selective dynamics.
 - **Bands, band gap and DOS**:
   - Bands come from the eigenvalues and k-point weights. Path labels (L, Γ, X, ...) come from a line-mode `KPOINTS` beside the file.
   - Hybrid (HSE) runs draw their zero-weight path points, and VASP 6's `KPOINTS_OPT` path is drawn too.
   - The direct/indirect gap is shown with VBM/CBM markers; ISPIN = 2 runs also get the spin-flip gap.
+  - Effective masses at the VBM and CBM, from the band curvature on each side of the edge along the path; values the path is too coarse for are shown in brackets.
   - The DOS is spin-resolved.
 - **Post-processing** (enabled when the file holds the data):
   - **Projected DOS** (LORBIT): by atom, element or orbital, per spin.
@@ -81,6 +83,13 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
     - ε1, ε2 and the loss function per direction;
     - the ionic ε(ω) of IBRION 7/8 against cm⁻¹;
     - the screened Coulomb block of ALGO=CHI as ε⁻¹ − 1.
+  - **Volumetric data** (CHGCAR, AECCAR0/2, PARCHG, LOCPOT, ELFCAR beside the `vasprun.xml`):
+    - the planar average along any cell vector, and the integral in electrons;
+    - for LOCPOT, the vacuum levels of a slab and the work function, with a warning when the vacuum has no plateau or the SCF did not converge;
+    - charge differences (the whole system minus its parts) and AECCAR0 + AECCAR2 for Bader analysis;
+    - export as Gaussian cube or VASP format.
+  - **Elastic constants** (IBRION 6, ISIF 3): the total, clamped-ion and ionic tensors from OUTCAR in GPa (Voigt order), the Voigt / Reuss / Hill bulk and shear moduli, Young's modulus, Poisson's ratio, the anisotropy index and Born stability.
+  - **NEB**: opening the run's folder (with the image folders 00, 01, ...) shows the energy of each image along the reaction coordinate, the tangent forces, the forward and reverse barriers from the highest image, and each image in the 3D view.
 - **Export**: CSV from tables and plots, PNG graphs, GIF animations, and the structure via **File ▸ Export Structure**.
 - **Command line (headless)**: `moleditpy -r vasp_result_analyzer parse vasprun.xml [--json]` prints a summary or the parsed data. `xyz vasprun.xml` writes the structure.
 
@@ -89,7 +98,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 2. Usage notes
 
 - `vasprun.xml` is the file to open. OUTCAR, OSZICAR and the other output files are read only to complete it, and dropping one of them opens the `vasprun.xml` beside it.
-- There is no molecular orbital window: VASP uses a plane-wave basis. Write volumetric data (CHGCAR, PARCHG) out as `.cube` with your usual tools and open it with Cube File Viewer.
+- There is no molecular orbital window: VASP uses a plane-wave basis. The Volumetric data window exports CHGCAR, PARCHG and the others as `.cube` for Cube File Viewer.
+- The volumetric files are read as VASP writes them; uncompress gzipped copies first.
 - POTCAR files are licensed VASP data. The plugin never needs or reads them.
 
 -----
@@ -101,4 +111,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **VASP Result Analyzer v0.3.2**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **VASP Result Analyzer v0.4.0**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
