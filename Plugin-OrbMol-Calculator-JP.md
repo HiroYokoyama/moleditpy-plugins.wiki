@@ -11,7 +11,7 @@
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `Extensions ▸ OrbMol Calculator...` |
-| 追加の依存関係 | `orb-models`（`pip install orb-models`。PyTorch も入ります）。**Python 3.12 のみ**：orb-models 0.7.0 は `dm-tree==0.1.8` に固定されており、これには Python 3.13 以降用のホイールがなく、ソースからもビルドできません。NVIDIA GPU のないマシンでは、先に PyTorch の CPU 版を入れてください（`pip install torch --index-url https://download.pytorch.org/whl/cpu`）。各モデルの最初の計算で重み（約 100 MB）をダウンロードし、以降はオフラインで動きます。 |
+| 追加の依存関係 | `orb-models`（`pip install orb-models`。PyTorch も入ります）。**Python 3.12 のみ**：orb-models 0.7.0 は `dm-tree==0.1.8` に固定されており、これには Python 3.13 以降用のホイールがなく、ソースからもビルドできません。PyTorch は 2.16 より前の版が必要です。orb-models 0.7.0 が使う `torch.jit.script` が PyTorch 2.16 で削除されたためです（`pip install "torch<2.16" orb-models`）。NVIDIA GPU のないマシンでは、先に PyTorch の CPU 版を入れてください（`pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu`）。各モデルの最初の計算で重み（約 100 MB）をダウンロードし、以降はオフラインで動きます。 |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
 
@@ -31,6 +31,8 @@
 - **電荷とスピン**：分子から読み取るか手で指定します。どのモデルも任意の電荷と多重度を受け付けます。
 - **デバイス**：CPU、CUDA、自動。
 - **概要**：エネルギーを上に、そのほかの結果をラベル付きの表に並べ、警告は強調され、プレーンテキストの Copy ボタンがあります。計算はバックグラウンドスレッドで動き、ダイアログは固まりません。
+- **レイアウト**：Tblite Calculator と同じく、設定は左のスクロールする列（マウスホイールはポインタ下の入力欄を変えずに列をスクロールします）、概要と結果タブは右にあります。
+- **保存**：Save plot で最適化グラフや IR スペクトルを PNG・SVG・CSV に保存します。Save GIF で選んだモードのアニメーションを、FPS・透明背景・高画質・矢印の倍率を指定して保存します。Save results でテキストレポート（`.txt`）と計算結果の JSON（`.json`）を書き出し、Load results で保存した結果を分子ごと再表示します。最適化では各ステップの最大の力も記録します。
 
 ## 2. 対応元素
 
@@ -58,4 +60,4 @@ OrbMol の結果を使う場合は、Orb-v3 の論文（Rhodes et al., 2025, arX
 
 -----
 
-*このページは **OrbMol Calculator v0.1.3** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **OrbMol Calculator v0.2.0** を対象に、2026-12-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

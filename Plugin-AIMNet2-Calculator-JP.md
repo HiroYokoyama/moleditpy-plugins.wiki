@@ -32,6 +32,8 @@
 - **電荷とスピン**：分子から読み取るか手で指定します。開殻分子を既定のモデルで実行すると AIMNet2-NSE に自動で切り替わり、ほかの閉殻モデルは、黙って閉殻として計算せず拒否します。
 - **デバイス**：CPU、CUDA、自動。
 - **概要**：エネルギーを上に、そのほかの結果をラベル付きの表に並べ、警告は強調され、プレーンテキストの Copy ボタンがあります。計算はバックグラウンドスレッドで動き、ダイアログは固まりません。
+- **レイアウト**：Tblite Calculator と同じく、設定は左のスクロールする列（マウスホイールはポインタ下の入力欄を変えずに列をスクロールします）、概要と結果タブは右にあります。
+- **保存**：Save plot で最適化グラフや IR スペクトルを PNG・SVG・CSV に保存します。Save GIF で選んだモードのアニメーションを、FPS・透明背景・高画質・矢印の倍率を指定して保存します。Save results でテキストレポート（`.txt`）と計算結果の JSON（`.json`）を書き出し、Load results で保存した結果を分子ごと再表示します。最適化では各ステップの最大の力も記録します。
 
 ## 2. 対応元素
 
@@ -58,4 +60,4 @@ AIMNet2 の結果を使う場合は、AIMNet2 の論文（Anstine, Zubatyuk and 
 
 -----
 
-*このページは **AIMNet2 Calculator v0.1.3** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **AIMNet2 Calculator v0.2.0** を対象に、2026-12-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

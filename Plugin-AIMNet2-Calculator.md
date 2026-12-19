@@ -32,6 +32,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Charge and spin**: read from the molecule or set by hand. An open-shell molecule run with the default model switches to AIMNet2-NSE automatically; the other closed-shell models refuse it rather than silently computing it as closed shell.
 - **Device**: CPU, CUDA or automatic.
 - **Summary**: the energy on top and the other results in a labelled grid, with warnings highlighted and a Copy button for plain text. Calculations run on a background thread; the dialog stays responsive.
+- **Layout**: settings in a scrolling left column (the mouse wheel scrolls the column instead of changing the field under the pointer), the summary and result tabs on the right, as in the Tblite Calculator.
+- **Saving**: Save plot writes the optimisation graph or the IR spectrum as PNG, SVG or CSV; Save GIF writes the selected mode's animation, with FPS, transparent background, high-quality and arrow-scale options. Save results writes a text report (`.txt`) and the run as JSON (`.json`); Load results shows a saved run again, molecule included. Optimisation records the largest force per step.
 
 ## 2. Supported elements
 
@@ -58,4 +60,4 @@ If you use AIMNet2 results, please cite the AIMNet2 paper (Anstine, Zubatyuk and
 
 -----
 
-*This page documents **AIMNet2 Calculator v0.1.3**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **AIMNet2 Calculator v0.2.0**, and was last updated on 2026-12-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

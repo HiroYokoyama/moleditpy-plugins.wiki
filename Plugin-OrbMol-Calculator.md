@@ -11,7 +11,7 @@
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Extensions ▸ OrbMol Calculator...` |
-| Extra dependencies | `orb-models` (`pip install orb-models`; pulls in PyTorch). **Python 3.12 only**: orb-models 0.7.0 pins `dm-tree==0.1.8`, which has no wheels for Python 3.13 or later and does not build from source there. On a machine without an NVIDIA GPU, install the CPU build of PyTorch first (`pip install torch --index-url https://download.pytorch.org/whl/cpu`). The first calculation with each model downloads its weights (about 100 MB); later runs work offline. |
+| Extra dependencies | `orb-models` (`pip install orb-models`; pulls in PyTorch). **Python 3.12 only**: orb-models 0.7.0 pins `dm-tree==0.1.8`, which has no wheels for Python 3.13 or later and does not build from source there. PyTorch must be older than 2.16, because orb-models 0.7.0 calls `torch.jit.script`, which PyTorch 2.16 removed (`pip install "torch<2.16" orb-models`). On a machine without an NVIDIA GPU, install the CPU build of PyTorch first (`pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu`). The first calculation with each model downloads its weights (about 100 MB); later runs work offline. |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -31,6 +31,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Charge and spin**: read from the molecule or set by hand; every model takes any charge and multiplicity.
 - **Device**: CPU, CUDA or automatic.
 - **Summary**: the energy on top and the other results in a labelled grid, with warnings highlighted and a Copy button for plain text. Calculations run on a background thread; the dialog stays responsive.
+- **Layout**: settings in a scrolling left column (the mouse wheel scrolls the column instead of changing the field under the pointer), the summary and result tabs on the right, as in the Tblite Calculator.
+- **Saving**: Save plot writes the optimisation graph or the IR spectrum as PNG, SVG or CSV; Save GIF writes the selected mode's animation, with FPS, transparent background, high-quality and arrow-scale options. Save results writes a text report (`.txt`) and the run as JSON (`.json`); Load results shows a saved run again, molecule included. Optimisation records the largest force per step.
 
 ## 2. Supported elements
 
@@ -58,4 +60,4 @@ If you use OrbMol results, please cite the Orb-v3 paper (Rhodes et al., 2025, ar
 
 -----
 
-*This page documents **OrbMol Calculator v0.1.3**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OrbMol Calculator v0.2.0**, and was last updated on 2026-12-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
