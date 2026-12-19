@@ -155,4 +155,4 @@ Reaction anchors must also belong to a reaction match; an unmatched anchor canno
 
 -----
 
-*This page documents **MCP Server v3.0.1**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MCP Server v3.0.2**, and was last updated on 2026-12-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

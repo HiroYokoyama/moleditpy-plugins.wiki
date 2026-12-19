@@ -109,4 +109,4 @@ From v2.1.0, other plugins can read the loaded structure through `mw.moleditpy_c
 
 -----
 
-*This page documents **CIF Viewer v2.1.3**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CIF Viewer v2.1.4**, and was last updated on 2026-12-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
