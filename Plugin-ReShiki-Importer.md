@@ -45,13 +45,13 @@ Coordinates are scaled to MoleditPy's bond length and centred in the view.
 
 **Left out, and reported:** reaction arrows, text, shapes, reaction schemes, isotope labels, centroid atoms of π-complexes and their bonds, hydrogen-interaction bonds, generic-structure sites (atom lists, link-node ranges, repeat units) and 3D models. Bonds ReShiki inferred from crystal distances are imported, with a note that their chemistry was never validated. The editor holds molecules, not figures.
 
-**Format support:** written against ReShiki document format version 41 (ReShiki 0.17.1) from 0.5.0. A newer file still imports, with a note that its version is newer than the importer knows.
+**Format support:** written against ReShiki document format version 62 (ReShiki 0.18.0) from 0.5.1. A newer file still imports, with a note that its version is newer than the importer knows.
 
 -----
 
 ## Usage notes
 
-Supports ReShiki document format 41 (ReShiki 0.17.1). Newer formats are imported on a best-effort basis, with messages identifying unsupported content. From 0.5.0, an atom with more than 2 radical electrons (possible since format 37) is imported unchanged and counted in the status-bar note, rather than passed through silently.
+Supports ReShiki document format 62 (ReShiki 0.18.0). Newer formats are imported on a best-effort basis, with messages identifying unsupported content. From 0.5.0, an atom with more than 2 radical electrons (possible since format 37) is imported unchanged and counted in the status-bar note, rather than passed through silently. From 0.5.1, each connected aromatic ring system is kekulized on its own, so one ring that cannot be kekulized no longer turns every aromatic ring in the drawing into single bonds; a ring with an odd electron count, such as a neutral cyclopentadienyl, gets the one radical electron its count implies.
 
 -----
 
@@ -63,4 +63,4 @@ Supports ReShiki document format 41 (ReShiki 0.17.1). Newer formats are imported
 
 -----
 
-*This page documents **ReShiki Importer v0.5.0**, and was last updated on 2026-12-06. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ReShiki Importer v0.5.1**, and was last updated on 2026-12-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
