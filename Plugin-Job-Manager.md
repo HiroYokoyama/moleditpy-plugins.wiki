@@ -376,7 +376,9 @@ the State column, so a held job counts as waiting. From 3.24.1 the chosen state 
 table sort column/order stay intact across closing and reopening the Job Monitor window,
 plugin reloads, and process handoffs between MoleditPy and the tray/standalone process
 (with no file written to disk), resetting to the defaults when the Job Manager quits
-completely.
+completely. From 3.24.2, taking over a tray process that had the Job Monitor window open
+automatically reopens it in MoleditPy, and the Local API port is released before the
+instance beacon drops so MoleditPy binds it immediately without waiting.
 
 From 3.24.0, waiting Job Server jobs can change or clear their `After job` dependency
 (including `chain_any`) after submission via **Change After Job...** in the context and
@@ -788,4 +790,4 @@ Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and 
 
 From 3.22.0, **Hosts... → Export...** and **Import...** share host profiles (and optional bundled presets) as `.pmejhst` JSON files. Local-only paths and auth material (`key_path`, `equal_path`, `server_id`, `server_key_path`, `server_ca_file`) are stripped on export and ignored on import. Any string field can include `{{ASK}}`, `{{ASK:Label}}`, or `{{ASK:Label|default}}` placeholders so the importer is prompted once per label in a single dialog, while blank fields stay blank without prompting. From 3.22.5 a shared host file cannot run commands on the importing computer: ssh options that run or load something locally, and a jump host starting with `-`, are refused, and a host with login commands or a local or WSL backend is listed for confirmation and imported switched off.
 
-*This page documents **Job Manager v3.24.1**, and was last updated on 2026-12-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.24.2**, and was last updated on 2026-12-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
