@@ -29,7 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 The main window has one button per analysis, enabled when the output holds the data.
 
 - **SCF trace**: energy against iteration for every SCF in the job (RHF, UHF, ROHF).
-- **Molecular orbitals**: energy levels with HOMO/LUMO marked, and 3D isosurfaces for restricted and unrestricted wavefunctions, Cartesian `s` through `i` shells (`21H`/`28I` including GAMESS's numberless labels, verified against PySCF from 2.0.0). Up to four orbitals side by side in **Compare MOs**.
+- **Molecular orbitals**: energy levels with HOMO/LUMO marked, and 3D isosurfaces for restricted and unrestricted wavefunctions, Cartesian `s` through `i` shells (`21H`/`28I` including GAMESS's numberless labels, verified against PySCF from 2.0.0). Up to four orbitals side by side in **Compare MOs**. From 2.2.0, multi-orbital cube generation uses shared-basis parallel evaluation and optimized cube writing (~3–3.5× faster with byte-identical output), and MO presets also save and restore Grid Resolution and Calc Boundary Margin.
 - **Optimisation**: energy against step, with animation and GIF export.
 - **Forces**: gradients for each geometry.
 - **Atomic charges**: Mulliken, Lowdin, and fitted ESP charges from `$ELPOT`/`$PDC`.
@@ -94,4 +94,4 @@ Every feature is covered by a real GAMESS job in the repository's tests; the orb
 
 -----
 
-*This page documents **GAMESS Result Analyzer v2.0.3**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Result Analyzer v2.2.0**, and was last updated on 2026-12-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

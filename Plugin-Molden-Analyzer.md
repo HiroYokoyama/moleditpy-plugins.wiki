@@ -40,7 +40,7 @@ A Molden file records neither the charge nor the multiplicity, and the plugin do
 
 ## 2. Windows
 
-- **MO Analysis**: orbital list and energy diagram; isosurfaces drawn in the MoleditPy 3D view.
+- **MO Analysis**: orbital list and energy diagram; isosurfaces drawn in the MoleditPy 3D view. From 1.2.0, multi-orbital cube generation uses shared-basis parallel evaluation and optimized cube writing (~3–3.5× faster with byte-identical output), and MO presets also save and restore Grid Resolution and Calc Boundary Margin.
 - **Frequencies**: normal modes with IR intensities, displacement arrows and animation.
 - **Geometry steps**: the energy profile across an optimization, with each step's structure.
 
@@ -65,4 +65,4 @@ moleditpy -r molden_analyzer xyz file.molden --all      # every geometry step
 
 -----
 
-*This page documents **Molden Analyzer v1.0.5**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molden Analyzer v1.2.0**, and was last updated on 2026-12-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

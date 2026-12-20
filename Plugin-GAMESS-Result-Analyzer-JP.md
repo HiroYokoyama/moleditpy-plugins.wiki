@@ -29,7 +29,7 @@
 メインウィンドウには解析ごとのボタンがあり、出力にそのデータがあるときに有効になります。
 
 - **SCF の推移**：ジョブ中のすべての SCF（RHF、UHF、ROHF）について、反復回数に対するエネルギー。
-- **分子軌道**：HOMO/LUMO を示したエネルギー準位と、制限・非制限波動関数の 3D 等値面（デカルト `s`〜`i` 殻、`21H`/`28I` および GAMESS の番号なしラベル対応、2.0.0 から PySCF と照合済み）。**Compare MOs** で最大 4 つの軌道を並べられます。
+- **分子軌道**：HOMO/LUMO を示したエネルギー準位と、制限・非制限波動関数の 3D 等値面（デカルト `s`〜`i` 殻、`21H`/`28I` および GAMESS の番号なしラベル対応、2.0.0 から PySCF と照合済み）。**Compare MOs** で最大 4 つの軌道を並べられます。2.2.0 からは、複数軌道のキューブ生成が基底評価共有＋並列処理と書き出し最適化により約 3〜3.5 倍高速化（出力は完全一致）され、MO プリセットに Grid Resolution と Calc Boundary Margin も保存・復元されます。
 - **最適化**：ステップに対するエネルギー。アニメーションと GIF 書き出し付き。
 - **力**：各構造の勾配。
 - **原子電荷**：Mulliken、Lowdin、`$ELPOT`/`$PDC` によるフィット ESP 電荷。
@@ -94,4 +94,4 @@ moleditpy -r gamess_result_analyzer xyz job.log --all -o path.xyz # 全ステッ
 
 -----
 
-*このページは **GAMESS Result Analyzer v2.0.3** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GAMESS Result Analyzer v2.2.0** を対象に、2026-12-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

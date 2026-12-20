@@ -40,7 +40,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 **Frequencies**: they come from finite differences of tblite forces (0.005 Å steps, 6N single points), so run them at an optimised geometry; the summary warns when the structure is not a stationary point. IR intensities use the double-harmonic approximation with tblite's dipole, taken about the centre of mass for ions.
 
-**Orbitals**: tblite does not report its basis set, so the plugin rebuilds the GFN2 / GFN1 / IPEA1 basis from tblite 0.8.0's parameter tables and checks it against tblite's own overlap matrix before drawing. If a tblite release changes the basis or its conventions, plotting is refused with a message instead of showing a wrong orbital. IPEA1 adds diffuse s functions, so its virtual orbitals can reach beyond the default 4 Å margin; increase the margin if a lobe looks cut off.
+**Orbitals**: tblite does not report its basis set, so the plugin rebuilds the GFN2 / GFN1 / IPEA1 basis from tblite 0.8.0's parameter tables and checks it against tblite's own overlap matrix before drawing. If a tblite release changes the basis or its conventions, plotting is refused with a message instead of showing a wrong orbital. IPEA1 adds diffuse s functions, so its virtual orbitals can reach beyond the default 4 Å margin; increase the margin if a lobe looks cut off. From 0.5.2, `.cube` file writing uses the shared canonical MO engine's optimized bulk formatting (~3–3.5× faster with byte-identical output).
 
 -----
 
@@ -51,4 +51,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Tblite Calculator v0.5.1**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Tblite Calculator v0.5.2**, and was last updated on 2026-12-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

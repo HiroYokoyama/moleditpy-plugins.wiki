@@ -29,7 +29,7 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 メインウィンドウには解析ごとのボタンがあり、出力にそのデータがあるときに有効になります。
 
 - **SCF の推移**：ジョブ中のすべての SCF について、反復回数に対するエネルギー。
-- **分子軌道**：HOMO/LUMO を示したエネルギー準位（2.0.0 から Gaussian と同じ 1 始まり番号）と、制限・非制限波動関数の 3D 等値面。純粋（球面）・デカルトの `s`〜`i` 殻（`5D`/`6D`、`7F`/`10F`、`9G`/`15G`、`11H`/`21H`、`13I`/`28I`、`.fchk`・`.log` 両対応）に対応します。**Compare MOs** で最大 4 つの軌道を並べられます。
+- **分子軌道**：HOMO/LUMO を示したエネルギー準位（2.0.0 から Gaussian と同じ 1 始まり番号）と、制限・非制限波動関数の 3D 等値面。純粋（球面）・デカルトの `s`〜`i` 殻（`5D`/`6D`、`7F`/`10F`、`9G`/`15G`、`11H`/`21H`、`13I`/`28I`、`.fchk`・`.log` 両対応）に対応します。**Compare MOs** で最大 4 つの軌道を並べられます。2.2.0 からは、複数軌道のキューブ生成が基底評価共有＋並列処理と書き出し最適化により約 3〜3.5 倍高速化（出力は完全一致）され、MO プリセットに Grid Resolution と Calc Boundary Margin も保存・復元されます。
 - **最適化とスキャン**：ステップに対するエネルギー、緩和スキャンではスキャン座標に対するエネルギー。アニメーションと GIF 書き出し付き。
 - **力**：各構造の勾配を、表示している向きに回転して示します。
 - **原子電荷**：Mulliken、APT、CHELPG、Merz-Kollman、Hirshfeld、CM5、NPA。
@@ -101,4 +101,4 @@ moleditpy -r gaussian_result_analyzer parse job.log --job 2         # Link1 の 
 
 -----
 
-*このページは **Gaussian Result Analyzer v2.0.4** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Result Analyzer v2.2.0** を対象に、2026-12-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

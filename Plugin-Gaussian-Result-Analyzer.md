@@ -29,7 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It replaces t
 The main window has one button per analysis, enabled when the output holds the data.
 
 - **SCF trace**: energy against iteration for every SCF in the job.
-- **Molecular orbitals**: energy levels with HOMO/LUMO marked (1-based numbering matching Gaussian from 2.0.0), and 3D isosurfaces for restricted and unrestricted wavefunctions; pure (spherical) and Cartesian `s` through `i` shells (`5D`/`6D`, `7F`/`10F`, `9G`/`15G`, `11H`/`21H`, `13I`/`28I`, from both `.fchk` and `.log`). Up to four orbitals side by side in **Compare MOs**.
+- **Molecular orbitals**: energy levels with HOMO/LUMO marked (1-based numbering matching Gaussian from 2.0.0), and 3D isosurfaces for restricted and unrestricted wavefunctions; pure (spherical) and Cartesian `s` through `i` shells (`5D`/`6D`, `7F`/`10F`, `9G`/`15G`, `11H`/`21H`, `13I`/`28I`, from both `.fchk` and `.log`). Up to four orbitals side by side in **Compare MOs**. From 2.2.0, multi-orbital cube generation uses shared-basis parallel evaluation and optimized cube writing (~3–3.5× faster with byte-identical output), and MO presets also save and restore Grid Resolution and Calc Boundary Margin.
 - **Optimisation and scan**: energy against step, or against the scanned coordinate for relaxed scans, with animation and GIF export.
 - **Forces**: gradients for each geometry, rotated into the orientation shown.
 - **Atomic charges**: Mulliken, APT, CHELPG, Merz-Kollman, Hirshfeld, CM5, NPA.
@@ -101,4 +101,4 @@ Every feature — including spherical and Cartesian `s`–`i` orbitals (checked 
 
 -----
 
-*This page documents **Gaussian Result Analyzer v2.0.4**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v2.2.0**, and was last updated on 2026-12-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -36,7 +36,7 @@ ORCA の `.out` ファイルを MoleditPy にドロップする（または Exte
 
 ### MO Analysis
 
-HOMO/LUMO タグ付きの軌道エネルギー/占有数テーブル。3D の cube 等値面（スムーズシェーディング、不透明度調整可能）を生成し、可視化プリセット（色、等値、スタイル）の保存/管理ができます。cube 生成に必要なキーワード（例：`Print[P_Basis] 2`）が `.out` に無い場合は警告します。球面 `s`〜`i`（`L=0..6`）シェルに対応し（6.0.0）、ORCA の `m=±3, ±4, ±5, ±6` 符号規約を `orca_plot` の cube 出力と照合済みです。
+HOMO/LUMO タグ付きの軌道エネルギー/占有数テーブル。3D の cube 等値面（スムーズシェーディング、不透明度調整可能）を生成し、可視化プリセット（色、等値、スタイル。6.2.0 からは Grid Resolution・Calc Boundary Margin も含む）の保存/管理ができます。cube 生成に必要なキーワード（例：`Print[P_Basis] 2`）が `.out` に無い場合は警告します。球面 `s`〜`i`（`L=0..6`）シェルに対応し（6.0.0）、ORCA の `m=±3, ±4, ±5, ±6` 符号規約を `orca_plot` の cube 出力と照合済みです。6.2.0 からは、複数軌道のキューブ生成が基底評価共有＋並列処理と書き出し最適化により約 3〜3.5 倍高速化（出力は完全一致）されました。
 
 **Compare MOs**（MO テーブルの右クリックメニューまたは行選択から到達）は最大4軌道を同時に表示し、それぞれ独自のローブカラー、等値、不透明度、スタイルを持ちます。デフォルトは HOMO/LUMO/LUMO+1/HOMO-1、不足している cube はオンデマンドで生成、**Sync Iso** ボタンですべてのスロットを最初のスロットの等値レベルに合わせられます。
 
@@ -153,4 +153,4 @@ moleditpy -r orca_result_analyzer parse job.out --job 1         # 複数ジョ�
 
 -----
 
-*このページは **ORCA Result Analyzer v6.0.4** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v6.2.0** を対象に、2026-12-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

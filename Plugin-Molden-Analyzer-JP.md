@@ -40,7 +40,7 @@ Molden ファイルには電荷も多重度も記録されておらず、プラ�
 
 ## 2. ウィンドウ
 
-- **MO Analysis**：軌道一覧とエネルギー準位図。等値面は MoleditPy の 3D ビューに描きます。
+- **MO Analysis**：軌道一覧とエネルギー準位図。等値面は MoleditPy の 3D ビューに描きます。1.2.0 からは、複数軌道のキューブ生成が基底評価共有＋並列処理と書き出し最適化により約 3〜3.5 倍高速化（出力は完全一致）され、MO プリセットに Grid Resolution と Calc Boundary Margin も保存・復元されます。
 - **Frequencies**：IR 強度付きの基準振動、変位の矢印とアニメーション。
 - **Geometry steps**：最適化全体のエネルギー変化と、各ステップの構造。
 
@@ -65,4 +65,4 @@ moleditpy -r molden_analyzer xyz file.molden --all      # すべての構造ス�
 
 -----
 
-*このページは **Molden Analyzer v1.0.5** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Molden Analyzer v1.2.0** を対象に、2026-12-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

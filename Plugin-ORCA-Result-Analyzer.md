@@ -36,7 +36,7 @@ A single concatenated plot of SCF-cycle energy across the entire output file, wi
 
 ### MO Analysis
 
-An orbital-energy/occupancy table with HOMO/LUMO tagging. Generates 3D cube isosurfaces (smooth shading, adjustable opacity) and lets you save/manage visualization presets (colors, isovalue, style). Warns if the `.out` is missing the keywords needed for cube generation (e.g. `Print[P_Basis] 2`). Supports spherical `s`, `p`, `d`, `f`, `g`, `h`, and `i` (`L=0..6`) shells (6.0.0), with exact ORCA `m=±3, ±4, ±5, ±6` sign conventions verified against `orca_plot` cube outputs.
+An orbital-energy/occupancy table with HOMO/LUMO tagging. Generates 3D cube isosurfaces (smooth shading, adjustable opacity) and lets you save/manage visualization presets (colors, isovalue, style; from 6.2.0 also Grid Resolution and Calc Boundary Margin). Warns if the `.out` is missing the keywords needed for cube generation (e.g. `Print[P_Basis] 2`). Supports spherical `s`, `p`, `d`, `f`, `g`, `h`, and `i` (`L=0..6`) shells (6.0.0), with exact ORCA `m=±3, ±4, ±5, ±6` sign conventions verified against `orca_plot` cube outputs. From 6.2.0, multi-orbital cube generation uses shared-basis parallel evaluation and optimized cube writing (~3–3.5× faster with byte-identical output).
 
 **Compare MOs** (reachable from the MO table's right-click menu, or by selecting a row) shows up to 4 orbitals at once, each with its own lobe colors, isovalue, opacity, and style; defaults to HOMO/LUMO/LUMO+1/HOMO-1; generates missing cubes on demand; a **Sync Iso** button matches all slots to the first slot's contour level.
 
@@ -153,4 +153,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.0.4**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.2.0**, and was last updated on 2026-12-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
