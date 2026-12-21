@@ -424,4 +424,4 @@ Job Server 接続では、有効期限のある認証状態を件数制限付き
 
 3.22.0 からは **Hosts... → Export...** / **Import...** でホスト設定（および任意のプリセット一式）を `.pmejhst` 形式の JSON ファイルとして共有できます。ローカル固有パスや認証情報（`key_path`、`equal_path`、`server_id`、`server_key_path`、`server_ca_file`）はエクスポート時に除外・インポート時に無視されます。任意の文字列欄に `{{ASK}}` / `{{ASK:ラベル}}` / `{{ASK:ラベル|既定値}}` を書いておくと、インポート時に 1 枚のダイアログでまとめて入力を尋ね（同じラベルは 1 回だけ）、空欄は空欄のまま維持されます。3.22.5 からは、共有されたホストファイルがインポート先の PC でコマンドを実行することはできません。ローカルで何かを実行・読み込む ssh オプションと、`-` で始まる踏み台ホストは拒否され、ログインコマンドやローカル／WSL バックエンドを持つホストは確認用に一覧表示され、オフの状態でインポートされます。
 
-*このページは **Job Manager v3.24.2** を対象に、2026-12-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Manager v3.24.3** を対象に、2026-12-21 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
