@@ -1,6 +1,10 @@
 # Plugin: Quantum ESPRESSO Result Analyzer
 
 > [!WARNING]
+> **Upgrade to v1.2.1 if you used v1.2.0 or earlier.** Version 1.2.0 and earlier had silent bugs ("Wrong results") on fixed-magnetization spin-polarized runs:
+> - **DOS electron count with inverted spin-channel edges** (`tot_magnetization` fixed, `occupations='fixed'` where one spin's LUMO lies below the other's HOMO): fell back to `homo + 5σ` for both spins and counted unoccupied states in the lower-LUMO channel.
+> - **`dos.x` plot with two Fermi energies:** with "Zero at E_F" checked, spin up and spin down used different x-axis shifts while the total Integrated DOS used the higher Fermi energy, misaligning the lower-E_F spin curve against the Integrated DOS.
+>
 > **Upgrade to v1.1.2 if you used v1.1.1 or earlier.** Version 1.1.1 and earlier had silent bugs ("Wrong results"):
 > - FIRE and damped-cell-dynamics runs were not reported converged.
 > - Runs stopped by `max_seconds` or the exit file were reported "Terminated normally".
@@ -61,4 +65,4 @@ There is no molecular orbital window: `pw.x` uses a plane-wave basis and does no
 
 -----
 
-*This page documents **Quantum ESPRESSO Result Analyzer v1.2.0**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Result Analyzer v1.2.1**, and was last updated on 2026-12-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

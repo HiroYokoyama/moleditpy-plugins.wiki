@@ -1,6 +1,10 @@
 # Plugin: Quantum ESPRESSO Result Analyzer（日本語）
 
 > [!WARNING]
+> **v1.2.0 以前をお使いの方は v1.2.1 へ更新してください。** v1.2.0 以前には、磁化固定（`tot_magnetization`）のスピン分極計算で誤った表示になる不具合（`Wrong results`）がありました。
+> - **スピンチャネル間で HOMO/LUMO が逆転した系の DOS 電子数**（`occupations='fixed'` で一方のスピンの LUMO が他方の HOMO より低い場合）：両スピンに `homo + 5σ` を適用し、低い LUMO 側の非占有状態まで電子数に含めていました。
+> - **フェルミ準位が 2 つある `dos.x` プロット**：「Zero at E_F」オン時にスピン上下を別オフセットでずらす一方、Integrated DOS は高い方のフェルミ準位基準で描いていたため、低い側のスピン曲線と Integrated DOS の横軸がずれていました。
+>
 > **v1.1.1 以前をお使いの方は v1.1.2 へ更新してください。** v1.1.1 以前には、エラーを出さずに誤った値を表示する不具合（`Wrong results`）がありました。
 > - FIRE や減衰セル動力学の計算が収束と判定されませんでした。
 > - `max_seconds` や exit ファイルで停止した計算を「正常終了」と表示していました。
@@ -61,4 +65,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Result Analyzer v1.2.0** を対象に、2026-12-18 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Result Analyzer v1.2.1** を対象に、2026-12-21 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
