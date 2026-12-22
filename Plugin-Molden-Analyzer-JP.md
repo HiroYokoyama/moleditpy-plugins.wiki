@@ -2,6 +2,8 @@
 
 > [!WARNING]
 > **v0.x をお使いの方は v1.0.0 へ更新してください。** 以前のバージョンには、画面上ではもっともらしい見た目になり目視では気づけない不具合（Wrong results）がありました。`orca_2mkl` 出力での `f`/`g` 球面符号誤り、Turbomole/CFOUR/Psi4 のデカルト規約の不一致、対称性順の `[MO]` における HOMO/LUMO 誤判定、ECP 使用時の元素誤認識などが含まれます。**v1.0.0** へ更新し、旧版で作成した MO キューブや図を確認・再生成してください。現在は自動回帰テストを全機能に追加しています。
+>
+> **v1.2.0 以前をお使いの方は v1.2.1 へ更新してください。** 次の場合に、エラーなしで誤った結果が表示されていました: 同じファイル名で再計算した後の軌道キューブ（古い軌道が表示される）、球面調和関数を使うのに `[5D]` / `[7F]` / `[9G]` の指定がないファイル（cclib が書くものなど。軌道が崩れる）、読めない `[FREQ]`・`[INT]`・`[GEOMETRIES]` の項目を含むファイル（以降の値が 1 つずれる）。該当する出力は v1.2.1 で開き直し、図とエクスポートを作り直してください。
 
 **Molden Analyzer** は Molden ファイル（`.molden`、`.molden.input`、`.mold`）を読み、MoleditPy のウィンドウの横に表示します。分子軌道は等値面で、基準振動は矢印とアニメーションで、構造最適化はステップごとの構造で見られます。Molden ファイルは ORCA（`orca_2mkl name -molden`）、Psi4、PySCF、Molpro、xtb、Turbomole など多くのプログラムが書くので、それらを1つのビューアーで扱えます。[ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) を元に作られ、軌道計算エンジンと解析ウィンドウを共有しています。
 
@@ -65,4 +67,4 @@ moleditpy -r molden_analyzer xyz file.molden --all      # すべての構造ス�
 
 -----
 
-*このページは **Molden Analyzer v1.2.0** を対象に、2026-12-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Molden Analyzer v1.2.1** を対象に、2026-12-22 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

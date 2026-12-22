@@ -4,6 +4,8 @@
 > **Upgrade to v6.0.0+ if you used v5.x or earlier.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — most notably wrong `f(±3)` / `g(±3, ±4)` spherical harmonic signs in MO cube generation (shifting MO values by ~2–3% even on ordinary organic molecules with polarized basis sets and severely distorting virtual orbitals), plus silent dropping of small imaginary frequencies and mixed multi-job values. Please upgrade to **v6.0.1** and regenerate any MO cubes, figures, or exports made with older versions. Full automated regression tests against real ORCA 5, 6, and 7 outputs are now in place.
 >
 > **Upgrade to v6.2.1 if you used v6.2.0 or earlier** for any of these, which showed wrong values without an error: (1) UV-Vis spectra of jobs that print ORCA's "COMBINED ELECTRIC DIPOLE + MAGNETIC DIPOLE + ELECTRIC QUADRUPOLE" tables (weak oscillator strengths rounded to 0.00000, or velocity-gauge values shown as length); (2) "Converged: Yes" for optimizations that ran out of cycles or were unfinished, or whose last SCF failed; (3) MO energies and occupations shown as 0 for core orbitals at or below -1000 Eh in heavy atoms; (4) NBO population, Lewis, configuration and NAO tables taken from the first NBO run when a job runs NBO more than once. Reopen such outputs in v6.2.1 and redo the affected exports.
+>
+> **Upgrade to v6.3.0 if you used v6.2.1 or earlier** for any of these, which showed wrong results without an error: orbital cubes in outputs with several jobs, or after a calculation was rerun under the same file name (the other job's or the old orbital was shown); `NEB-TS` jobs (the product structure was shown with the transition state's energy, frequencies and orbitals, and the path summary had its columns shifted); energies followed by a note such as "(SCF not fully converged!)"; and TD-DFT with `DoNTO true` or a broken-symmetry reference. Reopen such files in v6.3.0 and redo the affected pictures and exports.
 
 **ORCA Result Analyzer** is a comprehensive analyzer for ORCA output files (`.out`): a single hub window with one button per analysis category — SCF convergence, molecular orbitals, geometry optimization/scan trajectories, forces, atomic charges, dipole moment, vibrational frequencies, thermochemistry, TD-DFT, NMR, bond analysis, and post-HF energies — each opening its own modeless window so you can compare several at once.
 
@@ -62,7 +64,7 @@ Mulliken, Löwdin, Hirshfeld, Mayer, CHELPG, MBIS, RESP and NBO population table
 
 IR/Raman stick and Gaussian-broadened spectra with interactive peak labels, plus animated normal-mode vibration shown as vector arrows on the 3D structure. The 3D Vector Appearance box has two tabs: **Mode Vectors** for the displacement arrows, and **Dipole Change** for each IR-active mode's transition dipole derivative — the direction the dipole moves as that mode is walked, drawn once from the molecule's centroid (its length going as the square root of the magnitude so weak modes stay visible), with its own show/scale/resolution/colour/alpha controls independent of the mode vectors.
 
-The mode list hides only the leading modes ORCA prints as exactly 0.00 (its projected translations and rotations) and lists every vibration, a small imaginary one included (5.5.1; earlier versions hid the first six or five modes whenever all were within 20 cm⁻¹, which could hide the lowest vibration of a linear molecule).
+The mode list hides only the leading modes ORCA prints as exactly 0.00 (its projected translations and rotations) and lists every vibration, a small imaginary one included (5.5.1; earlier versions hid the first six or five modes whenever all were within 20 cm⁻¹, which could hide the lowest vibration of a linear molecule). When a job computes frequencies more than once (`OptTS` with `Calc_Hess` / `Recalc_Hess`, or an optimization followed by `Freq`), **Frequency Set** (6.3.0) chooses which block the mode list, spectrum and 3D arrows show; the last one opens first.
 
 ### Thermochemistry
 
@@ -155,4 +157,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.2.1**, and was last updated on 2026-12-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.3.0**, and was last updated on 2026-12-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

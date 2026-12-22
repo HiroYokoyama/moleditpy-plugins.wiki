@@ -2,6 +2,8 @@
 
 > [!WARNING]
 > **Upgrade to v1.0.0 if you used v0.x.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — including wrong `f`/`g` spherical signs for `orca_2mkl` files, Cartesian convention mismatches for Turbomole/CFOUR/Psi4 files, wrong HOMO/LUMO detection on symmetry-ordered `[MO]` blocks, and ECP nuclear-charge element misidentification. Please upgrade to **v1.0.0** and regenerate any MO cubes or figures made with older versions. Full automated regression tests are now in place.
+>
+> **Upgrade to v1.2.1 if you used v1.2.0 or earlier** for any of these, which showed wrong results without an error: orbital cubes after a calculation was rerun under the same file name (the old orbital was shown); files with spherical functions but no `[5D]` / `[7F]` / `[9G]` flag, such as those written by cclib (scrambled orbitals); and files with unreadable `[FREQ]`, `[INT]` or `[GEOMETRIES]` entries (later values were shifted by one). Reopen such files in v1.2.1 and redo the affected pictures and exports.
 
 **Molden Analyzer** reads Molden files (`.molden`, `.molden.input`, `.mold`) and shows them beside the MoleditPy window: molecular orbitals as isosurfaces, vibrational modes as arrows and animation, and optimization geometries step by step. Molden files are written by many programs — ORCA (`orca_2mkl name -molden`), Psi4, PySCF, Molpro, xtb, Turbomole and others — so this is one viewer for all of them. It started as a copy of the [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) and shares its orbital engine and analysis windows.
 
@@ -65,4 +67,4 @@ moleditpy -r molden_analyzer xyz file.molden --all      # every geometry step
 
 -----
 
-*This page documents **Molden Analyzer v1.2.0**, and was last updated on 2026-12-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molden Analyzer v1.2.1**, and was last updated on 2026-12-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
