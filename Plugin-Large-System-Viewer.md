@@ -48,7 +48,7 @@ The settings are on tabs, in a separate window or the right-hand panel, saved in
 
 | Tab | Settings |
 | :--- | :--- |
-| Structure | representation, frames per second, step, loop, play back and forth |
+| Structure | representation, frames per second, step, loop, play back and forth, dynamic bonds (1.2.0; off by default): the bonds are found again in every frame, so a reaction shows bonds forming and breaking |
 | Selections | named groups: expression, show/hide, representation, opacity, colour |
 | Appearance | MoleditPy appearance on/off, atom and bond sizes, bond colours, specular, hydrogens, water, atom opacity, ligand style for Ribbon + Ligands |
 | Ribbon | colouring, helix / sheet / coil and single colours, widths, smoothness, opacity |
@@ -87,4 +87,4 @@ Projects (`.pmeprj`) remember the trajectory file, frame, representation and nam
 
 -----
 
-*This page documents **Large System Viewer v1.1.0**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Large System Viewer v1.2.0**, and was last updated on 2026-12-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

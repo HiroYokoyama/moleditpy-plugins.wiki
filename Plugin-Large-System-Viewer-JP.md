@@ -48,7 +48,7 @@
 
 | タブ | 設定 |
 | :--- | :--- |
-| Structure | 表示形式、毎秒フレーム数、ステップ、ループ、往復再生 |
+| Structure | 表示形式、毎秒フレーム数、ステップ、ループ、往復再生、Dynamic bonds（1.2.0、初期設定はオフ）：フレームごとに結合を判定し直し、反応で結合ができる・切れる様子を表示 |
 | Selections | 名前付きグループ：式、表示・非表示、表示形式、不透明度、色 |
 | Appearance | MoleditPy の見た目を使うか、原子と結合の大きさ、結合の色、鏡面反射、水素、水、原子の不透明度、Ribbon + Ligands の配位子スタイル |
 | Ribbon | 色分け、ヘリックス・シート・コイルと単色の色、幅、滑らかさ、不透明度 |
@@ -87,4 +87,4 @@
 
 -----
 
-*このページは **Large System Viewer v1.1.0** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Large System Viewer v1.2.0** を対象に、2026-12-22 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
