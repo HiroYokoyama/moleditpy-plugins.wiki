@@ -2,6 +2,8 @@
 
 > [!WARNING]
 > **Upgrade to v6.0.0+ if you used v5.x or earlier.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — most notably wrong `f(±3)` / `g(±3, ±4)` spherical harmonic signs in MO cube generation (shifting MO values by ~2–3% even on ordinary organic molecules with polarized basis sets and severely distorting virtual orbitals), plus silent dropping of small imaginary frequencies and mixed multi-job values. Please upgrade to **v6.0.1** and regenerate any MO cubes, figures, or exports made with older versions. Full automated regression tests against real ORCA 5, 6, and 7 outputs are now in place.
+>
+> **Upgrade to v6.2.1 if you used v6.2.0 or earlier** for any of these, which showed wrong values without an error: (1) UV-Vis spectra of jobs that print ORCA's "COMBINED ELECTRIC DIPOLE + MAGNETIC DIPOLE + ELECTRIC QUADRUPOLE" tables (weak oscillator strengths rounded to 0.00000, or velocity-gauge values shown as length); (2) "Converged: Yes" for optimizations that ran out of cycles or were unfinished, or whose last SCF failed; (3) MO energies and occupations shown as 0 for core orbitals at or below -1000 Eh in heavy atoms; (4) NBO population, Lewis, configuration and NAO tables taken from the first NBO run when a job runs NBO more than once. Reopen such outputs in v6.2.1 and redo the affected exports.
 
 **ORCA Result Analyzer** is a comprehensive analyzer for ORCA output files (`.out`): a single hub window with one button per analysis category — SCF convergence, molecular orbitals, geometry optimization/scan trajectories, forces, atomic charges, dipole moment, vibrational frequencies, thermochemistry, TD-DFT, NMR, bond analysis, and post-HF energies — each opening its own modeless window so you can compare several at once.
 
@@ -153,4 +155,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.2.0**, and was last updated on 2026-12-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.2.1**, and was last updated on 2026-12-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

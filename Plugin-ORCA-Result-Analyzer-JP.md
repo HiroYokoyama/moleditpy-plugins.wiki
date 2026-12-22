@@ -2,6 +2,8 @@
 
 > [!WARNING]
 > **v5.x 以前をお使いの方は v6.0.0 以降へ更新してください。** 以前のバージョンには、画面上ではもっともらしい見た目になり目視では気づけない不具合（Wrong results）がありました。特に MO キューブ生成の `f(±3)`・`g(±3, ±4)` 球面調和関数の符号誤り（分極基底を含む通常の有機分子でも軌道値が約 2〜3% ずれ、仮想軌道は大きく歪む）のほか、小さな虚振動の黙殺、複数ジョブの混在などが含まれます。**v6.0.1** へ更新し、旧版で作成した MO キューブ・図・エクスポートを確認・再生成してください。現在は実際の ORCA 5・6・7 出力に対する自動回帰テストを全機能に追加しています。
+>
+> **v6.2.0 以前をお使いの方は v6.2.1 へ更新してください。** 次の場合に、エラーなしで誤った値が表示されていました。(1) ORCA の「COMBINED ELECTRIC DIPOLE + MAGNETIC DIPOLE + ELECTRIC QUADRUPOLE」表を出力する計算の UV-Vis スペクトル（弱い振動子強度が 0.00000 に丸められる、または velocity 表現の値が length として表示される）、(2) サイクル上限に達した・未完了の構造最適化や、最後の SCF が収束しなかった計算での「Converged: Yes」、(3) 重原子の -1000 Eh 以下の内殻軌道で、軌道エネルギーと占有数が 0 と表示、(4) 1 つのジョブで NBO を複数回実行した場合に、電子数・Lewis・電子配置・NAO の表が最初の NBO 実行の値になる。該当する出力は v6.2.1 で開き直し、エクスポートを作り直してください。
 
 **ORCA Result Analyzer** は ORCA の出力ファイル（`.out`）を解析する総合ツールです。SCF 収束、分子軌道、構造最適化/スキャン軌跡、力、原子電荷、双極子モーメント、振動数、熱化学、TD-DFT、NMR、結合解析、post-HF エネルギーといった解析カテゴリごとに1つずつボタンを備えたハブウィンドウを持ち、各ボタンはモードレスウィンドウを開くので複数の結果を同時に見比べられます。
 
@@ -153,4 +155,4 @@ moleditpy -r orca_result_analyzer parse job.out --job 1         # 複数ジョ�
 
 -----
 
-*このページは **ORCA Result Analyzer v6.2.0** を対象に、2026-12-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v6.2.1** を対象に、2026-12-22 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
