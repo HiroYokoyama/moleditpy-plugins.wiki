@@ -4,6 +4,8 @@
 > **Upgrade to v2.0.0 if you used v1.x or earlier.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — including Cartesian `f`/`g` orbital normalization and ordering errors, silent dropping of small imaginary frequencies, and unconverged optimization / DRC / IRC geometry and orbital mismatches. Please upgrade to **v2.0.0** and regenerate any MO cubes, figures, or exports made with older versions. Full automated regression tests against real GAMESS 2024 R2 outputs (and PySCF cross-checks) are now in place.
 >
 > **Upgrade to v2.3.0 if you used v2.2.0 or earlier** for any of these, which showed wrong results without an error: orbital cubes after a calculation was rerun under the same file name (the old orbital was shown); enthalpy and Gibbs energy of MP2 hessians, or of optimizations that went on after their last hessian; open-shell NBO charges, and NBO tables of jobs that run NBO more than once; CASSCF orbital energies shown as 0.000 eV; and the charge and multiplicity of FMO jobs. Reopen such files in v2.3.0 and redo the affected pictures and exports.
+>
+> **Upgrade to v2.4.0 if you used v2.3.0 or earlier** for any of these, which showed wrong results without an error: the saddle point of MP2 IRCs; `RUNTYP=SURFACE` jobs; energies, enthalpies and Gibbs energies of MP2 searches with a numerical hessian, of numerical-gradient optimizations and of coupled-cluster hessians; open-shell NBO tables; charges, bond orders and dipole of CIS jobs (the excited state's were shown); and energies of an SCF that did not converge (shown as 0). Reopen such files in v2.4.0 and redo the affected pictures and exports.
 
 **GAMESS Result Analyzer** reads GAMESS (US) output (`.log`, `.out`) and presents it as analysis windows: orbitals, vibrational modes, spectra, charges and optimisation paths. It works beside the MoleditPy window: pick an orbital, a normal mode or an optimisation step, and MoleditPy's 3D view follows. The parsers and the orbital engine are checked against real output from GAMESS 2024 R2.
 
@@ -32,7 +34,7 @@ The main window has one button per analysis, enabled when the output holds the d
 
 - **SCF trace**: energy against iteration for every SCF in the job (RHF, UHF, ROHF).
 - **Molecular orbitals**: energy levels with HOMO/LUMO marked, and 3D isosurfaces for restricted and unrestricted wavefunctions, Cartesian `s` through `i` shells (`21H`/`28I` including GAMESS's numberless labels, verified against PySCF from 2.0.0). Up to four orbitals side by side in **Compare MOs**. From 2.2.0, multi-orbital cube generation uses shared-basis parallel evaluation and optimized cube writing (~3–3.5× faster with byte-identical output), and MO presets also save and restore Grid Resolution and Calc Boundary Margin.
-- **Optimisation**: energy against step, with animation and GIF export.
+- **Optimisation**: energy against step, with animation and GIF export. A scan over two coordinates is drawn as a 2D energy map. **Graph Settings...** holds absolute/relative energy, unit, log scale and X axis, together with titles, labels, fonts, colors, contour levels, line labels, swapped axes and an energy limit; these apply at once, and the graph options are remembered. **Unselect** hides the mark of the current step before you save the graph.
 - **Forces**: gradients for each geometry.
 - **Atomic charges**: Mulliken, Lowdin, and fitted ESP charges from `$ELPOT`/`$PDC`.
 - **Dipole moment** as a vector on the structure, pointing the way the program prints it (**Reverse vector** flips it; a reverse saved by an older version is kept). **Anchor** places it at the geometric centroid, center of mass, center of nuclear charge or coordinate origin, and **Position** puts the arrow's middle (default), tail or head there. The shaft **Width** is fixed in Å, so a large dipole does not draw a thick arrow over the structure.
@@ -96,4 +98,4 @@ Every feature is covered by a real GAMESS job in the repository's tests; the orb
 
 -----
 
-*This page documents **GAMESS Result Analyzer v2.3.0**, and was last updated on 2026-12-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Result Analyzer v2.4.0**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

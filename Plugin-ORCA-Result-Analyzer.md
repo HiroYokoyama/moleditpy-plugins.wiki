@@ -6,6 +6,8 @@
 > **Upgrade to v6.2.1 if you used v6.2.0 or earlier** for any of these, which showed wrong values without an error: (1) UV-Vis spectra of jobs that print ORCA's "COMBINED ELECTRIC DIPOLE + MAGNETIC DIPOLE + ELECTRIC QUADRUPOLE" tables (weak oscillator strengths rounded to 0.00000, or velocity-gauge values shown as length); (2) "Converged: Yes" for optimizations that ran out of cycles or were unfinished, or whose last SCF failed; (3) MO energies and occupations shown as 0 for core orbitals at or below -1000 Eh in heavy atoms; (4) NBO population, Lewis, configuration and NAO tables taken from the first NBO run when a job runs NBO more than once. Reopen such outputs in v6.2.1 and redo the affected exports.
 >
 > **Upgrade to v6.3.0 if you used v6.2.1 or earlier** for any of these, which showed wrong results without an error: orbital cubes in outputs with several jobs, or after a calculation was rerun under the same file name (the other job's or the old orbital was shown); `NEB-TS` jobs (the product structure was shown with the transition state's energy, frequencies and orbitals, and the path summary had its columns shifted); energies followed by a note such as "(SCF not fully converged!)"; and TD-DFT with `DoNTO true` or a broken-symmetry reference. Reopen such files in v6.3.0 and redo the affected pictures and exports.
+>
+> **Upgrade to v6.4.0 if you used v6.3.0 or earlier** for any of these, which showed wrong results without an error: open-shell NBO tables (one spin set was shown as the whole molecule, and the singly occupied orbital of a radical was missing); spin-flip TD-DFT (multiplicity, energies and intensities of the states); the multiplicity and convergence of CASSCF jobs; and relaxed scans over two coordinates (points of different geometry lay on top of each other). Reopen such files in v6.4.0 and redo the affected pictures and exports.
 
 **ORCA Result Analyzer** is a comprehensive analyzer for ORCA output files (`.out`): a single hub window with one button per analysis category — SCF convergence, molecular orbitals, geometry optimization/scan trajectories, forces, atomic charges, dipole moment, vibrational frequencies, thermochemistry, TD-DFT, NMR, bond analysis, and post-HF energies — each opening its own modeless window so you can compare several at once.
 
@@ -46,7 +48,7 @@ An orbital-energy/occupancy table with HOMO/LUMO tagging. Generates 3D cube isos
 
 ### Optimization / Scan
 
-An interactive energy-vs-step plot — click a point to load that step's 3D structure. Absolute/Relative energy toggle (kJ/mol, kcal/mol, eV, Eh), a log-scale option, and Play/Pause trajectory animation with adjustable FPS. Export the plot as an image, or the whole trajectory animation as a GIF.
+An interactive energy-vs-step plot — click a point to load that step's 3D structure. Absolute/Relative energy toggle (kJ/mol, kcal/mol, eV, Eh), a log-scale option, and Play/Pause trajectory animation with adjustable FPS. Export the plot as an image, or the whole trajectory animation as a GIF. A scan over two coordinates is drawn as a 2D energy map. **Graph Settings...** holds absolute/relative energy, unit, log scale and X axis, together with titles, labels, fonts, colors, contour levels, line labels, swapped axes and an energy limit; these apply at once, and the graph options are remembered. **Unselect** hides the mark of the current step before you save the graph.
 
 ### Forces
 
@@ -157,4 +159,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.3.0**, and was last updated on 2026-12-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.4.0**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

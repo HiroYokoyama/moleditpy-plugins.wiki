@@ -4,6 +4,8 @@
 > **Upgrade to v2.0.0 if you used v1.x or earlier.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — including wrong `f`/`g` MO cube signs and Cartesian normalization/ordering errors, silent dropping of small imaginary frequencies, and misparsed open-shell NBO / multi-step frequency geometries. Please upgrade to **v2.0.0** and regenerate any MO cubes, figures, or exports made with older versions. Full automated regression tests against real Gaussian 16 outputs are now in place.
 >
 > **Upgrade to v2.3.0 if you used v2.2.0 or earlier** for any of these, which showed wrong results without an error: orbital cubes after a calculation was rerun under the same file name (the old orbital was shown); energies of MP2, CCSD, double-hybrid and TD-DFT optimizations, scans and IRCs (the SCF energy was shown); gradient arrows for more than 50 atoms with `Geom=AllCheck` or in a running optimization; semiempirical energies printed with an exponent; scans followed by another job in the same file; and "Optimization converged: Yes" for an unfinished last optimization. Reopen such files in v2.3.0 and redo the affected pictures and exports.
+>
+> **Upgrade to v2.4.0 if you used v2.3.0 or earlier** for any of these, which showed wrong results without an error: ONIOM jobs (energies, dipole, orbitals and charges of a single layer were shown); vibrations of jobs with frozen atoms (displacements drawn on the wrong atoms); step energies of MP3, MP4, QCISD(T) and BD(T) jobs; checkpoint files of optimizations, scans and EOM-CCSD jobs; open-shell NBO 7 tables; and scans over two coordinates. Reopen such files in v2.4.0 and redo the affected pictures and exports.
 
 **Gaussian Result Analyzer** reads Gaussian output (`.log`, `.out`) and formatted checkpoints (`.fchk`, `.fch`) and presents them as analysis windows: orbitals, vibrational modes, spectra, charges and optimisation paths. It works beside the MoleditPy window: pick an orbital, a normal mode or a scan point, and MoleditPy's 3D view follows. The parsers and the orbital engine are checked against real Gaussian 16 output.
 
@@ -32,7 +34,7 @@ The main window has one button per analysis, enabled when the output holds the d
 
 - **SCF trace**: energy against iteration for every SCF in the job.
 - **Molecular orbitals**: energy levels with HOMO/LUMO marked (1-based numbering matching Gaussian from 2.0.0), and 3D isosurfaces for restricted and unrestricted wavefunctions; pure (spherical) and Cartesian `s` through `i` shells (`5D`/`6D`, `7F`/`10F`, `9G`/`15G`, `11H`/`21H`, `13I`/`28I`, from both `.fchk` and `.log`). Up to four orbitals side by side in **Compare MOs**. From 2.2.0, multi-orbital cube generation uses shared-basis parallel evaluation and optimized cube writing (~3–3.5× faster with byte-identical output), and MO presets also save and restore Grid Resolution and Calc Boundary Margin.
-- **Optimisation and scan**: energy against step, or against the scanned coordinate for relaxed scans, with animation and GIF export.
+- **Optimisation and scan**: energy against step, or against the scanned coordinate for relaxed scans, with animation and GIF export. A scan over two coordinates is drawn as a 2D energy map. **Graph Settings...** holds absolute/relative energy, unit, log scale and X axis, together with titles, labels, fonts, colors, contour levels, line labels, swapped axes and an energy limit; these apply at once, and the graph options are remembered. **Unselect** hides the mark of the current step before you save the graph.
 - **Forces**: gradients for each geometry, rotated into the orientation shown.
 - **Atomic charges**: Mulliken, APT, CHELPG, Merz-Kollman, Hirshfeld, CM5, NPA.
 - **Dipole moment** as a vector on the structure, pointing the way the program prints it (**Reverse vector** flips it; a reverse saved by an older version is kept). **Anchor** places it at the geometric centroid, center of mass, center of nuclear charge or coordinate origin, and **Position** puts the arrow's middle (default), tail or head there. The shaft **Width** is fixed in Å, so a large dipole does not draw a thick arrow over the structure.
@@ -103,4 +105,4 @@ Every feature — including spherical and Cartesian `s`–`i` orbitals (checked 
 
 -----
 
-*This page documents **Gaussian Result Analyzer v2.3.0**, and was last updated on 2026-12-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v2.4.0**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
