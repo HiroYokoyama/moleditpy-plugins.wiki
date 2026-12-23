@@ -1,6 +1,16 @@
 # Plugin: VASP Result Analyzer
 
 > [!WARNING]
+> **Upgrade to v0.4.2 if you used v0.4.1 or earlier.** Version 0.4.1 and earlier had silent bugs ("Wrong results"):
+> - **Runs with a machine-learned force field (ML_LMLFF):** the steps made by the force field were left out, so training runs lost most of their steps and had a wrong time axis.
+> - **MD with the Langevin thermostat or a moving cell:** the temperature was too high (325 instead of 283 K in an 8-atom cell).
+> - **Fixed moment (NUPDOWN):** the Fermi energy of one spin was used for both, in the gap, bands and DOS.
+> - **Projected DOS with KPOINTS_OPT:** the DOS of the band path was shown instead of the SCF mesh's.
+> - **Energy (σ→0):** the dispersion energy (IVDW) was missing, and PV was added under a target pressure (PSTRESS), where the enthalpy was labelled free energy.
+> - **Fat bands of a non-SCF band run** were zeroed at that run's own E-fermi.
+> - **Band gap with degenerate spin channels** could be called "spin-flip".
+> - **Volumetric data:** after a file that could not be read, the previous grid was drawn and exported under its name.
+>
 > **Upgrade to v0.2.2 or later if you used v0.2.1 or earlier.** Earlier versions had silent bugs ("Wrong results"):
 > - **Finite-difference phonon runs (IBRION 5/6):** the energy, structure, bands and DOS came from the last displaced copy. Up to 0.2.0.
 > - **Non-self-consistent band runs:** bands were zeroed at that run's own E-fermi.
@@ -23,7 +33,7 @@
 - run settings and energy terms;
 - post-processing results that VASP writes into the same file: projected DOS, fat bands, Γ-point phonon modes with IR intensities, and the dielectric function.
 
-The `OUTCAR` and `OSZICAR` beside the file are read when they belong to the same run, for the error message, the convergence verdict and the exact magnetization. The parser and windows are checked against 35 real VASP 6.5.1 runs.
+The `OUTCAR` and `OSZICAR` beside the file are read when they belong to the same run, for the error message, the convergence verdict and the exact magnetization. The parser and windows are checked against 60 real VASP 6.5.1 runs.
 
 | | |
 | :--- | :--- |
@@ -61,7 +71,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **SCF trace**: the energy of each electronic step, per ionic step. It matches OSZICAR step for step.
 - **Optimization / MD**:
   - energy, largest force (as VASP tests EDIFFG, including selective dynamics on non-orthogonal cells) and the cell per ionic step;
-  - temperature and conserved energy for MD;
+  - temperature and conserved energy for MD, also for runs with an ML force field (their positions are read from the `XDATCAR` beside the file);
   - 3D playback and GIF export;
   - eV, kJ/mol, kcal/mol or Hartree;
   - for MD, an **RDF / MSD** tab: g(r) of any pair of species with the coordination number, and the mean squared displacement per species with a diffusion coefficient from its slope.
@@ -69,7 +79,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Bands, band gap and DOS**:
   - Bands come from the eigenvalues and k-point weights. Path labels (L, Γ, X, ...) come from a line-mode `KPOINTS` beside the file.
   - Hybrid (HSE) runs draw their zero-weight path points, and VASP 6's `KPOINTS_OPT` path is drawn too.
-  - The direct/indirect gap is shown with VBM/CBM markers; ISPIN = 2 runs also get the spin-flip gap.
+  - The direct/indirect gap is shown with VBM/CBM markers; ISPIN = 2 runs also get the spin-flip gap, and GW runs the quasiparticle gap.
   - Effective masses at the VBM and CBM, from the band curvature on each side of the edge along the path; values the path is too coarse for are shown in brackets.
   - The DOS is spin-resolved.
 - **Post-processing** (enabled when the file holds the data):
@@ -111,4 +121,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **VASP Result Analyzer v0.4.1**, and was last updated on 2026-12-21. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **VASP Result Analyzer v0.4.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
