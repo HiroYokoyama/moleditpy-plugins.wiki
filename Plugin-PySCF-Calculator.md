@@ -1,6 +1,12 @@
 # Plugin: PySCF Calculator
 
 > [!WARNING]
+> **Upgrade to v5.1.4 if you used v5.1.3 or earlier.** Version 5.1.3 and earlier had silent calculation bugs ("Wrong results"):
+> - **Linear molecules that were not exactly straight** were analysed as non-linear: one bending vibration was missing, and ZPE, entropy, H and G were wrong (N₂O: G by 1.6 kcal/mol). Redo frequency results of linear molecules that list 3N−6 modes instead of 3N−5.
+> - **Linear molecules with Enable Symmetry and the numerical Hessian** got bending vibrations near zero or imaginary. Solvated frequencies need the numerical Hessian, so they are affected too.
+> - **Solvated TDDFT** used water's optical dielectric constant for every solvent; excitation energies were off by up to about 40 meV in toluene.
+> - **After an optimization, the final SCF** could end on another electronic state than the one optimized (seen for singlet O₂ with UHF, not for closed-shell molecules).
+>
 > **Upgrade to v5.1.0 if you used v5.0.3 or earlier.** Earlier versions had silent calculation bugs ("Wrong results"): `def2`, `ma-def2`, and `LANL2` basis sets ran without their effective core potentials (giving meaningless energies and geometries on heavy atoms from Rb onward), and unconverged geometry optimizations were reported as converged. Versions up to 5.0.4 also had several display issues in the results window (fixed in 5.1.0). Jobs with heavy atoms using those basis sets, or optimizations that hit the step limit, should be recomputed with **v5.1.0**.
 >
 > **Upgrade to v5.1.2 if you used v5.1.1 or earlier** and either of the following applies. With an isotope label (D, ¹³C, ...) and an ECP basis (`def2-*` from Rb, `ma-def2-*`, `lanl2dz`), every unlabeled atom that carries an ECP got the mass of another element in frequencies and thermochemistry (lanl2dz Cl got nitrogen's mass, def2 I manganese's); frequency jobs that combined both should be redone. And running a job while the frequency viewer showed a mode, or played its animation, submitted the displaced geometry; **Run** now closes the viewer first and puts the editor's structure back.
@@ -48,7 +54,7 @@ The dialog has two tabs — **Calculation**, where you configure and run a job o
 | Basis Set | Pople (STO-3G through 6-311++G(3df,3pd)), Dunning cc-pVDZ/TZ/QZ/5Z and aug- variants, Karlsruhe def2-SVP/TZVP/QZVP/TZVPP/QZVPP, minimally-augmented "ma-" def2 variants, LANL2DZ |
 | Solvent | None (Vacuum), Water, Ethanol, Methanol, Acetone, THF, Chloroform, Dichloromethane, Toluene, Benzene — ddCOSMO, applied to every job type |
 | Dispersion | None, D3(BJ), D3(zero), D4 (needs `pyscf-dispersion`; not combined with ωB97X-V/ωB97M-V, which include VV10) |
-| Charge / Spin Multiplicity | Charge -5..5, Multiplicity Singlet..Sextet; **Auto Detect** button fills both from the loaded molecule (and runs automatically ~100&nbsp;ms after the dialog opens if a molecule is already loaded) |
+| Charge / Spin Multiplicity | Charge -5..5, Multiplicity Singlet..Sextet; **Auto Detect** button fills both from the loaded molecule (and runs automatically ~100&nbsp;ms after the dialog opens if a molecule is already loaded; this automatic run keeps a UKS/UHF you chose) |
 | Max Threads / Max Memory | 0 (auto) up to 64 threads; 500–256000&nbsp;MB |
 | Enable Symmetry / Break Initial Guess Symmetry | Checkboxes — the first uses the point group (input orientation is kept); the second starts a closed-shell UHF/UKS from a spin-broken guess (singlet diradicals, antiferromagnetic coupling) |
 | Max SCF Cycles | 1–2000, default 100 |
@@ -98,6 +104,8 @@ A separate window (enabled after Frequency-type jobs) showing a table of thermoc
 
 Calculation and scan cancellation may wait for native routines to finish. Geometry imports use the selected import policy. Broken-symmetry initialization and TDDFT state counts are saved with the settings; each calculation has its own output folder.
 
+With an open-shell reference (UHF/UKS, ROHF/ROKS) the TDDFT table says that the spin of the states is not determined: triplets appear among the singlets. A surface drawn over a molecule that was moved or replaced since the calculation is reported in the log and the status bar. A stopped, failed or unconverged optimization is loaded without replacing the structure in the editor; **Load Optimized Structure** still does.
+
 -----
 
 ## 5. See also
@@ -108,4 +116,4 @@ Calculation and scan cancellation may wait for native routines to finish. Geomet
 
 -----
 
-*This page documents **PySCF Calculator v5.1.3**, and was last updated on 2026-12-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PySCF Calculator v5.1.4**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

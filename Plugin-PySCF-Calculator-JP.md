@@ -1,6 +1,12 @@
 # Plugin: PySCF Calculator（日本語）
 
 > [!WARNING]
+> **v5.1.3 以前をお使いの方は v5.1.4 へ更新してください。** v5.1.3 以前には、エラーを出さずに誤った値を出す不具合（Wrong results）がありました。
+> - **完全にはまっすぐでない直線分子**を非直線分子として解析していました。変角振動が 1 つ抜け、ZPE・エントロピー・H・G が誤っていました（N₂O で G が 1.6 kcal/mol）。直線分子なのに振動が 3N−5 個ではなく 3N−6 個になっている結果は、計算し直してください。
+> - **Enable Symmetry と数値 Hessian を使った直線分子**では、変角振動がほぼ 0 または虚数になっていました。溶媒中の振動数計算は数値 Hessian が必要なため、同じ影響を受けます。
+> - **溶媒中の TDDFT** では、どの溶媒でも水の光学誘電率を使っていました。励起エネルギーのずれは、トルエンで最大約 40 meV です。
+> - **構造最適化後の最後の SCF** が、最適化した電子状態とは別の状態に収束することがありました（一重項 O₂ の UHF で確認。閉殻分子では見つかっていません）。
+>
 > **v5.0.3 以前をお使いの方は v5.1.0 へ更新してください。** 以前のバージョンには、画面上では気づきにくい不具合（Wrong results）がありました。`def2`・`ma-def2`・`LANL2` 基底で有効内殻ポテンシャル（ECP）が適用されず重原子（Rb 以降）のエネルギーと構造が誤っていたほか、未収束の構造最適化が収束済みとして報告されていました。5.0.4 以前の結果ウィンドウの表示不具合も 5.1.0 で修正済みです。該当する重原子の計算やステップ上限に達した最適化は **v5.1.0** で再計算してください。
 >
 > **v5.1.1 以前をお使いで、次のいずれかに当てはまる方は v5.1.2 へ更新してください。** 同位体ラベル（D、¹³C など）と ECP を使う基底（Rb 以降の `def2-*`、`ma-def2-*`、`lanl2dz`）を組み合わせると、ラベルのない ECP 付きの原子すべてに別の元素の質量が使われ、振動数と熱化学の値が誤っていました（lanl2dz の Cl に窒素の質量、def2 の I にマンガンの質量）。両方を組み合わせた振動数計算はやり直してください。また、振動数ビューアでモードを表示中、またはアニメーション再生中にジョブを実行すると、変位した構造が投入されていました。**Run** は先にビューアを閉じ、エディタの構造を元に戻すようになりました。
@@ -48,7 +54,7 @@
 | Basis Set | Pople（STO-3G から 6-311++G(3df,3pd) まで）、Dunning cc-pVDZ/TZ/QZ/5Z と aug- 変種、Karlsruhe def2-SVP/TZVP/QZVP/TZVPP/QZVPP、最小拡張の "ma-" def2 変種、LANL2DZ |
 | Solvent | None (Vacuum), Water, Ethanol, Methanol, Acetone, THF, Chloroform, Dichloromethane, Toluene, Benzene — ddCOSMO、すべてのジョブタイプに適用 |
 | Dispersion | None, D3(BJ), D3(zero), D4（`pyscf-dispersion` が必要；VV10 を含む ωB97X-V/ωB97M-V とは併用不可） |
-| Charge / Spin Multiplicity | 電荷 -5..5、多重度 Singlet..Sextet；**Auto Detect** ボタンで読み込んだ分子から両方を自動入力（分子が既に読み込まれていれば、ダイアログを開いてから約100&nbsp;ms後に自動実行もされます） |
+| Charge / Spin Multiplicity | 電荷 -5..5、多重度 Singlet..Sextet；**Auto Detect** ボタンで読み込んだ分子から両方を自動入力（分子が既に読み込まれていれば、ダイアログを開いてから約100&nbsp;ms後に自動実行もされます。自動実行では、自分で選んだ UKS/UHF は変わりません） |
 | Max Threads / Max Memory | 0（自動）から最大64スレッド；500–256000&nbsp;MB |
 | Enable Symmetry / Break Initial Guess Symmetry | チェックボックス — 前者は点群対称性を使用（入力の向きは保持）；後者は閉殻の UHF/UKS をスピン対称性を破った初期推測から開始（一重項ジラジカル、反強磁性的結合） |
 | Max SCF Cycles | 1–2000、デフォルト 100 |
@@ -98,6 +104,8 @@ Frequency 系ジョブの後にのみ有効になる独立したウィンドウ�
 
 計算・スキャンのキャンセルはネイティブ処理の完了まで待つ場合があります。構造の取り込みは指定したポリシーに従います。Broken-symmetry の初期化と TDDFT の状態数は設定に保存し、計算ごとに出力フォルダーを用意します。
 
+開殻の参照（UHF/UKS、ROHF/ROKS）による TDDFT では、一重項に三重項などが混ざるため、状態のスピンが決まっていないことを表に明記します。計算後に動かした、または差し替えた分子に等値面を重ねると、ログとステータスバーで知らせます。停止・失敗・未収束の構造最適化を読み込んでも、エディタの構造は置き換わりません。**Load Optimized Structure** を使えば取り込めます。
+
 -----
 
 ## 5. See also
@@ -108,4 +116,4 @@ Frequency 系ジョブの後にのみ有効になる独立したウィンドウ�
 
 -----
 
-*このページは **PySCF Calculator v5.1.3** を対象に、2026-12-22 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PySCF Calculator v5.1.4** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
