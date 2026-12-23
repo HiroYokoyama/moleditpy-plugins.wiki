@@ -63,7 +63,7 @@
 
 `&IONS` や `&CELL` ネームリストは、選択した計算タイプに必要な場合のみ自動的に出力されます。
 
-0.17.0 からは **Workflow** タブで複数ステップの計算を 1 つのジョブとして連結でき、すべての入力ファイルと `run_<prefix>.sh`（`JOB DONE` で終わらない最初のステップで停止）を一括生成できます。任意の事前 `relax`/`vc-relax`（最終のセルと原子位置を後続入力へ自動反映）、Γ 点・分散フォノン（`ph.x`、`q2r.x`、`matdyn.x`、`dynmat.x`）、Setyawan–Curtarolo の高対称 k 経路に沿うバンド構造（`pw.x` bands + `bands.x`）、高密度メッシュの DOS / PDOS（`pw.x` nscf + `dos.x` + `projwfc.x`）に対応し、**Submit to Cluster...** でスクリプト・入力・UPF ファイルをまとめて Job Manager へ渡せます。
+0.17.0 からは **Workflow** タブで複数ステップの計算を 1 つのジョブとして連結でき、すべての入力ファイルと `run_<prefix>.sh`（`JOB DONE` で終わらない最初のステップで停止）を一括生成できます。任意の事前 `relax`/`vc-relax`（最終のセルと原子位置を後続入力へ自動反映）、Γ 点・分散フォノン（`ph.x`、`q2r.x`、`matdyn.x`、`dynmat.x`）、Setyawan–Curtarolo の高対称 k 経路に沿うバンド構造（`pw.x` bands + `bands.x`）、高密度メッシュの DOS / PDOS（`pw.x` nscf + `dos.x` + `projwfc.x`）に対応し、**Submit to Cluster...** でスクリプト・入力・UPF ファイルをまとめて Job Manager へ渡せます。`vdw_corr = 'grimme-d3'` のフォノンでは、`ph.x` の前に `d3hess.x` を実行し、すべての pw.x 入力に `dftd3_threebody = .false.` を書きます（0.19.0）。Quantum ESPRESSO 7.2 以降が必要です。
 
 -----
 
@@ -130,4 +130,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Input Generator v0.18.0** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Input Generator v0.19.0** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
