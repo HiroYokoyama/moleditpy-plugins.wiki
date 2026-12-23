@@ -2,6 +2,9 @@
 
 **OpenBabel Conversion Tool** extends MoleditPy with universal file format support powered by [OpenBabel](http://openbabel.org/) (`pybel`), enabling drag-and-drop loading and exporting across over 100 chemical formats.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.11.03 or earlier.** SMILES, InChI and 2D drawings without hydrogens were loaded as if they were 3D structures, flat or with all atoms at one point, and without the hydrogens. Compare the number of atoms in inputs made from such files.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_openbabel_converter`](https://github.com/HiroYokoyama/moleditpy_openbabel_converter) |
@@ -45,7 +48,7 @@ Use a Python-installed MoleditPy environment with this plugin. Portable executab
 
 ## Usage notes
 
-Install the release ZIP through Plugin Manager. Open Babel runs in a separate Python process and is never imported into the editor. Startup and plugin-reload format discovery run without a dialog. Actual conversions retain progress and Cancel.
+Install the release ZIP through Plugin Manager. Open Babel runs in a separate Python process and is never imported into the editor. Startup and plugin-reload format discovery run without a dialog. Actual conversions retain progress and Cancel. From 2026.12.24, line notations and 2D drawings without hydrogens get a generated 3D structure with hydrogens (up to 300 heavy atoms, not optimized; the status bar says so). An import replaces the document, asks about unsaved changes first and cannot be undone.
 
 The progress dialog provides **Cancel**. Conversion has a 30-second timeout and supports up to 32 MiB of input/output, 500 molecules and 10,000 atoms per molecule. Split larger files before converting.
 
@@ -60,4 +63,4 @@ The progress dialog provides **Cancel**. Conversion has a 30-second timeout and 
 
 -----
 
-*This page documents **OpenBabel Conversion Tool v2026.11.03**, and was last updated on 2026-11-03. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OpenBabel Conversion Tool v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

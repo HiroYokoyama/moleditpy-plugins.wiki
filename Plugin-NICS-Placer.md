@@ -2,6 +2,9 @@
 
 **NICS Placer** detects rings in 3D molecular structures and calculates optimal positions for Nucleus-Independent Chemical Shift (NICS) ghost atom probes (`Bq`), supporting standard NICS(0)/NICS(1) placements as well as 2D and 3D probe grids for spatial magnetic shielding studies.
 
+> [!WARNING]
+> **Upgrade to v3.0.1 if you used v3.0.0 or earlier.** With **Centre on molecular centre of mass** (the default), a 2D ring-plane grid of a cyclophane, a bowl or another non-flat molecule did not go through the ring, so "1 Å above the ring" was not 1 Å. Place such grids again. Flat molecules, lab planes, 3D boxes and single probes are not affected.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_nics_placer`](https://github.com/HiroYokoyama/moleditpy_nics_placer) |
@@ -27,7 +30,7 @@ NICS is a computational probe of aromaticity based on magnetic shielding tensors
 - **Adjustable probe offset**: Customize the probe height from the default $1.0\ \mathrm{\AA}$ (e.g. $0.5\ \mathrm{\AA}$, $1.5\ \mathrm{\AA}$, $2.0\ \mathrm{\AA}$) or adjust heights to clear bulky substituents on puckered or non-planar macrocycles.
 
 ### Grid Probe Mode (`3D Edit ▸ NICS Grid (2D, 3D)...`)
-- **1D/2D planar grids**: Create a 2D rectangular grid of ghost probes across a molecular plane to generate 2D NICS contour maps.
+- **1D/2D planar grids**: Create a 2D rectangular grid of ghost probes across a molecular plane to generate 2D NICS contour maps. A ring-plane grid always contains the centre of the selected ring (3.0.1).
 - **3D spatial boxes**: Define a 3D bounding box of regularly spaced probes for Iso-Chemical Shielding Surfaces (ICSS).
 
 -----
@@ -80,4 +83,4 @@ Ring-plane placement requires at least three points that define a plane. Probe c
 
 -----
 
-*This page documents **NICS Placer v3.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NICS Placer v3.0.1**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

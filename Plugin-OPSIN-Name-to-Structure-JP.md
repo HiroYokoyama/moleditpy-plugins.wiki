@@ -2,6 +2,9 @@
 
 **OPSIN Name to Structure** は、IUPAC 系統名をお使いのコンピュータ上で構造に変換し、2Dエディタに読み込むプラグインです。解析は [OPSIN](https://github.com/dan2097/opsin) が行うため、ネットワーク通信もデータベース検索も発生しません。命名規則が許す名前であれば、どのデータベースにも収録されていない化合物名でも解釈できます。
 
+> [!WARNING]
+> **v2.0.3 以前をお使いの方は v2.0.4 へ更新してください。** OPSIN 自身が疑わしいとした名前（あいまいな名前、立体を無視した名前）でも、Status 列は `OK` だけでした。省略した名前や不完全な名前は、変換し直して Status を確認してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure) |
@@ -60,7 +63,7 @@ Java が無い場合でもウィンドウは開きます。バッチ処理の途
 | Formula | 分子式（RDKit がローカルで計算） |
 | SMILES | 正規化 SMILES |
 | InChIKey | 標準 InChIKey |
-| Status | `OK`、または **OPSIN 自身が示した却下理由** |
+| Status | `OK`、`OK, but ambiguous: ...`、`OK, but stereo ignored: ...`（2.0.4、OPSIN 2.9.0 以降が必要）、または **OPSIN 自身が示した却下理由** |
 
 **#** 列があることで、入力順も他と同じ「並び替え条件のひとつ」になります。任意のヘッダをクリックして並び替え、**#** をクリックすれば入力した順序に戻ります。
 
@@ -124,4 +127,4 @@ OPSIN は一方向のパーサーです：**名前 → 構造**。逆方向の�
 
 -----
 
-*このページは **OPSIN Name to Structure v2.0.3** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **OPSIN Name to Structure v2.0.4** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

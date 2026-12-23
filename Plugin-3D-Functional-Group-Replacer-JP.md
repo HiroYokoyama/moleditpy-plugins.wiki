@@ -2,6 +2,9 @@
 
 **3D Functional Group Replacer** は、3Dビュー上で選択した任意の原子（水素原子や末端基など）を、結合配向の自動整列および親分子を固定した力場構造緩和（MMFF94 / UFF）を行いながら官能基へと置換できる対話型の3D分子編集プラグインです。
 
+> [!WARNING]
+> **v2.1.2 以前をお使いの方は v2.1.3 へ更新してください。** 結合を距離から決めた構造（XYZ から読んだ金属錯体、「Skip chemistry」）では、置換のときに他の原子にも水素が付き、フェニル配位子がシクロヘキシルになっていました。以前のバージョンで編集した金属錯体は、原子の数を確認してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_3d_functional_group_replacer`](https://github.com/HiroYokoyama/moleditpy_3d_functional_group_replacer) |
@@ -29,7 +32,7 @@
 - **名称・略号・SMILES によるリアルタイム検索**:
   - カテゴリ絞り込みに加え、検索欄への入力（`phenyl`, `amino`, `nitrile`、`CF3`, `COOH`, `OMe`, `tBu` 等の略号、`c1ccccc1`, `C(=O)O`, `C#N` 等の SMILES）で即座に絞り込みが可能。
 - **親分子を固定した力場緩和**:
-  - 元の結合ベクトルに沿って官能基固有の結合長でアライメントし、周囲との距離が最大となる向きに回転させたうえで、親分子の座標を完全固定した状態で **MMFF94 / UFF 力場最適化** を実行します。
+  - 元の結合ベクトルに沿って官能基固有の結合長でアライメントし、周囲との距離が最大となる向きに回転させたうえで、親分子の座標を完全固定した状態で **MMFF94 / UFF 力場最適化** を実行します。構造内の他の分子との重なりも避けます（2.1.3）。
 - **Undo/Redo および状態保持への完全対応**:
   - MoleditPy のアンドゥスタック（`Ctrl+Z`）に自動登録され、前回使用したカテゴリや選択設定はセッション間で保持されます。
 
@@ -63,4 +66,4 @@
 
 -----
 
-*このページは **3D Functional Group Replacer v2.1.2** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **3D Functional Group Replacer v2.1.3** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

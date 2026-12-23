@@ -46,7 +46,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 Coordinates are scaled to MoleditPy's bond length and centred in the view.
 
-**Left out, and reported:** reaction arrows, text, shapes, reaction schemes, isotope labels, centroid atoms of π-complexes and their bonds, hydrogen-interaction bonds, generic-structure sites (atom lists, link-node ranges, repeat units) and 3D models. Bonds ReShiki inferred from crystal distances are imported, with a note that their chemistry was never validated. The editor holds molecules, not figures.
+**Left out, and reported:** reaction arrows, text, shapes, reaction schemes, isotope labels, centroid atoms of π-complexes and their bonds, hydrogen-interaction bonds, generic-structure sites (atom lists, link-node ranges, repeat units) and 3D models. Bonds ReShiki inferred from crystal distances are imported, with a note that their chemistry was never validated. The editor holds molecules, not figures. MoleditPy's 2D editor has no field for the number of hydrogens; from 0.5.3 the message counts the atoms that get another number than in ReShiki. Check metal hydrides imported earlier.
 
 **Format support:** written against ReShiki document format version 62 (ReShiki 0.18.0) from 0.5.1. A newer file still imports, with a note that its version is newer than the importer knows.
 
@@ -66,4 +66,4 @@ Supports ReShiki document format 62 (ReShiki 0.18.0). Newer formats are imported
 
 -----
 
-*This page documents **ReShiki Importer v0.5.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ReShiki Importer v0.5.3**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

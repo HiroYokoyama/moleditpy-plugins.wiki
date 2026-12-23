@@ -3,6 +3,8 @@
 **Strain Homodesmotic Reaction Generator** detects the local bonding environments of a strained or highly constrained molecule and proposes small reference molecules for a draft homodesmotic or isodesmic reaction, balanced by mixed-integer linear programming. The equation is a draft for computing strain energies with quantum-chemical energies; the report says what is balanced and what still needs review.
 
 > [!WARNING]
+> **Upgrade to v0.12.2 if you used v0.12.1 or earlier.** The formula in exported TXT and CSV files, SE = sum(E_products) − sum(E_reactants), gives the stabilization energy, not the strain energy: strain energies calculated with it have the wrong sign (the size is right). **Load Species** also added the reference beside the open molecule without asking: check that input files made this way hold only the reference.
+>
 > **Upgrade to v0.12.1 if you used v0.12.0 or earlier.** Earlier versions called some reactions of conjugated molecules (cyclooctatetraene, 1,3-dienes, styrene, phenylacetylene) "Homodesmotic" although conjugation is lost in them, so their energy is not strain alone. Check the class of such reactions before you publish it. Equations and energies are unchanged.
 
 | | |
@@ -29,7 +31,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **One molecule, one species**: species are compared by canonical SMILES, so the same molecule written two ways cancels across the arrow. Reports still quote your SMILES as typed.
 - **Your own species**: add balance species, mark one **Required**, override the reference molecule proposed for an environment, or exclude a species you cannot compute. The reaction type is re-derived from the resulting equation, so a substitution that breaks the balance is reported as broken.
 - **Test Equation**: type or paste any reaction (a line copied from the report works) and have it graded by the same classifier; charge must balance as well as atoms. "Hypohomodesmotic" (0.12.1) means that the carbon groups match but the types of the C-C bonds do not, so the energy can also contain a change in conjugation.
-- **One table** holds the whole draft: references, balance species and your entries. Sort by any column, load a species back into MoleditPy, and export as CSV, HTML or TXT. The HTML keeps the colour coding (target and reference cores, balancing cores, added species, your species, unresolved species).
+- **One table** holds the whole draft: references, balance species and your entries. Sort by any column, load a species back into MoleditPy, and export as CSV, HTML or TXT. The HTML keeps the colour coding (target and reference cores, balancing cores, added species, your species, unresolved species). Loading a species asks whether to replace the open molecule or to add it beside; the report names alkenes without an E or Z label (0.12.2).
 
 -----
 
@@ -52,4 +54,4 @@ Reference: S. E. Wheeler, K. N. Houk, P. v. R. Schleyer, W. D. Allen, *J. Am. Ch
 
 -----
 
-*This page documents **Strain Homodesmotic Reaction Generator v0.12.1**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Strain Homodesmotic Reaction Generator v0.12.2**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

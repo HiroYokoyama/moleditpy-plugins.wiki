@@ -2,6 +2,9 @@
 
 **NMR Predictor (nmrshiftdb2)** は、同梱の nmrshiftdb2 実験データを独自の Python + RDKit 検索で照合し、2D・3D 分子構造から 1H・13C 化学シフトを推定します。溶媒の選択、参照値の範囲・分子数の表示、推定カップリング、対話的スペクトルと 3D 原子ハイライトに対応します。すべてローカルで動作し、Java や初回のデータ生成は不要です。
 
+> [!WARNING]
+> **v4.0.4 以前をお使いの方は v4.0.5 へ更新してください。** (CH3)2C=CHR の 2 つのメチル基のように、二重結合の片側に同じ基が 2 つ付く場合、実際には約 8 ppm 違う 13C シフトを平均していました（2-メチル-2-ブテンは 17.9 と 25.7 ppm になりました）。テルペン、プレニル化合物、イソプロピリデン化合物は予測し直してください。オルトとメタのカップリングを持つ芳香環の多重線も平均化されていました。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_nmr_predicator_nmrshiftdb2`](https://github.com/HiroYokoyama/moleditpy_nmr_predicator_nmrshiftdb2) |
@@ -70,4 +73,4 @@ nmrshiftdb2 が予測するのはシフトだけです。多重度と J 値は `
 
 -----
 
-*このページは **NMR Predictor (nmrshiftdb2) v4.0.4** を対象に、2026-11-11 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NMR Predictor (nmrshiftdb2) v4.0.5** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -2,6 +2,9 @@
 
 **NMR Predictor (nmrshiftdb2)** estimates 1H and 13C chemical shifts from 2D or 3D structures using bundled nmrshiftdb2 experimental data and an original Python + RDKit reference search. It offers solvent selection, reference ranges and counts, estimated couplings, an interactive spectrum and synchronized 3D atom highlighting. Everything runs locally; no Java runtime or first-run data generation is required.
 
+> [!WARNING]
+> **Upgrade to v4.0.5 if you used v4.0.4 or earlier.** The two methyls of (CH3)2C=CHR and other pairs of equal groups on a double bond got one averaged 13C shift, although they differ by about 8 ppm (2-methyl-2-butene is now 17.9 and 25.7 ppm). Predict terpenes, prenyl and isopropylidene compounds again. Multiplets of aromatic rings with ortho and meta couplings were averaged too.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_nmr_predicator_nmrshiftdb2`](https://github.com/HiroYokoyama/moleditpy_nmr_predicator_nmrshiftdb2) |
@@ -70,4 +73,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **NMR Predictor (nmrshiftdb2) v4.0.4**, and was last updated on 2026-11-11. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NMR Predictor (nmrshiftdb2) v4.0.5**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

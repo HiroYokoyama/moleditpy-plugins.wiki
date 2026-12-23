@@ -2,6 +2,9 @@
 
 **OpenBabel Conversion Tool** は、[OpenBabel](http://openbabel.org/) (`pybel`) を利用して MoleditPy の対応ファイルフォーマットを大幅に拡張し、100種類以上の化学ファイル形式のドラッグ＆ドロップ読み込みおよび相互エクスポートを可能にするプラグインです。
 
+> [!WARNING]
+> **v2026.11.03 以前をお使いの方は v2026.12.24 へ更新してください。** SMILES、InChI、水素のない 2D 図面を、平面のまま、または全原子が 1 点に重なったまま、水素なしで 3D 構造として読み込んでいました。このようなファイルから作った入力は、原子の数を確認してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_openbabel_converter`](https://github.com/HiroYokoyama/moleditpy_openbabel_converter) |
@@ -45,7 +48,7 @@
 
 ## 利用上の注意
 
-公開 ZIP を Plugin Manager でインストールしてください。Open Babel は別の Python プロセスで実行し、エディタ内では読み込みません。起動時・プラグイン再読み込み時の対応形式の確認はダイアログを表示せずに行います。実際の変換時は進捗と Cancel を表示します。
+公開 ZIP を Plugin Manager でインストールしてください。Open Babel は別の Python プロセスで実行し、エディタ内では読み込みません。起動時・プラグイン再読み込み時の対応形式の確認はダイアログを表示せずに行います。実際の変換時は進捗と Cancel を表示します。2026.12.24 から、線形表記と水素のない 2D 図面には、水素付きの 3D 構造を生成します（重原子 300 個まで。最適化はしておらず、ステータスバーに表示します）。読み込みは文書全体を置き換えます。先に未保存の変更を確認しますが、元に戻す操作では戻せません。
 
 進捗ダイアログの **Cancel** で停止できます。変換のタイムアウトは30秒で、入出力32 MiB、500分子、1分子あたり10,000原子まで対応します。大きなファイルは分割してから変換してください。
 
@@ -60,4 +63,4 @@
 
 -----
 
-*このページは **OpenBabel Conversion Tool v2026.11.03** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **OpenBabel Conversion Tool v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

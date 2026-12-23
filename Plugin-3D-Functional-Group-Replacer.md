@@ -2,6 +2,9 @@
 
 **3D Functional Group Replacer** is an interactive 3D molecular editing plugin that allows substituting any selected atom (such as a hydrogen or terminal group) with common functional groups in 3D space with automatic bond alignment and constrained force-field relaxation.
 
+> [!WARNING]
+> **Upgrade to v2.1.3 if you used v2.1.2 or earlier.** In structures whose bonds come from distances (metal complexes from XYZ, "Skip chemistry"), a replacement also added hydrogens to other atoms: a phenyl ligand became a cyclohexyl. Check the number of atoms of metal complexes edited with an earlier version.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_3d_functional_group_replacer`](https://github.com/HiroYokoyama/moleditpy_3d_functional_group_replacer) |
@@ -29,7 +32,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Real-Time Search by Name, Abbreviation or SMILES**:
   - Filter groups instantly by category dropdown or by typing in the search box (e.g. `phenyl`, `amino`, `nitrile`, shorthand like `CF3`, `COOH`, `OMe`, `tBu`, or SMILES like `c1ccccc1`, `C(=O)O`, `C#N`).
 - **Constrained Force-Field Relaxation**:
-  - Aligns the replacement group along the original bond vector at the group's own bond length, turns it to the orientation with the most clearance, and performs constrained **MMFF94 / UFF force field minimization**, optimizing the added group while holding the parent molecule rigid.
+  - Aligns the replacement group along the original bond vector at the group's own bond length, turns it to the orientation with the most clearance, and performs constrained **MMFF94 / UFF force field minimization**, optimizing the added group while holding the parent molecule rigid. Other molecules in the structure repel the group (2.1.3).
 - **Full Undo/Redo & State Persistence**:
   - Pushes checkpoints to MoleditPy's undo stack (`Ctrl+Z`) and preserves settings between sessions.
 
@@ -63,4 +66,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **3D Functional Group Replacer v2.1.2**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **3D Functional Group Replacer v2.1.3**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

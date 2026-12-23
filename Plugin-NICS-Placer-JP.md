@@ -2,6 +2,9 @@
 
 **NICS Placer** は、3次元分子構造内の環構造を自動検出し、核独立化学シフト（NICS: Nucleus-Independent Chemical Shift）のゴースト原子プローブ（`Bq`）を最適位置に配置するプラグインです。標準的な NICS(0) / NICS(1)± の配置だけでなく、空間的な磁気遮蔽マップを作成するための 2D・3D プローブグリッド配置にも対応しています。
 
+> [!WARNING]
+> **v3.0.0 以前をお使いの方は v3.0.1 へ更新してください。** **Centre on molecular centre of mass**（既定）のとき、シクロファンやお椀型など平らでない分子では、環平面の 2D グリッドが環を通らず、「環の 1 Å 上」が 1 Å になっていませんでした。このようなグリッドは配置し直してください。平らな分子、ラボ座標の平面、3D ボックス、単独のプローブには影響しません。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_nics_placer`](https://github.com/HiroYokoyama/moleditpy_nics_placer) |
@@ -27,7 +30,7 @@ NICS は、分子内の仮想ゴースト原子位置における磁気遮蔽テ
 - **プローブ高さの調整**: 既定の $1.0\ \mathrm{\AA}$ から任意の値（$0.5\ \mathrm{\AA}$, $1.5\ \mathrm{\AA}$, $2.0\ \mathrm{\AA}$ など）へ自由に変更可能。湾曲した大環状分子や立体障害のある置換基を避ける微調整にも有用です。
 
 ### グリッドプローブモード (`3D Edit ▸ NICS Grid (2D, 3D)...`)
-- **1D / 2D 平面グリッド**: 分子平面を含む指定矩形領域に均等間隔の 2D プローブグリッドを展開し、2次元 NICS 等高線図の元データを生成します。
+- **1D / 2D 平面グリッド**: 分子平面を含む指定矩形領域に均等間隔の 2D プローブグリッドを展開し、2次元 NICS 等高線図の元データを生成します。環平面のグリッドは、必ず選択した環の中心を通ります（3.0.1）。
 - **3D 空間ボックス**: 3次元空間にグリッドボックスを生成し、Iso-Chemical Shielding Surfaces（ICSS: 等化学遮蔽曲面）のデータを作成します。
 
 -----
@@ -80,4 +83,4 @@ NICS は、分子内の仮想ゴースト原子位置における磁気遮蔽テ
 
 -----
 
-*このページは **NICS Placer v3.0.0** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NICS Placer v3.0.1** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

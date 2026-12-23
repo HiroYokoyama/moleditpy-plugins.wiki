@@ -2,6 +2,9 @@
 
 **HOMA Analyzer** は、MoleditPy の 3D 構造にあるすべての環について、芳香族性の指標 **HOMA**（Harmonic Oscillator Model of Aromaticity）を計算するプラグインです。3D 表示の各環の中心に値を表示し、HOMA で色分けした球も置けます。環の一覧は右側のパネルに表示され、環の一覧と環の結合長を CSV に書き出せます。直前の構造最適化が力場によるものだった場合は、力場の結合長が HOMA に向かないことを警告します。
 
+> [!WARNING]
+> **v0.1.6 以前をお使いの方は v0.1.7 へ更新してください。** ラベルをオフにした状態で原子を動かすと、表と 2 種類の CSV は古い値のままでした。そのように構造を編集した場合は、書き出し直してください。MMFF で最適化した構造（アズレン、2-ピリドンなど）では、「Aromatic」列が「no」になることもありました。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_homa_analyzer`](https://github.com/HiroYokoyama/moleditpy_homa_analyzer) |
@@ -74,4 +77,4 @@ HOMA は結合長から計算するので、構造の精度がそのまま結果
 
 -----
 
-*このページは **HOMA Analyzer v0.1.6** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **HOMA Analyzer v0.1.7** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

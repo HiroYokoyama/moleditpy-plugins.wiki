@@ -3,6 +3,8 @@
 **ORCA NICS Analyzer** is the analysis counterpart to NICS placement, parsing chemical shielding tensors from ORCA NMR output files (`.out`) to generate tabular probe analyses, 1D height profiles, 2D contour maps, and 3D Iso-Chemical Shielding Surfaces (ICSS).
 
 > [!WARNING]
+> **Upgrade to v0.8.5 if you used v0.8.4 or earlier.** In metal π-complexes such as ferrocene, triangles of the metal and two ring atoms were taken as rings, so the nearest ring, its normal, height and offset were wrong. In a scan through stacked rings, heights above different rings were mixed in one plot. Open such outputs again; the ORCA calculations do not have to be repeated.
+>
 > **Upgrade to v0.8.4 if you used v0.8.3 or earlier.** With the default axis, earlier versions showed an in-plane component as $\mathrm{NICS}_{zz}$ for probes that form a line from ring to ring (one probe per ring on naphthalene, indole or biphenyl), scans parallel to a ring and 2D maps standing on it. The aromatic/antiaromatic classification could be wrong too. Open such outputs again; the ORCA calculation does not need to be repeated.
 
 | | |
@@ -67,7 +69,7 @@ When **ORCA Result Analyzer** opens a finished calculation that contains `Bq` gh
 
 ## Usage notes
 
-Shielding tensors and NICS data use the corresponding ORCA calculation. Cube input requires finite field values, independent axes, matching atom coordinates and complete data counts. Use supported single-field cubes.
+Shielding tensors and NICS data use the corresponding ORCA calculation. Cube input requires finite field values, independent axes, matching atom coordinates and complete data counts. Use supported single-field cubes. A scan is plotted against the height above one ring, and the summary warns when the grid normal is tilted by more than 14° against the ring normal (0.8.5).
 
 -----
 
@@ -80,4 +82,4 @@ Shielding tensors and NICS data use the corresponding ORCA calculation. Cube inp
 
 -----
 
-*This page documents **ORCA NICS Analyzer v0.8.4**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA NICS Analyzer v0.8.5**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -2,6 +2,9 @@
 
 **OPSIN Name to Structure** turns systematic IUPAC names into structures on your own computer and loads them into the 2D editor. Parsing is done by [OPSIN](https://github.com/dan2097/opsin), so there is no network call and no database lookup: it understands any name the nomenclature rules allow, including ones no database has ever indexed.
 
+> [!WARNING]
+> **Upgrade to v2.0.4 if you used v2.0.3 or earlier.** When OPSIN itself doubted a name (ambiguous, or with stereo it had to ignore), the Status column still said only `OK`. Convert short or incomplete names again and read the Status.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure) |
@@ -60,7 +63,7 @@ Every name gets a row — successes *and* failures — so nothing disappears qui
 | Formula | Molecular formula, computed locally by RDKit |
 | SMILES | Canonical SMILES |
 | InChIKey | Standard InChIKey |
-| Status | `OK`, or **the reason OPSIN itself gave** for rejecting the name |
+| Status | `OK`, `OK, but ambiguous: ...`, `OK, but stereo ignored: ...` (2.0.4, needs OPSIN 2.9.0 or later), or **the reason OPSIN itself gave** for rejecting the name |
 
 The **#** column is what makes input order a sort order like any other: click any header to sort by it, click **#** to get back to the order you typed.
 
@@ -124,4 +127,4 @@ For the other direction, and for trade names and CAS numbers — which are looku
 
 -----
 
-*This page documents **OPSIN Name to Structure v2.0.3**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OPSIN Name to Structure v2.0.4**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
