@@ -3,6 +3,8 @@
 **Force Field Builder** は、現在の構造に分子力学の力場パラメータを割り当て、MD 用に書き出します。出力は GROMACS の `.top`/`.itp`、OpenMM ForceField XML、LAMMPS データ、そして MoleditPy の MD 入力ジェネレーターが読む中立形式 `moleditpy-mdff` JSON です。標準の使い方では MoleditPy 以外に何も要りません。同梱の **OpenFF Sage 2.3.0** を内蔵の SMIRNOFF エンジンで適用し、タンパク質には同梱の **Amber ff14SB** を残基ごとに適用します。
 
 > [!WARNING]
+> **v0.2.8 以前をお使いの方は v0.2.9 へ更新してください。** 以前のバージョンでは、誤ったパラメータがそのまま書き出されることがありました。1 分子分として読み込んだ電荷は、原子の並びが違う同じ分子で別の原子に付き、Ca2+、Zn2+、Fe3+ などのイオンと一部の金属結合はパラメータがゼロのまま保存され、開殻の Gaussian ジョブの NPA 電荷は β スピンの表から読まれ、**File ▸ New** の後の分子に前のプロジェクトのパラメータが付くことがありました。該当する系は割り当てと保存をやり直してください。
+>
 > **v0.2.7 以前をお使いの方は v0.2.8 へ更新してください。** 以前のバージョンでは、複数分子の系全体の電荷を読み込んだ後に、原子を分子ごとに並べ替えると、エラーなしで電荷が別の原子に付いていました。該当するパラメータは作り直してください。1 分子ごとに読み込んだ電荷には影響ありません。
 
 | | |
@@ -39,7 +41,7 @@
 - Gasteiger、MMFF94、GFN2-xTB（`xtb`）。
 - **量子化学の結果から読み込み**：ORCA、Gaussian、Q-Chem、Psi4、xtb の出力、PySCF Calculator の JSON、xtb `--json`、mol2、単純なリスト。複数の電荷セット（RESP、CHELPG / Merz-Kollman ESP、MBIS、CM5、Hirshfeld、NPA、Loewdin、APT、Mulliken）を含むファイルでは、どれを使うか尋ねます。ESP フィットの電荷を先に示します。
 - **AmberTools による RESP**：`Pop=MK IOp(6/33=2)` で計算した Gaussian のジョブは、AmberTools が `PATH` にあれば antechamber で 2 段階の RESP フィットを行います。
-- 電荷ファイルは 1 分子分だけでも構いません。原子数と元素の並びが同じすべての分子に同じ電荷を割り当てます（単独で計算した配位子を溶媒和した場合など）。
+- 電荷ファイルは 1 分子分だけでも構いません。原子数と元素の並びが同じすべての分子に同じ電荷を割り当てます（単独で計算した配位子を溶媒和した場合など）。原子の並びが違う同じ分子には結合をたどって割り当て、異性体には位置の順に割り当てて警告します（0.2.9）。
 - 読み込んだ電荷と xTB の電荷は、対称に等価な原子で平均します（総電荷は保ちます）。オフにもできます。
 
 力場自身の方式でない電荷は、表と出力に `[not FF scheme]` と表示します。
@@ -64,7 +66,7 @@ ff14SB には CMAP も仮想サイトもないので、どの出力形式でも�
 - MoleditPy の 3D 表示で、原子を電荷で色分けしたり、電荷や原子タイプのラベルを表示したりできます。
 - 電荷、sigma、epsilon（原子タイプ全体に適用）と、すべての結合・角度・ねじれの値を表で編集できます。編集は Warnings に手作業として記録します。
 - Sage に該当がない項は UFF 由来の値で補い、一覧にします。足りない proper ねじれも報告します。
-- 設定と割り当てた（編集した）パラメータは MoleditPy のプロジェクトに保存します。
+- 設定と割り当てた（編集した）パラメータは MoleditPy のプロジェクトに保存します。使えるパラメータのない原子や結合があるとき、または **Assign Parameters** の後に設定を変えたときは、ファイルを書き出す前に確認します（0.2.9）。
 
 ![Colour by charge with charge labels](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_force_field_builder/main/docs/images/view3d_charges.png)
 
@@ -102,4 +104,4 @@ OPC は仮想サイトを持つ 4 点モデルで、mdff 形式のバージョ�
 
 -----
 
-*このページは **Force Field Builder v0.2.8** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Force Field Builder v0.2.9** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

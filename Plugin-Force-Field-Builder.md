@@ -3,6 +3,8 @@
 **Force Field Builder** assigns molecular-mechanics force-field parameters to the current structure and writes them out for MD: GROMACS `.top`/`.itp`, OpenMM ForceField XML, LAMMPS data, and the neutral `moleditpy-mdff` JSON read by the MoleditPy MD input generators. The default path needs nothing beyond MoleditPy: the bundled **OpenFF Sage 2.3.0** is applied by a built-in SMIRNOFF engine, and proteins get the bundled **Amber ff14SB** residue by residue.
 
 > [!WARNING]
+> **Upgrade to v0.2.9 if you used v0.2.8 or earlier.** Earlier versions could write wrong parameters without stopping: charges imported for one molecule went to the wrong atoms of a copy with another atom order; ions such as Ca2+, Zn2+ and Fe3+ and some metal bonds were saved with zero parameters; NPA charges of an open-shell Gaussian job were read from the beta-spin table; and after **File ▸ New** the next molecule could get the parameters of the project before. Assign and save such systems again.
+>
 > **Upgrade to v0.2.8 if you used v0.2.7 or earlier.** In earlier versions, charges imported for a whole system with several molecules went to the wrong atoms, without an error, when the atoms were then reordered molecule by molecule. Make such parameters again. Charges imported for one molecule are not affected.
 
 | | |
@@ -39,7 +41,7 @@ Identical molecules (same graph and atom order) share one molecule type and are 
 - Gasteiger, MMFF94, GFN2-xTB (`xtb`).
 - **Imported from a QM result**: ORCA, Gaussian, Q-Chem, Psi4 or xtb output, PySCF Calculator JSON, xtb `--json`, mol2 or a plain list. When a file holds several charge sets (RESP, CHELPG / Merz-Kollman ESP, MBIS, CM5, Hirshfeld, NPA, Loewdin, APT, Mulliken), the importer asks which to use, ESP-fitted charges first.
 - **RESP with AmberTools**: a Gaussian job run with `Pop=MK IOp(6/33=2)` is fitted with two-stage RESP by antechamber when AmberTools is on `PATH`.
-- A charge file may cover one molecule only: its charges go to every molecule with the same atom count and element order (a ligand computed alone, then solvated).
+- A charge file may cover one molecule only: its charges go to every molecule with the same atom count and element order (a ligand computed alone, then solvated). A copy with another atom order is matched through its bonds; an isomer gets them by position, with a warning (0.2.9).
 - Imported and xTB charges are averaged over symmetry-equivalent atoms, keeping the total; this can be switched off.
 
 Charges that are not the force field's own scheme are marked `[not FF scheme]` in the table and the output.
@@ -64,7 +66,7 @@ ff14SB has no CMAP and no virtual sites, so the result is complete in every outp
 - Colour the atoms by charge, or show charge or atom-type labels, in MoleditPy's 3D view.
 - Charges, sigma, epsilon (applied across the atom type) and every bond, angle and torsion can be edited in the tables; edits are marked as hand-made in the warnings.
 - Terms with no Sage match fall back to UFF-derived values and are listed; missing proper torsions are reported.
-- Settings and the assigned (and edited) parameters are saved with the MoleditPy project.
+- Settings and the assigned (and edited) parameters are saved with the MoleditPy project. Saving asks first when an atom or bond has no usable parameters, or when a setting changed after **Assign Parameters** (0.2.9).
 
 ![Colour by charge with charge labels](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_force_field_builder/main/docs/images/view3d_charges.png)
 
@@ -102,4 +104,4 @@ OPC is a 4-site model that version 1 of the mdff format cannot describe; the 3-s
 
 -----
 
-*This page documents **Force Field Builder v0.2.8**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Force Field Builder v0.2.9**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

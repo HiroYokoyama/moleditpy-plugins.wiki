@@ -3,6 +3,8 @@
 **OpenMM Script Generator** writes a self-contained OpenMM run script, a PDB with the periodic box, and an OpenMM ForceField XML for your own molecules, with a live preview of every file before you save. OpenMM is never a dependency of the plugin; it is needed only to run the script.
 
 > [!WARNING]
+> **Upgrade to v0.2.5 if you used v0.2.4 or earlier.** Earlier versions could write wrong systems without a message: molecules cut at the box faces were written cut, although OpenMM does not join them again, and a moleditpy-mdff file made for an isomer was accepted, so bonds and charges came from the wrong molecule. Write such files again and repeat the runs.
+>
 > **Upgrade to v0.2.3 if you used v0.2.2 or earlier.** Atoms moved in the 3D view while the dialog was open could be saved with the coordinates of the last preview. Write such files again. A crystal of which only the asymmetric unit could be read, vacancies, partial occupancies and deuterium are now reported too.
 
 | | |
@@ -45,7 +47,7 @@ Before it creates the system, the script names any residue no force field covers
 - Small molecules from a **moleditpy-mdff** file ([Force Field Builder](./Plugin-Force-Field-Builder)), converted to ForceField XML.
 - Or from **openmmforcefields** (OpenFF/SMIRNOFF or GAFF).
 
-**mdff conversion.** Every molecule type becomes one residue template, pinned by name in `createSystem(residueTemplates=...)`, and every atom gets its own atom type, so charges and Lennard-Jones parameters are the mdff values exactly. OpenMM matches templates on the bond graph alone, so symmetry-equivalent atoms can be matched in any order: terms that are the same under every symmetry go into the XML, and the others (asymmetric charges, angles, torsions, several impropers on one centre, duplicate bonds, constraints) are added by the script after `createSystem`, by atom name. The 1-4 scaling of the file must agree with the built-in force field (Amber 0.8333/0.5, CHARMM 1.0/1.0); the dialog refuses combinations OpenMM would reject.
+**mdff conversion.** Every molecule type becomes one residue template, pinned by name in `createSystem(residueTemplates=...)`, and every atom gets its own atom type, so charges and Lennard-Jones parameters are the mdff values exactly. OpenMM matches templates on the bond graph alone, so symmetry-equivalent atoms can be matched in any order: terms that are the same under every symmetry go into the XML, and the others (asymmetric charges, angles, torsions, several impropers on one centre, duplicate bonds, constraints) are added by the script after `createSystem`, by atom name. The 1-4 scaling of the file must agree with the built-in force field (Amber 0.8333/0.5, CHARMM 1.0/1.0); the dialog refuses combinations OpenMM would reject. When the script also adds hydrogens or extra particles, it needs OpenMM 8.1 or newer (0.2.5).
 
 **Proteins from Force Field Builder** (0.1.3) are not converted. Their molecule type is marked `Amber ff14SB (proteins)`, which is the force field in `amber14-all.xml`, so the protein atoms are written as ordinary PDB residues and OpenMM assigns them from its own residue templates. The other molecule types of the file are converted as above. With CHARMM36 selected, such a file is an error.
 
@@ -57,7 +59,7 @@ Before it creates the system, the script names any residue no force field covers
 - **Simulation**: PME, LJ-PME, Ewald or cut-off electrostatics, dispersion correction, constraints, rigid water, hydrogen mass repartitioning, Langevin middle or Verlet integrator, temperature, friction, time step, Monte Carlo barostat, minimisation and number of steps.
 - **Output**: DCD, extended XYZ (with `Lattice=`), PDB trajectory, state-data CSV, checkpoints, and the platform (CUDA, OpenCL, CPU, Reference) with its precision.
 - **Presets**: vacuum quick test, solvated NVT, solvated NPT, and NPT with HMR at 4 fs; your own presets can be saved.
-- **Checks** before saving: cut-off against the box, missing water model, a force field that disagrees with the mdff 1-4 scaling, an mdff file that does not match the molecule, and residues with no parameters.
+- **Checks** before saving: cut-off against the box, missing water model, a force field that disagrees with the mdff 1-4 scaling, an mdff file that does not match the molecule, and residues with no parameters. CHARMM36 with LJ-PME or with a moleditpy-mdff file is refused (0.2.5).
 - **Check with OpenMM**: with an interpreter that has OpenMM, the dialog runs `run_<name>.py --check` in a separate process, which builds the system and prints its forces and initial energy.
 
 The settings and the cell are stored with the project.
@@ -83,4 +85,4 @@ The settings and the cell are stored with the project.
 
 -----
 
-*This page documents **OpenMM Script Generator v0.2.4**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OpenMM Script Generator v0.2.5**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

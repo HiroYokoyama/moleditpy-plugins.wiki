@@ -5,6 +5,8 @@
 このプラグインは独立したプロジェクトで、アイオワ州立大学の Gordon グループとの提携や承認はありません。書き出すのはテキストファイルで、実行には GAMESS が必要です。
 
 > [!WARNING]
+> **v1.0.2 以前をお使いの方は v1.0.3 へ更新してください。** 以前のバージョンでは、グループビルダーで基底関数だけを変えると、前の基底の `NGAUSS=6 NDFUNC=1` が残りました。`STO` は STO-6G、`N21` は 6-21G として書かれ、相関整合系や PCseg には余分な `NDFUNC=1` が付いていました。また、**Apply** は、読み込んだ入力の触っていないオプションも消していました。このように作った入力を確認してください。
+>
 > **v1.0.1 以前をお使いの方は v1.0.2 へ更新してください。** ウィンドウを開いたまま分子を変更すると、変更前の座標・原子・電荷で保存・投入されることがありました。該当する入力は確認して作り直してください。
 
 | | |
@@ -29,13 +31,13 @@
 - **グループビルダー**：手法、基底、ジョブ、物性のタブ。既存のグループを読み取り、選んだところだけを変え、操作項目のないキーワードはすべて残します。
 - **RUNTYP**：`ENERGY`、`GRADIENT`、`OPTIMIZE`、`HESSIAN`、`SADPOINT`、`NMR`、`RAMAN`。
 - **手法**：RHF、UHF、ROHF。D3 または D3(BJ) 付きの 27 の DFT 汎関数。MP2。LCCD から CR-CC(Q) までの結合クラスター。TD-DFT。
-- **基底関数**：組み込みの 34 セット。必要なもの（相関整合系、PCseg、Sapporo、KTZV）には `ISPHER=1` を加えます。
+- **基底関数**：組み込みの 34 セット。必要なもの（相関整合系、PCseg、Sapporo、KTZV）には `ISPHER=1` を加えます。別のセットを選ぶと、`NGAUSS` と、追加した分極・分散関数の項目も合わせて変わります（1.0.3）。
 - **溶媒**：17 の名前付き溶媒の PCM と SMD。
 - **座標**：C1 のデカルト座標、Z-matrix、変数付き Z-matrix。Å または `UNITS=BOHR`。ゴースト原子は負の核電荷でその元素の基底を保ちます。直線の参照やゴーストを含む Z-matrix はデカルト座標に戻し、その旨を表示します。
 - **メモリ**：`MWORDS` と `MEMDDI`。GB での大きさを横に表示します。
 - **追加のグループ**：punch ファイルの `$HESS`、`$DIPDR`、`$VEC` をそのまま入れるので、Raman、読み込んだ Hessian、`MOREAD` が使えます。
 - **ライブプレビュー**は編集でき、**Recover Conditions from Text** で編集した・読み込んだ入力を操作項目に戻します。分子の変更に追従し、保存と投入の前に分子を読み直します（1.0.2）。手で編集したテキストは保たれます。
-- **読み込み**：File ▸ Import、File ▸ Open、ドロップ。`.inp` は ORCA の拡張子でもあるので、まずファイルのグループを確認し、それ以外はそれを扱うプラグインに渡します。
+- **読み込み**：File ▸ Import、File ▸ Open、ドロップ。`.inp` は ORCA の拡張子でもあるので、まずファイルのグループを確認し、それ以外はそれを扱うプラグインに渡します。未保存の変更があるプロジェクトの分子を置き換える前に確認し、元に戻すこともできます（1.0.3）。
 - **プリセット**、RUNTYP によるファイル名の自動接尾辞、セッションの保存、[Job Manager](./Plugin-Job-Manager-JP) があるときの **Submit to Cluster**。
 
 -----
@@ -75,4 +77,4 @@
 
 -----
 
-*このページは **GAMESS Input Generator Pro v1.0.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GAMESS Input Generator Pro v1.0.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

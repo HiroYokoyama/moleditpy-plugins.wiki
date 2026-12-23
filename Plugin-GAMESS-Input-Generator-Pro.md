@@ -5,6 +5,8 @@
 This plugin is an independent project, not affiliated with or endorsed by the Gordon Group at Iowa State University. It writes text files; you need your own copy of GAMESS to run them.
 
 > [!WARNING]
+> **Upgrade to v1.0.3 if you used v1.0.2 or earlier.** In earlier versions, changing only the basis set in the group builder kept `NGAUSS=6 NDFUNC=1` of the set before: `STO` was written as STO-6G, `N21` as 6-21G, and correlation-consistent or PCseg sets carried an extra `NDFUNC=1`. **Apply** also removed options of a loaded input that nobody had touched. Check inputs made this way.
+>
 > **Upgrade to v1.0.2 if you used v1.0.1 or earlier.** A molecule changed while the window was open could be saved or submitted with its old coordinates, atoms and charge. Check inputs made that way and write them again.
 
 | | |
@@ -29,13 +31,13 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It replaces t
 - **Group builder**: tabs for method, basis, job and properties. It reads the groups you already have, changes only what you pick, and keeps every keyword it has no control for.
 - **Run types**: `ENERGY`, `GRADIENT`, `OPTIMIZE`, `HESSIAN`, `SADPOINT`, `NMR`, `RAMAN`.
 - **Methods**: RHF, UHF and ROHF; 27 DFT functionals with D3 or D3(BJ); MP2; coupled cluster from LCCD to CR-CC(Q); TD-DFT.
-- **Basis sets**: 34 built-in sets; `ISPHER=1` is added for the ones that need it (correlation-consistent, PCseg, Sapporo, KTZV).
+- **Basis sets**: 34 built-in sets; `ISPHER=1` is added for the ones that need it (correlation-consistent, PCseg, Sapporo, KTZV). Picking another set also adjusts `NGAUSS` and the added polarization and diffuse functions beside it (1.0.3).
 - **Solvent**: PCM with 17 named solvents, and SMD.
 - **Coordinates**: Cartesian under C1, Z-matrix, or Z-matrix with variables, in Angstrom or `UNITS=BOHR`. A ghost atom keeps its element's basis through a negative nuclear charge. A linear reference or a ghost in a Z-matrix falls back to Cartesian, and the window says so.
 - **Memory**: `MWORDS` and `MEMDDI`, with the size in GB beside them.
 - **Extra groups**: `$HESS`, `$DIPDR` and `$VEC` from a punch file go in as written, so Raman, a read Hessian and `MOREAD` work.
 - **Live preview** that you can edit; **Recover Conditions from Text** brings an edited or loaded input back into the controls. It follows the molecule, which is read again before saving and submitting (1.0.2); text edited by hand is kept.
-- **Loading** through File ▸ Import, File ▸ Open or a drop. `.inp` is ORCA's extension too, so the file's groups are checked first and anything else goes on to the plugin that handles it.
+- **Loading** through File ▸ Import, File ▸ Open or a drop. `.inp` is ORCA's extension too, so the file's groups are checked first and anything else goes on to the plugin that handles it. Loading asks before it replaces the molecule of a project with unsaved changes, and can be undone (1.0.3).
 - **Presets**, an automatic file-name suffix by run type, session persistence, and **Submit to Cluster** when [Job Manager](./Plugin-Job-Manager) is installed.
 
 -----
@@ -75,4 +77,4 @@ Opening a molecule with unpaired electrons, or raising the multiplicity, turns R
 
 -----
 
-*This page documents **GAMESS Input Generator Pro v1.0.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Input Generator Pro v1.0.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

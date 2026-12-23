@@ -3,6 +3,8 @@
 **OpenMM Script Generator** は、単独で動く OpenMM の実行スクリプト、周期ボックス付きの PDB、独自分子用の OpenMM ForceField XML を書き出します。保存前にすべてのファイルをライブでプレビューできます。OpenMM はプラグインの依存関係ではなく、スクリプトの実行にだけ必要です。
 
 > [!WARNING]
+> **v0.2.4 以前をお使いの方は v0.2.5 へ更新してください。** 以前のバージョンでは、メッセージなしで誤った系が書き出されることがありました。箱の境界で切れた分子は切れたまま書かれ（OpenMM はつなぎ直しません）、異性体用の moleditpy-mdff ファイルも受け付けて、別の分子の結合と電荷を使っていました。該当するファイルは作り直し、計算をやり直してください。
+>
 > **v0.2.2 以前をお使いの方は v0.2.3 へ更新してください。** ダイアログを開いたまま 3D ビューで原子を動かすと、最後のプレビュー時の座標が保存されることがありました。該当するファイルは書き出し直してください。非対称単位しか読めなかった結晶、空孔、部分占有、重水素についても警告が表示されるようになりました。
 
 | | |
@@ -45,7 +47,7 @@ python run_system.py --platform CPU --steps 1000 --no-minimize
 - 低分子は **moleditpy-mdff** ファイル（[Force Field Builder](./Plugin-Force-Field-Builder-JP)）から ForceField XML に変換。
 - または **openmmforcefields**（OpenFF/SMIRNOFF、GAFF）。
 
-**mdff の変換**：分子タイプごとに 1 つの残基テンプレートを作り、`createSystem(residueTemplates=...)` で名前を指定して固定します。原子ごとに固有の原子タイプを持たせるので、電荷と Lennard-Jones パラメータは mdff の値そのものです。OpenMM はテンプレートを結合グラフだけで照合するため、対称に等価な原子はどの順にも当てはまり得ます。そこで、すべての対称操作で変わらない項は XML に入れ、そうでない項（非対称な電荷、角度、ねじれ、1 つの中心に複数ある improper、重複する結合、拘束）はスクリプトが `createSystem` の後に原子名で追加します。ファイルの 1-4 スケーリングは組み込みの力場と一致している必要があり（Amber 0.8333/0.5、CHARMM 1.0/1.0）、OpenMM が受け付けない組み合わせはダイアログが拒否します。
+**mdff の変換**：分子タイプごとに 1 つの残基テンプレートを作り、`createSystem(residueTemplates=...)` で名前を指定して固定します。原子ごとに固有の原子タイプを持たせるので、電荷と Lennard-Jones パラメータは mdff の値そのものです。OpenMM はテンプレートを結合グラフだけで照合するため、対称に等価な原子はどの順にも当てはまり得ます。そこで、すべての対称操作で変わらない項は XML に入れ、そうでない項（非対称な電荷、角度、ねじれ、1 つの中心に複数ある improper、重複する結合、拘束）はスクリプトが `createSystem` の後に原子名で追加します。ファイルの 1-4 スケーリングは組み込みの力場と一致している必要があり（Amber 0.8333/0.5、CHARMM 1.0/1.0）、OpenMM が受け付けない組み合わせはダイアログが拒否します。スクリプトで水素や仮想サイトも加える場合は OpenMM 8.1 以降が必要です（0.2.5）。
 
 **Force Field Builder のタンパク質**（0.1.3）は変換しません。その分子タイプには `Amber ff14SB (proteins)` の印があり、これは `amber14-all.xml` と同じ力場なので、タンパク質の原子は通常の PDB 残基として書き出し、OpenMM 自身の残基テンプレートで割り当てます。ファイル中のほかの分子タイプは上のとおり変換します。CHARMM36 を選んでいる場合、このようなファイルはエラーになります。
 
@@ -57,7 +59,7 @@ python run_system.py --platform CPU --steps 1000 --no-minimize
 - **計算条件**：PME、LJ-PME、Ewald、カットオフの静電相互作用、分散補正、拘束、剛体の水、水素質量の再配分（HMR）、Langevin middle または Verlet 積分器、温度、摩擦係数、時間刻み、Monte Carlo 圧力浴、最小化、ステップ数。
 - **出力**：DCD、拡張 XYZ（`Lattice=` 付き）、PDB 軌跡、状態データの CSV、チェックポイント、プラットフォーム（CUDA、OpenCL、CPU、Reference）と精度。
 - **プリセット**：真空での簡易テスト、溶媒和 NVT、溶媒和 NPT、HMR で 4 fs の NPT。自分のプリセットも保存できます。
-- **保存前の確認**：ボックスに対するカットオフ、水モデルの不足、mdff の 1-4 スケーリングと合わない力場、分子と一致しない mdff ファイル、パラメータのない残基。
+- **保存前の確認**：ボックスに対するカットオフ、水モデルの不足、mdff の 1-4 スケーリングと合わない力場、分子と一致しない mdff ファイル、パラメータのない残基。CHARMM36 と LJ-PME、または moleditpy-mdff ファイルとの組み合わせは断ります（0.2.5）。
 - **Check with OpenMM**：OpenMM の入った Python があれば、別プロセスで `run_<name>.py --check` を実行し、系を作って力の一覧と初期エネルギーを表示します。
 
 設定とセルはプロジェクトに保存します。
@@ -83,4 +85,4 @@ python run_system.py --platform CPU --steps 1000 --no-minimize
 
 -----
 
-*このページは **OpenMM Script Generator v0.2.4** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **OpenMM Script Generator v0.2.5** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
