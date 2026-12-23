@@ -2,6 +2,9 @@
 
 **MD System Builder** は、分子動力学用の周期系を組み立てます。PDB ファイルからのタンパク質の準備、セルの設定、分子の充填、水とイオンによる溶媒和、セルの編集ができます。描いた分子や PDB ファイルから、そのまま実行できる GROMACS・LAMMPS・OpenMM の入力までを MoleditPy の中で作る一連のプラグインの最初の 1 つで、MoleditPy 以外に何も要りません。
 
+> [!WARNING]
+> **v0.3.6 以前をお使いの方は v0.3.7 へ更新してください。** 以前のバージョンでは、水以外の分子での **Solvate** が、警告なしで指定より明らかに低い密度になっていました（30 Å の箱のメタノールで 58 %）。密度が落ち着くまで NPT を行ったものを除き、箱を作り直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_md_system_builder`](https://github.com/HiroYokoyama/moleditpy_md_system_builder) |
@@ -71,7 +74,7 @@ PDB ファイルから開いたタンパク質を、Amber ff14SB での MD 用�
 
 - **Box**：長さと角度、3 本のベクトル、原子の外接ボックスと余白（立方体にもできる）、または [CIF Viewer](./Plugin-CIF-Viewer-JP) の構造からセルを設定するか、セルを消します。原子をセルの中心に移せます。
 - **Pack**：Packmol 風のランダム充填を numpy で行います。成分は現在の分子、SMILES（RDKit で 3D 化）、MOL/SDF/XYZ/PDB ファイル。個数、または目標密度とモル比から求めた個数。周期境界をまたいで確認する最小距離。再現可能なシード付きのランダムな向き。固定する溶質（任意）。成分ごとの領域（球やスラブの内側・外側）。配置できた数を報告する再試行の上限。
-- **Solvate**：溶質の周りのボックス、長さの直接指定、または既存のセル。水は平衡化済みの TIP3P の箱をセルに敷き詰めます（三斜晶も可。0.97-1.00 g/cm³）。任意の SMILES 分子を指定密度で使うこともできます。溶質から 2.4 Å 以内の溶媒は除きます。Na⁺/Cl⁻ または K⁺/Cl⁻ で溶質を中和し塩濃度に合わせます。イオンは溶質や互いから 5 Å 以上離して置きます。
+- **Solvate**：溶質の周りのボックス、長さの直接指定、または既存のセル。水は平衡化済みの TIP3P の箱をセルに敷き詰めます（三斜晶も可。0.97-1.00 g/cm³）。任意の SMILES 分子を指定密度で使うこともできます。溶質から 2.4 Å 以内の溶媒は除きます。Na⁺/Cl⁻ または K⁺/Cl⁻ で溶質を中和し塩濃度に合わせます。イオンは溶質や互いから 5 Å 以上離して置きます。ステータス行に、指定と実際の個数・密度を表示し、95 % 未満なら警告します（0.3.7）。かさ高い分子は、密度を合わせるのに NPT が必要なことがあります。溶媒の原子間は 1.6 Å まで近づくので、MD の前に最小化してください。
 - **Cell tools**：中心に移す、折り返す（原子単位・分子単位）、切れた分子をつなぐ、スーパーセル、セルの拡大縮小（セルだけ、全原子、剛体の分子）、等価な直方晶セルへの変換。セルは 3D 表示に箱として描きます。
 
 ![Packing methanol and water](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_md_system_builder/main/docs/images/pack.png)
@@ -103,4 +106,4 @@ PDB ファイルから開いたタンパク質を、Amber ff14SB での MD 用�
 
 -----
 
-*このページは **MD System Builder v0.3.6** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MD System Builder v0.3.7** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

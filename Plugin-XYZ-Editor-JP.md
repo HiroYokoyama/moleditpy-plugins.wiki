@@ -2,6 +2,9 @@
 
 **XYZ Editor** は、原子の直交座標（X, Y, Z）、元素記号、カスタムラベル、ゴースト原子などをスプレッドシート形式のテーブルで一覧・直接編集し、MoleditPyの3Dビューポートと双方向に同期できる高機能エディタプラグインです。
 
+> [!WARNING]
+> **v2026.12.10 以前をお使いの方は v2026.12.23 へ更新してください。** 以前のバージョンでは、**Adjust H** が芳香族 N-H を含む完成した環に水素を付加し（インドールがオクタヒドロインドールになる）、環の原子の変更・削除で芳香環がラジカルを持つ単結合になることがありました。該当する構造は元のファイルを読み込み直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/XYZ_Editor`) |
@@ -63,4 +66,4 @@
 
 -----
 
-*このページは **XYZ Editor v2026.12.10** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **XYZ Editor v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

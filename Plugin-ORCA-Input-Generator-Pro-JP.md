@@ -2,6 +2,9 @@
 
 **ORCA Input Generator Pro** は、同梱の「ORCA Input Generator」系プラグインの後継にあたる高機能版です。ルートライン、リソース指定、座標、ブロック、拘束/スキャン、さらには2つ目の `$new_job` まで、ORCA の `.inp` ファイル一式を1つのダイアログでライブプレビューしながら作成でき、既存の `.inp` を読み込んでダイアログに再展開（ラウンドトリップ）することもできます。
 
+> [!WARNING]
+> **v4.4.2 以前をお使いの方は v4.4.3 へ更新してください。** 以前のバージョンでは、設定と異なる入力がメッセージなしで書き出されることがありました。ブロックの 1 行目の設定が消えること（下に行が続く `%cpcm smd true` が SMD のジョブでなくなる）、ダイアログを開いたまま変更した分子が変更前の原子と電荷で保存されること、負の ONIOM 全電荷が開き直すと 0 になること、Keyword Builder の一覧にない溶媒に `CPCM(Water)` が並んで書かれることです。該当する入力を確認してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_orca_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_orca_input_generator_pro) |
@@ -78,7 +81,7 @@ Simple Input Line の **Builder...** をクリックすると、`!` ルートラ
 
 - **Method** ドロップダウン：GGA、ハイブリッド、メタ GGA、メタハイブリッド、二重ハイブリッド汎関数、`3c` 複合法、HF、MP2/RI-MP2、CCSD および CCSD(T)（DLPNO 変種を含む）、多参照法（CASSCF、NEVPT2、MRCI、MR-MP2）をカバーします。
 - **Basis set** ドロップダウン（デフォルト `def2-SVP`、オートコンプリート付きで編集可能）：Karlsruhe 系（`def2-SV(P)` から `def2-QZVPP` まで、加えて拡散関数付きの `def2-*PD` と最小拡張の `ma-def2-*` 変種）、Dunning 系（`cc-pVDZ`–`cc-pV5Z` と `aug-cc-pVDZ`–`aug-cc-pV5Z`）、Pople 系（`6-31G` から `6-311++G**` まで）、Jensen 系（`pc-0`–`pc-3`、`aug-pc-1`、`aug-pc-2`）、および NMR 用の `EPR-II`、`EPR-III`、`IGLO-II`、`IGLO-III` にグループ分けされています。明示的相関法（F12）を選ぶと、専用の CABS 補助基底ドロップダウン（例：`cc-pVDZ-F12-CABS`）が表示されます。
-- **Auxiliary basis** セレクタ（Def2/J、Def2/JK、F12-CABS）、**relativistic method** セレクタ（`%rel` 経由の ZORA、IORA、DKH2、X2C）、DLPNO 法用の **PNO-control** ドロップダウン（LoosePNO / NormalPNO / TightPNO）。
+- **Auxiliary basis** セレクタ（Def2/J、Def2/JK、F12-CABS）、**relativistic method** セレクタ（`%rel` 経由の ZORA、IORA、DKH2、X2C）、DLPNO 法用の **PNO-control** ドロップダウン（LoosePNO / NormalPNO / TightPNO）。RI-MP2、DLPNO、HFLD、ダブルハイブリッドでは、指定がなければ軌道基底に対応する `/C` 補助基底か `AutoAux` を付けます（4.4.3）。
 - **SCF Convergence** グループ：SCF 閾値（SloppySCF → ExtremeSCF）、ダンピング（SlowConv / VerySlowConv）、初期推定選択（Default / PModel / Hueckel / HCore / PAtom / MOREAD）、RI/RIJCOSX/COSX トグル、対称性の破れた UKS 用の `%scf BrokenSym n,m` フィールド。
 
 ### 3.3 Solvation/Dispersion
@@ -137,4 +140,4 @@ ORCA の初期 Hessian は `%geom Calc_Hess true`、MD は `Initvel` / `Thermost
 
 -----
 
-*このページは **ORCA Input Generator Pro v4.4.2** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v4.4.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

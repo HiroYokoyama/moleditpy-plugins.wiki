@@ -2,6 +2,9 @@
 
 **Bond Editor** provides a table-based interface to create, modify, or delete chemical bonds, change bond orders, and adjust bond lengths interactively with 3D viewport pick tools.
 
+> [!WARNING]
+> **Upgrade to v2026.12.23 if you used v2026.12.10 or earlier.** In earlier versions **Adjust H** saturated complete rings with an aromatic N-H (indole became octahydroindole). Load the original file again for such structures.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Bond_Editor`) |
@@ -62,4 +65,4 @@ Bond lengths must be finite and positive. Moving atoms requires a defined bond d
 
 -----
 
-*This page documents **Bond Editor v2026.12.10**, and was last updated on 2026-12-10. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Bond Editor v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

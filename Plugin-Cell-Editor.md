@@ -2,6 +2,9 @@
 
 **Cell Editor** edits the current molecule as a crystal: unit-cell parameters, space-group symmetry, symmetry operations and elements, and direct dragging of atoms in MoleditPy's own 3D view. It is a MoleditPy port of CelleditPy. The generated full cell becomes the host's current molecule, with the cell recorded in the `moleditpy_cell` property, so the other cell-aware plugins (the periodic input generators, the Large System Viewer, the MD tools) pick it up.
 
+> [!WARNING]
+> **Upgrade to v0.5.6 if you used v0.5.5 or earlier.** Earlier versions could show and export wrong crystals without an error: CIF files in a non-standard setting such as `P 21/n` were expanded with the operations of the standard one, atoms on special positions written with rounded coordinates (0.3333, 0.6667) were tripled, and opening the panel again put the editor's old structure over a molecule changed in MoleditPy. Load such files again and redo what was exported from them.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_cell_editor`](https://github.com/HiroYokoyama/moleditpy_cell_editor) |
@@ -20,7 +23,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 1. Features
 
 - **Cell editing**: set a/b/c and α/β/γ directly; atoms keep their Cartesian positions. Auto-fit shrinks or grows the cell to the smallest size containing the atoms (van der Waals aware, angles kept).
-- **Space groups**: all 230 groups from spglib. The editor holds the asymmetric unit and generates the full cell from it; the cell spin boxes enforce the crystal system's constraints (cubic a = b = c, hexagonal γ = 120°, ...).
+- **Space groups**: all 230 groups from spglib. The editor holds the asymmetric unit and generates the full cell from it; the cell spin boxes enforce the crystal system's constraints (cubic a = b = c, hexagonal γ = 120°, ...). The symmetry operations of a CIF are used in the setting of the file, and that setting is kept in the saved CIF and the project (0.5.6).
 - **Symmetry operations**: every operation in xyz notation. Selecting one highlights the atoms it generates; selecting a generated atom names the operation and source atom behind it.
 - **Symmetry elements in 3D** (View tab, off by default): rotation and screw axes, mirror and glide planes, inversion centres and rotoinversion axes, clipped to the cell.
 - **Direct dragging**: grab an atom in the main 3D view and move it in the camera plane. With a space group set, dragging a generated atom moves its source and every equivalent follows. Release commits one undo step; Esc cancels.
@@ -53,4 +56,4 @@ Bonds crossing the cell boundary are not drawn, and displayed positions are not 
 
 -----
 
-*This page documents **Cell Editor v0.5.5**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Cell Editor v0.5.6**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

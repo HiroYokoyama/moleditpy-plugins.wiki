@@ -63,4 +63,4 @@ XYZ coordinates must be finite. Alignment applies to the active comparison entri
 
 -----
 
-*This page documents **Molecule Comparator v2026.11.13**, and was last updated on 2026-11-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molecule Comparator v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

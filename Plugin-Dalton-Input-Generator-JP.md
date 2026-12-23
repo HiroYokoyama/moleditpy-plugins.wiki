@@ -25,7 +25,7 @@
 - **ジョブ**：一点計算、構造最適化（`.OPTIMIZE`）、振動数（`.VIBANA`）、最適化＋振動数。
 - **物性**（HF/DFT）：NMR 遮蔽、スピン－スピン結合、磁化率、分極率、四極子モーメント、核四極子結合、双極子勾配。
 - **励起エネルギー**（線形応答、一重項または三重項）、**PCM 溶媒**（18種または任意の誘電率）、`.DIRECT` と `.PARALLEL`。
-- 電荷は `.mol` に、多重度は `*SCF INPUT` に書き、電子数を確認します。Dalton が対応しない組み合わせ（CC と PCM、MP2 と物性など）は理由を示して書き出しません。
+- 電荷は `.mol` に、多重度は `*SCF INPUT` に書き、電子数を確認します。Dalton が対応しない組み合わせ（CC と PCM、MP2 と物性など）は理由を示して書き出しません。電荷と多重度は分子から取ります。ラジカルと三重項は高スピンの制限開殻 HF・DFT として書き、MP2 と CC は受け付けません（0.1.2）。0.1.2 より前のバージョンでは、MoleditPy からファイルを書き出せませんでした。
 
 プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。
 
@@ -46,4 +46,4 @@
 
 -----
 
-*このページは **Dalton Input Generator v0.1.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Dalton Input Generator v0.1.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

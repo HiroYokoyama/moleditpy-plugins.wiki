@@ -4,6 +4,9 @@
 
 このプラグインは独立したプロジェクトで、アイオワ州立大学の Gordon グループとの提携や承認はありません。書き出すのはテキストファイルで、実行には GAMESS が必要です。
 
+> [!WARNING]
+> **v1.0.1 以前をお使いの方は v1.0.2 へ更新してください。** ウィンドウを開いたまま分子を変更すると、変更前の座標・原子・電荷で保存・投入されることがありました。該当する入力は確認して作り直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_gamess_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) |
@@ -31,7 +34,7 @@
 - **座標**：C1 のデカルト座標、Z-matrix、変数付き Z-matrix。Å または `UNITS=BOHR`。ゴースト原子は負の核電荷でその元素の基底を保ちます。直線の参照やゴーストを含む Z-matrix はデカルト座標に戻し、その旨を表示します。
 - **メモリ**：`MWORDS` と `MEMDDI`。GB での大きさを横に表示します。
 - **追加のグループ**：punch ファイルの `$HESS`、`$DIPDR`、`$VEC` をそのまま入れるので、Raman、読み込んだ Hessian、`MOREAD` が使えます。
-- **ライブプレビュー**は編集でき、**Recover Conditions from Text** で編集した・読み込んだ入力を操作項目に戻します。
+- **ライブプレビュー**は編集でき、**Recover Conditions from Text** で編集した・読み込んだ入力を操作項目に戻します。分子の変更に追従し、保存と投入の前に分子を読み直します（1.0.2）。手で編集したテキストは保たれます。
 - **読み込み**：File ▸ Import、File ▸ Open、ドロップ。`.inp` は ORCA の拡張子でもあるので、まずファイルのグループを確認し、それ以外はそれを扱うプラグインに渡します。
 - **プリセット**、RUNTYP によるファイル名の自動接尾辞、セッションの保存、[Job Manager](./Plugin-Job-Manager-JP) があるときの **Submit to Cluster**。
 
@@ -72,4 +75,4 @@
 
 -----
 
-*このページは **GAMESS Input Generator Pro v1.0.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GAMESS Input Generator Pro v1.0.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -2,6 +2,9 @@
 
 **Trajectory Analysis** analyses molecular dynamics trajectories and conformer ensembles: radial distribution functions, mean square displacement and diffusion, RMSD and RMSF, radius of gyration, density profiles and per-frame energies. Results are plotted with matplotlib when it is installed (otherwise with a built-in plot) and can be exported as CSV and PNG.
 
+> [!WARNING]
+> **Upgrade to v0.1.7 if you used v0.1.6 or earlier.** Diffusion coefficients of earlier versions could be wrong without a warning: 1000 times too small for CP2K files without a typed time per frame (fs read as ps), and too small, down to about zero for a single solute, because the default drift removal subtracted the motion of the selection itself. Analyse such trajectories again.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_trajectory_analysis`](https://github.com/HiroYokoyama/moleditpy_trajectory_analysis) |
@@ -50,7 +53,7 @@ Selections: `all`, `none`; elements (`O`, `element O H`); `resname SOL WAT`; `na
 ## 3. Notes on the methods
 
 - **RDF**: normalised by the pair density of each frame, so g(r) tends to 1 for an uncorrelated system. With a cell, r max must stay below half the smallest cell width. Without a cell the bounding box of each frame is the volume, so g(r) is only qualitative.
-- **MSD**: coordinates are unwrapped frame by frame through the cell, so atoms must move less than half a cell width between analysed frames (keep the stride small). D = slope / (2 d), reported in Å²/ps and 10⁻⁵ cm²/s; the selection's centre-of-mass drift is removed by default.
+- **MSD**: coordinates are unwrapped frame by frame through the cell, so atoms must move less than half a cell width between analysed frames (keep the stride small). D = slope / (2 d), reported in Å²/ps and 10⁻⁵ cm²/s; the centre-of-mass drift of the whole system is removed by default, unless one selected molecule holds more than 10 % of the mass (0.1.7).
 - **RMSD / RMSF / Rg**: *Follow atoms through the cell* unwraps the trajectory from the first analysed frame, which assumes the molecules are whole there. RMSF is computed around the mean aligned position.
 - **Density**: along the normal of the chosen cell axis, in g/cm³ or atoms/Å³; without a cell, a linear density per Å.
 - **Energies** are reported in the units the file uses.
@@ -61,7 +64,7 @@ Selections: `all`, `none`; elements (`O`, `element O H`); `resname SOL WAT`; `na
 
 1. Open `Analysis ▸ Trajectory Analysis...`.
 2. **Trajectory**: choose a file and press *Load*, or pick *Current molecule*.
-3. **Frames and time**: first and last frame, stride, and the time between frames in ps (0 uses the times in the file, such as GROMACS `t=` titles).
+3. **Frames and time**: first and last frame, stride, and the time between frames in ps (0 uses the times in the file, such as GROMACS `t=` titles). CP2K times are read as fs, and a unit written after a time is used (0.1.7).
 4. **Periodic cell**: from the file, from the molecule's `moleditpy_cell`, a custom cell, or none.
 5. **Analysis**: choose one, fill in its selections and press *Run* (Ctrl+Enter); long runs show progress and can be cancelled. Export the result as CSV or PNG.
 
@@ -76,4 +79,4 @@ For a GROMACS run, convert the binary trajectory first, for example `gmx trjconv
 
 -----
 
-*This page documents **Trajectory Analysis v0.1.6**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Trajectory Analysis v0.1.7**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

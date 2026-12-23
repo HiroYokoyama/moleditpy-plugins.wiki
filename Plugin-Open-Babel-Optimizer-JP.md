@@ -1,6 +1,9 @@
 # Plugin: Open Babel Optimizer
 
-既存の3D構造を MMFF94s、MMFF94、UFF、GAFF、Ghemical で最適化します。原子の一覧と結合関係は保持されます。本体の通常の変換や Direct モードには、このプラグインは不要です。
+既存の3D構造を MMFF94s、MMFF94、UFF、GAFF、Ghemical で最適化します。原子の一覧と結合関係は保持されます。本体の通常の変換や Direct モードには、このプラグインは不要です。GAFF と Ghemical は、パラメータのない結合や原子を含む分子を受け付けません（1.0.2）。
+
+> [!WARNING]
+> **v1.0.1 以前をお使いの方は v1.0.2 へ更新してください。** 以前のバージョンでは、GAFF と Ghemical が、パラメータのない結合を約 1.1 Å に縮めたまま成功と表示していました（SiMe4 の Si-C が 1.87 Å ではなく 1.18 Å になる。イミダゾール、カフェイン、チオフェン、ニトロ化合物なども該当）。該当する構造は UFF か MMFF94 で最適化し直してください。
 
 | | |
 | :--- | :--- |
@@ -26,4 +29,4 @@ Open Babel は別プロセスで動作します。Cancel でそのプロセス�
 
 [公式プラグイン一覧](./Official-Plugins-JP) · [English](./Plugin-Open-Babel-Optimizer)
 
-*このページは **Open Babel Optimizer v1.0.1** を対象に、2026-11-03 に最終更新されました。*
+*このページは **Open Babel Optimizer v1.0.2** を対象に、2026-12-23 に最終更新されました。*

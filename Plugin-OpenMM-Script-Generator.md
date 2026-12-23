@@ -25,7 +25,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue, and [MD Syste
 ## 1. Files written
 
 - `run_<name>.py`: one Python script with every setting in a `CONFIG` block at the top. It needs only OpenMM (plus openmmforcefields when you ask for it).
-- `<name>.pdb`: the system with residue and atom names, a `CRYST1` record for periodic boxes, `TER` records and `CONECT` for non-standard residues.
+- `<name>.pdb`: the system with residue and atom names, a `CRYST1` record for periodic boxes, `TER` records and `CONECT` for non-standard residues. Each part of a protein with a missing loop ends with its own `TER` (0.2.4), so OpenMM no longer bonds across the gap; earlier versions refused such proteins.
 - `<name>_mdff.xml`: an OpenMM ForceField XML converted from a moleditpy-mdff file, when one is given.
 - `<name>_<RES>.sdf`: one SDF per small-molecule residue when openmmforcefields parameterises them.
 
@@ -83,4 +83,4 @@ The settings and the cell are stored with the project.
 
 -----
 
-*This page documents **OpenMM Script Generator v0.2.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OpenMM Script Generator v0.2.4**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

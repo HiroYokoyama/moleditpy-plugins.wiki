@@ -2,6 +2,9 @@
 
 **Force Field Builder** は、現在の構造に分子力学の力場パラメータを割り当て、MD 用に書き出します。出力は GROMACS の `.top`/`.itp`、OpenMM ForceField XML、LAMMPS データ、そして MoleditPy の MD 入力ジェネレーターが読む中立形式 `moleditpy-mdff` JSON です。標準の使い方では MoleditPy 以外に何も要りません。同梱の **OpenFF Sage 2.3.0** を内蔵の SMIRNOFF エンジンで適用し、タンパク質には同梱の **Amber ff14SB** を残基ごとに適用します。
 
+> [!WARNING]
+> **v0.2.7 以前をお使いの方は v0.2.8 へ更新してください。** 以前のバージョンでは、複数分子の系全体の電荷を読み込んだ後に、原子を分子ごとに並べ替えると、エラーなしで電荷が別の原子に付いていました。該当するパラメータは作り直してください。1 分子ごとに読み込んだ電荷には影響ありません。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_force_field_builder`](https://github.com/HiroYokoyama/moleditpy_force_field_builder) |
@@ -26,7 +29,7 @@
 - **GAFF / GAFF2**（`acpype` 経由の antechamber）と、**GAFF 2.11**（`openmmforcefields` 経由）。それぞれインストールされている場合。
 - **水とイオン**は表から：TIP3P、SPC/E、OPC3 の水。単原子イオンは Sage のライブラリ電荷と Lennard-Jones パラメータ。
 
-同一の分子（同じグラフと原子順）は 1 つの分子タイプを共有し、個数を数えます。MoleditPy の 3D 変換はすべての水素を重原子の後ろに置くため、複数分子の系では分子が混ざります。プラグインはパラメータを付ける前に、原子を分子ごとに並べ替えるよう提案します（元に戻せます）。
+同一の分子（同じグラフと原子順）は 1 つの分子タイプを共有し、個数を数えます。MoleditPy の 3D 変換はすべての水素を重原子の後ろに置くため、複数分子の系では分子が混ざります。プラグインはパラメータを付ける前に、原子を分子ごとに並べ替えるよう提案します（元に戻せます）。並べ替えの前に読み込んだ電荷は、原子と一緒に移動します（0.2.8）。
 
 -----
 
@@ -99,4 +102,4 @@ OPC は仮想サイトを持つ 4 点モデルで、mdff 形式のバージョ�
 
 -----
 
-*このページは **Force Field Builder v0.2.7** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Force Field Builder v0.2.8** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

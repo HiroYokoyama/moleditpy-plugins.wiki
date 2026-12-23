@@ -2,6 +2,9 @@
 
 **Bond Editor** は、化学結合の追加・削除、結合次数（単結合・二重結合・三重結合・芳香族）の変更、結合長（$\text{\AA}$）の数値調整をテーブルおよび3Dビューポートのインタラクティブなクリック操作で行えるプラグインです。
 
+> [!WARNING]
+> **v2026.12.10 以前をお使いの方は v2026.12.23 へ更新してください。** 以前のバージョンでは、**Adjust H** が芳香族 N-H を含む完成した環に水素を付加していました（インドールがオクタヒドロインドールになる）。該当する構造は元のファイルを読み込み直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/Bond_Editor`) |
@@ -61,4 +64,4 @@
 
 -----
 
-*このページは **Bond Editor v2026.12.10** を対象に、2026-12-10 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Bond Editor v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

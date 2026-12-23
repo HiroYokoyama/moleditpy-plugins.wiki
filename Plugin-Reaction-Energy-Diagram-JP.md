@@ -2,6 +2,9 @@
 
 **Reaction Energy Diagram** は、論文品質の反応エネルギー図を専用のウィンドウで描きます。計算結果を次々に開きながら化合物のエネルギーを集め、各準位を化合物の和として書き、SVG、PDF、EPS、PNG、TIFF で書き出します。MoleditPy でほかのファイルを開いても **File ▸ New** をしても図は消えないので、多くの出力ファイルから値を集められます。
 
+> [!WARNING]
+> **v0.3.2 以前をお使いの方は v0.3.3 へ更新してください。** 以前のバージョンでは、Gaussian と GAMESS のファイルから常に最後の SCF エネルギーを読んでいました。MP2、結合クラスター、ダブルハイブリッド、ONIOM、G4、CBS-QB3 のジョブでは、これはその手法のエネルギーではなく、障壁が大きくずれることがありました。保存済みの図の数値は変わらないので、該当するファイルを読み直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_energy_diagram`](https://github.com/HiroYokoyama/moleditpy_energy_diagram) |
@@ -21,7 +24,7 @@
 
 ## 1. 機能
 
-- **化合物**：ORCA、Gaussian、GAMESS の出力から Hartree 単位のエネルギー（電子エネルギー *E*、エンタルピー *H*、ギブズエネルギー *G*。ファイル中の最後の値）を読みます。**From Open Document** は MoleditPy で開いている出力を読み、同じファイルを読み直すと同じ名前の化合物を更新します。エネルギーは手入力もできます。
+- **化合物**：ORCA、Gaussian、GAMESS の出力から Hartree 単位のエネルギー（電子エネルギー *E*、エンタルピー *H*、ギブズエネルギー *G*。ファイル中の最後の値）を読みます。**From Open Document** は MoleditPy で開いている出力を読み、同じファイルを読み直すと同じ名前の化合物を更新します。エネルギーは手入力もできます。Gaussian と GAMESS では、そのジョブの手法のエネルギーを読み、Source 列に手法を表示します。その値を出力する前に止まった電子相関・複合法のジョブは受け付けません（0.3.3）。
 - **From Result Analyzer**：[ORCA](./Plugin-ORCA-Result-Analyzer-JP)、[Gaussian](./Plugin-Gaussian-Result-Analyzer-JP)、[GAMESS](./Plugin-GAMESS-Result-Analyzer-JP) の Result Analyzer があれば、それが読んだ値（最終 SCF エネルギー、E + ZPE、U、H、G、ZPE・エンタルピー・ギブズの補正）を選べます（高精度の一点計算に低精度の `Gcorr` を足す、など）。
 - **準位**：入力単位の数値、または化合物の式（`cat + sub`、`TS1 - cat`、`2*monomer`、`{Pd(PPh3)2} + L`）。最初に表示されている経路の最初の準位（**Style ▸ Zero ▸ First level of each pathway** では各経路の最初の準位）を基準に、kcal/mol、kJ/mol、eV、Hartree で表示します。
 - **経路**：複数の経路をそれぞれの色で描き、表示・非表示を切り替えられます。新しい経路は現在の経路のステップを複製します。準位は極小か遷移状態で、順番どおりか指定した位置に置けるので、経路どうしでステップを共有したり飛ばしたりできます。
@@ -56,4 +59,4 @@
 
 -----
 
-*このページは **Reaction Energy Diagram v0.3.2** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Reaction Energy Diagram v0.3.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -3,6 +3,8 @@
 **Quantum ESPRESSO Input Generator** は、分子や結晶構造から [Quantum ESPRESSO](https://www.quantum-espresso.org/) の **pw.x** プログラム用入力ファイルを生成するプラグインです。入力ファイルのリアルタイムプレビュー、擬ポテンシャルファイルの自動マッチング、詳細な物理パラメータ設定を提供します。
 
 > [!WARNING]
+> **絶縁体や分子のフォノンの Workflow を smearing で実行した方は v0.17.6 へ更新してください。** この場合 ph.x は系を金属として扱い、Born 有効電荷・IR 強度（0 と書かれる）・LO-TO 分裂が得られませんが、以前のバージョンでは何も表示されませんでした。`occupations = fixed` で計算し直してください。
+>
 > **v0.17.4 以前をお使いの方は v0.17.5 へ更新してください。** 以前のバージョンでは、次の場合にエラーなしで誤った入力が書き出されることがありました。
 > - **ダイアログを開いたまま分子を変更した場合**（3D ビューで原子を動かすなど）に、変更前の構造が書き出されていました。
 > - **電荷の自動設定**: スーパーセルに 1 個分の電荷しか付かない、または 3D 表示後に電荷が 0 になっていました。
@@ -68,7 +70,7 @@
 ### &SYSTEM の設定
 
 - **平面波カットオフ**: 波動関数の運動エネルギーカットオフ（`ecutwfc`）および電荷密度カットオフ（`ecutrho`。通常 Ultrasoft/PAW 向けに `8 × ecutwfc`、Norm-conserving 向けに `4 × ecutwfc` を推奨）の設定
-- **占有数とスメアリング**: 絶縁体・孤立分子用の固定占有数、または金属用の各種スメアリング（`smearing = 'gaussian'`, `'marzari-vanderbilt'`, `'methfessel-paxton'`, `'fermi-dirac'`）と `degauss` 値
+- **占有数とスメアリング**: 絶縁体・孤立分子用の固定占有数、または金属用の各種スメアリング（`smearing = 'gaussian'`, `'marzari-vanderbilt'`, `'methfessel-paxton'`, `'fermi-dirac'`）と `degauss` 値絶縁体や分子のフォノン計算で Born 有効電荷・IR 強度・LO-TO 分裂を得るには固定占有数が必要で、そうでない場合は Workflow タブが警告します（0.17.6）。`assume_isolated = 'makov-payne'` は `ibrav = 1` で書き、立方晶のセルが必要です（0.17.6）。
 - **スピンと磁気モーメント**: スピン分極計算（`nspin = 2`）および元素ごとの初期磁化（`starting_magnetization`）
 - **DFT 汎関数の上書き**: 擬ポテンシャル内の記述に依存せず `input_dft` を明示指定可能
 - **ファンデルワールス補正 (`vdw_corr`)**: Grimme-D2 (`'grimme-d2'`), Grimme-D3 zero damping (`'dft-d3'`), Grimme-D3(BJ) (`'dft-d3bj'`), XDM (`'xdm'`), Tkatchenko-Scheffler (`'ts'`)
@@ -126,4 +128,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Input Generator v0.17.5** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Input Generator v0.17.6** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

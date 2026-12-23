@@ -2,6 +2,9 @@
 
 **PMEFF**（"Python Molecular Editor Force Field"）は、周期表全体（Z=1–118）をカバーする、依存関係の少ない自己完結型の汎用力場です。**DFT 実行前の構造クリーンアップツール** として使用します。パラメータは Pyykkö の共有結合半径などの元素特性に基づきます。
 
+> [!WARNING]
+> **v2.0.1 以前をお使いの方は v2.0.2 へ更新してください。** 以前のバージョンでは、超原子価の典型元素の形が崩れたまま「converged」と表示されていました。I3⁻ と XeF2 は 90° に曲がり、SF4、XeF4、ClF3、PF5、SF6 と、対イオンとしてよく使う PF6⁻ も形を保てませんでした。該当する構造は最適化し直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_pmeff-plugin`](https://github.com/HiroYokoyama/moleditpy_pmeff-plugin) |
@@ -34,7 +37,7 @@ PMEFF はメインアプリの **Optimize 3D** で選べる最適化手法です
 - **Hydrogen bonds（水素結合、オプション）** — N/O/F/S のドナー/アクセプターに対する幾何依存の D–H···A 項：12-6 動径項 × `min(cos(∠DHA), 0)²`。180°を優先し、90°以下では水素結合補正をゼロにします。
 - **Dispersion（分散、オプション）** — LJ 項に重ねた Becke-Johnson ダンピング付き C₆/r⁶。
 
-電子効果（QEq + シールド付きクーロン）は、4配位の d⁸ 金属（Ni, Pd, Pt, Rh, Ir, Au）に平面四配位ターゲットを、6配位の d ブロック金属に八面体ターゲットを割り当てます — 自動判定が誤っている場合にこれを修正できるのが **Metal Geometry Override** テーブル（§4）です。
+電子効果（QEq + シールド付きクーロン）は、4配位の d⁸ 金属（Ni, Pd, Pt, Rh, Ir, Au）に平面四配位ターゲットを、6配位の d ブロック金属に八面体ターゲットを割り当てます — 自動判定が誤っている場合にこれを修正できるのが **Metal Geometry Override** テーブル（§4）です。超原子価の典型元素は、電子効果がオフでも VSEPR の形になります（2.0.2）。
 
 -----
 
@@ -104,4 +107,4 @@ GUI 非依存の単独 **`pmeff`** パッケージは NumPy が必須で、RDKit
 
 -----
 
-*このページは **PMEFF v2.0.1** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PMEFF v2.0.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -19,10 +19,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. What it writes
 
-- **Methods**: HF, DFT (Kohn-Sham), MP2, CCSD, CCSD(T), MP2-F12, CCSD(T)-F12, CASSCF and MRCI with a basic active space.
+- **Methods**: HF, DFT (Kohn-Sham), MP2, CCSD, CCSD(T), MP2-F12, CCSD(T)-F12, CASSCF and MRCI with a basic active space. Open shells get the open-shell commands `uccsd`, `uccsd(t)`, `uccsd(t)-f12` and `df-rmp2-f12` (0.1.2); inputs of earlier versions named the closed-shell program there and have to be written again.
 - **DFT functionals**: B3LYP, BLYP, BP86, PBE, PBE0, TPSS, TPSSh, M06, M06-2X, M06-L.
 - **Basis sets**: cc-pVXZ, aug-cc-pVXZ, cc-pVXZ-F12, def2 (written under Molpro's short names SV(P), SVP, TZVP, ...) and Pople sets.
-- **Jobs**: single point, optimization (`OPTG`), optimization + frequencies, transition-state search, EOM-CCSD excitations.
+- **Jobs**: single point, optimization (`OPTG`), optimization + frequencies, transition-state search, EOM-CCSD excitations. EOM-CCSD is for closed shells only.
 - **Options**: density fitting (`DF-`), COSMO (HF/DFT), Mulliken populations, dipole/quadrupole properties, `GPRINT`, memory, `symmetry,nosym`.
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
@@ -44,4 +44,4 @@ Only keywords checked against the program's official manual are written; the rep
 
 -----
 
-*This page documents **Molpro Input Generator v0.1.1**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molpro Input Generator v0.1.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

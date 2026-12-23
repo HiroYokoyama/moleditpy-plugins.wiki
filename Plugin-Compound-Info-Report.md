@@ -2,6 +2,9 @@
 
 **Compound Info Report** generates comprehensive compound characterization sheets containing 2D structure diagrams, IUPAC identifiers, physicochemical descriptors, and mass spectrometry adduct tables, exportable as styled HTML, PDF, or text reports.
 
+> [!WARNING]
+> **Upgrade to v2026.12.23 if you used v2026.10.24 or earlier.** After a 2D edit without a new 3D conversion, earlier versions showed the new picture with the formula, masses, adducts, LogP and CAS number of the old compound. Compare the formula with the picture in such reports.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Compound_Info_Report`) |
@@ -35,7 +38,7 @@ Compiles comprehensive chemical information for synthesized or studied compounds
 
 ## 2. Report formatting and export
 
-- **Embedded 2D structure rendering**: Embeds a vector or high-resolution 2D chemical diagram of the compound.
+- **Embedded 2D structure rendering**: Embeds a vector or high-resolution 2D chemical diagram of the compound. The numbers come from the same 2D drawing (2026.12.23); a line in the window says so when the 3D structure is a different compound.
 - **Multi-format output**: Export reports directly to print-ready HTML (styled with modern typography), PDF, or plain text for lab notebook integration.
 
 -----
@@ -54,4 +57,4 @@ Reports include validated identifiers and charged/isotopic masses. PubChem respo
 
 -----
 
-*This page documents **Compound Info Report v2026.10.24**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Compound Info Report v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

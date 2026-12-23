@@ -25,7 +25,7 @@
 ## 1. 書き出すファイル
 
 - `run_<name>.py`：すべての設定を先頭の `CONFIG` ブロックにまとめた 1 本の Python スクリプト。必要なのは OpenMM だけです（指定したときは openmmforcefields も）。
-- `<name>.pdb`：残基名・原子名付きの系。周期ボックスでは `CRYST1` レコード、`TER` レコード、非標準残基の `CONECT` を含みます。
+- `<name>.pdb`：残基名・原子名付きの系。周期ボックスでは `CRYST1` レコード、`TER` レコード、非標準残基の `CONECT` を含みます。ループが欠けたタンパク質では、各部分の末尾に `TER` を書くので（0.2.4）、OpenMM が切れ目をまたいで結合を作りません。以前のバージョンでは、このようなタンパク質を扱えませんでした。
 - `<name>_mdff.xml`：moleditpy-mdff ファイルを指定したとき、それを変換した OpenMM ForceField XML。
 - `<name>_<RES>.sdf`：openmmforcefields でパラメータを付ける低分子残基ごとの SDF。
 
@@ -83,4 +83,4 @@ python run_system.py --platform CPU --steps 1000 --no-minimize
 
 -----
 
-*このページは **OpenMM Script Generator v0.2.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **OpenMM Script Generator v0.2.4** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

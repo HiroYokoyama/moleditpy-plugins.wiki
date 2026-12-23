@@ -4,6 +4,9 @@
 
 > **このプラグインは構造を外部サーバーに送信します。** 分子は SMILES 文字列として CASCADE の Web サーバー（`nova.chem.colostate.edu`）に送られます。予測のたびに送信する SMILES とサーバーを表示し、**Send & Predict** を押すまでは何も送りません。機密にすべき構造には使わないでください。インターネット接続が必要です。
 
+> [!WARNING]
+> **v2.0.4 以前をお使いの方は v2.0.5 へ更新してください。** 平均化が有効（既定）のとき、以前のバージョンでは、等価でない (CH3)2C=CHR の 2 つのメチル基に共通のシフトを表示していました（2-メチル-2-ブテンの 17.3 と 25.7 ppm が約 21.5 ppm になる）。ジメチルアミドも同様です。該当する予測はやり直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_nmr_predictor_cascade`](https://github.com/HiroYokoyama/moleditpy_nmr_predictor_cascade)（README にスクリーンショットあり） |
@@ -37,7 +40,7 @@
 - **Show multiplets** で、選んだ分光計周波数での推定カップリングによる分裂を描きます（$^{1}\mathrm{H}$ では既定で有効）。
 - **テーブル**: 原子番号、種類、シフト、多重度、J 値、CASCADE の**信頼度**（High / Moderate / Low）。$^{13}\mathrm{C}$ では種類が C / CH / CH2 / CH3 になり、カップリング列は $^{1}\mathrm{H}$ 非デカップル時の多重度と $^{1}J_{\mathrm{CH}}$ を示します。
 - **3D 連動**: ピークや行にホバー・クリックすると、MoleditPy の 3D ビューで該当原子を強調表示します（カメラは動かしません）。3D で原子を選ぶと対応する行が選択されます。
-- 対称等価な原子は 1 本のシグナルに平均化でき（オプション）、テーブルは **CSV** に書き出せます。
+- 対称等価な原子は 1 本のシグナルに平均化でき（オプション）、テーブルは **CSV** に書き出せます。二重結合の片側に付く 2 つの同じ基は、本当に等価な場合を除いて別々のシフトのままです（2.0.5）。
 
 設定（核種・周波数・表示オプション）はプラグイン横の `settings.json` に保存されます。
 
@@ -81,4 +84,4 @@ CASCADE の予測を利用する場合は次を引用してください：Y. Gua
 
 -----
 
-*このページは **NMR Predictor (CASCADE) v2.0.4** を対象に、2026-11-11 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NMR Predictor (CASCADE) v2.0.5** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

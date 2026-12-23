@@ -2,6 +2,9 @@
 
 **OpenMolcas Input Generator** writes one [OpenMolcas](https://gitlab.com/Molcas/OpenMolcas) `.input` file from the molecule in the editor, with a live preview before you save. Settings are remembered with the project.
 
+> [!WARNING]
+> **Upgrade to v0.1.3 if you used v0.1.2 or earlier.** OpenMolcas could not read the inputs of earlier versions, because the comment line after the atom count was missing. If you added that line by hand, check the charge and multiplicity of ions and open shells (they came from the last settings, not from the molecule), all open-shell MP2 results, and optimizations or frequencies with more than one CI root (they followed the highest root).
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_openmolcas_input_generator`](https://github.com/HiroYokoyama/moleditpy_openmolcas_input_generator) |
@@ -27,7 +30,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - Coordinates inline in `&GATEWAY`, symmetry C1; ANO-RCC, ANO-S, ANO-L, ANO-R1, cc-pVXZ, aug-cc-pVXZ and Pople basis presets (free text accepted).
 - DFT with the native KSDFT functionals (B3LYP, PBE, PBE0, M06 family, ...); UHF + ZSpin for open shells; optional RICD (Cholesky).
-- PCM solvent (the manual's 21 solvents); MP2 with frozen core.
+- PCM solvent (the manual's 21 solvents); MP2 with frozen core. MP2 is refused for open shells. **Root to optimize** sets the CI root that an optimization or frequency job follows, the lowest by default (0.1.3).
 - CASSCF/RASSCF active spaces and state averaging; single-state or MS-CASPT2 with IPEA and imaginary shifts; spin-orbit RASSI; transition-state search in `&SLAPAF`.
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
@@ -49,4 +52,4 @@ Only keywords checked against the program's official manual are written; the rep
 
 -----
 
-*This page documents **OpenMolcas Input Generator v0.1.2**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OpenMolcas Input Generator v0.1.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

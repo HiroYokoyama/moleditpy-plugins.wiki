@@ -36,7 +36,7 @@ CFOUR's documentation states that Cartesian input supports only single points, a
 
 1. Load or draw a molecule and open `File ▸ Export ▸ CFOUR Input (ZMAT)...`.
 2. Choose job, method and basis; check the preview.
-3. **Save Input...** (the default name is `ZMAT`, as CFOUR requires). A run also needs the basis-set file `GENBAS` in the same directory.
+3. **Save Input...** (the default name is `ZMAT`, as CFOUR requires). A run also needs the basis-set file `GENBAS` in the same directory. A `ZMAT` written by a version before 0.1.2 lacks the blank line that ends the atom list, and CFOUR should stop on it: add an empty line before `*CFOUR(`, or write the file again.
 
 -----
 
@@ -47,4 +47,4 @@ CFOUR's documentation states that Cartesian input supports only single points, a
 
 -----
 
-*This page documents **CFOUR Input Generator v0.1.1**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CFOUR Input Generator v0.1.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

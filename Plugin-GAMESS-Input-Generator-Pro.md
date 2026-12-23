@@ -4,6 +4,9 @@
 
 This plugin is an independent project, not affiliated with or endorsed by the Gordon Group at Iowa State University. It writes text files; you need your own copy of GAMESS to run them.
 
+> [!WARNING]
+> **Upgrade to v1.0.2 if you used v1.0.1 or earlier.** A molecule changed while the window was open could be saved or submitted with its old coordinates, atoms and charge. Check inputs made that way and write them again.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_gamess_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) |
@@ -31,7 +34,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It replaces t
 - **Coordinates**: Cartesian under C1, Z-matrix, or Z-matrix with variables, in Angstrom or `UNITS=BOHR`. A ghost atom keeps its element's basis through a negative nuclear charge. A linear reference or a ghost in a Z-matrix falls back to Cartesian, and the window says so.
 - **Memory**: `MWORDS` and `MEMDDI`, with the size in GB beside them.
 - **Extra groups**: `$HESS`, `$DIPDR` and `$VEC` from a punch file go in as written, so Raman, a read Hessian and `MOREAD` work.
-- **Live preview** that you can edit; **Recover Conditions from Text** brings an edited or loaded input back into the controls.
+- **Live preview** that you can edit; **Recover Conditions from Text** brings an edited or loaded input back into the controls. It follows the molecule, which is read again before saving and submitting (1.0.2); text edited by hand is kept.
 - **Loading** through File ▸ Import, File ▸ Open or a drop. `.inp` is ORCA's extension too, so the file's groups are checked first and anything else goes on to the plugin that handles it.
 - **Presets**, an automatic file-name suffix by run type, session persistence, and **Submit to Cluster** when [Job Manager](./Plugin-Job-Manager) is installed.
 
@@ -72,4 +75,4 @@ Opening a molecule with unpaired electrons, or raising the multiplicity, turns R
 
 -----
 
-*This page documents **GAMESS Input Generator Pro v1.0.1**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Input Generator Pro v1.0.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

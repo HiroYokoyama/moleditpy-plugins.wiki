@@ -2,6 +2,9 @@
 
 **ORCA NICS Analyzer** は、ORCA の NMR 計算出力ファイル（`.out`）から化学遮蔽テンソルを読み取り、プローブ一覧テーブル、1次元スキャン曲線、2次元等高線マップ、および 3次元 Iso-Chemical Shielding Surfaces（ICSS）曲面を解析・可視化するプラグインです。
 
+> [!WARNING]
+> **v0.8.3 以前をお使いの方は v0.8.4 へ更新してください。** 以前のバージョンでは、既定の軸のとき、環から環へ並ぶプローブ（ナフタレン、インドール、ビフェニルの各環に 1 個ずつなど）、環に平行なスキャン、環に垂直に立つ 2D マップで、面内成分が $\mathrm{NICS}_{zz}$ として表示されていました。芳香族・反芳香族の分類も誤ることがありました。該当する出力を開き直してください。ORCA の計算をやり直す必要はありません。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_orca_nics_analyzer`](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) |
@@ -25,7 +28,7 @@
 3. ORCA を実行して磁気遮蔽テンソルを計算。
 4. 得られた `.out` ファイルを本プラグインで開く（または **ORCA Result Analyzer** からワンクリックで引き渡し）。
 
-プラグインは等方遮蔽定数 $\sigma_{\mathrm{iso}}$ と、ORCA が出力していれば遮蔽テンソル全体を取得し、磁気遮蔽の負値として定義される NICS 値（$\mathrm{NICS} = -\sigma$）を算出します。$\mathrm{NICS}_{zz}$ は、選んだ軸へテンソルを射影した値です。既定はプローブグリッドの法線（ICSS の慣例）で、最寄りの環の法線、実験室座標軸、手入力ベクトルも選べます。
+プラグインは等方遮蔽定数 $\sigma_{\mathrm{iso}}$ と、ORCA が出力していれば遮蔽テンソル全体を取得し、磁気遮蔽の負値として定義される NICS 値（$\mathrm{NICS} = -\sigma$）を算出します。$\mathrm{NICS}_{zz}$ は、選んだ軸へテンソルを射影した値です。既定はプローブグリッドの法線（ICSS の慣例）で、最寄りの環の法線、実験室座標軸、手入力ベクトルも選べます。グリッドの法線が環の法線と合わない場合は、各プローブに最も近い環の法線を使い、概要にその旨を表示します（0.8.4）。
 
 -----
 
@@ -77,4 +80,4 @@
 
 -----
 
-*このページは **ORCA NICS Analyzer v0.8.3** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA NICS Analyzer v0.8.4** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

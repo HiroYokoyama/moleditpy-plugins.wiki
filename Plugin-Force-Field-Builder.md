@@ -2,6 +2,9 @@
 
 **Force Field Builder** assigns molecular-mechanics force-field parameters to the current structure and writes them out for MD: GROMACS `.top`/`.itp`, OpenMM ForceField XML, LAMMPS data, and the neutral `moleditpy-mdff` JSON read by the MoleditPy MD input generators. The default path needs nothing beyond MoleditPy: the bundled **OpenFF Sage 2.3.0** is applied by a built-in SMIRNOFF engine, and proteins get the bundled **Amber ff14SB** residue by residue.
 
+> [!WARNING]
+> **Upgrade to v0.2.8 if you used v0.2.7 or earlier.** In earlier versions, charges imported for a whole system with several molecules went to the wrong atoms, without an error, when the atoms were then reordered molecule by molecule. Make such parameters again. Charges imported for one molecule are not affected.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_force_field_builder`](https://github.com/HiroYokoyama/moleditpy_force_field_builder) |
@@ -26,7 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue, and [MD Syste
 - **GAFF / GAFF2** through `acpype` (antechamber), and **GAFF 2.11** through `openmmforcefields`, when those are installed.
 - **Water and ions** from tables: TIP3P, SPC/E and OPC3 water; Sage library charges and Lennard-Jones parameters for monatomic ions.
 
-Identical molecules (same graph and atom order) share one molecule type and are counted. MoleditPy's 3D conversion puts every hydrogen after all heavy atoms, which mixes the molecules of a multi-molecule system; the plugin offers to reorder the atoms molecule by molecule (undoable) before it assigns parameters.
+Identical molecules (same graph and atom order) share one molecule type and are counted. MoleditPy's 3D conversion puts every hydrogen after all heavy atoms, which mixes the molecules of a multi-molecule system; the plugin offers to reorder the atoms molecule by molecule (undoable) before it assigns parameters. Charges imported before the reorder move with their atoms (0.2.8).
 
 -----
 
@@ -99,4 +102,4 @@ OPC is a 4-site model that version 1 of the mdff format cannot describe; the 3-s
 
 -----
 
-*This page documents **Force Field Builder v0.2.7**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Force Field Builder v0.2.8**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -2,6 +2,9 @@
 
 **TURBOMOLE Input Generator** writes the `coord` and `control` files that make up a [TURBOMOLE](https://www.turbomole.org/) job directory for the molecule in the editor, with a preview of both before you save.
 
+> [!WARNING]
+> **Upgrade to v0.1.3 if you used v0.1.2 or earlier.** Earlier versions gave wrong results without an error: jobs with a ricc2 model (RI-MP2, CC2, ADC(2), CCS, CIS, CIS(D)) used B3LYP orbitals by default, and the command shown for RI-MP2 and CC2 optimizations (plain `jobex`) optimized at the SCF level. Redo ricc2 jobs written with a DFT method, and optimizations run with plain `jobex`.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_turbomole_input_generator`](https://github.com/HiroYokoyama/moleditpy_turbomole_input_generator) |
@@ -23,7 +26,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Basis sets**: the def2 family (SV(P) to QZVPP) and the older def- and bare families.
 - **Jobs**: single point, geometry optimization, frequencies.
 - **Dispersion**: DFT-D3 (zero, BJ, BJ + three-body) and DFT-D4. **RI**: `$rij`, `$ricore`, `jbas`, MARI-J.
-- **Correlated and excited states**: RI-MP2, CC2, ADC(2), CCS, CIS, CIS(D) via `$ricc2` (SCS/SOS, `$freeze`, `$maxcor`, `$excitations`); TDDFT via escf (RPA or TDA).
+- **Correlated and excited states**: RI-MP2, CC2, ADC(2), CCS, CIS, CIS(D) via `$ricc2` (SCS/SOS, `$freeze`, `$maxcor`, `$excitations`); TDDFT via escf (RPA or TDA). A `$ricc2` model always uses a Hartree-Fock reference (0.1.3).
 - **Open shells, SCF damping, COSMO** (with optional dielectric or COSMO-RS output), population analysis and grid/cube output.
 - The SCF density convergence is tightened automatically before ricc2 and escf, as the manual recommends.
 
@@ -37,7 +40,7 @@ Only keywords checked against the program's official manual are written; the rep
 
 1. Load or draw a molecule and open `File ▸ Export ▸ TURBOMOLE Input...`.
 2. Choose method, basis and job; check the `control` and `coord` previews.
-3. Save the job directory. The job type is chosen by the program you run: `dscf` or `ridft` for a single point, `jobex` (`-ri`) for an optimization, `aoforce` for frequencies, `ricc2` or `escf` after the SCF.
+3. Save the job directory. The job type is chosen by the program you run: `dscf` or `ridft` for a single point, `jobex` (`-ri`) for an optimization, `aoforce` for frequencies, `ricc2` or `escf` after the SCF. RI-MP2 and CC2 optimizations need `jobex -level cc2`.
 
 -----
 
@@ -48,4 +51,4 @@ Only keywords checked against the program's official manual are written; the rep
 
 -----
 
-*This page documents **TURBOMOLE Input Generator v0.1.2**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **TURBOMOLE Input Generator v0.1.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

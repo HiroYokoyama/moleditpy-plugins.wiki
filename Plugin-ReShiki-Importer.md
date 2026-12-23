@@ -1,9 +1,12 @@
 # Plugin: ReShiki Importer
 
-**ReShiki Importer** opens [ReShiki](https://reshiki.com/) drawings (`.rsk`) in MoleditPy's 2D editor, and pastes structures copied in ReShiki, keeping their atoms, bonds, charges, radicals and wedge/hash stereo. Draw a structure in ReShiki, bring it into MoleditPy, and carry on to 3D conversion and input generation.
+**ReShiki Importer** opens [ReShiki](https://reshiki.com/) drawings (`.rsk`) in MoleditPy's 2D editor, and pastes structures copied in ReShiki, keeping their atoms, bonds, charges, radicals and wedge/hash stereo. Draw a structure in ReShiki, bring it into MoleditPy, and carry on to 3D conversion and input generation. Stereocentres of Haworth and Fischer projections arrive as R/S labels (0.5.2).
 
 > [!NOTE]
 > **ReShiki is a separate application by another author.** It is developed by Ameyanagi ([reshiki.com](https://reshiki.com/), source at [Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki)) and licensed MIT OR Apache-2.0. This plugin is not part of ReShiki: it only reads ReShiki's file and clipboard formats and contains none of its code. Please report problems with the importer to the plugin's repository, not to ReShiki.
+
+> [!WARNING]
+> **Upgrade to v0.5.2 if you used v0.5.1 or earlier.** In earlier versions sugars drawn as Haworth or Fischer projections arrived without any stereocentre and without a message, so the 3D conversion built an arbitrary diastereomer. Import them again and redo their 3D structures and calculations.
 
 | | |
 | :--- | :--- |
@@ -63,4 +66,4 @@ Supports ReShiki document format 62 (ReShiki 0.18.0). Newer formats are imported
 
 -----
 
-*This page documents **ReShiki Importer v0.5.1**, and was last updated on 2026-12-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ReShiki Importer v0.5.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

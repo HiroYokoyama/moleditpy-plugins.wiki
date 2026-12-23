@@ -1,6 +1,8 @@
 # Plugin: Job Manager
 
 > [!WARNING]
+> **Upgrade to v3.24.5 if you used an earlier version.** After the same file name was run twice, **Job Files** of the first job showed and opened the output of the second one as its own: redo comparisons made that way. Resource requests could also be wrong: a preset with 8 tasks and an input with 8 cores asked for 64.
+>
 > **Upgrade to v3.22.5 if you used an earlier version** and either of the following applies; both gave wrong results without any error message. With a chain or slot limit in force, a job relayed from a source job that was still running could start before the source finished and read its files half written, because only the chain predecessor was waited for; rerun relayed jobs whose source was still running when they started. And a GAMESS input with `MWORDS` was booked as the memory of the whole job, though `MWORDS` is per compute process, so a multi-process run asked the scheduler for a fraction of what it used; check the memory of GAMESS jobs submitted without a preset memory figure.
 
 **Job Manager** submits calculations to a remote HPC cluster over SSH — or runs
@@ -198,6 +200,8 @@ compute process and the process count is on the `rungms` command line rather
 than in the input, so the preset's figure applies (from 3.22.5; before, `MWORDS`
 was booked as the memory of the whole job). From 3.22.5 Psi4's `KiB`, `MiB`,
 `GiB` and `TiB` units are understood too.
+
+From 3.24.5 the cores of the input are shared among the **Tasks** instead of being multiplied by them, rounded up where they do not divide evenly. For ORCA on SLURM they go into **Tasks** with one CPU each (`--ntasks=8`), because ORCA's MPI takes its slots from the task count; a **Tasks** value typed by hand is kept.
 
 ### Commands, templates and placeholders
 
@@ -790,4 +794,4 @@ Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and 
 
 From 3.22.0, **Hosts... → Export...** and **Import...** share host profiles (and optional bundled presets) as `.pmejhst` JSON files. Local-only paths and auth material (`key_path`, `equal_path`, `server_id`, `server_key_path`, `server_ca_file`) are stripped on export and ignored on import. Any string field can include `{{ASK}}`, `{{ASK:Label}}`, or `{{ASK:Label|default}}` placeholders so the importer is prompted once per label in a single dialog, while blank fields stay blank without prompting. From 3.22.5 a shared host file cannot run commands on the importing computer: ssh options that run or load something locally, and a jump host starting with `-`, are refused, and a host with login commands or a local or WSL backend is listed for confirmation and imported switched off.
 
-*This page documents **Job Manager v3.24.4**, and was last updated on 2026-12-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.24.5**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

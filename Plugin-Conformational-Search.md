@@ -2,6 +2,9 @@
 
 **Conformational Search** samples the potential energy surface of flexible molecules using RDKit's Distance Geometry with Experimental Torsion-Angle Preferences (ETKDG) method, minimizing and ranking low-energy conformers in an interactive results table with synchronized 3D preview.
 
+> [!WARNING]
+> **Upgrade to v2026.12.23 if you used v2026.10.19 or earlier.** Earlier versions stopped optimizing each conformer after 200 steps. From about 50 atoms on, most were unfinished, energies were up to 35 kcal/mol too high and rank 1 was not always the best conformer. Repeat searches on such molecules.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Conformational_Search`) |
@@ -43,7 +46,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## Usage notes
 
-The search uses the molecule selected at launch and ranks conformers by finite energies. Cancellation may wait for conformer generation to finish.
+The search uses the molecule selected at launch and ranks conformers by finite energies. Cancellation may wait for conformer generation to finish. Each conformer is optimized until it converges (up to 10000 steps); one that does not is listed last as "(not converged)", without a rank (2026.12.23). Large molecules take longer than before.
 
 -----
 
@@ -56,4 +59,4 @@ The search uses the molecule selected at launch and ranks conformers by finite e
 
 -----
 
-*This page documents **Conformational Search v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Conformational Search v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -19,10 +19,10 @@
 
 ## 1. 書き出す内容
 
-- **手法**：HF、DFT（Kohn-Sham）、MP2、CCSD、CCSD(T)、MP2-F12、CCSD(T)-F12、基本的な活性空間による CASSCF と MRCI。
+- **手法**：HF、DFT（Kohn-Sham）、MP2、CCSD、CCSD(T)、MP2-F12、CCSD(T)-F12、基本的な活性空間による CASSCF と MRCI。開殻には開殻用のコマンド `uccsd`、`uccsd(t)`、`uccsd(t)-f12`、`df-rmp2-f12` を書きます（0.1.2）。以前のバージョンの入力は閉殻用のプログラムを指定していたので、書き出し直してください。
 - **DFT 汎関数**：B3LYP、BLYP、BP86、PBE、PBE0、TPSS、TPSSh、M06、M06-2X、M06-L。
 - **基底関数**：cc-pVXZ、aug-cc-pVXZ、cc-pVXZ-F12、def2（Molpro の短い名前 SV(P)、SVP、TZVP などで書き出し）、Pople 系。
-- **ジョブ**：一点計算、構造最適化（`OPTG`）、最適化＋振動数、遷移状態探索、EOM-CCSD の励起。
+- **ジョブ**：一点計算、構造最適化（`OPTG`）、最適化＋振動数、遷移状態探索、EOM-CCSD の励起。EOM-CCSD は閉殻のみです。
 - **オプション**：密度フィッティング（`DF-`）、COSMO（HF/DFT）、Mulliken 電子密度解析、双極子・四極子、`GPRINT`、メモリ、`symmetry,nosym`。
 
 プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。
@@ -44,4 +44,4 @@
 
 -----
 
-*このページは **Molpro Input Generator v0.1.1** を対象に、2026-12-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Molpro Input Generator v0.1.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

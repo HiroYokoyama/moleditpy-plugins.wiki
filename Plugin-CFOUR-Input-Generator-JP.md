@@ -36,7 +36,7 @@ CFOUR のマニュアルでは、デカルト座標の入力は一点計算に�
 
 1. 分子を読み込むか描き、`File ▸ Export ▸ CFOUR Input (ZMAT)...` を開きます。
 2. ジョブ・手法・基底関数を選び、プレビューを確認します。
-3. **Save Input...** で保存します（CFOUR の要求どおり既定名は `ZMAT`）。実行には同じディレクトリに基底関数ファイル `GENBAS` も必要です。
+3. **Save Input...** で保存します（CFOUR の要求どおり既定名は `ZMAT`）。実行には同じディレクトリに基底関数ファイル `GENBAS` も必要です。0.1.2 より前のバージョンの `ZMAT` には原子の一覧を終える空行がなく、CFOUR が停止するはずです。`*CFOUR(` の前に空行を入れるか、書き出し直してください。
 
 -----
 
@@ -47,4 +47,4 @@ CFOUR のマニュアルでは、デカルト座標の入力は一点計算に�
 
 -----
 
-*このページは **CFOUR Input Generator v0.1.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CFOUR Input Generator v0.1.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

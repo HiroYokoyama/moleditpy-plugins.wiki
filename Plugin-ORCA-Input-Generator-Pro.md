@@ -2,6 +2,9 @@
 
 **ORCA Input Generator Pro** is the full-featured successor to the bundled "ORCA Input Generator" plugins — a single dialog that builds a complete ORCA `.inp` file (route line, resources, coordinates, blocks, constraints/scans, and even a second `$new_job`) with a live preview, and can round-trip an existing `.inp` back into the dialog for editing.
 
+> [!WARNING]
+> **Upgrade to v4.4.3 if you used v4.4.2 or earlier.** Earlier versions could write an input that differs from what was set, without a message: a setting on the first line of a block was deleted (`%cpcm smd true` with more lines below was no longer an SMD job), a molecule changed while the dialog was open was saved with its old atoms and charge, a negative ONIOM total charge came back as 0 after reopening, and a solvent missing from the Keyword Builder's list got `CPCM(Water)` beside it. Check such inputs.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_orca_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_orca_input_generator_pro) |
@@ -78,7 +81,7 @@ Depending on the choice, extra group boxes appear: **Optimization Options** (for
 
 - **Method** dropdown spanning GGA, hybrid, meta-GGA, meta-hybrid, and double-hybrid functionals; the `3c` composite methods; HF; MP2/RI-MP2; CCSD and CCSD(T) (including DLPNO variants); and multireference methods (CASSCF, NEVPT2, MRCI, MR-MP2).
 - **Basis set** dropdown (default `def2-SVP`, editable with autocomplete), grouped as: Karlsruhe (`def2-SV(P)` through `def2-QZVPP`, plus the diffuse `def2-*PD` and minimally-augmented `ma-def2-*` variants), Dunning (`cc-pVDZ`–`cc-pV5Z` and `aug-cc-pVDZ`–`aug-cc-pV5Z`), Pople (`6-31G` through `6-311++G**`), Jensen (`pc-0`–`pc-3`, `aug-pc-1`, `aug-pc-2`), and NMR-specific `EPR-II`, `EPR-III`, `IGLO-II`, `IGLO-III`. Explicitly-correlated F12 methods get a separate CABS auxiliary-basis dropdown (e.g. `cc-pVDZ-F12-CABS`).
-- **Auxiliary basis** selector (Def2/J, Def2/JK, F12-CABS), a **relativistic method** selector (ZORA, IORA, DKH2, X2C, via `%rel`), and a **PNO-control** dropdown (LoosePNO / NormalPNO / TightPNO) for DLPNO methods.
+- **Auxiliary basis** selector (Def2/J, Def2/JK, F12-CABS), a **relativistic method** selector (ZORA, IORA, DKH2, X2C, via `%rel`), and a **PNO-control** dropdown (LoosePNO / NormalPNO / TightPNO) for DLPNO methods. RI-MP2, DLPNO, HFLD and double-hybrid methods get the `/C` fitting basis of the orbital basis, or `AutoAux`, when none is given (4.4.3).
 - **SCF Convergence** group: SCF threshold (SloppySCF → ExtremeSCF), damping (SlowConv / VerySlowConv), initial-guess selector (Default / PModel / Hueckel / HCore / PAtom / MOREAD), RI/RIJCOSX/COSX toggles, and broken-symmetry UKS `%scf BrokenSym n,m` fields.
 
 ### 3.3 Solvation/Dispersion
@@ -137,4 +140,4 @@ Generated charge/spin, CPU and memory settings, and automatic references chosen 
 
 -----
 
-*This page documents **ORCA Input Generator Pro v4.4.2**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v4.4.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

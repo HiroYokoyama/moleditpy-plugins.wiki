@@ -3,6 +3,8 @@
 **Quantum ESPRESSO Input Generator** generates input files for the **pw.x** program of the [Quantum ESPRESSO](https://www.quantum-espresso.org/) suite from molecules or crystal structures, featuring live input file preview, automatic pseudopotential filename resolution, and comprehensive calculation controls.
 
 > [!WARNING]
+> **Upgrade to v0.17.6 if you ran a phonon workflow of an insulator or a molecule with smearing.** ph.x then treats the system as a metal: Born charges, IR intensities (written as 0) and the LO-TO splitting are missing, and earlier versions did not say so. Repeat such runs with `occupations = fixed`.
+>
 > **Upgrade to v0.17.5 if you used v0.17.4 or earlier.** Earlier versions could write wrong inputs without an error:
 > - **A molecule changed while the dialog was open** (atoms moved in the 3D view) was written with its old geometry.
 > - **Automatic charge**: a supercell got the charge of one copy, or none once it was shown in 3D.
@@ -68,7 +70,7 @@ From 0.17.0, a **Workflow** tab chains multi-step runs into one job and writes e
 ### &SYSTEM settings
 
 - **Plane-wave cutoffs**: Set kinetic energy cutoff for wavefunctions (`ecutwfc`) with an automatic recommendation for charge density cutoff (`ecutrho = 8 × ecutwfc` for ultrasoft/PAW or `4 × ecutwfc` for norm-conserving).
-- **Occupations and smearing**: Fixed occupations for insulators/molecules, or smearing (`smearing = 'gaussian'`, `'marzari-vanderbilt'`, `'methfessel-paxton'`, `'fermi-dirac'`) with user-specified `degauss`.
+- **Occupations and smearing**: Fixed occupations for insulators/molecules, or smearing (`smearing = 'gaussian'`, `'marzari-vanderbilt'`, `'methfessel-paxton'`, `'fermi-dirac'`) with user-specified `degauss`. A phonon workflow of an insulator or a molecule needs fixed occupations for Born charges, IR intensities and the LO-TO splitting; the Workflow tab warns otherwise (0.17.6). `assume_isolated = 'makov-payne'` is written with `ibrav = 1` and needs a cubic cell (0.17.6).
 - **Spin and magnetization**: Support for spin-polarized calculations (`nspin = 2`) with per-species `starting_magnetization`.
 - **DFT functional override**: Specify `input_dft` to override functional definitions in pseudopotentials.
 - **Dispersion correction (`vdw_corr`)**: Grimme-D2 (`'grimme-d2'`), Grimme-D3 zero damping (`'dft-d3'`), Grimme-D3(BJ) (`'dft-d3bj'`), XDM (`'xdm'`), or Tkatchenko-Scheffler (`'ts'`).
@@ -126,4 +128,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v0.17.5**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Input Generator v0.17.6**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -2,6 +2,9 @@
 
 **Compound Info Report** は、MoleditPy で描画・設計した化合物に対して、2D 構造式画像、各種化学識別子、物理化学的記述子、および質量分析（MS）用アダクトイオン質量一覧を網羅した詳細な化合物情報シートを作成・書き出すプラグインです。
 
+> [!WARNING]
+> **v2026.10.24 以前をお使いの方は v2026.12.23 へ更新してください。** 2D で編集した後に 3D 変換をやり直していないと、以前のバージョンでは、新しい構造式に、編集前の化合物の分子式・質量・アダクト・LogP・CAS 番号が並んでいました。該当するレポートは分子式と図を見比べてください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Compound_Info_Report`) |
@@ -35,7 +38,7 @@
 
 ## 2. レポートの出力と活用
 
-- **構造式画像の埋め込み**: 高解像度な 2D 構造式グラフィックを自動配置。
+- **構造式画像の埋め込み**: 高解像度な 2D 構造式グラフィックを自動配置。数値も同じ 2D 構造式から求めます（2026.12.23）。3D 構造が別の化合物のときは、ウィンドウにその旨を表示します。
 - **多彩なエクスポート形式**: 実験ノートや報告書、論文サポーティングインフォメーション（SI）への貼付に適した装飾付き HTML、PDF、プレーンテキスト形式での書き出しに対応。
 
 -----
@@ -54,4 +57,4 @@
 
 -----
 
-*このページは **Compound Info Report v2026.10.24** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Compound Info Report v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

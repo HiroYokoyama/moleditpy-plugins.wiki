@@ -2,6 +2,9 @@
 
 **CIF Viewer** は `.cif` ファイル専用の可視化ビューアです：単位格子/スーパーセルのレンダリング、熱楕円体表示、ディスオーダーを考慮した結合判定を備え、パースには [pymatgen](https://pymatgen.org/) を使用します（pymatgen が無い場合は内蔵パーサーにフォールバックします）。
 
+> [!WARNING]
+> **v2.1.4 以前をお使いの方は v2.1.5 へ更新してください。** 以前のバージョンでは、エラーなしで誤った構造になることがありました。既定の表示 **Whole Molecule** で、`P 21/c` や `P 21/n` などの反転中心上の分子が半分だけになること、原点の取り方が 2 つある空間群で対称コピーの位置がずれること、Packing 表示の書き出しで混合サイトの多いほうの元素だけが書かれること（Fe0.6Ni0.4 が Fe 0.6 になる）です。該当する構造は取り込み・書き出しをやり直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_cif_viewer`](https://github.com/HiroYokoyama/moleditpy_cif_viewer) |
@@ -109,4 +112,4 @@ v2.1.0 から、ほかのプラグインは `mw.moleditpy_cif_viewer`（`api_ver
 
 -----
 
-*このページは **CIF Viewer v2.1.4** を対象に、2026-12-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CIF Viewer v2.1.5** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -2,6 +2,9 @@
 
 **Structural Updater** automatically detects when you modify the 2D molecular drawing and intelligently applies those changes to the existing 3D conformation without performing a full, destructive re-embedding.
 
+> [!WARNING]
+> **Upgrade to v2026.12.23 if you used v2026.10.27 or earlier.** In earlier versions, after an atom was deleted, the second **Apply 2D Changes to 3D** put atoms at their neighbours' positions. Convert such structures to 3D again.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Structural_Updater`) |
@@ -48,4 +51,4 @@ Access the plugin configuration via `Settings ▸ Structural Updater...`:
 
 -----
 
-*This page documents **Structural Updater v2026.10.27**, and was last updated on 2026-10-28. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Structural Updater v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

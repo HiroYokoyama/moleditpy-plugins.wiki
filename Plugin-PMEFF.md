@@ -2,6 +2,9 @@
 
 **PMEFF** ("Python Molecular Editor Force Field") is a self-contained, dependency-light universal force field covering the entire periodic table (Z=1–118). Use it as a **pre-DFT geometry-cleanup tool**. Its parameters are based on Pyykkö covalent radii and other element properties.
 
+> [!WARNING]
+> **Upgrade to v2.0.2 if you used v2.0.1 or earlier.** Earlier versions gave hypervalent main-group atoms wrong shapes and reported "converged": I3⁻ and XeF2 were bent to 90°, and SF4, XeF4, ClF3, PF5, SF6 and the common counter-ion PF6⁻ lost their shape. Optimize such structures again.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_pmeff-plugin`](https://github.com/HiroYokoyama/moleditpy_pmeff-plugin) |
@@ -34,7 +37,7 @@ PMEFF is selected through the main application’s **Optimize 3D** action. Choos
 - **Hydrogen bonds** (optional) — geometry-dependent D–H···A term for N/O/F/S donors/acceptors: a 12-6 radial term times `min(cos(∠DHA), 0)²`, favoring 180° and tapering to zero at 90°.
 - **Dispersion** (optional) — Becke-Johnson-damped C₆/r⁶, layered on top of the LJ term.
 
-Electronic effects (QEq + shielded Coulomb) also assign square-planar targets to 4-coordinate d⁸ metals (Ni, Pd, Pt, Rh, Ir, Au) and octahedral targets to 6-coordinate d-block metals — this is what the **Metal Geometry Override** table (§4) lets you correct when the automatic guess is wrong.
+Electronic effects (QEq + shielded Coulomb) also assign square-planar targets to 4-coordinate d⁸ metals (Ni, Pd, Pt, Rh, Ir, Au) and octahedral targets to 6-coordinate d-block metals — this is what the **Metal Geometry Override** table (§4) lets you correct when the automatic guess is wrong. Hypervalent main-group atoms get their VSEPR shape, also with electronic effects off (2.0.2).
 
 -----
 
@@ -104,4 +107,4 @@ The GUI-free standalone **`pmeff`** package requires NumPy and offers optional R
 
 -----
 
-*This page documents **PMEFF v2.0.1**, and was last updated on 2026-12-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PMEFF v2.0.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

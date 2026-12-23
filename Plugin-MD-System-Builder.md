@@ -2,6 +2,9 @@
 
 **MD System Builder** builds periodic systems for molecular dynamics: prepare a protein from a PDB file, set the cell, pack molecules into it, solvate with water and ions, and edit the cell. It is the first of the plugins that take a drawn molecule or a PDB file to ready-to-run GROMACS, LAMMPS or OpenMM input inside MoleditPy, and it needs nothing beyond MoleditPy itself.
 
+> [!WARNING]
+> **Upgrade to v0.3.7 if you used v0.3.6 or earlier.** **Solvate** with a molecule other than water gave clearly less than the requested density in earlier versions, without a warning (58 % for methanol in a 30 Å box). Rebuild such boxes, unless they went through NPT until the density was steady.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_md_system_builder`](https://github.com/HiroYokoyama/moleditpy_md_system_builder) |
@@ -71,7 +74,7 @@ A report lists residues, chains, added hydrogens and atoms, histidine states, di
 
 - **Box**: set the cell from lengths and angles, three vectors, the atoms' bounding box plus padding (optionally cubic), or the [CIF Viewer](./Plugin-CIF-Viewer) structure; or clear it. Atoms can be moved to the centre.
 - **Pack**: Packmol-like random packing in numpy. Components from the current molecule, SMILES (3D-embedded with RDKit) or MOL/SDF/XYZ/PDB files; counts, or counts from a target density with mole ratios; a minimum distance checked across periodic boundaries; random orientations with a reproducible seed; an optional fixed solute; per-component regions (inside or outside a sphere or slab); a retry limit that reports what was placed.
-- **Solvate**: a box around the solute, explicit lengths or the existing cell. Water from a pre-equilibrated TIP3P box tiled into the cell (triclinic included; 0.97-1.00 g/cm³), or any SMILES molecule at a given density. Solvent within 2.4 Å of the solute is removed. Na⁺/Cl⁻ or K⁺/Cl⁻ neutralise the solute and reach a salt concentration, placed at least 5 Å from the solute and from each other.
+- **Solvate**: a box around the solute, explicit lengths or the existing cell. Water from a pre-equilibrated TIP3P box tiled into the cell (triclinic included; 0.97-1.00 g/cm³), or any SMILES molecule at a given density. Solvent within 2.4 Å of the solute is removed. Na⁺/Cl⁻ or K⁺/Cl⁻ neutralise the solute and reach a salt concentration, placed at least 5 Å from the solute and from each other. The status line gives the count and density requested and reached, and a warning appears below 95 % (0.3.7); bulky molecules may need NPT to reach their density. Solvent atoms can be 1.6 Å apart, so minimise before MD.
 - **Cell tools**: centre, wrap (by atom or molecule), unwrap broken molecules, supercells, scaling the cell (cell only, every atom, or rigid molecules), and conversion to an equivalent orthorhombic cell. The cell is drawn as a box in the 3D view.
 
 ![Packing methanol and water](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_md_system_builder/main/docs/images/pack.png)
@@ -103,4 +106,4 @@ The cell is kept in the `moleditpy_cell` property (`{"lattice": [[...],[...],[..
 
 -----
 
-*This page documents **MD System Builder v0.3.6**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MD System Builder v0.3.7**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

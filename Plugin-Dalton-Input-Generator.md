@@ -25,7 +25,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Jobs**: single point, optimization (`.OPTIMIZE`), frequencies (`.VIBANA`), optimization + frequencies.
 - **Properties** for HF/DFT: NMR shielding, spin-spin coupling, magnetizability, polarizability, quadrupole moment, nuclear quadrupole coupling, dipole gradient.
 - **Excitation energies** by linear response (singlet or triplet), **PCM solvent** (18 solvents or a custom dielectric), `.DIRECT` and `.PARALLEL`.
-- Charge goes into the `.mol` file and the multiplicity into `*SCF INPUT`, with an electron-count check. Combinations Dalton does not support (PCM with CC, properties with MP2, ...) are refused with an explanation.
+- Charge goes into the `.mol` file and the multiplicity into `*SCF INPUT`, with an electron-count check. Combinations Dalton does not support (PCM with CC, properties with MP2, ...) are refused with an explanation. Charge and multiplicity come from the molecule. Radicals and triplets are written as high-spin restricted open-shell HF or DFT; MP2 and CC are refused for them (0.1.2). Versions before 0.1.2 could not write files from MoleditPy.
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
 
@@ -46,4 +46,4 @@ Only keywords checked against the program's official manual are written; the rep
 
 -----
 
-*This page documents **Dalton Input Generator v0.1.1**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Dalton Input Generator v0.1.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

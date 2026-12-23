@@ -2,6 +2,9 @@
 
 **ORCA NICS Analyzer** is the analysis counterpart to NICS placement, parsing chemical shielding tensors from ORCA NMR output files (`.out`) to generate tabular probe analyses, 1D height profiles, 2D contour maps, and 3D Iso-Chemical Shielding Surfaces (ICSS).
 
+> [!WARNING]
+> **Upgrade to v0.8.4 if you used v0.8.3 or earlier.** With the default axis, earlier versions showed an in-plane component as $\mathrm{NICS}_{zz}$ for probes that form a line from ring to ring (one probe per ring on naphthalene, indole or biphenyl), scans parallel to a ring and 2D maps standing on it. The aromatic/antiaromatic classification could be wrong too. Open such outputs again; the ORCA calculation does not need to be repeated.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_orca_nics_analyzer`](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) |
@@ -25,7 +28,7 @@ A typical NICS study workflow:
 3. Run ORCA to compute magnetic shielding tensors.
 4. Open the resulting `.out` file in **ORCA NICS Analyzer** (or directly hand off from **ORCA Result Analyzer**).
 
-The plugin reads the isotropic shielding $\sigma_{\mathrm{iso}}$ and, when ORCA printed it, the full shielding tensor, computing NICS values defined as the negative of the magnetic shielding ($\mathrm{NICS} = -\sigma$). $\mathrm{NICS}_{zz}$ is the tensor projected onto a chosen axis: the probe-grid normal by default (the ICSS convention), or the nearest ring normal, a lab axis, or a manual vector.
+The plugin reads the isotropic shielding $\sigma_{\mathrm{iso}}$ and, when ORCA printed it, the full shielding tensor, computing NICS values defined as the negative of the magnetic shielding ($\mathrm{NICS} = -\sigma$). $\mathrm{NICS}_{zz}$ is the tensor projected onto a chosen axis: the probe-grid normal by default (the ICSS convention), or the nearest ring normal, a lab axis, or a manual vector. Where the grid normal does not follow the ring normal, the normal of the ring nearest to each probe is used instead, and the summary says so (0.8.4).
 
 -----
 
@@ -77,4 +80,4 @@ Shielding tensors and NICS data use the corresponding ORCA calculation. Cube inp
 
 -----
 
-*This page documents **ORCA NICS Analyzer v0.8.3**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA NICS Analyzer v0.8.4**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

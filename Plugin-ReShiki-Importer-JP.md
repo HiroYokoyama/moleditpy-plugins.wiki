@@ -1,9 +1,12 @@
 # プラグイン: ReShiki Importer
 
-**ReShiki Importer** は、[ReShiki](https://reshiki.com/) の図面ファイル（`.rsk`）を MoleditPy の 2D エディタで開き、ReShiki でコピーした構造を貼り付けるプラグインです。原子・結合・電荷・ラジカル・くさび/破線の立体表記を保持します。ReShiki で構造を描き、MoleditPy に取り込んで、そのまま 3D 変換や入力ファイル作成に進めます。
+**ReShiki Importer** は、[ReShiki](https://reshiki.com/) の図面ファイル（`.rsk`）を MoleditPy の 2D エディタで開き、ReShiki でコピーした構造を貼り付けるプラグインです。原子・結合・電荷・ラジカル・くさび/破線の立体表記を保持します。ReShiki で構造を描き、MoleditPy に取り込んで、そのまま 3D 変換や入力ファイル作成に進めます。Haworth 投影式と Fischer 投影式の立体中心は R/S ラベルとして取り込みます（0.5.2）。
 
 > [!NOTE]
 > **ReShiki は別の作者による独立したアプリケーションです。** 開発者は Ameyanagi 氏で（[reshiki.com](https://reshiki.com/)、ソースは [Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki)）、ライセンスは MIT OR Apache-2.0 です。本プラグインは ReShiki の一部ではなく、ReShiki のファイル形式とクリップボード形式を読み取るだけで、ReShiki のコードは一切含みません。インポーターの不具合は ReShiki ではなく、本プラグインのリポジトリへ報告してください。
+
+> [!WARNING]
+> **v0.5.1 以前をお使いの方は v0.5.2 へ更新してください。** 以前のバージョンでは、Haworth 投影式や Fischer 投影式で描いた糖の立体中心が、メッセージなしで失われ、3D 変換で任意のジアステレオマーができていました。読み込み直し、3D 構造と計算をやり直してください。
 
 | | |
 | :--- | :--- |
@@ -63,4 +66,4 @@ ReShiki 文書形式62（ReShiki 0.18.0）に対応します。新しい形式�
 
 -----
 
-*このページは **ReShiki Importer v0.5.1** を対象に、2026-12-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ReShiki Importer v0.5.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

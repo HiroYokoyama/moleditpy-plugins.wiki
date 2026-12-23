@@ -2,6 +2,9 @@
 
 **Paste XYZ** allows users to paste raw Cartesian XYZ coordinate text directly from the clipboard into MoleditPy to instantly construct a new 3D molecule or merge into the scene.
 
+> [!WARNING]
+> **Upgrade to v2026.12.23 if you used v2026.10.19 or earlier.** Earlier versions loaded pasted ions as neutral molecules with only single bonds, without asking for the charge. Check the charge and multiplicity of input files made from them.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Paste_XYZ`) |
@@ -21,7 +24,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - **Tolerant text parsing**: Automatically skips header lines, atom counts, energy comments, and blank lines. It extracts any rows formatted as `Element X Y Z` (e.g. `C  0.000  0.000  0.000`).
 - **Clipboard auto-fetch**: Opening the dialog automatically grabs text from the system clipboard and places it in the input editor.
-- **Topology reconstruction**: Automatically assigns 3D conformer coordinates and determines chemical bonds using standard covalent radii connectivity thresholds.
+- **Topology reconstruction**: Automatically assigns 3D conformer coordinates and determines chemical bonds using standard covalent radii connectivity thresholds. As in File > Open, charge 0 is tried first and the charge prompt opens when it does not fit; the app's XYZ import settings apply (2026.12.23).
 - **Quick validation**: Displays atom counts, detected elements, and checks whether coordinates are valid before importing into the workspace.
 
 -----
@@ -50,4 +53,4 @@ For multi-frame XYZ clipboard text, the first frame is pasted. The declared atom
 
 -----
 
-*This page documents **Paste XYZ v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Paste XYZ v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

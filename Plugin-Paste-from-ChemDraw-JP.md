@@ -2,6 +2,9 @@
 
 **Paste from ChemDraw** は、PerkinElmer ChemDraw で描画・コピーした分子構造を、クリップボード経由（`MDLCT` / `MDLSK` 形式）で MoleditPy へ直接貼り付けて即座に3Dモデル化できるプラグインです。
 
+> [!WARNING]
+> **v2026.10.19 以前をお使いの方は v2026.12.23 へ更新してください。** 以前のバージョンでは、クリップボードのテキストに改行がないとき、2 つ以上の電荷が別の原子に付くことがありました（ニトロベンゼンが N(+1) O(+1) になる）。貼り付けたニトロ化合物・双性イオン・塩の電荷を確認してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/Paste_from_ChemDraw`) |
@@ -49,4 +52,4 @@
 
 -----
 
-*このページは **Paste from ChemDraw v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Paste from ChemDraw v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

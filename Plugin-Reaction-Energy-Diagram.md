@@ -2,6 +2,9 @@
 
 **Reaction Energy Diagram** draws publication-quality reaction energy profiles in a window of its own. Collect the energies of the compounds as you open their calculations one after another, write each level as a sum of compounds, and export the figure as SVG, PDF, EPS, PNG or TIFF. Opening another file or **File ▸ New** in MoleditPy never clears the diagram, so values can be gathered across many output files.
 
+> [!WARNING]
+> **Upgrade to v0.3.3 if you used v0.3.2 or earlier.** Earlier versions read the last SCF energy from every Gaussian and GAMESS file. For MP2, coupled-cluster, double-hybrid, ONIOM, G4 and CBS-QB3 jobs that is not the energy of the method, and barriers could be off by many kcal/mol. Stored diagrams keep their numbers: read such files again.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_energy_diagram`](https://github.com/HiroYokoyama/moleditpy_energy_diagram) |
@@ -21,7 +24,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Features
 
-- **Compounds**: energies in Hartree read from ORCA, Gaussian and GAMESS output (electronic energy *E*, enthalpy *H* or Gibbs energy *G*; the last value in the file). **From Open Document** reads the output MoleditPy has open; reading a file again updates the compound of the same name. Energies can also be typed.
+- **Compounds**: energies in Hartree read from ORCA, Gaussian and GAMESS output (electronic energy *E*, enthalpy *H* or Gibbs energy *G*; the last value in the file). **From Open Document** reads the output MoleditPy has open; reading a file again updates the compound of the same name. Energies can also be typed. For Gaussian and GAMESS the energy of the job's own method is read and named in the Source column; a correlated or composite job that stopped before printing it is refused (0.3.3).
 - **From Result Analyzer**: with the [ORCA](./Plugin-ORCA-Result-Analyzer), [Gaussian](./Plugin-Gaussian-Result-Analyzer) or [GAMESS](./Plugin-GAMESS-Result-Analyzer) Result Analyzer installed, pick any value it has read: final SCF energy, E + ZPE, U, H, G, or the ZPE, enthalpy and Gibbs corrections (for example a high-level single point plus a low-level `Gcorr`).
 - **Levels**: a number in the input unit or an expression of compounds — `cat + sub`, `TS1 - cat`, `2*monomer`, `{Pd(PPh3)2} + L`. Values are shown relative to the first level of the first visible pathway (or, with **Style ▸ Zero ▸ First level of each pathway**, each pathway from its own first level), in kcal/mol, kJ/mol, eV or Hartree.
 - **Pathways**: several, each in its own colour and shown or hidden. A new pathway copies the steps of the current one. Levels are minima or transition states, placed in order or at a chosen position so pathways can share or skip steps.
@@ -56,4 +59,4 @@ The window also runs on its own: `python -m energy_diagram [file.pmeedg]`.
 
 -----
 
-*This page documents **Reaction Energy Diagram v0.3.2**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Reaction Energy Diagram v0.3.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
