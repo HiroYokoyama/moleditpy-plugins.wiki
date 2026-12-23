@@ -3,6 +3,8 @@
 **GROMACS Input Generator** は、MoleditPy で開いている分子や MD 系から、そのまま実行できる GROMACS の入力一式を書き出します。周期ボックス付きの座標、`moleditpy-mdff` 力場ファイルから作るトポロジー、エネルギー最小化・平衡化・本計算の `.mdp`、インデックスファイル、実行スクリプトです。オプションを変えるたびに、すべてのファイルがプレビューに反映されます。
 
 > [!WARNING]
+> **v0.2.3 以前をお使いの方は v0.2.4 へ更新してください。** 以前のバージョンでは、読めない力場ファイルや分子に合わない力場ファイルは表示されるだけで、組み込みの水や、別の原子に割り当てたパラメータで入力が書き出されていました。また、溶質の位置拘束が有機溶媒の分子にもかかり、重水素などの同位体は天然の質量になっていました。該当する入力は作り直し、計算をやり直してください。
+>
 > **v0.2.2 以前をお使いの方は v0.2.3 へ更新してください。** ダイアログを開いたまま 3D ビューで原子を動かすと、最後のプレビュー時の座標が保存されることがありました。該当するファイルは書き出し直してください。非対称単位しか読めなかった結晶、空孔、部分占有、重水素についても警告が表示されるようになりました。
 
 | | |
@@ -40,11 +42,11 @@
 
 パラメータは次の順に取ります。
 
-1. **`moleditpy-mdff` ファイル**（`*.mdff.json`）：[Force Field Builder](./Plugin-Force-Field-Builder-JP) が書き出したものです。元素が分子と一致するかを確認します。調和型の結合と角度、周期型の proper（funct 9）・improper（funct 4）ねじれ、ファイルの fudge 係数による 1-4 ペア、拘束、SETTLE の水を書き出します。結合則 1・2・3 に対応します。原子名はファイルから取るので、タンパク質は PDB の原子名を保ちます。
+1. **`moleditpy-mdff` ファイル**（`*.mdff.json`）：[Force Field Builder](./Plugin-Force-Field-Builder-JP) が書き出したものです。元素が分子と一致するかを確認します。調和型の結合と角度、周期型の proper（funct 9）・improper（funct 4）ねじれ、ファイルの fudge 係数による 1-4 ペア、拘束、SETTLE の水を書き出します。結合則 1・2・3 に対応します。原子名はファイルから取るので、タンパク質は PDB の原子名を保ちます。読めないファイルや分子に合わないファイルがあると **Save files...** は止まります（0.2.4）。
 2. **組み込みの表**：ファイルが扱わないものに使います。TIP3P または SPC/E の水（剛体、SETTLE。`-DFLEXIBLE` で調和型の結合に切り替え）と単原子イオン（Joung-Cheatham の Li, Na, K, Rb, Cs, F, Cl, Br, I、Li-Merz 12-6 の Mg, Ca, Sr, Ba, Zn）で、選んだ水モデルに合わせた値です。
 3. **スケルトン**：それ以外の分子には、原子と結合と `TODO` 印だけの `.itp` を書きます。パラメータを付けるまで `grompp` が意図的に止まります。
 
-位置拘束をオンにすると、拘束する分子タイプごとに拘束ファイルを書き、平衡化の段階で `-DPOSRES` により有効にします。
+位置拘束をオンにすると、拘束する分子タイプごとに拘束ファイルを書き、平衡化の段階で `-DPOSRES` により有効にします。10 個を超える分子タイプは溶媒とみなして拘束しません。「Restrained types」で指定もできます（0.2.4）。
 
 -----
 
@@ -84,4 +86,4 @@ MoleditPy は元に戻す操作とプロジェクト保存で `moleditpy_cell` �
 
 -----
 
-*このページは **GROMACS Input Generator v0.2.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GROMACS Input Generator v0.2.4** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

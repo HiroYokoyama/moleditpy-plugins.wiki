@@ -3,6 +3,8 @@
 **GROMACS Input Generator** writes a ready-to-run GROMACS input set from the molecule or MD system open in MoleditPy: coordinates with the periodic box, the topology from a `moleditpy-mdff` force-field file, `.mdp` files for minimisation, equilibration and production, an index file and run scripts. Every file is previewed live while you change the options.
 
 > [!WARNING]
+> **Upgrade to v0.2.4 if you used v0.2.3 or earlier.** In earlier versions a force-field file that could not be read or did not fit the molecule was only mentioned, and the input was written with the built-in water or with parameters on the wrong atoms. "Restrain solute heavy atoms" also held organic solvent molecules, and isotopes such as deuterium got the natural mass. Write such inputs again and repeat the runs.
+>
 > **Upgrade to v0.2.3 if you used v0.2.2 or earlier.** Atoms moved in the 3D view while the dialog was open could be saved with the coordinates of the last preview. Write such files again. A crystal of which only the asymmetric unit could be read, vacancies, partial occupancies and deuterium are now reported too.
 
 | | |
@@ -40,11 +42,11 @@ Molecules are found from the bonds (or from distances when there are none). Iden
 
 Parameters come from, in this order:
 
-1. **A `moleditpy-mdff` file** (`*.mdff.json`) written by [Force Field Builder](./Plugin-Force-Field-Builder). The elements are checked against the molecule. Harmonic bonds and angles, periodic proper (funct 9) and improper (funct 4) torsions, 1-4 pairs with the file's fudge factors, constraints and SETTLE water are written. Combination rules 1, 2 and 3 are supported. Atom names come from the file, so a protein keeps its PDB names.
+1. **A `moleditpy-mdff` file** (`*.mdff.json`) written by [Force Field Builder](./Plugin-Force-Field-Builder). The elements are checked against the molecule. Harmonic bonds and angles, periodic proper (funct 9) and improper (funct 4) torsions, 1-4 pairs with the file's fudge factors, constraints and SETTLE water are written. Combination rules 1, 2 and 3 are supported. Atom names come from the file, so a protein keeps its PDB names. A file that cannot be read or does not fit the molecule stops **Save files...** (0.2.4).
 2. **Built-in tables** for what the file does not cover: TIP3P or SPC/E water (rigid, SETTLE; `-DFLEXIBLE` switches to harmonic bonds) and monatomic ions (Joung-Cheatham Li, Na, K, Rb, Cs, F, Cl, Br, I; Li-Merz 12-6 Mg, Ca, Sr, Ba, Zn), matched to the chosen water model.
 3. **A skeleton** for anything else: an `.itp` with the atoms and connectivity and `TODO` markers. `grompp` stops on it on purpose until the molecule is parameterised.
 
-With position restraints on, a restraint file is written for each restrained molecule type and switched on with `-DPOSRES` in the equilibration stages.
+With position restraints on, a restraint file is written for each restrained molecule type and switched on with `-DPOSRES` in the equilibration stages. Molecule types with more than 10 copies count as solvent and are not restrained; "Restrained types" names others (0.2.4).
 
 -----
 
@@ -84,4 +86,4 @@ If `gmx` (or `gmx_mpi`) is on `PATH`, **Check with gmx grompp** runs `grompp` on
 
 -----
 
-*This page documents **GROMACS Input Generator v0.2.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GROMACS Input Generator v0.2.4**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

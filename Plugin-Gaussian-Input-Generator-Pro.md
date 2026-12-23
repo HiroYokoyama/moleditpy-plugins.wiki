@@ -3,6 +3,8 @@
 **Gaussian Input Generator Pro** builds Gaussian 16 `.gjf`/`.com` input files in a single dialog — Link 0 commands, route section, coordinates, tail input, and an optional chained `--Link1--` job — with a live, directly-editable preview and recovery of supported conditions and geometry from existing input. The complete source text is preserved for commands outside the form's supported controls.
 
 > [!WARNING]
+> **Upgrade to v2.5.6 if you used v2.5.5 or earlier.** Earlier versions could write another calculation than the one shown or loaded, without a message: **Builder ▸ Apply** put constraint lines behind the basis set without a blank line, turned a single point into a scan after a scan job, and dropped the geometry method of `method/basis//method/basis` routes; unreadable scan steps became 10 x 0.10; charges and multiplicities above 10 were cut off; ONIOM layers stayed on the old atom numbers after an edit; and **Reset/Refresh** lost freeze codes, atom properties and `%cpu` of a loaded file. Check inputs made this way.
+>
 > **Upgrade to v2.5.5 if you used v2.5.4 or earlier.** Earlier versions could write wrong inputs without an error:
 > - **A molecule changed while the dialog was open** (atoms moved in the 3D view) was written with its old geometry.
 > - **Automatic charge**: a supercell got the charge of one copy, or none once it was shown in 3D.
@@ -61,7 +63,7 @@ Clicking **Builder...** opens "Gaussian Route Builder", a tabbed dialog with a l
 
 ### 3.1 Job Type
 
-SP, Opt, Freq, Opt+Freq, TS, Scan, IRC, Stability — each with its own option group when selected (**Optimization Options**, **Freq Options**, **IRC Options** including CalcFC and MaxPoints).
+SP, Opt, Freq, Opt+Freq, TS, Scan, IRC, Stability — each with its own option group when selected (**Optimization Options**, **Freq Options**, **IRC Options** including CalcFC and MaxPoints). IRC jobs are written with `CalcFC` unless the route names another source of force constants (2.5.6).
 
 ### 3.2 Method/Basis
 
@@ -74,7 +76,7 @@ SP, Opt, Freq, Opt+Freq, TS, Scan, IRC, Stability — each with its own option g
 
 ### 3.3 Solvation/Dispersion
 
-SCRF models (PCM, CPCM, SMD, IEFPCM, Dipole) with the full Gaussian solvent-name list, plus dispersion corrections (GD2, GD3, GD3BJ, PFD).
+SCRF models (PCM, CPCM, SMD, IEFPCM, Dipole) with the full Gaussian solvent-name list, plus dispersion corrections (GD2, GD3, GD3BJ, PFD). Dipole has a field for the cavity radius (2.5.6).
 
 ### 3.4 TD-DFT
 
@@ -102,7 +104,7 @@ A table of ModRedundant freeze/scan rows built by clicking 2, 3, or 4 atoms in t
 
 ## 5. Input preservation and calculation conditions
 
-Existing inputs appear verbatim in Preview. Direct edits take priority. **Recover Conditions from Text** recovers supported controls without regenerating the source. Only **Reset/Refresh Preview** regenerates from controls and the displayed structure; unsupported commands can be discarded by that explicit operation. Projects store optional `input_text` only when the source needs preserving.
+Existing inputs appear verbatim in Preview. Direct edits take priority. **Recover Conditions from Text** recovers supported controls without regenerating the source. Only **Reset/Refresh Preview** regenerates from controls and the displayed structure; unsupported commands can be discarded by that explicit operation. Projects store optional `input_text` only when the source needs preserving. **Reset/Refresh** lists what the settings cannot write again and asks first (2.5.6).
 
 Regeneration honors Bohr units and ghost-atom identity. Undefined linear Z-matrix reference planes fall back to Cartesian rather than exporting NaN values.
 
@@ -118,4 +120,4 @@ Generated charge/spin, CPU and memory settings, and automatic references chosen 
 
 -----
 
-*This page documents **Gaussian Input Generator Pro v2.5.5**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Input Generator Pro v2.5.6**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

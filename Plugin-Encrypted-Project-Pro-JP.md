@@ -21,7 +21,7 @@
 
 1. `File ▸ Export ▸ Encrypted Project Pro (.pmeecp)...` を選ぶ。
 2. **Password** を追加してパスワードを入力・確認し、保存する。同じダイアログで鍵による方法も追加できます。
-3. `File ▸ Import`、ドラッグ＆ドロップ、またはコマンドライン（`moleditpy project.pmeecp`）でファイルを開き、求められた認証情報を入力する。
+3. `File ▸ Import`、ドラッグ＆ドロップ、またはコマンドライン（`moleditpy project.pmeecp`）でファイルを開き、求められた認証情報を入力する。読めないプロジェクトは、開いているものを閉じる前に断り、YubiKey の PIN の誤りなど原因を表示します（1.0.2）。
 
 ファイルごとにポリシーは 1 つです。**Any one method**（登録したどれか 1 つで開ける。予備の手段はここに追加）か、**All methods**（登録したすべてが必要。1 つでも失うと復元できない）です。手段は 8 つまで登録でき、それぞれ独立した認証情報を使ってください。バックドア、パスワードのリセット、自動復旧はないので、鍵とファイルのバックアップを取ってください。
 
@@ -55,4 +55,4 @@ AES-256-GCM で暗号化したプロジェクトとヘッダーを認証し、�
 
 -----
 
-*このページは **Encrypted Project Pro v1.0.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Encrypted Project Pro v1.0.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

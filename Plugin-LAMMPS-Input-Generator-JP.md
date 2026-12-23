@@ -3,6 +3,8 @@
 **LAMMPS Input Generator** は、MoleditPy で開いている構造から LAMMPS のデータファイルと対応する `in.*` スクリプトを書き出します。2 つのファイルをライブでプレビューし、保存前に確認項目の一覧を表示します。
 
 > [!WARNING]
+> **v0.2.3 以前をお使いの方は v0.2.4 へ更新してください。** 以前のバージョンでは、周期系の入力に長距離の分散力補正が何の表示もなく入っておらず、圧力と NPT の密度がずれていました。Berendsen 圧力浴の NPT は体積弾性率 10 atm という柔らかすぎる値を使い、UFF では PF6-、PF5、八面体型の金属中心の形が崩れ、剛体の水や SHAKE は Langevin 熱浴より先に適用されていました。該当する入力は作り直し、計算をやり直してください。
+>
 > **v0.2.2 以前をお使いの方は v0.2.3 へ更新してください。** ダイアログを開いたまま 3D ビューで原子を動かすと、最後のプレビュー時の座標が保存されることがありました。該当するファイルは書き出し直してください。非対称単位しか読めなかった結晶、空孔、部分占有、重水素についても警告が表示されるようになりました。
 
 | | |
@@ -40,7 +42,7 @@ mdff の項と LAMMPS のスタイルの対応：
 | `fudge_lj`、`fudge_qq` | `special_bonds lj 0 0 f coul 0 0 f` |
 | SETTLE の水、拘束 | `fix shake` |
 
-電荷のある周期系は `lj/cut/coul/long` と `pppm`（または `ewald`）、非周期のボックスは `lj/cut/coul/cut` と shrink-wrap 境界を使います。
+電荷のある周期系は `lj/cut/coul/long` と `pppm`（または `ewald`）、非周期のボックスは `lj/cut/coul/cut` と shrink-wrap 境界を使います。全方向に周期的なボックスでは長距離の分散力補正（`pair_modify tail yes`）を入れます（0.2.4 から既定でオン。チェックボックスで変更できます）。
 
 -----
 
@@ -82,4 +84,4 @@ mdff の項と LAMMPS のスタイルの対応：
 
 -----
 
-*このページは **LAMMPS Input Generator v0.2.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **LAMMPS Input Generator v0.2.4** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

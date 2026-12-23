@@ -3,6 +3,8 @@
 **LAMMPS Input Generator** writes a LAMMPS data file and a matching `in.*` script for the structure open in MoleditPy, with a live preview of both files and a list of checks before you save.
 
 > [!WARNING]
+> **Upgrade to v0.2.4 if you used v0.2.3 or earlier.** Earlier versions wrote periodic systems without the long-range dispersion correction and without saying so, so pressures and NPT densities are off; NPT with the Berendsen barostat used a bulk modulus of 10 atm, far too soft; UFF pulled PF6-, PF5 and octahedral metal centres out of shape; and rigid water or SHAKE was applied before the Langevin thermostat. Write such inputs again and repeat the runs.
+>
 > **Upgrade to v0.2.3 if you used v0.2.2 or earlier.** Atoms moved in the 3D view while the dialog was open could be saved with the coordinates of the last preview. Write such files again. A crystal of which only the asymmetric unit could be read, vacancies, partial occupancies and deuterium are now reported too.
 
 | | |
@@ -40,7 +42,7 @@ How the mdff terms map to LAMMPS styles:
 | `fudge_lj`, `fudge_qq` | `special_bonds lj 0 0 f coul 0 0 f` |
 | SETTLE water, constraints | `fix shake` |
 
-Periodic systems with charges use `lj/cut/coul/long` with `pppm` (or `ewald`); non-periodic boxes use `lj/cut/coul/cut` with shrink-wrapped boundaries.
+Periodic systems with charges use `lj/cut/coul/long` with `pppm` (or `ewald`); non-periodic boxes use `lj/cut/coul/cut` with shrink-wrapped boundaries. Fully periodic boxes get the long-range dispersion correction (`pair_modify tail yes`, a checkbox, on by default from 0.2.4).
 
 -----
 
@@ -82,4 +84,4 @@ LAMMPS packages used: MOLECULE (always), KSPACE (`pppm`, `ewald`), RIGID (`fix s
 
 -----
 
-*This page documents **LAMMPS Input Generator v0.2.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **LAMMPS Input Generator v0.2.4**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

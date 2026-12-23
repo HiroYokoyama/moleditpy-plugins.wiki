@@ -3,6 +3,8 @@
 **MD System Builder** builds periodic systems for molecular dynamics: prepare a protein from a PDB file, set the cell, pack molecules into it, solvate with water and ions, and edit the cell. It is the first of the plugins that take a drawn molecule or a PDB file to ready-to-run GROMACS, LAMMPS or OpenMM input inside MoleditPy, and it needs nothing beyond MoleditPy itself.
 
 > [!WARNING]
+> **Upgrade to v0.3.8 if you used v0.3.7 or earlier.** Earlier versions could build wrong systems without a message: Supercell, Set cell, Solvate and Pack tore molecules that **Wrap atoms** had cut at the cell boundary, Prepare Protein put charged chain ends next to a modified residue such as MSE, ions from a PDB file counted as neutral when counter-ions were added, and a solute larger than its box was accepted. Build such systems again.
+>
 > **Upgrade to v0.3.7 if you used v0.3.6 or earlier.** **Solvate** with a molecule other than water gave clearly less than the requested density in earlier versions, without a warning (58 % for methanol in a 30 Å box). Rebuild such boxes, unless they went through NPT until the density was steady.
 
 | | |
@@ -60,7 +62,7 @@ The cell travels between the plugins as the `moleditpy_cell` molecule property a
 Prepares a protein opened from a PDB file for MD with Amber ff14SB, which Force Field Builder then applies (0.2.0):
 
 - **Hydrogens for pH 7**: every hydrogen is rebuilt from the residue templates, so a file with all, some or no hydrogens gives the same result. Lys, Arg, Asp, Glu and the chain ends are charged. Histidines take the state chosen under **Histidine** (HIE, HID or HIP) unless the file names them HID / HIE / HIP or has their ring hydrogens; residues named ASH, GLH, LYN or CYM keep that state.
-- **Chain ends and breaks**: residues closer than 2.0 Å (C to N) form one chain; a gap starts a new chain with charged ends. A missing terminal OXT is added.
+- **Chain ends and breaks**: residues closer than 2.0 Å (C to N) form one chain; a gap starts a new chain with charged ends. A missing terminal OXT is added. A modified residue in a chain stops the preparation with its name; MSE can be converted to MET (0.3.8).
 - **Disulfides**: cysteines whose sulfurs are closer than 2.5 Å are joined (CYX).
 - **Missing heavy atoms** are added from the template, fitted on the atoms that are there.
 - **Alternate locations**: only the first copy of a duplicated atom is kept.
@@ -74,7 +76,7 @@ A report lists residues, chains, added hydrogens and atoms, histidine states, di
 
 - **Box**: set the cell from lengths and angles, three vectors, the atoms' bounding box plus padding (optionally cubic), or the [CIF Viewer](./Plugin-CIF-Viewer) structure; or clear it. Atoms can be moved to the centre.
 - **Pack**: Packmol-like random packing in numpy. Components from the current molecule, SMILES (3D-embedded with RDKit) or MOL/SDF/XYZ/PDB files; counts, or counts from a target density with mole ratios; a minimum distance checked across periodic boundaries; random orientations with a reproducible seed; an optional fixed solute; per-component regions (inside or outside a sphere or slab); a retry limit that reports what was placed.
-- **Solvate**: a box around the solute, explicit lengths or the existing cell. Water from a pre-equilibrated TIP3P box tiled into the cell (triclinic included; 0.97-1.00 g/cm³), or any SMILES molecule at a given density. Solvent within 2.4 Å of the solute is removed. Na⁺/Cl⁻ or K⁺/Cl⁻ neutralise the solute and reach a salt concentration, placed at least 5 Å from the solute and from each other. The status line gives the count and density requested and reached, and a warning appears below 95 % (0.3.7); bulky molecules may need NPT to reach their density. Solvent atoms can be 1.6 Å apart, so minimise before MD.
+- **Solvate**: a box around the solute, explicit lengths or the existing cell. Water from a pre-equilibrated TIP3P box tiled into the cell (triclinic included; 0.97-1.00 g/cm³), or any SMILES molecule at a given density. Solvent within 2.4 Å of the solute is removed. Na⁺/Cl⁻ or K⁺/Cl⁻ neutralise the solute and reach a salt concentration, placed at least 5 Å from the solute and from each other. The status line gives the count and density requested and reached, and a warning appears below 95 % (0.3.7); bulky molecules may need NPT to reach their density. Solvent atoms can be 1.6 Å apart, so minimise before MD. Ions read without a charge count with their usual one, and a solute that does not fit into the box is refused (0.3.8).
 - **Cell tools**: centre, wrap (by atom or molecule), unwrap broken molecules, supercells, scaling the cell (cell only, every atom, or rigid molecules), and conversion to an equivalent orthorhombic cell. The cell is drawn as a box in the 3D view.
 
 ![Packing methanol and water](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_md_system_builder/main/docs/images/pack.png)
@@ -106,4 +108,4 @@ The cell is kept in the `moleditpy_cell` property (`{"lattice": [[...],[...],[..
 
 -----
 
-*This page documents **MD System Builder v0.3.7**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MD System Builder v0.3.8**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

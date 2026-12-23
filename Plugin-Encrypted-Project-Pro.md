@@ -21,7 +21,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 1. Choose `File ▸ Export ▸ Encrypted Project Pro (.pmeecp)...`.
 2. Add **Password**, enter and confirm a password, and save — or add key-based methods from the same dialog.
-3. Open the file through `File ▸ Import`, by drag and drop, or from the command line (`moleditpy project.pmeecp`), and supply the requested credentials.
+3. Open the file through `File ▸ Import`, by drag and drop, or from the command line (`moleditpy project.pmeecp`), and supply the requested credentials. A project that cannot be read is refused before the open one is closed, and the message names the cause, for example a wrong YubiKey PIN (1.0.2).
 
 A file has one policy: **Any one method** (any listed method opens it; add recovery alternatives here) or **All methods** (every listed method is required; losing any one makes the file unrecoverable). Up to eight methods can be listed; use independent credentials for each. There is no backdoor, password reset or automatic recovery, so keep backups of your keys and files.
 
@@ -55,4 +55,4 @@ AES-256-GCM authenticates the encrypted project and its header, with a fresh ran
 
 -----
 
-*This page documents **Encrypted Project Pro v1.0.1**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Encrypted Project Pro v1.0.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

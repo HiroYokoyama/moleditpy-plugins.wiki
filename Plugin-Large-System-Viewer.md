@@ -2,6 +2,9 @@
 
 **Large System Viewer** handles large systems inside MoleditPy's own 3D view: proteins drawn as ribbons, solvated MD boxes of hundreds of thousands of atoms, and multi-frame PDB / GRO / XYZ / SDF trajectories with playback.
 
+> [!WARNING]
+> **Upgrade to v1.2.1 if you used v1.2.0 or earlier.** Earlier versions read some files wrongly without a message: in PDB trajectories with `CRYST1` before `MODEL` (GROMACS `trjconv`) each frame had the box of the next one, every alternate location was loaded as an extra atom, and Si, Fe, Cu, Pt, Al, Au and Ag in GRO files became S, F, C, P or no element. Load such files again. A project saved from a PDB file with alternate locations does not reconnect to its trajectory, because the number of atoms changed.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_large_system_viewer`](https://github.com/HiroYokoyama/moleditpy_large_system_viewer) |
@@ -26,7 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It is require
 - **Representations**: Ball and Stick, Spacefill, Licorice, Surface, Ribbon, Ribbon + Ligands. Ribbons are coloured by secondary structure, rainbow from N to C terminus, by chain, or one colour, with ribbon and atom opacity. **Surface** (from 1.1.0) is a sampled van der Waals envelope, recomputed for each frame and on a coarser grid for large boxes.
 - **Named selections** (from 1.1.0): on the **Selections** tab, type an expression such as `resname POPC`, `water`, `chain A and resid 12-20` or `element N`, optionally followed by `as <name>`. Each group can be shown or hidden and given its own representation, opacity and colour, so the solvent can be made translucent or a Surface, or a ligand drawn as coloured spacefill over a ribbon. When groups overlap, the most recently customised one wins. In Ribbon mode a new group without protein atoms (water, ligands, ions) starts in the ligand style so it is visible at once. Projects remember the groups.
 - **Camera views** (from 1.1.0): **View ▸ Along Axis ▸ From +X / +Y / +Z** looks at the current centre from a positive axis, keeping the zoom. **View ▸ Toggle Orthographic Projection** switches MoleditPy's own Projection Mode setting (Settings ▸ 3D), so the choice survives redraws, stays in step with the settings dialog and is saved.
-- **Trajectories**: multi-model PDB, GRO, multi-frame XYZ and multi-record SDF play with first / previous / play / next / last, a slider, frame rate, step and loop (with dark-mode-adapted playback icons from 1.0.2–1.0.3). PDB, GRO and XYZ frames are read lazily from a memory-mapped file, so long trajectories are never loaded whole; SDF records are read into memory when the file opens.
+- **Trajectories**: multi-model PDB, GRO, multi-frame XYZ and multi-record SDF play with first / previous / play / next / last, a slider, frame rate, step and loop (with dark-mode-adapted playback icons from 1.0.2–1.0.3). PDB, GRO and XYZ frames are read lazily from a memory-mapped file, so long trajectories are never loaded whole; SDF records are read into memory when the file opens. Of the alternate locations in a PDB file the most occupied one is loaded, formal charges and insertion codes are read, and a blank coordinate field is an error (1.2.1).
 - **Frame titles**: each frame's title, the XYZ comment line or the SDF molecule name, is shown beside the frame counter in the toolbar (shortened, with the full text in its tooltip), below the frame number in the Frames group (selectable) and in the status bar.
 - **Save GIF**: the toolbar and the Frames group write the frames as an animated GIF, with the frames per second, a frame step, a transparent background and High Quality (an adaptive palette per frame), the same options as ORCA Result Analyzer's GIF export.
 - **Linked to MoleditPy**: the paused frame is written into the current molecule, so measurement, 3D image export and other plugins work on it. Files above the view-only limit (50,000 atoms by default) are shown by the plugin alone.
@@ -87,4 +90,4 @@ Projects (`.pmeprj`) remember the trajectory file, frame, representation and nam
 
 -----
 
-*This page documents **Large System Viewer v1.2.0**, and was last updated on 2026-12-22. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Large System Viewer v1.2.1**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
