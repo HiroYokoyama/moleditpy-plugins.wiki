@@ -3,6 +3,8 @@
 **ADF Input Generator** は、MoleditPy で開いている分子から [ADF](https://www.scm.com/product/adf/) エンジン用の AMS 入力ファイルを書き出し、入力全体をプレビューします。AMS2020 から必要な AMS ドライバー形式を使い、`Task` 行、原子と全電荷の `System` ブロック、基底関数と XC 汎関数の `Engine ADF` ブロックを書きます。
 
 > [!WARNING]
+> **v0.1.2 以前をお使いの方は v0.1.3 へ更新してください。** 以前のバージョンでは、XYZ Editor のゴースト原子が実際の原子として書き出されていました。その入力による counterpoise 計算はやり直してください。凍結内殻を使った HF と混成汎関数の結果は、全電子基底のつもりではなかったか確認してください。
+>
 > **v0.1.1 以前をお使いの方は v0.1.2 へ更新してください。** 以前のバージョンでは、電荷と多重度を手で設定しない限り、イオンやラジカルも中性の閉殻分子として書き出されていました。また、ADF のマニュアルが凍結内殻を認めていない TPSS、TPSSh、SSB-D の構造最適化で、凍結内殻が残っていました。該当する入力は作り直してください。
 
 | | |
@@ -26,8 +28,8 @@
 - **基底関数**：マニュアルにある Slater 型の一覧（SZ〜QZ4P と AUG/、ET/、Corr/、POLTDDFT/ 系）と凍結内殻の設定。
 - **XC 汎関数**：Hartree-Fock、LDA、マニュアルにある GGA、混成汎関数、TPSS/TPSSh、LibXC の一部（M06 系、CAM-B3LYP、HSE06、ωB97X など）。LibXC を選ぶと、マニュアルの要求どおり全電子基底に切り替えます。TPSS、TPSSh と SSB-D の構造最適化も全電子になります（0.1.2）。
 - **分散補正**：D3、D3-BJ、D4、dDsC、UFF、MBD、旧 DFT-D。
-- **電荷と多重度**は分子から取り、開殻には `Unrestricted` と `SpinPolarization` を付けます。
-- **詳細設定**：数値精度、相対論（既定は ZORA スカラー）、SCF と最適化の収束、TDDFT の励起。
+- **電荷と多重度**は分子から取り、開殻には `Unrestricted` と `SpinPolarization` を付けます。あり得ない組み合わせは断り、XYZ Editor のゴースト原子は `Gh.C` の形で書きます（0.1.3）。
+- **詳細設定**：数値精度、相対論（既定は ZORA スカラー）、SCF と最適化の収束、TDDFT の励起。X2C と RA-X2C は全電子基底の一点計算だけに使えます（0.1.3）。
 - 原子の一覧はダイアログで編集できるので、分子を読み込まずに入力を書いたり直したりもできます。
 
 プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。
@@ -49,4 +51,4 @@
 
 -----
 
-*このページは **ADF Input Generator v0.1.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ADF Input Generator v0.1.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

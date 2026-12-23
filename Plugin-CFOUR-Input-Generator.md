@@ -2,6 +2,9 @@
 
 **CFOUR Input Generator** writes [CFOUR](https://www.cfour.de/) input (`ZMAT`) from the molecule open in MoleditPy, with a live preview of the complete input. **Submit to Cluster...** hands the saved file to [Job Manager](./Plugin-Job-Manager) when it is installed.
 
+> [!WARNING]
+> **Upgrade to v0.1.3 if you used v0.1.2 or earlier.** In earlier versions, a window left open while the molecule was edited saved the old structure, and one that showed "No molecule is loaded" could save a water molecule. Check the atoms of such inputs.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_cfour_input_generator`](https://github.com/HiroYokoyama/moleditpy_cfour_input_generator) |
@@ -21,10 +24,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - **Jobs**: single point, geometry optimization (`GEO_METHOD`, `GEO_CONV`, `GEO_MAXCYC`, `GEO_MAXSTEP`) and harmonic frequencies (`VIB=ANALYTIC`, `EXACT` or `FINDIF` with the finite-difference options).
 - **Methods (`CALC`)**: HF, MP2 to MP4, CCD, CCSD, CCSD(T), CCSD[T], CCSDT and the CCSDT-n family, CC2, CC3, QCISD(T), CID, CISD, LCCD, LCCSD, UCC(4).
-- **Basis sets**: Pople, Dunning-Huzinaga, correlation-consistent (PVXZ, PCVXZ, AUG-PVXZ, D-AUG-PVXZ and the cc- spellings) and ANO sets.
+- **Basis sets**: Pople, Dunning-Huzinaga, correlation-consistent (PVXZ, PCVXZ, AUG-PVXZ, D-AUG-PVXZ and the cc- spellings) and ANO sets. Another name can be typed if your `GENBAS` has it (0.1.3).
 - **State**: charge and multiplicity from the molecule (UHF by default for open shells, ROHF selectable), `PROPS`, `FROZEN_CORE`, `SYMMETRY`, `SPHERICAL`.
 - **Convergence and resources**: SCF and CC convergence and iterations, `LINEQ_CONV`, `ABCDTYPE`, `CC_PROGRAM`, `MEMORY_SIZE`.
-- Coordinates are Cartesian in Ångström.
+- Coordinates are Cartesian in Ångström. CFOUR cannot optimize a geometry given that way, and frequencies may not run: replace the geometry section by a Z-matrix for those jobs. The window says so.
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
 
@@ -47,4 +50,4 @@ CFOUR's documentation states that Cartesian input supports only single points, a
 
 -----
 
-*This page documents **CFOUR Input Generator v0.1.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CFOUR Input Generator v0.1.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
