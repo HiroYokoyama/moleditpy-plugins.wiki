@@ -31,7 +31,7 @@ The plugin takes whatever the 3D view shows, so it works with other plugins with
 
 The pasted model keeps the current viewing direction, colors, gloss and opacity. PowerPoint has only perspective cameras, so a parallel-projection view is pasted with a narrow field of view (10° by default).
 
-Text labels, 2D overlays, point sprites and volume renderings have no mesh and are left out. The status bar reports how many objects were skipped.
+Text labels, 2D overlays, point sprites and volume renderings have no mesh and are left out. The status bar reports how many objects were skipped. Atoms and bonds drawn by [Large System Viewer](./Plugin-Large-System-Viewer) have no mesh either; a message says so (1.0.3).
 
 -----
 
@@ -95,4 +95,4 @@ Colors are converted from sRGB to the linear values glTF requires. Without this 
 
 -----
 
-*This page documents **Paste 3D to PowerPoint v1.0.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Paste 3D to PowerPoint v1.0.3**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

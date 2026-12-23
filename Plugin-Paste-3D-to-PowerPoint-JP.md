@@ -31,7 +31,7 @@
 
 貼り付けたモデルは、画面の向き・色・光沢・透明度を保ちます。PowerPoint には透視投影のカメラしかないため、平行投影の画面は狭い視野角（既定 10°）で再現します。
 
-文字ラベル、2D のオーバーレイ、点表示、ボリューム表示はメッシュを持たないため書き出しません。書き出さなかった数はステータスバーに表示されます。
+文字ラベル、2D のオーバーレイ、点表示、ボリューム表示はメッシュを持たないため書き出しません。書き出さなかった数はステータスバーに表示されます。[Large System Viewer](./Plugin-Large-System-Viewer-JP) が描く原子と結合にもメッシュがないため書き出せず、その旨を表示します（1.0.3）。
 
 -----
 
@@ -95,4 +95,4 @@
 
 -----
 
-*このページは **Paste 3D to PowerPoint v1.0.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Paste 3D to PowerPoint v1.0.3** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

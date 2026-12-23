@@ -31,7 +31,7 @@ The plugin takes whatever the 3D view shows, so it works with other plugins with
 
 Lines and wireframes become tubes as thick as they look on screen. Colors are converted from sRGB to the linear values glTF requires, so the model does not look washed out.
 
-Text labels, 2D overlays, point sprites and volume renderings have no mesh and are left out. The status bar reports how many objects were skipped.
+Text labels, 2D overlays, point sprites and volume renderings have no mesh and are left out. The status bar reports how many objects were skipped. Atoms and bonds drawn by [Large System Viewer](./Plugin-Large-System-Viewer) have no mesh either; a message says so (1.0.3).
 
 -----
 
@@ -78,4 +78,4 @@ One glTF unit is one angstrom. Scale the model in the target program if it needs
 
 -----
 
-*This page documents **glTF Exporter v1.0.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **glTF Exporter v1.0.3**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

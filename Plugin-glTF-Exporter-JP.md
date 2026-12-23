@@ -31,7 +31,7 @@
 
 線とワイヤーフレームは、画面上の太さの管になります。色は sRGB から glTF が求める線形値に変換するため、白っぽく褪せて見えることはありません。
 
-文字ラベル、2D オーバーレイ、点スプライト、ボリュームレンダリングにはメッシュがないため書き出されません。省いた数はステータスバーに表示されます。
+文字ラベル、2D オーバーレイ、点スプライト、ボリュームレンダリングにはメッシュがないため書き出されません。省いた数はステータスバーに表示されます。[Large System Viewer](./Plugin-Large-System-Viewer-JP) が描く原子と結合にもメッシュがないため書き出せず、その旨を表示します（1.0.3）。
 
 -----
 
@@ -78,4 +78,4 @@ glTF の 1 単位は 1 Å です。別の大きさが必要なら、読み込み
 
 -----
 
-*このページは **glTF Exporter v1.0.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **glTF Exporter v1.0.3** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

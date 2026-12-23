@@ -3,6 +3,8 @@
 **Blender Export Pro** generates stylized, artistically deformed 3D scenes for [Blender](https://www.blender.org/) by writing standalone Blender Python (`bpy`) scripts, supported by 36 bundled presets and a real-time live preview style within MoleditPy.
 
 > [!WARNING]
+> **Upgrade to v2.0.3 if you used v2.0.2 or earlier.** Export these again: `.glb` and `.usda` models with a metallic, glass or glowing material (the material was missing) and scripts, whose colors were too pale; scripts of selected atoms with index labels (the numbers were wrong); and exports made after atoms were deleted while sizes, colors or hiding were set for single atoms, bonds or rings. Distances and angles measured in the styled preview after an optimization used the old coordinates. Pictures look different from before: colors are stronger, and the light grows with the size of the molecule.
+>
 > **Upgrade to v2.0.2 if you used v2.0.1 or earlier.** Earlier versions wrote double, triple and aromatic bonds as single ones in `.glb` and `.usda` files, dropped or spread per-atom colors in the Blender script, and could overwrite a project's stored style with the values of the previous one when the panel had been open. Export such models and scripts again; an overwritten style has to be set and saved again.
 
 | | |
@@ -43,10 +45,10 @@ Choose from 36 production presets spanning scientific, artistic, and whimsical a
 
 The dialog organizes fine-grained scene controls across dedicated tabs:
 - **Presets**: Browse, preview, and load presets, or save custom configurations as JSON.
-- **Atoms**: Radii scaling, subdivisions, vertex beveling, and organic shape deformations.
+- **Atoms**: Radii scaling, subdivisions, vertex beveling, and organic shape deformations. Settings for single atoms, bonds and rings belong to the molecule they were made for, and are not used while its atoms have changed (2.0.3).
 - **Bonds**: Cylinder thickness, dual-tone coloring, tapering, and curved spline options. Multiple bonds are drawn with two or three lines in `.glb` and `.usda` files too (2.0.2); untick **Render double/triple bonds** for single cylinders.
 - **Deformation**: Random jiggle, lattice squash/stretch, hand-drawn wiggles, and mesh noise.
-- **Material**: Principled BSDF shaders, roughness, metallic, subsurface scattering (SSS), transmission/glass, emission, and toon outlines.
+- **Material**: Principled BSDF shaders, roughness, metallic, subsurface scattering (SSS), transmission/glass, emission, and toon outlines. `.glb` files carry the material too; the status bar names what a file format cannot hold (2.0.3).
 - **Scene & Export**: Camera focal length, multi-light studio setups, HDRI environment lighting, render engine selection (Eevee / Cycles), and output resolution.
 
 -----
@@ -66,4 +68,4 @@ The plugin registers a custom 3D rendering style named **Blender Export Pro (Pre
 
 -----
 
-*This page documents **Blender Export Pro v2.0.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Blender Export Pro v2.0.3**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

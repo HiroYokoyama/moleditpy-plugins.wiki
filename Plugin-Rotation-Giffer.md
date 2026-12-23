@@ -30,14 +30,14 @@ Like Auto Rotator, Rotation Giffer mathematically orbits the **camera** around t
 - **Rotation axes**: Orbit around absolute Global axes ($X, Y, Z$) or relative View axes (Roll, Pitch/Elevation, Yaw/Azimuth).
 - **Direction**: Toggle forward or reverse orbital direction.
 - **Total rotation angle**: Adjustable from $10^\circ$ to $3600^\circ$ (multiple full rotations).
-- **Frame count and framerate**: Customize total frame count (e.g. 36, 72, 120 frames) and playback FPS (frames per second) to balance file size against fluid motion. The FPS setting applies to every GIF (2.0.1).
+- **Frame count and framerate**: Customize total frame count (e.g. 36, 72, 120 frames) and playback FPS (frames per second) to balance file size against fluid motion. The FPS setting applies to every GIF (2.0.1). The speed goes up to 50 FPS and is rounded to the nearest one a GIF can store, in steps of 1/100 s (2.0.2). **Cancel** stops a run without writing a file.
 - **Resolution**: Independent width and height controls.
 
 -----
 
 ## 3. Image quality and transparency
 
-- **Super Sample Anti-Aliasing (SSAA)**: Renders frames internally at higher resolution before downsampling, eliminating jagged edges on bonds and atom spheres.
+- **Super Sample Anti-Aliasing (SSAA)**: Renders frames internally at higher resolution before downsampling, eliminating jagged edges on bonds and atom spheres. The smoothing of the main view is restored afterwards; with 2.0.1 or earlier, pictures of the main view saved after making a GIF may have jagged edges.
 - **Adaptive color quantization**: Employs optimized 256-color palette quantization to eliminate banding artifacts common in standard GIF encoders.
 - **Transparent backgrounds**: Generates masked GIFs with true transparency, allowing seamless embedding into slides, websites, or publications.
 
@@ -52,4 +52,4 @@ Like Auto Rotator, Rotation Giffer mathematically orbits the **camera** around t
 
 -----
 
-*This page documents **Rotation Giffer v2.0.1**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Rotation Giffer v2.0.2**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
