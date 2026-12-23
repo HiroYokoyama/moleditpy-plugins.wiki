@@ -44,6 +44,8 @@
 
 ## 3. セキュリティとファイルの扱い
 
+1.1.0 から、`.pmeecp` から開いたプロジェクトを MoleditPy の Save や Save As で暗号化なしの `.pmeprj` に保存しようとすると、先に確認します。以前のバージョンは確認なしに保存していました。
+
 AES-256-GCM で暗号化したプロジェクトとヘッダーを認証し、書き出しのたびに新しい乱数のデータ鍵とナンスを使います。Any モードでは各手段がデータ鍵を独立にラップし、All モードでは独立した XOR 分割をラップします。パスワードは scrypt（N=131072, r=8, p=1）と 16 バイトの乱数ソルト、公開鍵は RSA-OAEP-SHA256、またはエフェメラルな X25519/P-256 鍵共有と HKDF-SHA256 を使います。ヘッダーにはポリシー、手段の種類、ソルト、ナンス、鍵の指紋、YubiKey の識別情報を平文で記録し、プロジェクトのデータとプラグインの状態は暗号化します。パスワード、PIN、秘密鍵、鍵ファイルは保存しません。ファイルはプロジェクト JSON 64 MiB、ヘッダー 64 KiB までです。
 
 -----
@@ -55,4 +57,4 @@ AES-256-GCM で暗号化したプロジェクトとヘッダーを認証し、�
 
 -----
 
-*このページは **Encrypted Project Pro v1.0.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Encrypted Project Pro v1.1.0** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -2,6 +2,9 @@
 
 **MD Trajectory Viewer** は、分子動力学の軌跡を MoleditPy で再生します。GROMACS の **XTC** と **TRR**、CHARMM / NAMD / OpenMM の **DCD** を、構造ファイル（**GRO** または **PDB**）と組み合わせて [Large System Viewer](./Plugin-Large-System-Viewer-JP) で表示します。読み込みは Python と numpy だけで行い、GROMACS も MDAnalysis も要りません。
 
+> [!WARNING]
+> **v0.1.5 以前をお使いの方は v0.1.6 へ更新してください。** 開いている構造の原子数が合えば、別のフォルダの構造でも使っていたため、軌跡が別の系の元素と結合で表示されることがありました。該当する軌跡は開き直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_md_trajectory_viewer`](https://github.com/HiroYokoyama/moleditpy_md_trajectory_viewer) |
@@ -41,7 +44,7 @@
 | `.trr` | GROMACS | 単精度・倍精度。速度や力だけのフレームは飛ばす | フレームごと、三斜晶も可 | フレームごと |
 | `.dcd` | CHARMM、NAMD、OpenMM、X-PLOR、MDAnalysis | 単精度。どちらのバイト順も、固定原子、4 次元ファイルも可 | 書かれていればフレームごと | ヘッダー（ISTART、NSAVC、DELTA）から |
 
-構造ファイル（`.gro`、または `.pdb` / `.ent` の最初のモデル）から元素、名前、残基、結合を取り、軌跡からは座標だけを取ります。原子数が合う最初のものを次の順で選びます。Large System Viewer で開いている構造、軌跡と同じ名前のファイル（`run.xtc` → `run.gro`）、GROMACS でよく使う名前（`md`、`confout`、`prod`、`npt`、`nvt`、`em`、`conf` など）、最後にフォルダ内のほかの構造ファイルです。
+構造ファイル（`.gro`、または `.pdb` / `.ent` の最初のモデル）から元素、名前、残基、結合を取り、軌跡からは座標だけを取ります。原子数が合う最初のものを次の順で選びます。Large System Viewer で開いている構造、軌跡と同じ名前のファイル（`run.xtc` → `run.gro`）、GROMACS でよく使う名前（`md`、`confout`、`prod`、`npt`、`nvt`、`em`、`conf` など）、最後にフォルダ内のほかの構造ファイルです。開いている構造が別のフォルダのもので、軌跡と同じ名前の構造ファイルがあるときは、そのファイルを使います（0.1.6）。
 
 -----
 
@@ -82,4 +85,4 @@
 
 -----
 
-*このページは **MD Trajectory Viewer v0.1.5** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MD Trajectory Viewer v0.1.6** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

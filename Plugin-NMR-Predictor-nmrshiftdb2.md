@@ -3,6 +3,8 @@
 **NMR Predictor (nmrshiftdb2)** estimates 1H and 13C chemical shifts from 2D or 3D structures using bundled nmrshiftdb2 experimental data and an original Python + RDKit reference search. It offers solvent selection, reference ranges and counts, estimated couplings, an interactive spectrum and synchronized 3D atom highlighting. Everything runs locally; no Java runtime or first-run data generation is required.
 
 > [!WARNING]
+> **Upgrade to v4.1.0 if you used v4.0.5 or earlier.** The two equal groups on the nitrogen of a tertiary amide, and on the carbon of a C=N, got one averaged 13C shift (the methyls of DMF are now 31.0 and 36.1 ppm instead of 33.6 for both). Predict such compounds again.
+>
 > **Upgrade to v4.0.5 if you used v4.0.4 or earlier.** The two methyls of (CH3)2C=CHR and other pairs of equal groups on a double bond got one averaged 13C shift, although they differ by about 8 ppm (2-methyl-2-butene is now 17.9 and 25.7 ppm). Predict terpenes, prenyl and isopropylidene compounds again. Multiplets of aromatic rings with ortho and meta couplings were averaged too.
 
 | | |
@@ -54,7 +56,7 @@ All carbon-bound protons on one carbon receive the same group estimate. Individu
 
 ## 4. Coupling estimates
 
-nmrshiftdb2 predicts shifts only. The multiplicities and J values come from `coupling.py`, a small rule-based module shared with [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) (its version is shown in the About box): geminal 12 Hz (=CH2 2 Hz), vicinal 7 Hz across a freely rotating bond, a Karplus curve on the 3D dihedral across ring bonds, alkene cis 10 / trans 17 Hz, aromatic ortho 7.5 / meta 1.5 Hz, aldehyde 2.5 Hz, and for $^{13}\mathrm{C}$ the $^{1}\mathrm{H}$-coupled multiplicity with $^{1}J_{\mathrm{CH}}$ (125 / 157 / 159 / 249 Hz by hybridisation, plus heteroatom increments). OH/NH/SH protons are treated as exchanging. These are typical values for orientation, drawn first-order — not a fit to a measured spectrum. See the [CASCADE page](./Plugin-NMR-Predictor-CASCADE#3-coupling-estimates) for the full table.
+nmrshiftdb2 predicts shifts only. The multiplicities and J values come from `coupling.py`, a small rule-based module shared with [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) (its version is shown in the About box): geminal 12 Hz (=CH2 2 Hz), vicinal 7 Hz across a freely rotating bond, a Karplus curve on the 3D dihedral across ring bonds, alkene cis 10 / trans 17 Hz, aromatic ortho 7.5 / meta 1.5 Hz, aldehyde 2.5 Hz, and for $^{13}\mathrm{C}$ the $^{1}\mathrm{H}$-coupled multiplicity with $^{1}J_{\mathrm{CH}}$ (125 / 157 / 159 / 249 Hz by hybridisation, plus heteroatom increments). OH/NH/SH protons are treated as exchanging. These are typical values for orientation, drawn first-order — not a fit to a measured spectrum. See the [CASCADE page](./Plugin-NMR-Predictor-CASCADE#3-coupling-estimates) for the full table. The groups on an amide nitrogen or a C=N are told apart by their position in the 3D structure; the reference data for them are few, and almost none exist for 1H (4.1.0).
 
 -----
 
@@ -73,4 +75,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **NMR Predictor (nmrshiftdb2) v4.0.5**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NMR Predictor (nmrshiftdb2) v4.1.0**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

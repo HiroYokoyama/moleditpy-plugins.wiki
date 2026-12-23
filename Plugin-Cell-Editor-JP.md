@@ -31,6 +31,7 @@
 - **直接ドラッグ**：メインの 3D ビューで原子をつかみ、カメラ面内で動かします。空間群があるときは、生成された原子を動かすと元の原子が動き、等価な原子がすべて追従します。離すと1回の元に戻す操作として確定し、Esc で取り消します。
 - **構造の操作**：単位胞への平行移動・回転、軸への合わせ込み、単位胞内への折り返し、境界で分かれた分子の復元、クリックによる原子の削除。
 - **原子・結合・グループの編集**：非対称単位の表（分率座標または直交座標。0.5.0 から行選択で原子と対称等価原子を 3D で強調表示）、元素置換（**Replace Element**）、距離による自動検出付きの結合エディター、つながった1分子だけの平行移動と回転。
+- **Move atoms with the cell** は、P 1 以外の空間群では既定でオンです（0.6.0）。格子定数を変えても分率座標が保たれ、原子は特殊位置に留まります。
 - **Build タブ**（0.4.0）：結晶プロトタイプ（sc、fcc、bcc、hcp、diamond、rocksalt、zincblende、CsCl、fluorite、wurtzite、perovskite、rutile、graphene、h-BN）、**Find Symmetry**（spglib）、基本セル・Niggli セル、整数スーパーセル行列、任意の軸に真空層を置く `(hkl)` スラブ作成。
 - **スーパーセル表示**：na × nb × nc に並べて表示するか、**Apply Supercell as New Cell** で並べた構造を P 1 の作業セルにします（10,000 原子まで）。10,000 原子を超える表示は断ります（0.5.7）。
 - **入出力形式**：CIF、POSCAR/CONTCAR、拡張 XYZ の読み込み、および CIF（空間群と非対称単位のサイト付き）、POSCAR、Quantum ESPRESSO カード、拡張 XYZ の書き出し（0.4.0）。
@@ -58,4 +59,4 @@
 
 -----
 
-*このページは **Cell Editor v0.5.7** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Cell Editor v0.6.0** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -3,6 +3,8 @@
 **Molpro Input Generator** writes [Molpro](https://www.molpro.net/) input files (`.com`) for the molecule open in the editor. It follows the other non-Pro input generators (Psi4, NWChem, MOPAC): grouped settings, charge and multiplicity taken from the molecule, an editable preview, presets, **Save Input File...**, and **Submit to Cluster...** when [Job Manager](./Plugin-Job-Manager) is installed.
 
 > [!WARNING]
+> **Upgrade to v0.1.4 if you used v0.1.3 or earlier.** Earlier versions wrote the ghost atoms of the XYZ Editor (`H:`, `H-Bq`, `Bq`) as real atoms with nucleus and electrons, without a warning. Redo counterpoise and NICS calculations made that way.
+>
 > **Upgrade to v0.1.3 if you used v0.1.2 or earlier.** In earlier versions, CASSCF, MRCI and EOM-CCSD inputs of symmetric molecules made with `symmetry,nosym` switched off (it is on by default) put all orbitals and states in the first irrep. Redo such runs. A window left open while the molecule was edited saved the old structure: check such inputs.
 
 | | |
@@ -26,7 +28,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **DFT functionals**: B3LYP, B3LYP3, BLYP, BP86, PBE, PBE0, TPSS, TPSSh, M06, M06-2X, M06-L. In Molpro, B3LYP uses VWN5; B3LYP3 is the VWN3 form that Gaussian calls B3LYP (0.1.3).
 - **Basis sets**: cc-pVXZ, aug-cc-pVXZ, cc-pVXZ-F12, def2 (written under Molpro's short names SV(P), SVP, TZVP, ...) and Pople sets.
 - **Jobs**: single point, optimization (`OPTG`), optimization + frequencies, transition-state search, EOM-CCSD excitations. EOM-CCSD is for closed shells only.
-- **Options**: density fitting (`DF-`), COSMO (HF/DFT), Mulliken populations, dipole/quadrupole properties, `GPRINT`, memory, `symmetry,nosym`.
+- **Options**: density fitting (`DF-`), COSMO (HF/DFT), Mulliken populations, dipole/quadrupole properties, `GPRINT`, memory, `symmetry,nosym`. Ghost atoms of the XYZ Editor cannot be written: the plugin says so and saves nothing (0.1.4).
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
 
@@ -47,4 +49,4 @@ Only keywords checked against the program's official manual are written; the rep
 
 -----
 
-*This page documents **Molpro Input Generator v0.1.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molpro Input Generator v0.1.4**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

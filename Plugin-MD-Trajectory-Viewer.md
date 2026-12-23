@@ -2,6 +2,9 @@
 
 **MD Trajectory Viewer** plays molecular dynamics trajectories in MoleditPy: GROMACS **XTC** and **TRR**, and CHARMM / NAMD / OpenMM **DCD**, shown with their **GRO** or **PDB** structure file in the [Large System Viewer](./Plugin-Large-System-Viewer). The readers are pure Python and numpy; neither GROMACS nor MDAnalysis is needed.
 
+> [!WARNING]
+> **Upgrade to v0.1.6 if you used v0.1.5 or earlier.** A trajectory could be shown with the elements and bonds of another system: the open structure was used whenever its number of atoms matched, even from another folder. Open such trajectories again.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_md_trajectory_viewer`](https://github.com/HiroYokoyama/moleditpy_md_trajectory_viewer) |
@@ -41,7 +44,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 | `.trr` | GROMACS | single or double precision; frames with only velocities or forces are skipped | per frame, triclinic | per frame |
 | `.dcd` | CHARMM, NAMD, OpenMM, X-PLOR, MDAnalysis | single precision; either byte order, fixed atoms, 4D files | per frame when written | from the header (ISTART, NSAVC, DELTA) |
 
-The structure file (`.gro`, or the first model of a `.pdb` / `.ent`) supplies elements, names, residues and bonds; only the coordinates come from the trajectory. It is chosen in this order, taking the first with the right atom count: the structure already open in the Large System Viewer, a file with the trajectory's name (`run.xtc` → `run.gro`), the usual GROMACS names (`md`, `confout`, `prod`, `npt`, `nvt`, `em`, `conf`, ...), then any other structure file in the folder.
+The structure file (`.gro`, or the first model of a `.pdb` / `.ent`) supplies elements, names, residues and bonds; only the coordinates come from the trajectory. It is chosen in this order, taking the first with the right atom count: the structure already open in the Large System Viewer, a file with the trajectory's name (`run.xtc` → `run.gro`), the usual GROMACS names (`md`, `confout`, `prod`, `npt`, `nvt`, `em`, `conf`, ...), then any other structure file in the folder. When the open structure is from another folder and the trajectory has a structure file of its own name, that file is used (0.1.6).
 
 -----
 
@@ -82,4 +85,4 @@ The full specification is [`docs/TRAJECTORY_API.md`](https://github.com/HiroYoko
 
 -----
 
-*This page documents **MD Trajectory Viewer v0.1.5**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MD Trajectory Viewer v0.1.6**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

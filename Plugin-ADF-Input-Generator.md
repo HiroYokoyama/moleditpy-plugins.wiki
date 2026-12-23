@@ -25,7 +25,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 1. What it writes
 
 - **Jobs**: single point, geometry optimization and frequencies. Frequencies are written the documented way, `Task SinglePoint` plus `Properties NormalModes Yes`; AMS has no `Task Frequencies`.
-- **Basis sets**: the documented Slater-type list (SZ to QZ4P and the AUG/, ET/, Corr/ and POLTDDFT/ families) with the frozen-core setting.
+- **Basis sets**: the documented Slater-type list (SZ to QZ4P and the AUG/, ET/, Corr/ and POLTDDFT/ families) with the frozen-core setting. Choosing Hartree-Fock or a hybrid sets the frozen core to None (0.1.4); do not compare energies with and without a frozen core.
 - **XC functionals**: Hartree-Fock, LDA, the documented GGAs, hybrids, TPSS/TPSSh and a LibXC subset (M06 family, CAM-B3LYP, HSE06, ωB97X, ...); a LibXC choice switches to an all-electron basis, as the manual requires. TPSS, TPSSh and SSB-D optimizations are all-electron too (0.1.2).
 - **Dispersion**: D3, D3-BJ, D4, dDsC, UFF, MBD or the old DFT-D.
 - **Charge and multiplicity** from the molecule; open shells get `Unrestricted` and `SpinPolarization`. Impossible combinations are refused, and ghost atoms of the XYZ Editor are written as `Gh.C` (0.1.3).
@@ -51,4 +51,4 @@ Only keywords checked against the program's official manual are written; the rep
 
 -----
 
-*This page documents **ADF Input Generator v0.1.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ADF Input Generator v0.1.4**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

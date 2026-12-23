@@ -63,6 +63,7 @@
 ## 利用上の注意
 
 - 入力は C1 で書き出し、対称性は探しません。
+- マニュアルにない組み合わせ（ROHF での `TDDFT=EXCITE`、UHF での結合クラスター、CCSD と CR-CCL 以外の ROHF 結合クラスター）には注意を表示します。保存はできます（1.0.4）。
 - ほかの対称性、`COORD=HINT`、`ZMTMPC`、`PRINAXIS`、`FRAGONLY` を含む入力を読み込むと、テキストとしては編集できますが構造は描きません。
 - GAMESS にはスキャンのキーワードがなく、このプラグインには拘束の表もないため、どちらもありません。標準のビルドに NBO がないため、NBO の項目もありません。
 - 原子ごとの基底を持つ `$DATA` は読み込めますが、ウィンドウが書くのは `$BASIS` だけです。
@@ -77,4 +78,4 @@
 
 -----
 
-*このページは **GAMESS Input Generator Pro v1.0.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GAMESS Input Generator Pro v1.0.4** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -26,7 +26,7 @@
 
 - **計算の種類**：一点計算、構造最適化、調和振動数、最適化に続く振動数計算。
 - **モデル**：公開されているすべての OrbMol モデル。OrbMol-v2（学習した長距離クーロン項を追加、既定）、OrbMol-v1 conservative（力は厳密なエネルギー勾配）、OrbMol-v1 direct（最速。力は直接予測）。
-- **精度**：float32-high（既定）、float32-highest、float64。
+- **精度**：Automatic（0.2.3 からの既定。振動数を含むタスクは float32-highest、ほかは float32-high）、float32-high、float32-highest、float64。
 - **得られる量**：全エネルギー（eV、Hartree、kcal/mol）、力（最大・RMS）、虚数モードに印を付けた振動数とゼロ点エネルギー。0.7.0 より後の orb-models では、OrbMol-v2 の実験的な原子電荷と、それから求めた双極子も出ます。
 - **構造最適化**：LBFGS、BFGS、FIRE（ASE）。ステップごとのエネルギーと最大の力のリアルタイムグラフ、ステップ表、Cancel 付き。最適化した座標は undo のチェックポイント付きでエディタに戻ります。
 - **振動数**：力からの数値ヘシアン。並進と回転は除去されます。
@@ -63,4 +63,4 @@ OrbMol の結果を使う場合は、Orb-v3 の論文（Rhodes et al., 2025, arX
 
 -----
 
-*このページは **OrbMol Calculator v0.2.2** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **OrbMol Calculator v0.2.3** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

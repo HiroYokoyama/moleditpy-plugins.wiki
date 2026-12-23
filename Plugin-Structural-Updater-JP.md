@@ -26,7 +26,7 @@
 
 - **既存3D構造の形状保持**:
   - 通常の変換処理では、2D側で小さな官能基を1つ変更するだけで分子全体の3D座標が再生成され、手動で合わせた二面角やドッキング配座が失われてしまいます。
-  - 本プラグインは2Dと3Dの原子IDマッピング（`_original_atom_id`）を追跡し、変更されていない骨格部分の空間座標を完全に固定します。
+  - 本プラグインは2Dと3Dの原子IDマッピング（`_original_atom_id`）を追跡し、変更されていない骨格部分の空間座標を完全に固定します。すべての原子に 3D の位置があるとき（結合距離にある金属と配位子を結んだ場合も含む）は、座標をそのまま保ち、力場計算を行いません（2026.12.24.1）。
   - 新たに追加された原子や置換基のみを局所的に埋め込みます。
 - **拘束付き力場最適化**:
   - 骨格を固定した状態で、新規追加部分のみに対して UFF / MMFF 力場による拘束付き最適化を実行し、歪みのない結合長と角度を自動形成します。
@@ -53,4 +53,4 @@
 
 -----
 
-*このページは **Structural Updater v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Structural Updater v2026.12.24.1** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

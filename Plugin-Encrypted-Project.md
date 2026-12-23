@@ -3,6 +3,8 @@
 **Encrypted Project** provides password-protected, authenticated AES-128 encryption for MoleditPy project files (`.pmeenc`), ensuring proprietary molecular designs and confidential research data remain secure on disk.
 
 > [!WARNING]
+> **Update every computer that shares `.pmeenc` files to v2026.12.24.1.** Earlier versions cannot open a file saved with it and report a wrong password. Files of earlier versions still open; save them once to give them the stronger key derivation.
+>
 > **Upgrade to v2026.12.23 if you used v2026.10.19 or earlier.** In earlier versions Ctrl+S on an open `.pmeenc` did not write it: MoleditPy offered a plain `.pmeprj`, and every later save went to that **unencrypted** file. Look for `.pmeprj` files beside your `.pmeenc` files. They may hold newer content than the encrypted file: open them, export them again with `File ▸ Export ▸ Export Encrypted (.pmeenc)...`, check that the new file opens, and then delete the plain ones.
 
 | | |
@@ -23,7 +25,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 1. Security Architecture & Features
 
 - **Fernet encryption standard**: Employs AES-128 in CBC mode with PKCS7 padding and HMAC-SHA256 authentication to guarantee confidentiality and tamper resistance.
-- **Key derivation**: Passwords are stretched into encryption keys using `PBKDF2HMAC` with SHA-256 and 100,000 iterations alongside a cryptographically secure 16-byte random salt stored in the file header.
+- **Key derivation**: Passwords are stretched into encryption keys using `PBKDF2HMAC` with SHA-256 and 1,200,000 iterations (100,000 before 2026.12.24.1) alongside a cryptographically secure 16-byte random salt. Both are stored in the file header.
 - **Seamless save interception**: When a project is loaded from or exported to a `.pmeenc` file, pressing standard `Ctrl+S` (`File ▸ Save Project`) will automatically re-encrypt and update the file using the active session key without prompting for the password again. The "Yes" answer to the unsaved-changes question does the same. While a `.pmeenc` is open, the other entry is **Save Project As (Not Encrypted)...** and warns before it writes a plain file (2026.12.23).
 - **Drag-and-drop & file association**: `.pmeenc` files can be opened via drag-and-drop or standard open dialogs, triggering a password prompt before decrypting the model into memory.
 - **Memory security & clean reset**: Clearing or resetting the document wipes the derived key and salt from memory.
@@ -67,4 +69,4 @@ Encrypted project saves preserve the existing file if writing fails. Loading che
 
 -----
 
-*This page documents **Encrypted Project v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Encrypted Project v2026.12.24.1**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

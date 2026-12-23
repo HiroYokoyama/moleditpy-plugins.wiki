@@ -44,6 +44,8 @@ Install the optional SDK in the same Python: `python -m pip install "yubikey-man
 
 ## 3. Security and file behaviour
 
+From 1.1.0, the plugin asks before MoleditPy's own Save or Save As writes a project opened from a `.pmeecp` file as an unencrypted `.pmeprj`; earlier versions wrote it without asking.
+
 AES-256-GCM authenticates the encrypted project and its header, with a fresh random data key and nonce for each export. Each method wraps the data key independently in Any mode; All mode wraps independent XOR shares. Passwords use scrypt (N=131072, r=8, p=1) with a random 16-byte salt; public keys use RSA-OAEP-SHA256 or ephemeral X25519/P-256 agreement with HKDF-SHA256. The header records the policy, method types, salts, nonces, key fingerprints and YubiKey routing in cleartext; the project data and plugin state are encrypted, and passwords, PINs, private keys and key files are never stored. Files are limited to 64 MiB of project JSON and a 64 KiB header.
 
 -----
@@ -55,4 +57,4 @@ AES-256-GCM authenticates the encrypted project and its header, with a fresh ran
 
 -----
 
-*This page documents **Encrypted Project Pro v1.0.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Encrypted Project Pro v1.1.0**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

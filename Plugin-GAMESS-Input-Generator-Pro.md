@@ -63,6 +63,7 @@ Opening a molecule with unpaired electrons, or raising the multiplicity, turns R
 ## Usage notes
 
 - Input is written under C1; the plugin does not look for symmetry.
+- A note appears for combinations the manual does not list: `TDDFT=EXCITE` with ROHF, coupled cluster with UHF, and ROHF coupled cluster other than CCSD and CR-CCL. Saving stays possible (1.0.4).
 - A loaded input with other symmetry, `COORD=HINT`, `ZMTMPC`, `PRINAXIS` or `FRAGONLY` stays editable as text but draws no structure.
 - GAMESS has no scan keyword and the plugin has no constraint table, so neither is offered; there are no NBO controls, since the standard build has no NBO.
 - `$DATA` with per-atom basis sets loads, but the window writes `$BASIS` only.
@@ -77,4 +78,4 @@ Opening a molecule with unpaired electrons, or raising the multiplicity, turns R
 
 -----
 
-*This page documents **GAMESS Input Generator Pro v1.0.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Input Generator Pro v1.0.4**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

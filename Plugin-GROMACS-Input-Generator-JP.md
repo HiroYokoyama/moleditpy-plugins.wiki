@@ -26,7 +26,7 @@
 
 ## 1. 書き出すファイル
 
-- `conf.gro`：ボックスは分子の `moleditpy_cell`（三斜晶も可）、CIF Viewer のセル、余白付きの外接ボックス、または長さと角度の直接指定から取ります。
+- `conf.gro`：ボックスは分子の `moleditpy_cell`（三斜晶も可）、CIF Viewer のセル、余白付きの外接ボックス、または長さと角度の直接指定から取ります。余白の既定値は片側 1.2 nm です（0.2.5。以前は 1.0 nm）。
 - `topol.top` と、分子タイプごとの `.itp`。
 - `em.mdp`、`nvt.mdp`、`npt.mdp`、`md.mdp`。
 - `index.ndx`：System、Protein、Water、Ion、Water_and_ions、non-Water_and_ions、Other、non-Water の各グループ。
@@ -86,4 +86,4 @@ MoleditPy は元に戻す操作とプロジェクト保存で `moleditpy_cell` �
 
 -----
 
-*このページは **GROMACS Input Generator v0.2.4** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GROMACS Input Generator v0.2.5** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

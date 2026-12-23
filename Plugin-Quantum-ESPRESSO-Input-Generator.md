@@ -38,7 +38,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 The plugin supports four structural inputs:
 
-1. **Current Molecule**: The molecule currently drawn in MoleditPy, wrapped in an orthorhombic cell with customizable vacuum padding. Ghost and dummy atoms (`Bq`, `H:` NICS probes, `*`) are left out and counted in a warning: the plane-wave codes have no ghost atoms, and writing them would add real atoms. Reading the charge from the molecule applies only to this source; a crystal from a CIF is written neutral. When the molecule carries a recorded cell (`moleditpy_cell`, written by the Cell Editor, the MD System Builder or a result analyzer) that is periodic in all three directions, that cell is used as it stands instead of a vacuum box; the molecule is never stretched, and the summary says the cell came from the molecule. A slab record is not used, as the cell is written fully periodic.
+1. **Current Molecule**: The molecule currently drawn in MoleditPy, wrapped in an orthorhombic cell with customizable vacuum padding. Ghost and dummy atoms (`Bq`, `H:` NICS probes, `*`) are left out and counted in a warning: the plane-wave codes have no ghost atoms, and writing them would add real atoms. Reading the charge from the molecule applies only to this source; a crystal from a CIF is written neutral. When the molecule carries a recorded cell (`moleditpy_cell`, written by the Cell Editor, the MD System Builder or a result analyzer) that is periodic in all three directions, that cell is used as it stands instead of a vacuum box; the molecule is never stretched, and the summary says the cell came from the molecule. A slab record is not used, as the cell is written fully periodic. New inputs take `tot_charge` and, for unpaired electrons, `nspin = 2` from the molecule; a value set by hand turns this off (0.18.0).
 2. **CIF File**: Load crystal structures directly from `.cif` files with full space-group symmetry expansion.
 3. **CIF Viewer Panel**: Seamlessly import crystal geometry from the active **CIF Viewer** panel without reopening files.
 4. **Manual cell (typed in)**: Place the open molecule in a lattice whose lengths and angles you type in. Cartesian positions are kept and folded into the cell, so only the periodic images move.
@@ -130,4 +130,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v0.17.7**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Input Generator v0.18.0**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -3,6 +3,8 @@
 **NMR Predictor (nmrshiftdb2)** は、同梱の nmrshiftdb2 実験データを独自の Python + RDKit 検索で照合し、2D・3D 分子構造から 1H・13C 化学シフトを推定します。溶媒の選択、参照値の範囲・分子数の表示、推定カップリング、対話的スペクトルと 3D 原子ハイライトに対応します。すべてローカルで動作し、Java や初回のデータ生成は不要です。
 
 > [!WARNING]
+> **v4.0.5 以前をお使いの方は v4.1.0 へ更新してください。** 第三級アミドの窒素に付く 2 つの同じ基と、C=N の炭素に付く 2 つの同じ基の 13C シフトを平均していました（DMF のメチル基は、どちらも 33.6 ppm ではなく 31.0 と 36.1 ppm になりました）。これらの化合物は予測し直してください。
+>
 > **v4.0.4 以前をお使いの方は v4.0.5 へ更新してください。** (CH3)2C=CHR の 2 つのメチル基のように、二重結合の片側に同じ基が 2 つ付く場合、実際には約 8 ppm 違う 13C シフトを平均していました（2-メチル-2-ブテンは 17.9 と 25.7 ppm になりました）。テルペン、プレニル化合物、イソプロピリデン化合物は予測し直してください。オルトとメタのカップリングを持つ芳香環の多重線も平均化されていました。
 
 | | |
@@ -54,7 +56,7 @@
 
 ## 4. カップリングの推定
 
-nmrshiftdb2 が予測するのはシフトだけです。多重度と J 値は `coupling.py` が推定します。これは [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE-JP) と共有している小さなルールベースのモジュールで、バージョンは About に表示されます。ジェミナル 12 Hz（=CH2 は 2 Hz）、自由回転する結合越しのビシナル 7 Hz、環内の結合では 3D 二面角からの Karplus 式、アルケン cis 10 / trans 17 Hz、芳香族 ortho 7.5 / meta 1.5 Hz、アルデヒド 2.5 Hz、$^{13}\mathrm{C}$ では $^{1}\mathrm{H}$ 非デカップル時の多重度と $^{1}J_{\mathrm{CH}}$（混成により 125 / 157 / 159 / 249 Hz、ヘテロ原子による増分あり）です。OH・NH・SH のプロトンは交換するものとして扱います。値は目安となる典型値で、一次近似で描いています（実測スペクトルへのフィットではありません）。全ルールの表は [CASCADE のページ](./Plugin-NMR-Predictor-CASCADE-JP) を参照してください。
+nmrshiftdb2 が予測するのはシフトだけです。多重度と J 値は `coupling.py` が推定します。これは [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE-JP) と共有している小さなルールベースのモジュールで、バージョンは About に表示されます。ジェミナル 12 Hz（=CH2 は 2 Hz）、自由回転する結合越しのビシナル 7 Hz、環内の結合では 3D 二面角からの Karplus 式、アルケン cis 10 / trans 17 Hz、芳香族 ortho 7.5 / meta 1.5 Hz、アルデヒド 2.5 Hz、$^{13}\mathrm{C}$ では $^{1}\mathrm{H}$ 非デカップル時の多重度と $^{1}J_{\mathrm{CH}}$（混成により 125 / 157 / 159 / 249 Hz、ヘテロ原子による増分あり）です。OH・NH・SH のプロトンは交換するものとして扱います。値は目安となる典型値で、一次近似で描いています（実測スペクトルへのフィットではありません）。全ルールの表は [CASCADE のページ](./Plugin-NMR-Predictor-CASCADE-JP) を参照してください。アミドの窒素や C=N に付く基は、3D 構造での位置で区別します。参照データは少なく、1H ではほとんどありません（4.1.0）。
 
 -----
 
@@ -73,4 +75,4 @@ nmrshiftdb2 が予測するのはシフトだけです。多重度と J 値は `
 
 -----
 
-*このページは **NMR Predictor (nmrshiftdb2) v4.0.5** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NMR Predictor (nmrshiftdb2) v4.1.0** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -26,7 +26,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue, and [MD Syste
 
 ## 1. Files written
 
-- `conf.gro` with the box: the molecule's `moleditpy_cell` (triclinic cells included), the CIF Viewer cell, a padded bounding box, or explicit lengths and angles.
+- `conf.gro` with the box: the molecule's `moleditpy_cell` (triclinic cells included), the CIF Viewer cell, a padded bounding box, or explicit lengths and angles. The default padding is 1.2 nm on each side (0.2.5; 1.0 nm before).
 - `topol.top` and one `.itp` per molecule type.
 - `em.mdp`, `nvt.mdp`, `npt.mdp`, `md.mdp`.
 - `index.ndx` with System, Protein, Water, Ion, Water_and_ions, non-Water_and_ions, Other and non-Water groups.
@@ -86,4 +86,4 @@ If `gmx` (or `gmx_mpi`) is on `PATH`, **Check with gmx grompp** runs `grompp` on
 
 -----
 
-*This page documents **GROMACS Input Generator v0.2.4**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GROMACS Input Generator v0.2.5**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

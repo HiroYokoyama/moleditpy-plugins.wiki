@@ -26,7 +26,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - **Tasks**: single point, geometry optimisation, harmonic frequencies, and optimisation followed by frequencies.
 - **Models**: every released OrbMol model — OrbMol-v2 (adds a learned long-range Coulomb term, the default), OrbMol-v1 conservative (forces are exact energy gradients) and OrbMol-v1 direct (fastest; forces are predicted directly).
-- **Precision**: float32-high (default), float32-highest or float64.
+- **Precision**: Automatic (default from 0.2.3: float32-highest for the tasks with frequencies, float32-high for the others), float32-high, float32-highest or float64.
 - **Properties**: total energy (eV, Hartree, kcal/mol), forces (max / RMS), and frequencies with imaginary modes marked and the zero-point energy. orb-models releases after 0.7.0 also report OrbMol-v2's experimental atomic charges and the dipole from them.
 - **Optimisation**: LBFGS, BFGS or FIRE (ASE), with a live graph of the energy and the largest force per step, a step table and Cancel. The optimised coordinates go back to the editor with an undo checkpoint.
 - **Frequencies**: numerical Hessian from the forces, with translations and rotations projected out.
@@ -63,4 +63,4 @@ If you use OrbMol results, please cite the Orb-v3 paper (Rhodes et al., 2025, ar
 
 -----
 
-*This page documents **OrbMol Calculator v0.2.2**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OrbMol Calculator v0.2.3**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

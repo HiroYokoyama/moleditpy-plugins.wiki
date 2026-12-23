@@ -44,7 +44,7 @@
 ## 3. 詳細な設定パネル
 
 タブ別に細やかなシーン調整が可能です：
-- **Presets**: プリセットの選択・プレビュー、独自設定の JSON 保存・読み込み
+- **Presets**: プリセットの選択・プレビュー、独自設定の JSON 保存・読み込み。プリセットを読み込むと外観の設定はすべて置き換わり、前のプリセットの設定は残りません（2.1.0）。
 - **Atoms**: 原子の半径スケーリング、ポリゴン分割数、頂点ベベル、有機的な変形原子・結合・環ごとの設定は、設定したときの分子に属し、原子が変わっている間は使いません（2.0.3）。
 - **Bonds**: 結合シリンダーの太さ、2色分割、テーパー、曲線スプライン結合多重結合は `.glb` と `.usda` でも 2〜3 本で描きます（2.0.2）。1 本にするには **Render double/triple bonds** のチェックを外します。
 - **Deformation**: ランダムな歪み、格子変形（スカッシュ＆ストレッチ）、手描き風の揺らぎノイズ
@@ -55,7 +55,7 @@
 
 ## 4. MoleditPy 内でのリアルタイムプレビュー
 
-本プラグインを導入すると、MoleditPy の 3D スタイル一覧に **Blender Export Pro (Preview)** が追加されます。Blender を起動することなく、原子サイズ比率、結合の分割色、芳香環プレートの幾何形状を PyVista 画面上でインタラクティブに確認しながらデザインを追い込めます。
+本プラグインを導入すると、MoleditPy の 3D スタイル一覧に **Blender Export Pro (Preview)** が追加されます。Blender を起動することなく、原子サイズ比率、結合の分割色、芳香環プレートの幾何形状を PyVista 画面上でインタラクティブに確認しながらデザインを追い込めます。2.1.0 からは、粗さ、曲げ、ねじれ、細分割、背景も表示します。床面、HDRI 画像、融合したメタボールは表示しません。
 
 -----
 
@@ -68,4 +68,4 @@
 
 -----
 
-*このページは **Blender Export Pro v2.0.3** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Blender Export Pro v2.1.0** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

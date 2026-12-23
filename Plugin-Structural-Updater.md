@@ -27,7 +27,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Preservation of carefully adjusted 3D geometries**:
   - In vanilla workflows, modifying a substituent on a 2D sketch and converting to 3D completely re-embeds and re-orients the entire molecule, wiping out customized dihedral angles or dockings.
   - Structural Updater tracks atom identity mappings (`_original_atom_id`) between 2D and 3D.
-  - When the 2D sketch is modified, it fixes the coordinates of all unchanged atoms in space and embeds only newly added atoms or modified substituents.
+  - When the 2D sketch is modified, it fixes the coordinates of all unchanged atoms in space and embeds only newly added atoms or modified substituents. If all atoms already have their 3D position, also with a new metal-ligand bond at bond distance, the coordinates stay as they are and no force field runs (2026.12.24.1).
 - **Constrained force-field relaxation**:
   - Runs constrained UFF/MMFF minimization holding the original scaffold fixed while relaxing newly attached groups into optimal bond lengths and angles.
 - **Dynamic button state**:
@@ -53,4 +53,4 @@ Access the plugin configuration via `Settings ▸ Structural Updater...`:
 
 -----
 
-*This page documents **Structural Updater v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Structural Updater v2026.12.24.1**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

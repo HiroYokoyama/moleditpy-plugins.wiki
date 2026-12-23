@@ -3,6 +3,8 @@
 **CFOUR Input Generator** は、MoleditPy で開いている分子から [CFOUR](https://www.cfour.de/) の入力（`ZMAT`）を書き出し、入力全体をプレビューします。[Job Manager](./Plugin-Job-Manager-JP) があれば **Submit to Cluster...** で保存したファイルを渡せます。
 
 > [!WARNING]
+> **v0.1.3 以前をお使いの方は v0.2.0 へ更新してください。** 以前のバージョンは、XYZ Editor のゴースト原子（`H:`、`H-Bq`、`Bq`）を、警告なしに核と電子を持つ実在の原子として書き出していました。その方法で行ったカウンターポイズ計算と NICS 計算はやり直してください。
+>
 > **v0.1.2 以前をお使いの方は v0.1.3 へ更新してください。** 以前のバージョンでは、分子を編集する間に開いたままのウィンドウは古い構造を保存し、「No molecule is loaded」と表示されたウィンドウは水分子を保存できました。該当する入力の原子を確認してください。
 
 | | |
@@ -27,11 +29,11 @@
 - **基底関数**：Pople 系、Dunning-Huzinaga 系、相関無撞着系（PVXZ、PCVXZ、AUG-PVXZ、D-AUG-PVXZ と cc- の綴り）、ANO 系。`GENBAS` にある別の名前も入力できます（0.1.3）。
 - **状態**：電荷と多重度は分子から取ります（開殻は既定で UHF、ROHF も選択可）。`PROPS`、`FROZEN_CORE`、`SYMMETRY`、`SPHERICAL`。
 - **収束とリソース**：SCF と CC の収束・反復回数、`LINEQ_CONV`、`ABCDTYPE`、`CC_PROGRAM`、`MEMORY_SIZE`。
-- 座標は Å 単位のデカルト座標です。CFOUR はこの形の座標では構造最適化を行えず、振動数計算も動かないことがあります。これらのジョブでは座標の部分を Z-matrix に置き換えてください（ウィンドウにも表示されます）。
+- 座標は、一点計算では Å 単位のデカルト座標です。CFOUR のデカルト座標入力は一点計算にしか使えないため、構造最適化と振動数計算では Z-matrix（`COORD=INTERNAL`、最適化する変数に `*`）を書き出します（0.2.0）。変換はマニュアルに従っていますが、CFOUR での実行は確認していないので、最初の出力を確認してください。XYZ Editor のゴースト原子は書き出せません。その旨を表示し、保存しません（0.2.0）。
 
 プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。
 
-CFOUR のマニュアルでは、デカルト座標の入力は一点計算にしか使えず、構造最適化は `*` 付き変数の Z 行列で説明されています。最適化と振動数のキーワードは公式の一覧に従い、ダイアログにもこの注意を表示します。マニュアルどおりに実行するには、Z 行列の構造と組み合わせてください。
+Z-matrix はマニュアルの Molecular Geometry Input のページに従い、直線部分にはダミー原子 `X` を使います。対称な分子の等しい座標にも、別々の変数名を付けます。
 
 -----
 
@@ -50,4 +52,4 @@ CFOUR のマニュアルでは、デカルト座標の入力は一点計算に�
 
 -----
 
-*このページは **CFOUR Input Generator v0.1.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **CFOUR Input Generator v0.2.0** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
