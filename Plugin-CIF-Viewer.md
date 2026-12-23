@@ -3,6 +3,8 @@
 **CIF Viewer** is a visualization-only crystal-structure viewer for `.cif` files: unit-cell and supercell rendering, thermal-ellipsoid display, and disorder-aware bonding, built on [pymatgen](https://pymatgen.org/) for parsing (falling back to a built-in parser if pymatgen is unavailable).
 
 > [!WARNING]
+> **Upgrade to v2.1.6 if you used v2.1.5 or earlier.** Redo the following: Bragg-peak CSV files of hexagonal cells (the l index was wrong); packing exports, powder patterns and periodic inputs from CIFs that write special positions with three digits (0.333), where atoms were doubled; exports and patterns of a single disorder part that shares atoms with another one; **Whole Molecule** exports of disordered structures (all occupancies were 1); and anything from CIFs without type symbols that have labels such as `HO1`, `CD1` or `CA1`, with `.` or `?` as coordinates, or with unreadable symmetry rows.
+>
 > **Upgrade to v2.1.5 if you used v2.1.4 or earlier.** Earlier versions could be wrong without an error: **Whole Molecule** (the default view) gave half a molecule for molecules on an inversion centre in groups such as `P 21/c` or `P 21/n`, and could misplace symmetry copies in groups with two origin choices; and the export of the Packing view wrote only the majority element of a mixed site (Fe0.6Ni0.4 became Fe 0.6). Take over or export such structures again.
 
 | | |
@@ -33,7 +35,7 @@ Opening or dragging in a `.cif` file docks a control panel with five tabs: **Str
 - A summary box: unit-cell atom count, currently-rendered atom count, inferred bond count, and the current supercell repetition. View errors appear in the summary box.
 - **Export CIF** — writes the currently rendered supercell (including any duplicated/connectivity-fixed atoms) back out as a new `.cif` file. Occupancies are kept, and a mixed site (e.g. Fe 0.3 / Ni 0.7 on one position) is written as one line per element.
 - **Occupancy and mixed sites** — partial occupancies are read from the file for every atom. When two elements share a position, the one with the higher occupancy is drawn, while the powder pattern and the export use the full composition.
-- **Fallback reader** — if pymatgen cannot read a file, the built-in reader takes over. It follows CIF quoting rules, so primed labels such as `C1'` and `O5''` (nucleotides, sugars) load, and it finds the coordinate loop even when the anisotropic-displacement loop comes first.
+- **Fallback reader** — if pymatgen cannot read a file, the built-in reader takes over. It follows CIF quoting rules, so primed labels such as `C1'` and `O5''` (nucleotides, sugars) load, and it finds the coordinate loop even when the anisotropic-displacement loop comes first. It applies the symmetry of the file, and a note under the file name says that it was used, or that something was left out or assumed (2.1.6).
 
 -----
 
@@ -112,4 +114,4 @@ From v2.1.0, other plugins can read the loaded structure through `mw.moleditpy_c
 
 -----
 
-*This page documents **CIF Viewer v2.1.5**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CIF Viewer v2.1.6**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

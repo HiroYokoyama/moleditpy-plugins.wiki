@@ -3,6 +3,8 @@
 **Trajectory Analysis** analyses molecular dynamics trajectories and conformer ensembles: radial distribution functions, mean square displacement and diffusion, RMSD and RMSF, radius of gyration, density profiles and per-frame energies. Results are plotted with matplotlib when it is installed (otherwise with a built-in plot) and can be exported as CSV and PNG.
 
 > [!WARNING]
+> **Upgrade to v0.1.8 if you used v0.1.7 or earlier.** Earlier versions could give wrong RMSD, RMSF and radius of gyration for NPT runs in which a molecule crosses the cell boundary, and wrong RMSD when the stride skipped the reference frame. Mass-weighted values from GRO files with two-letter elements (Cl, Na, ...) used the wrong masses. Redo such analyses.
+>
 > **Upgrade to v0.1.7 if you used v0.1.6 or earlier.** Diffusion coefficients of earlier versions could be wrong without a warning: 1000 times too small for CP2K files without a typed time per frame (fs read as ps), and too small, down to about zero for a single solute, because the default drift removal subtracted the motion of the selection itself. Analyse such trajectories again.
 
 | | |
@@ -54,7 +56,7 @@ Selections: `all`, `none`; elements (`O`, `element O H`); `resname SOL WAT`; `na
 
 - **RDF**: normalised by the pair density of each frame, so g(r) tends to 1 for an uncorrelated system. With a cell, r max must stay below half the smallest cell width. Without a cell the bounding box of each frame is the volume, so g(r) is only qualitative.
 - **MSD**: coordinates are unwrapped frame by frame through the cell, so atoms must move less than half a cell width between analysed frames (keep the stride small). D = slope / (2 d), reported in Å²/ps and 10⁻⁵ cm²/s; the centre-of-mass drift of the whole system is removed by default, unless one selected molecule holds more than 10 % of the mass (0.1.7).
-- **RMSD / RMSF / Rg**: *Follow atoms through the cell* unwraps the trajectory from the first analysed frame, which assumes the molecules are whole there. RMSF is computed around the mean aligned position.
+- **RMSD / RMSF / Rg**: *Follow atoms through the cell* unwraps the trajectory from the first analysed frame, which assumes the molecules are whole there. RMSF is computed around the mean aligned position. Each of the three pages keeps its own settings (0.1.8).
 - **Density**: along the normal of the chosen cell axis, in g/cm³ or atoms/Å³; without a cell, a linear density per Å.
 - **Energies** are reported in the units the file uses.
 
@@ -79,4 +81,4 @@ For a GROMACS run, convert the binary trajectory first, for example `gmx trjconv
 
 -----
 
-*This page documents **Trajectory Analysis v0.1.7**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Trajectory Analysis v0.1.8**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -2,6 +2,9 @@
 
 **OrbMol Calculator** runs machine-learning potential calculations with [OrbMol](https://github.com/orbital-materials/orb-models) through its ASE calculator: near-DFT (ωB97M-V/def2-TZVPD) energies and forces for molecules of almost any element, including metal complexes, ions and open-shell species.
 
+> [!WARNING]
+> **Upgrade to v0.2.2 if you used v0.2.1 or earlier.** After switching back to a precision used earlier in the same session, a run used the precision of the model loaded last. Files and projects saved while a vibration was playing could hold displaced coordinates: check them. Repeat frequencies of linear molecules that list 3N-6 modes.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_orbmol_calculator`](https://github.com/HiroYokoyama/moleditpy_orbmol_calculator) |
@@ -60,4 +63,4 @@ If you use OrbMol results, please cite the Orb-v3 paper (Rhodes et al., 2025, ar
 
 -----
 
-*This page documents **OrbMol Calculator v0.2.1**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **OrbMol Calculator v0.2.2**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

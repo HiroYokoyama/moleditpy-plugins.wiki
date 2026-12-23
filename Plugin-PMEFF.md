@@ -3,6 +3,8 @@
 **PMEFF** ("Python Molecular Editor Force Field") is a self-contained, dependency-light universal force field covering the entire periodic table (Z=1–118). Use it as a **pre-DFT geometry-cleanup tool**. Its parameters are based on Pyykkö covalent radii and other element properties.
 
 > [!WARNING]
+> **Upgrade to v2.0.3 if you used v2.0.2 or earlier.** Earlier versions bent two-coordinate d-block metals such as Au(I), Ag(I), Cu(I) and Hg(II) to 90–111° instead of 180°. A geometry override could move to another atom when atoms were added or removed, and hydrogen bonds that formed during an optimization were not included. Optimize such structures again.
+>
 > **Upgrade to v2.0.2 if you used v2.0.1 or earlier.** Earlier versions gave hypervalent main-group atoms wrong shapes and reported "converged": I3⁻ and XeF2 were bent to 90°, and SF4, XeF4, ClF3, PF5, SF6 and the common counter-ion PF6⁻ lost their shape. Optimize such structures again.
 
 | | |
@@ -107,4 +109,4 @@ The GUI-free standalone **`pmeff`** package requires NumPy and offers optional R
 
 -----
 
-*This page documents **PMEFF v2.0.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PMEFF v2.0.3**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -2,6 +2,9 @@
 
 **Tblite Calculator** は、[tblite](https://github.com/tblite/tblite) ライブラリで GFN-xTB の計算（一点計算、構造最適化、振動数、分子軌道の表示）を行います。既定の一点計算は原子を動かしません。構造最適化と振動数のモード（v0.2.0 から）には ASE が必要です。同じエンジンによる専用の最適化プラグインとして [xTB Optimizer](./Plugin-xTB-Optimizer-JP) もあります。
 
+> [!WARNING]
+> **v0.5.2 以前をお使いの方は v0.5.3 へ更新してください。** 振動の再生中や、別の結果を読み込んだ直後に保存したファイルやプロジェクトは、ずれた構造や混ざった構造を含むことがあります。確認して保存し直してください。直線分子で 3N-6 個のモードが出ている振動数は、計算し直してください。IP/EA のレポートには、実際に使った IPEA1-xTB ではなく、画面で選んでいた手法の名前が書かれていました。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_tblite_calculator`](https://github.com/HiroYokoyama/moleditpy_tblite_calculator) |
@@ -30,7 +33,7 @@
 - **分子軌道**（v0.3.0 から）：**Orbitals** タブで軌道を選んで **Show orbital** を押す（または行をダブルクリックする）と、その軌道の +/− の等値面を 3D 表示に描きます。**Save cube…** で Gaussian cube ファイルとして保存できます。等値面の値、不透明度、色、グリッド点数、余白を変えられ、スピン分極した計算では α と β の軌道を分けて一覧・表示します。軌道の評価には ORCA / Gaussian / GAMESS / Molden Result Analyzer と同じエンジンを使います。
 - **結果の保存**（v0.4.0 から）：tblite は MoleditPy の中で動き、自分ではファイルを書かないため、**Save results…** で指定した名前に結果を書き出します。`<名前>.txt` は設定・概要・原子ごとの電荷/エネルギー/力・軌道・結合次数・最適化のステップ・IR 強度付きの振動数・最終構造をまとめたテキストのレポート、`<名前>_orbitals.csv` は軌道エネルギーと占有数、`<名前>.molden` は基底関数と MO 係数で、[Molden Analyzer](./Plugin-Molden-Analyzer-JP)、Jmol、Avogadro、Multiwfn、PySCF で開けます。Molden ファイルは、軌道表示と同じ基底関数のチェックを通ったときだけ書き出します。
 - **保存メニュー**（v0.5.1 から）：Save results はメニューになり、**Results file (.pmetbl)…** で再び開くための結果ファイルを、**Logs (report, orbital CSV, Molden)…** でレポート・CSV・Molden ファイルを保存します。
-- **結果の読み込み**（v0.5.0 から）：Save results で `<名前>.pmetbl` も書き出します。分子・設定・MO 係数や基準振動を含むすべての結果が入っています。**Load results…**、**File > Open**、ウィンドウへのドラッグ＆ドロップで開くと、分子がエディタに戻り、すべてのタブが計算直後と同じ状態になります（軌道表示や振動アニメーションも使えます）。再計算はしません。
+- **結果の読み込み**（v0.5.0 から）：Save results で `<名前>.pmetbl` も書き出します。分子・設定・MO 係数や基準振動を含むすべての結果が入っています。**Load results…**、**File > Open**、ウィンドウへのドラッグ＆ドロップで開くと、分子がエディタに戻り、すべてのタブが計算直後と同じ状態になります（軌道表示や振動アニメーションも使えます）。再計算はしません。未保存の変更について確認したうえで、新しい文書として開きます（0.5.3）。
 - **グラフ・GIF の保存**（v0.5.0 から）：最適化のグラフや IR スペクトルを PNG・SVG・CSV で、選んだ振動を GIF アニメーションで保存できます（FPS・背景の透過・高画質の設定あり）。変位の矢印の長さは **Arrow scale** で変えられます。
 - **軌道の並び順**（v0.5.0 から）：Orbitals タブでは、エネルギー準位図のように高い軌道を上、低い軌道を下に表示します。
 - **レイアウト**（v0.4.1）：設定は左のスクロールできる列、結果は右側に表示します。マウスホイールで設定列をスクロールしても値は変わりません。
@@ -51,4 +54,4 @@
 
 -----
 
-*このページは **Tblite Calculator v0.5.2** を対象に、2026-12-20 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Tblite Calculator v0.5.3** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

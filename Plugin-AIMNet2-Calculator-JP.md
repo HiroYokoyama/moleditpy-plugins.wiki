@@ -2,6 +2,9 @@
 
 **AIMNet2 Calculator** は、[AIMNet2](https://github.com/isayevlab/aimnetcentral) を ASE 計算機経由で使う、機械学習ポテンシャルの計算プラグインです。有機分子について、DFT に近い精度（ωB97M-D3 / B97-3c）のエネルギーと力を、ノート PC の CPU でも動く速さで出します。
 
+> [!WARNING]
+> **v0.2.0 以前をお使いの方は v0.2.1 へ更新してください。** 既定のモデルによる閉殻の計算と、開殻の計算（自動で AIMNet2-NSE に切り替わります）を組み合わせた結合エネルギー・イオン化エネルギー・電子親和力は、別々のモデルの値を混ぜています。閉殻の分子も AIMNet2-NSE で計算してください。AIMNet2-rxn は学習していない元素も受け付けていましたが、今は H・C・N・O だけです。振動の再生中に保存したファイルやプロジェクトは、ずれた座標を含むことがあるので確認してください。直線分子で 3N-6 個のモードが出ている振動数は、計算し直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_aimnet2_calculator`](https://github.com/HiroYokoyama/moleditpy_aimnet2_calculator) |
@@ -37,11 +40,11 @@
 
 ## 2. 対応元素
 
-H、B、C、N、O、F、Si、P、S、Cl、As、Se、Br、I。AIMNet2-Pd は As の代わりに Pd を扱います。ほかの金属はありません。金属錯体には [OrbMol Calculator](./Plugin-OrbMol-Calculator-JP) を使ってください。
+H、B、C、N、O、F、Si、P、S、Cl、As、Se、Br、I。AIMNet2-Pd は As の代わりに Pd を扱い、AIMNet2-rxn は H・C・N・O だけです。ほかの金属はありません。金属錯体には [OrbMol Calculator](./Plugin-OrbMol-Calculator-JP) を使ってください。
 
 ## 3. 注意
 
-- 異なるモデル系列（ωB97M、B97-3c、rxn、Pd）のエネルギーは基準のスケールが違うので、エネルギーの比較は同じモデルの中だけで行ってください。
+- 異なるモデル（ωB97M-D3、NSE、B97-3c、B97-3c 2025、rxn、Pd）のエネルギーは基準のスケールが違うので、エネルギーの比較は同じモデルの中だけで行ってください。
 - 振動数は停留点でのみ意味を持ちます。最大の力が 0.05 eV/Å を超えると概要に警告が出るので、その場合は「最適化＋振動数」を使ってください。
 - アンサンブル平均はエネルギーと力を平均します。部分電荷は出ず、ヘシアンは数値微分になるので約 4 倍遅く（振動数はそれ以上）なります。
 - `aimnet` と orb-models 0.7.0 は `nvalchemi-toolkit-ops` の必要なバージョンが違うため、これらのリリースでは AIMNet2 Calculator と OrbMol Calculator を同じ Python 環境に入れられません。
@@ -60,4 +63,4 @@ AIMNet2 の結果を使う場合は、AIMNet2 の論文（Anstine, Zubatyuk and 
 
 -----
 
-*このページは **AIMNet2 Calculator v0.2.0** を対象に、2026-12-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **AIMNet2 Calculator v0.2.1** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

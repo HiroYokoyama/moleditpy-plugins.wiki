@@ -2,6 +2,9 @@
 
 **Tblite Calculator** runs GFN-xTB calculations through the [tblite](https://github.com/tblite/tblite) library: single points, geometry optimisation, vibrational frequencies and molecular orbital plots. Single points are the default and never move the atoms; the optimisation and frequency modes (from v0.2.0) need ASE. A dedicated optimiser with the same engine is also available as the [xTB Optimizer](./Plugin-xTB-Optimizer).
 
+> [!WARNING]
+> **Upgrade to v0.5.3 if you used v0.5.2 or earlier.** Files and projects saved while a vibration was playing, or right after loading another run, could hold displaced or mixed structures: check them and save again. Repeat frequencies of linear molecules that list 3N-6 modes. IP/EA reports named the method of the dialog instead of IPEA1-xTB, which was the one used.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_tblite_calculator`](https://github.com/HiroYokoyama/moleditpy_tblite_calculator) |
@@ -30,7 +33,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Molecular orbitals** (from v0.3.0): in the **Orbitals** tab, select an orbital and press **Show orbital** (or double-click it) to draw its +/− isosurfaces in the 3D view; **Save cube…** writes it as a Gaussian cube file. Isovalue, opacity, colours, grid points and margin are adjustable, and spin-polarized runs list and plot alpha and beta orbitals separately. The orbitals are evaluated with the same engine as the ORCA / Gaussian / GAMESS / Molden Result Analyzers.
 - **Save results** (from v0.4.0): tblite runs inside MoleditPy and writes no files of its own, so **Save results…** writes the run under a name you choose: `<name>.txt`, a text report (settings, summary, per-atom charges/energies/forces, orbitals, bond orders, optimisation steps, frequencies with IR intensities, final geometry); `<name>_orbitals.csv`, orbital energies and occupations; and `<name>.molden`, the basis and MO coefficients, which open in [Molden Analyzer](./Plugin-Molden-Analyzer), Jmol, Avogadro, Multiwfn or PySCF. The Molden file is written only after the basis passes the same check as the orbital plots.
 - **Save results menu** (from v0.5.1): **Results file (.pmetbl)…** saves the run to reopen; **Logs (report, orbital CSV, Molden)…** saves the report, CSV and Molden files.
-- **Load results** (from v0.5.0): Save results also writes `<name>.pmetbl`, the whole run (molecule, settings, every result including MO coefficients and normal modes). Open it with **Load results…**, **File > Open**, or by dragging it onto the window: the molecule returns to the editor and every tab is filled again, with orbital plots and mode animation working. Nothing is recalculated.
+- **Load results** (from v0.5.0): Save results also writes `<name>.pmetbl`, the whole run (molecule, settings, every result including MO coefficients and normal modes). Open it with **Load results…**, **File > Open**, or by dragging it onto the window: the molecule returns to the editor and every tab is filled again, with orbital plots and mode animation working. Nothing is recalculated. The run opens as a new document, after asking about unsaved changes (0.5.3).
 - **Save plot / Save GIF** (from v0.5.0): the optimisation graph or IR spectrum as PNG, SVG or CSV; the selected vibration as an animated GIF (FPS, transparent background, high quality options). An **Arrow scale** setting sizes the displacement arrows.
 - **Orbital order** (from v0.5.0): the Orbitals tab lists the highest orbital at the top, like an energy-level diagram.
 - **Layout** (v0.4.1): settings in a scrolling left column, results on the right; the mouse wheel scrolls the settings without changing values.
@@ -51,4 +54,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **Tblite Calculator v0.5.2**, and was last updated on 2026-12-20. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Tblite Calculator v0.5.3**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

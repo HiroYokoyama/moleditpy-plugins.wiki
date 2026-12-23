@@ -3,6 +3,8 @@
 **Quantum ESPRESSO Input Generator** generates input files for the **pw.x** program of the [Quantum ESPRESSO](https://www.quantum-espresso.org/) suite from molecules or crystal structures, featuring live input file preview, automatic pseudopotential filename resolution, and comprehensive calculation controls.
 
 > [!WARNING]
+> **Upgrade to v0.17.7 if you used v0.17.6 or earlier.** Redo `vc-relax` and `vc-md` of slabs and 2D materials made without a typed `cell_dofree` (the vacuum could shrink), and noncollinear band workflows with 18 or more electrons and no typed `nbnd` (too few bands). Check inputs of ions and radicals written without **Read the charge from the molecule**, UPF names chosen from a folder with several files per element, and thresholds that were not plain numbers (the default was used silently).
+>
 > **Upgrade to v0.17.6 if you ran a phonon workflow of an insulator or a molecule with smearing.** ph.x then treats the system as a metal: Born charges, IR intensities (written as 0) and the LO-TO splitting are missing, and earlier versions did not say so. Repeat such runs with `occupations = fixed`.
 >
 > **Upgrade to v0.17.5 if you used v0.17.4 or earlier.** Earlier versions could write wrong inputs without an error:
@@ -94,7 +96,7 @@ From 0.17.0, a **Workflow** tab chains multi-step runs into one job and writes e
 ## 4. Pseudopotentials and ATOMIC_SPECIES
 
 The plugin provides smart pseudopotential handling:
-- **Local directory scanning**: Point the plugin to your local UPF pseudopotential repository (e.g. SSSP or PseudoDojo); it automatically scans the directory and matches filenames to each element present.
+- **Local directory scanning**: Point the plugin to your local UPF pseudopotential repository (e.g. SSSP or PseudoDojo); it automatically scans the directory and matches filenames to each element present. A file named by the pattern comes first, then one made for the chosen functional; when an element has several files, choose one from its list (0.17.7).
 - **Pattern fallback**: If a matching file is not found locally, uses an editable template pattern (e.g. `{El}.pbe-n-kjpaw_psl.1.0.0.UPF`).
 - **Atomic masses**: Automatically populated with standard IUPAC atomic weights.
 
@@ -128,4 +130,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v0.17.6**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Input Generator v0.17.7**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

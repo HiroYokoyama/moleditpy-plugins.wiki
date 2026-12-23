@@ -2,6 +2,9 @@
 
 **AIMNet2 Calculator** runs machine-learning potential calculations with [AIMNet2](https://github.com/isayevlab/aimnetcentral) through its ASE calculator: near-DFT (ωB97M-D3 / B97-3c) energies and forces for organic molecules, fast enough to run on a laptop CPU.
 
+> [!WARNING]
+> **Upgrade to v0.2.1 if you used v0.2.0 or earlier.** Bond, ionization and attachment energies that combine a closed-shell run of the default model with an open-shell run (switched to AIMNet2-NSE automatically) mix two different models: compute the closed-shell species with AIMNet2-NSE too. AIMNet2-rxn accepted elements it was not trained on; it is limited to H, C, N and O now. Files and projects saved while a vibration was playing could hold displaced coordinates: check them. Repeat frequencies of linear molecules that list 3N-6 modes.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_aimnet2_calculator`](https://github.com/HiroYokoyama/moleditpy_aimnet2_calculator) |
@@ -37,11 +40,11 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 2. Supported elements
 
-H, B, C, N, O, F, Si, P, S, Cl, As, Se, Br, I. AIMNet2-Pd swaps As for Pd. There are no other metals: for metal complexes use the [OrbMol Calculator](./Plugin-OrbMol-Calculator).
+H, B, C, N, O, F, Si, P, S, Cl, As, Se, Br, I. AIMNet2-Pd swaps As for Pd; AIMNet2-rxn supports H, C, N and O only. There are no other metals: for metal complexes use the [OrbMol Calculator](./Plugin-OrbMol-Calculator).
 
 ## 3. Notes
 
-- Energies from different model families (ωB97M, B97-3c, rxn, Pd) are on different reference scales: compare energies only within one model.
+- Energies from different models (ωB97M-D3, NSE, B97-3c, B97-3c 2025, rxn, Pd) must not be combined: compare energies only within one model.
 - Frequencies are meaningful only at a stationary point. The summary warns when the largest force is above 0.05 eV/Å; use Optimization + frequencies in that case.
 - The ensemble average combines energies and forces; it reports no partial charges and uses a numerical Hessian, so it is about four times slower (frequencies more than that).
 - `aimnet` and orb-models 0.7.0 require different versions of `nvalchemi-toolkit-ops`, so the AIMNet2 and OrbMol Calculators cannot share one Python environment with these releases.
@@ -60,4 +63,4 @@ If you use AIMNet2 results, please cite the AIMNet2 paper (Anstine, Zubatyuk and
 
 -----
 
-*This page documents **AIMNet2 Calculator v0.2.0**, and was last updated on 2026-12-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **AIMNet2 Calculator v0.2.1**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

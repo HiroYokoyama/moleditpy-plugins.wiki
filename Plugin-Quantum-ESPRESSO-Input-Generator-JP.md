@@ -3,6 +3,8 @@
 **Quantum ESPRESSO Input Generator** は、分子や結晶構造から [Quantum ESPRESSO](https://www.quantum-espresso.org/) の **pw.x** プログラム用入力ファイルを生成するプラグインです。入力ファイルのリアルタイムプレビュー、擬ポテンシャルファイルの自動マッチング、詳細な物理パラメータ設定を提供します。
 
 > [!WARNING]
+> **v0.17.6 以前をお使いの方は v0.17.7 へ更新してください。** `cell_dofree` を入力せずに作ったスラブや 2D 材料の `vc-relax`・`vc-md`（真空層が縮むことがありました）と、`nbnd` を入力していない 18 電子以上の noncollinear のバンドの Workflow（バンド数が不足）は、やり直してください。**Read the charge from the molecule** を使わずに書いたイオンとラジカルの入力、1 元素に複数のファイルがあるフォルダから選ばれた UPF 名、数値として読めない閾値（断りなく既定値になっていました）は確認してください。
+>
 > **絶縁体や分子のフォノンの Workflow を smearing で実行した方は v0.17.6 へ更新してください。** この場合 ph.x は系を金属として扱い、Born 有効電荷・IR 強度（0 と書かれる）・LO-TO 分裂が得られませんが、以前のバージョンでは何も表示されませんでした。`occupations = fixed` で計算し直してください。
 >
 > **v0.17.4 以前をお使いの方は v0.17.5 へ更新してください。** 以前のバージョンでは、次の場合にエラーなしで誤った入力が書き出されることがありました。
@@ -94,7 +96,7 @@
 ## 4. 擬ポテンシャルと ATOMIC_SPECIES
 
 擬ポテンシャル（UPF ファイル）の指定を強力にサポートします：
-- **ローカルフォルダのスキャン**: 手持ちの擬ポテンシャルフォルダ（SSSP や PseudoDojo など）を指定すると、構造中の元素に合致する UPF ファイル名を自動検出します。
+- **ローカルフォルダのスキャン**: 手持ちの擬ポテンシャルフォルダ（SSSP や PseudoDojo など）を指定すると、構造中の元素に合致する UPF ファイル名を自動検出します。パターンに合うファイル、次に選んだ汎関数用のファイルを優先します。1 元素に複数のファイルがあるときは一覧から選べます（0.17.7）。
 - **パターンマッチングのフォールバック**: 該当ファイルが見つからない場合、編集可能な命名パターン（例: `{El}.pbe-n-kjpaw_psl.1.0.0.UPF`）で自動補完します。
 - **原子量**: IUPAC 標準原子量を自動入力します。
 
@@ -128,4 +130,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Input Generator v0.17.6** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Input Generator v0.17.7** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

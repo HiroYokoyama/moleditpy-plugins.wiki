@@ -1,6 +1,8 @@
 # Plugin: Job Manager
 
 > [!WARNING]
+> **Upgrade to v3.24.6 if you used v3.24.5 or earlier.** A result with the same name as an input (an optimized `mol.xyz`, for example) was not downloaded, and the input was counted as the result. It is saved as `mol.result.xyz` now: download such jobs again and redo work that used the old file. An input edited right after **Submit** could be uploaded in its edited form. On SGE, `h_vmem` was requested once per slot, so jobs with `-pe` asked for several times the memory.
+>
 > **Upgrade to v3.24.5 if you used an earlier version.** After the same file name was run twice, **Job Files** of the first job showed and opened the output of the second one as its own: redo comparisons made that way. Resource requests could also be wrong: a preset with 8 tasks and an input with 8 cores asked for 64.
 >
 > **Upgrade to v3.22.5 if you used an earlier version** and either of the following applies; both gave wrong results without any error message. With a chain or slot limit in force, a job relayed from a source job that was still running could start before the source finished and read its files half written, because only the chain predecessor was waited for; rerun relayed jobs whose source was still running when they started. And a GAMESS input with `MWORDS` was booked as the memory of the whole job, though `MWORDS` is per compute process, so a multi-process run asked the scheduler for a fraction of what it used; check the memory of GAMESS jobs submitted without a preset memory figure.
@@ -794,4 +796,4 @@ Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and 
 
 From 3.22.0, **Hosts... → Export...** and **Import...** share host profiles (and optional bundled presets) as `.pmejhst` JSON files. Local-only paths and auth material (`key_path`, `equal_path`, `server_id`, `server_key_path`, `server_ca_file`) are stripped on export and ignored on import. Any string field can include `{{ASK}}`, `{{ASK:Label}}`, or `{{ASK:Label|default}}` placeholders so the importer is prompted once per label in a single dialog, while blank fields stay blank without prompting. From 3.22.5 a shared host file cannot run commands on the importing computer: ssh options that run or load something locally, and a jump host starting with `-`, are refused, and a host with login commands or a local or WSL backend is listed for confirmation and imported switched off.
 
-*This page documents **Job Manager v3.24.5**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.24.6**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
