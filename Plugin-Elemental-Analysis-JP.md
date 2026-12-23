@@ -5,6 +5,9 @@
 > [!NOTE]
 > 本プラグインが出力するのは**計算値（理論値）のみ**です。実測値（found）の入力や、計算値との比較は行いません。
 
+> [!WARNING]
+> **v2026.12.17 以前をお使いの方は v2026.12.24 へ更新してください。** 3D 構造にダミー原子（`*`）が 2 個以上あると、分子式の一部が倍になっていました。今はダミー原子を除いて計算します。**Sync** がオフのとき、手入力の分子式の横に現在の構造式が PDF に載ることがありました。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Elemental_Analysis`) |
@@ -22,7 +25,7 @@
 
 ## 1. 組成計算
 
-- **分子からの分子式取得**: メインウィンドウの構造から、水素を含めた分子式を取得します。**Sync with Main Window** をオンにすると編集にリアルタイムで追従し、**Use 2D molecule** を使うと 2D の描画から読み取るため 3D 変換は不要です。分子式を手入力すると同期はオフになります。
+- **分子からの分子式取得**: メインウィンドウの構造から、水素を含めた分子式を取得します。**Sync with Main Window** をオンにすると編集にリアルタイムで追従し、**Use 2D molecule** を使うと 2D の描画から読み取るため 3D 変換は不要です。分子式を手入力すると同期はオフになります。2D の描画がない場合（XYZ の読み込みなど）は 3D 構造を使います（2026.12.24）。
 - **分子式の入力**: 括弧と倍数（例 `(CH3)2SO`）に対応し、電荷記号は無視されます。
 - **溶媒和物**: 代表的な溶媒（水、CH2Cl2、CHCl3、MeOH、EtOH、MeCN、Et2O、EtOAc、アセトン、THF、ヘキサン、ペンタン、ベンゼン、トルエン、DMSO、DMF、HCl）を 0〜20（0.25 刻み）の量で加えられます。`C8H10N4O2·0.5H2O` のように分子式に直接書くこともできます。
 - **計算結果**: 分子式（Hill 方式、溶媒を含む）、分子量、および溶媒を含まない化合物自体の精密質量（モノアイソトピック質量）を表示します。表には各元素の原子数と質量 % が並びます。
@@ -53,4 +56,4 @@
 
 -----
 
-*このページは **Elemental Analysis v2026.12.17** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Elemental Analysis v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

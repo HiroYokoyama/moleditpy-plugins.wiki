@@ -5,6 +5,9 @@
 > [!NOTE]
 > 本プラグインは**分子イオンピーク**（$[M]^{+\bullet}$）および各種アダクトイオン（$[M+\mathrm{H}]^+$, $[M+\mathrm{Na}]^+$ 等）の同位体ピークパターンの予測に特化しています。開裂反応（フラグメンテーション）や中性分子脱離などのシミュレーションには対応していません。
 
+> [!WARNING]
+> **v2026.12.13 以前をお使いの方は v2026.12.24 へ更新してください。** 電荷を持つ構造では、付加するイオンの数が誤っていました。安息香酸イオンの z = +1 は $[M+2\mathrm{H}]^+$（m/z 123.04）です。電荷を持つ構造のアダクトは計算し直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/MS_Spectrum_Simulation_Neo`) |
@@ -34,7 +37,7 @@
 - **操作性**: $m/z$ 領域のズームイン・ズームアウト、ドラッグによるパン移動、カーソル追従に対応。
 - **ピーク情報表示・ラベリング**: 分子イオンクラスタ内の各同位体ピークの $m/z$ 値および相対強度を表示。
 - **多彩なエクスポート**: シミュレーション結果の画像保存、CSV ピークリスト出力、PDF レポート出力に対応。
-- **リアルタイム同期**: メインウィンドウの分子編集に追従する自動同期機能を搭載（2D 分子・3D 分子の双方に対応）。
+- **リアルタイム同期**: メインウィンドウの分子編集に追従する自動同期機能を搭載（2D 分子・3D 分子の双方に対応）。2D の描画がない場合（XYZ の読み込みなど）は 3D 構造を使います（2026.12.24）。
 
 -----
 
@@ -52,4 +55,4 @@
 
 -----
 
-*このページは **MS Spectrum Simulation Neo v2026.12.13** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MS Spectrum Simulation Neo v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

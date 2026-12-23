@@ -2,6 +2,9 @@
 
 **Symmetry Analyzer** は、`pymatgen` の点群解析ルーチンを利用して 3D 分子構造の点群対称性（Point Group）を自動判定し、わずかに歪んだ構造を数学的に厳密な対称化構造へと射影・修正するプラグインです。
 
+> [!WARNING]
+> **v2026.10.29 以前をお使いの方は v2026.12.24 へ更新してください。** 細長い分子を直線分子と判定することがあり、わずかに曲がった直線分子はまっすぐになりませんでした。該当する分子は解析し直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Symmetry_Analyzer`) |
@@ -47,4 +50,4 @@
 
 -----
 
-*このページは **Symmetry Analyzer v2026.10.29** を対象に、2026-10-28 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Symmetry Analyzer v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

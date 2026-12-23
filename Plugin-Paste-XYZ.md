@@ -3,6 +3,8 @@
 **Paste XYZ** allows users to paste raw Cartesian XYZ coordinate text directly from the clipboard into MoleditPy to instantly construct a new 3D molecule or merge into the scene.
 
 > [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.12.23 or earlier.** Rows that could not be read, as in text copied from a PDF, were left out without a message, so atoms could be missing. Check the number of atoms.
+>
 > **Upgrade to v2026.12.23 if you used v2026.10.19 or earlier.** Earlier versions loaded pasted ions as neutral molecules with only single bonds, without asking for the charge. Check the charge and multiplicity of input files made from them.
 
 | | |
@@ -53,4 +55,4 @@ For multi-frame XYZ clipboard text, the first frame is pasted. The declared atom
 
 -----
 
-*This page documents **Paste XYZ v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Paste XYZ v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

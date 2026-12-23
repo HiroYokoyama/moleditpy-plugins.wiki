@@ -3,6 +3,8 @@
 **Conformational Search** は、RDKit の実験的トーション角知識を組み込んだ距離幾何法（ETKDG: Experimental Torsion-angle Knowledge Distance Geometry）を用いて柔軟な分子の配座空間をサンプリングし、力場最適化された低エネルギー配座異性体をエネルギー順にランキングして 3D 表示するプラグインです。
 
 > [!WARNING]
+> **v2026.12.23 以前をお使いの方は v2026.12.24 へ更新してください。** 塩・錯体・二量体では、分子どうしが重なった配置で探索していました。その結果は使わないでください。今は 1 分子ずつの探索を求めます。
+>
 > **v2026.10.19 以前をお使いの方は v2026.12.23 へ更新してください。** 以前のバージョンでは、各配座の最適化が 200 ステップで打ち切られていました。約 50 原子以上の分子ではほとんどが未収束で、エネルギーが最大 35 kcal/mol 高く、1 位が最安定とは限りませんでした。該当する分子の探索はやり直してください。
 
 | | |
@@ -59,4 +61,4 @@
 
 -----
 
-*このページは **Conformational Search v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Conformational Search v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

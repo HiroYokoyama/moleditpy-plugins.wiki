@@ -2,6 +2,9 @@
 
 **Complex Molecule Untangler** は、モンテカルロ（Monte Carlo）アルゴリズムを用いて、3D 分子構造における極端な立体衝突、原子同士の空間的重なり、および絡まり合ったトポロジーを自動的に解消・アンタングル（ほぐす）プラグインです。
 
+> [!WARNING]
+> **v2026.10.19 以前をお使いの方は v2026.12.24 へ更新してください。** アミド結合とエステル結合も回転していたため、cis と trans が入れ替わることがありました。処理した構造を確認してください。実行中に分子を変えると、結果が新しい分子を置き換えていました。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Complex_Molecule_Untangler`) |
@@ -53,4 +56,4 @@
 
 -----
 
-*このページは **Complex Molecule Untangler v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Complex Molecule Untangler v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

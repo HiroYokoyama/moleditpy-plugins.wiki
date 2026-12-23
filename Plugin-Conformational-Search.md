@@ -3,6 +3,8 @@
 **Conformational Search** samples the potential energy surface of flexible molecules using RDKit's Distance Geometry with Experimental Torsion-Angle Preferences (ETKDG) method, minimizing and ranking low-energy conformers in an interactive results table with synchronized 3D preview.
 
 > [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.12.23 or earlier.** A salt, complex or dimer was searched with its fragments placed on top of each other. Discard those results; the search now asks for one fragment at a time.
+>
 > **Upgrade to v2026.12.23 if you used v2026.10.19 or earlier.** Earlier versions stopped optimizing each conformer after 200 steps. From about 50 atoms on, most were unfinished, energies were up to 35 kcal/mol too high and rank 1 was not always the best conformer. Repeat searches on such molecules.
 
 | | |
@@ -59,4 +61,4 @@ The search uses the molecule selected at launch and ranks conformers by finite e
 
 -----
 
-*This page documents **Conformational Search v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Conformational Search v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

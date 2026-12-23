@@ -2,6 +2,9 @@
 
 **PubChem Structure Identifier** は、MoleditPyで現在開いている分子から標準InChIKeyをローカル計算し、[PubChem REST API](https://pubchem.ncbi.nlm.nih.gov/) を照会して慣用名、IUPAC組織名、分子式、精密分子量などの基本物性を取得・同定するプラグインです。
 
+> [!WARNING]
+> **v2026.10.19 以前をお使いの方は v2026.12.24 へ更新してください。** 2D で編集した後に 3D 変換をやり直していないと、編集前の化合物を同定していました。今は、どの構造を使ったかを結果に表示します。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/PubChem_Structure_Identifier`) |
@@ -20,7 +23,7 @@
 ## 1. 主な機能
 
 - **InChIKeyによる分子同定**:
-  - 編集中の分子から RDKit を用いて一意な InChIKey をローカルで高速生成。
+  - 2D の構造式から RDKit で InChIKey を生成します。読める構造式がなければ 3D 構造を使います。
   - PubChem の PUG-REST Webサービスに照会し、データベース内の化合物レコードと完全一致検索を行います。
 - **化合物詳細ダイアログ**:
   - 一般名・慣用名（Common Name）、IUPAC名、分子式（Formula）、分子量（Mol. Weight）、InChIKey を見やすく整理してダイアログ表示。
@@ -47,4 +50,4 @@
 
 -----
 
-*このページは **PubChem Structure Identifier v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PubChem Structure Identifier v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

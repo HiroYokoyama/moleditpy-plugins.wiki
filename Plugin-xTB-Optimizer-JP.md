@@ -2,6 +2,9 @@
 
 **xTB Optimizer** は、Stefan Grimme らによって開発された拡張タイトバインディング（xTB: extended Tight-Binding）法（GFN2-xTB, GFN1-xTB）を用い、Python の `tblite` ライブラリおよび ASE を通じて量子化学的な構造最適化をバックグラウンドスレッドで高速に実行するプラグインです。
 
+> [!WARNING]
+> **v2026.10.19 以前をお使いの方は v2026.12.24 へ更新してください。** 収束せずにステップ数の上限に達した場合も「Optimization complete」と表示していました。上限まで進んだ構造は、もう一度最適化してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/XTB_Optimizer`) |
@@ -50,7 +53,7 @@ pip install tblite ase
 
 ## 利用上の注意
 
-停止するには **Cancel** を押します。バックエンドの計算が終わるまでキャンセルを待つ場合があり、その間はダイアログに状態を表示します。
+停止するには **Cancel** を押します。バックエンドの計算が終わるまでキャンセルを待つ場合があり、その間はダイアログに状態を表示します。化学チェックなしで読み込んだ、金属やダミー原子を含む XYZ も最適化できます（2026.12.24）。
 
 -----
 
@@ -63,4 +66,4 @@ pip install tblite ase
 
 -----
 
-*このページは **xTB Optimizer v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **xTB Optimizer v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -49,7 +49,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## Usage notes
 
-XYZ trajectories play one frame at a time in the 3D viewer.
+XYZ trajectories play one frame at a time in the 3D viewer. The player asks before it replaces the molecule of the main window. A GIF stores its speed in steps of 1/100 s, up to 50 FPS; the real speed is shown (2026.12.24).
 
 -----
 
@@ -62,4 +62,4 @@ XYZ trajectories play one frame at a time in the 3D viewer.
 
 -----
 
-*This page documents **Animated XYZ Giffer v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Animated XYZ Giffer v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

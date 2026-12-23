@@ -2,6 +2,9 @@
 
 **Orbital Comparator** loads and compares up to four Gaussian Cube (`.cube`, `.cub`) files concurrently in MoleditPy's 3D viewport, providing independent color, isovalue, opacity, and visibility controls for multi-orbital or multi-state comparisons.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.11.05 or earlier.** A file with several orbitals always showed the first one. After **Cancel** at the unsaved-changes question, or **File > New**, orbitals could be drawn over another molecule. Check such pictures.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Orbital_Comparator`) |
@@ -46,7 +49,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## Usage notes
 
-Use the slot selector to choose a cube’s molecular structure. **Load Structure** imports its geometry; **Refresh** redraws the lobes and fits the camera. Each slot shows grid, atom count and units. Cube loading supports up to 256 MiB and 2,000,000 points.
+Use the slot selector to choose a cube’s molecular structure. **Load Structure** imports its geometry; **Refresh** redraws the lobes and fits the camera. Each slot shows grid, atom count and units. Cube loading supports up to 256 MiB and 10,000,000 points. A file with several orbitals or data sets has a selector for the one to show, and opening a cube asks before it replaces an unsaved structure (2026.12.24).
 
 -----
 
@@ -59,4 +62,4 @@ Use the slot selector to choose a cube’s molecular structure. **Load Structure
 
 -----
 
-*This page documents **Orbital Comparator v2026.11.05**, and was last updated on 2026-11-05. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Orbital Comparator v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

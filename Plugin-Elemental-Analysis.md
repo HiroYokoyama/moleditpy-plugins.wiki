@@ -5,6 +5,9 @@
 > [!NOTE]
 > This plugin gives **calculated (theoretical) values only**. It does not take measured ("found") values or compare them against the calculated ones.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.12.17 or earlier.** With two or more dummy atoms (`*`) in a 3D structure, part of the formula was multiplied. Dummy atoms are now left out. With **Sync** off, the PDF could show the current drawing beside a formula typed by hand.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Elemental_Analysis`) |
@@ -22,7 +25,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Composition calculation
 
-- **Formula from the molecule**: The molecular formula is taken from the structure in the main window, hydrogens included. With **Sync with Main Window** on, it follows your edits live; **Use 2D molecule** reads the 2D drawing so no 3D conversion is needed. Typing a formula yourself turns sync off.
+- **Formula from the molecule**: The molecular formula is taken from the structure in the main window, hydrogens included. With **Sync with Main Window** on, it follows your edits live; **Use 2D molecule** reads the 2D drawing so no 3D conversion is needed. Typing a formula yourself turns sync off. Without a drawing (XYZ import) the 3D structure is used (2026.12.24).
 - **Formula input**: Parentheses with multipliers are accepted (e.g. `(CH3)2SO`), and charge signs are ignored.
 - **Solvates**: Add an amount (0–20, in steps of 0.25) of a common solvent (water, CH2Cl2, CHCl3, MeOH, EtOH, MeCN, Et2O, EtOAc, acetone, THF, hexane, pentane, benzene, toluene, DMSO, DMF, HCl). Solvate notation can also be typed directly, e.g. `C8H10N4O2·0.5H2O`.
 - **Results**: The formula (Hill order, solvate included), the molecular weight, and the exact (monoisotopic) mass of the compound itself, without the solvate. A table lists each element's count and mass %.
@@ -53,4 +56,4 @@ Formula and solvate calculations include explicit isotopes. Solvate coefficients
 
 -----
 
-*This page documents **Elemental Analysis v2026.12.17**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Elemental Analysis v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

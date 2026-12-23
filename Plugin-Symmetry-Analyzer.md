@@ -2,6 +2,9 @@
 
 **Symmetry Analyzer** detects molecular point-group symmetry using `pymatgen` and symmetrizes slightly distorted 3D molecular structures to their exact mathematical point group geometry.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.10.29 or earlier.** Long thin molecules were reported as linear, and slightly bent linear molecules were not straightened. Analyze them again.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Symmetry_Analyzer`) |
@@ -47,4 +50,4 @@ Analysis requires real elements and finite coordinates. Rotation orders include 
 
 -----
 
-*This page documents **Symmetry Analyzer v2026.10.29**, and was last updated on 2026-10-28. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Symmetry Analyzer v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -33,7 +33,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 2. Typical Workflow
 
 1. Open `Plugin ▸ PubChem Name Resolver`.
-2. Type a chemical name or CAS number (e.g. `Ibuprofen`) into the search field and press **Enter** (or click **Search**).
+2. Type a chemical name or CAS number (e.g. `Ibuprofen`) into the search field and press **Enter** (or click **Search**). Names with `/`, such as `(+/-)-menthol`, are found too, and a server error is no longer shown as "Not found" (2026.12.24).
 3. Review the candidate list in the table.
 4. Select the desired compound and click **Load into MoleditPy**.
 
@@ -48,4 +48,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **PubChem Name Resolver v2026.10.29**, and was last updated on 2026-10-28. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PubChem Name Resolver v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

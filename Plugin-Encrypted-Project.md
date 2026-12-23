@@ -46,7 +46,7 @@ The exported `.pmeenc` file is encoded in JSON format with base64 components:
 ## 3. Typical Workflow
 
 1. Select `File ▸ Export ▸ Export Encrypted (.pmeenc)...`.
-2. Enter a strong password when prompted.
+2. Enter a strong password twice when prompted (2026.12.24).
 3. Save the `.pmeenc` file to disk.
 4. Subsequent `Ctrl+S` commands will transparently overwrite and encrypt the file during your session.
 5. To reopen, drag the `.pmeenc` file into MoleditPy and enter your password.
@@ -67,4 +67,4 @@ Encrypted project saves preserve the existing file if writing fails. Loading che
 
 -----
 
-*This page documents **Encrypted Project v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Encrypted Project v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

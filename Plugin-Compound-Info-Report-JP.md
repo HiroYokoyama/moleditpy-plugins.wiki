@@ -45,7 +45,7 @@
 
 ## 利用上の注意
 
-レポートには検証済みの識別子と、電荷・同位体を反映した質量を含めます。PubChem 応答は8 MiBまで対応します。作成待ちのレポートは Cancel で停止できます。
+レポートには検証済みの識別子と、電荷・同位体を反映した質量を含めます。PubChem 応答は8 MiBまで対応します。作成待ちのレポートは Cancel で停止できます。CAS 番号は PubChem と同じ順で、主な番号が先頭です。2026.12.23 以前では、主な番号が抜けることがありました。
 
 -----
 
@@ -57,4 +57,4 @@
 
 -----
 
-*このページは **Compound Info Report v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Compound Info Report v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -5,6 +5,9 @@
 > [!NOTE]
 > This plugin predicts the intact **molecular ion peak** ($[M]^{+\bullet}$) and adduct isotopic clusters only ($[M+\mathrm{H}]^+$, $[M+\mathrm{Na}]^+$, etc.). It does **not** simulate mass spectrometry fragmentation, cleavage pathways, or neutral losses.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.12.13 or earlier.** For a molecule drawn with a charge, the number of added ions was wrong: benzoate at z = +1 is now $[M+2\mathrm{H}]^+$ at m/z 123.04. Calculate adducts of charged drawings again.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/MS_Spectrum_Simulation_Neo`) |
@@ -34,7 +37,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Navigation**: Pan, zoom, and cursor tracking across the mass-to-charge ($m/z$) domain.
 - **Peak labeling**: Automatically annotates isotopic peak $m/z$ values and relative abundances within the molecular ion cluster.
 - **Export & reporting**: Export simulated spectra as high-resolution images, CSV peak tables, or PDF summary reports.
-- **Live synchronization**: Real-time synchronization with edits from the MoleditPy main window (supports both 2D and 3D molecular structures).
+- **Live synchronization**: Real-time synchronization with edits from the MoleditPy main window (supports both 2D and 3D molecular structures). Without a drawing (XYZ import) the 3D structure is used (2026.12.24).
 
 -----
 
@@ -52,4 +55,4 @@ Ion masses and isotope patterns use explicit isotope composition. The m/z calcul
 
 -----
 
-*This page documents **MS Spectrum Simulation Neo v2026.12.13**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MS Spectrum Simulation Neo v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

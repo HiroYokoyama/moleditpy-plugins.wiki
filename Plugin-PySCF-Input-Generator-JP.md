@@ -2,6 +2,9 @@
 
 **PySCF Input Generator** は、MoleditPy の分子構造から量子化学計算フレームワーク [PySCF](https://pyscf.org/) 向けの自己完結型 Python 実行スクリプト（`.py`）を出力するプラグインです。Hartree-Fock、DFT、高精度電子相関手法（MP2, CCSD, CCSD(T)）の設定に対応しています。
 
+> [!WARNING]
+> **v2026.11.14 以前をお使いの方は v2026.12.24 へ更新してください。** 汎関数 `lda` は交換項だけで、相関項なしで計算していました。計算し直してください。`6-31g*`、`6-31+g*`、`6-31++g**` は、定義どおり 6 個のデカルト型 d 関数を使うようになり、エネルギーが変わります。以前の値と混ぜて比べないでください。CCSD が収束していなくても CCSD(T) エネルギーが表示されていました。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/PySCF_Input_Generator`) |
@@ -42,7 +45,7 @@
 - **電荷とスピン**: RDKit 分子から電荷とスピン多重度を自動判定。
 - **溶媒効果モデル**: ddCOSMO 暗黙的溶媒モデルのコードをワンクリックで追加可能。
 - **構造最適化ループ**: `geometric` や `pyberny` パッケージを用いた構造最適化スクリプトの出力にも対応。
-- **リアルタイムプレビューとプリセット**: 生成される Python コードをリアルタイムに確認しながら編集・保存できます。
+- **リアルタイムプレビューとプリセット**: 生成される Python コードをリアルタイムに確認しながら編集・保存できます。ダイアログを開いたときにプリセットは適用されません。使うものを一覧から選びます（2026.12.24）。
 
 -----
 
@@ -63,4 +66,4 @@ HF/DFT の参照状態は RHF、UHF、ROHF、RKS、UKS、ROKS から選びます
 
 -----
 
-*このページは **PySCF Input Generator v2026.11.14** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PySCF Input Generator v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

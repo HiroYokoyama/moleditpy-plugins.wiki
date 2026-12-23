@@ -2,6 +2,9 @@
 
 **NWChem Input Generator** generates input files (`.nw`) for the high-performance computational chemistry software [NWChem](https://nwchemgit.github.io/) from 3D molecular structures in MoleditPy, supporting DFT, ab initio SCF, correlated methods, and heavy atom pseudopotential checks.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.11.14 or earlier.** def2 jobs with Rb or heavier elements had no effective core potential, so their results are wrong: write the input again and rerun it. `6-311G**` is now spherical, as in Psi4 and Gaussian; do not mix its old and new energies.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/NWChem_Input_Generator`) |
@@ -32,7 +35,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 2. Basis sets and heavy atom awareness
 
 - **Standard basis sets**: 6-31G, 6-31G*, 6-311G**, cc-pVDZ, cc-pVTZ, def2-SVP, def2-TZVP, STO-3G.
-- **Heavy element detection**: Automatically scans molecular composition for transition metals or heavy post-transition elements ($Z > 36$), notifying the user if Effective Core Potentials (ECPs) or relativistic pseudopotential basis sets (e.g. `lanl2dz` or `def2-ecp`) are required.
+- **Heavy element detection**: Automatically scans molecular composition for transition metals or heavy post-transition elements ($Z > 36$), asking for a def2 basis set. With one, the matching effective core potential (`def2-ecp`) is written to the input. An element that NWChem does not have in the chosen basis set is refused (2026.12.24).
 
 -----
 
@@ -40,7 +43,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - **`geometry ... end`**: Outputs C1 Cartesian coordinates in Angstroms (`units angstroms`), disabling automatic symmetry reorientation (`noautoz noautosym`) when exact coordinate preservation is desired.
 - **`memory` directive**: Configurable total memory allocation across stack, heap, and global arrays.
-- **User presets & preview**: Syntax-highlighted live preview pane and named preset management.
+- **User presets & preview**: Syntax-highlighted live preview pane and named preset management. No preset is applied when the dialog opens; choose one from the list (2026.12.24).
 
 -----
 
@@ -61,4 +64,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **NWChem Input Generator v2026.11.14**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NWChem Input Generator v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

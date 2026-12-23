@@ -46,7 +46,7 @@
 ## 3. 基本的な操作手順
 
 1. `File ▸ Export ▸ Export Encrypted (.pmeenc)...` を選択します。
-2. パスワード入力ダイアログでパスワードを設定します。
+2. パスワード入力ダイアログでパスワードを 2 回入力します（2026.12.24）。
 3. 保存先を指定して `.pmeenc` ファイルを出力します。
 4. 以降の編集作業中は、通常の `Ctrl+S` で暗号化されたまま最新状態が上書きされます。
 5. 再度開く際は、ファイルをドラッグ＆ドロップしてパスワードを入力します。
@@ -67,4 +67,4 @@
 
 -----
 
-*このページは **Encrypted Project v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Encrypted Project v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -2,6 +2,9 @@
 
 **Step Optimizer** is an interactive, step-by-step force-field optimization tool that animates each individual minimization step directly inside MoleditPy's 3D viewport, allowing visual monitoring of molecular relaxation pathways and early intervention.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.10.19 or earlier.** Forces between separate molecules were left out, so fragments could move through each other. Optimize complexes and dimers again. The default force field now follows the main window.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Step_Optimizer`) |
@@ -33,14 +36,14 @@ Standard 3D optimization algorithms run behind the scenes and update the display
   - **Play**: Continuously steps forward with adjustable animation playback speed.
   - **Pause**: Halts relaxation at any point to inspect intermediate geometries.
   - **Step**: Manually advance by exactly one iteration.
-- **Force field**: Uses MMFF94 or UFF according to MoleditPy's global setting.
+- **Force field**: MMFF94s, MMFF94 or UFF; starts with MoleditPy's global setting.
 - **Energy display**: Displays real-time force-field potential energy ($\mathrm{kcal/mol}$) at each step.
 
 -----
 
 ## Usage notes
 
-Optimization stops when its molecule is replaced or cleared, or when the dialog closes.
+Optimization stops when its molecule is replaced or cleared, or when the dialog closes. **Esc** after **Stop** keeps the result (2026.12.24).
 
 -----
 
@@ -53,4 +56,4 @@ Optimization stops when its molecule is replaced or cleared, or when the dialog 
 
 -----
 
-*This page documents **Step Optimizer v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Step Optimizer v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

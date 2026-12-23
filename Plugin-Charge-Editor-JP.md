@@ -2,6 +2,9 @@
 
 **Charge Editor** は、原子ごとの形式電荷およびラジカル電子数をテーブルと3Dビューポートの連動操作で設定し、分子全体の総電荷とスピン多重度（$2S+1$）を自動算出するプラグインです。DFT計算などの量子化学計算用インプット作成に不可欠な電子状態設定を支援します。
 
+> [!WARNING]
+> **v2026.10.19 以前をお使いの方は v2026.12.24 へ更新してください。** 編集した電荷が XYZ の書き出しに反映されず、タイトルの `chrg` が古い値のままでした。該当するファイルは書き出し直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/Charge_Editor`) |
@@ -39,7 +42,7 @@
 2. 3D画面またはテーブルで対象の原子（イオン化している窒素、酸素、金属中心など）を選択します。
 3. スピンボックスで **Formal Charge** や **Radical Electrons** を設定します。
 4. ウィンドウ上部に表示される **Total Charge** および **Spin Multiplicity** を確認します。
-5. **Apply to Molecule** をクリックして分子モデルに電子状態を適用します。
+5. **Apply to Molecule** をクリックして分子モデルに電子状態を適用します。今の結合では持てない電荷は受け付けません。NH4+ を NH3 にするには、先に水素を 1 個除きます（2026.12.24）。
 
 -----
 
@@ -52,4 +55,4 @@
 
 -----
 
-*このページは **Charge Editor v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Charge Editor v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

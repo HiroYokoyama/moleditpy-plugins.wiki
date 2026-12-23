@@ -2,6 +2,9 @@
 
 **Step Optimizer** は、力場による構造最適化の各反復ステップを MoleditPy の 3D ビューア上にリアルタイムでコマ送りアニメーション表示し、分子の構造緩和過程を視覚的に観察しながら途中で停止・調整できるようにするインタラクティブ最適化プラグインです。
 
+> [!WARNING]
+> **v2026.10.19 以前をお使いの方は v2026.12.24 へ更新してください。** 別々の分子の間の力を計算していなかったため、分子どうしがすり抜けることがありました。錯体や二量体は最適化し直してください。既定の力場は本体の設定に合わせるようになりました。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Step_Optimizer`) |
@@ -33,14 +36,14 @@
   - **Play（連続再生）**: 指定した速度で自動的に最適化をコマ送り進行。
   - **Pause（一時停止）**: 途中でいつでも停止して中間構造を 360 度回転・観察。
   - **Step（1コマ送り）**: ボタンを押すごとに正確に 1 ステップだけ最適化を進める。
-- **力場の選択**: MoleditPy 本体の設定に連動し、MMFF94 または UFF を使用。
+- **力場の選択**: MMFF94s、MMFF94、UFF。最初は MoleditPy 本体の設定に合わせます。
 - **エネルギーのリアルタイム表示**: 各ステップにおける力場ポテンシャルエネルギー（$\mathrm{kcal/mol}$）を随時表示。
 
 -----
 
 ## 利用上の注意
 
-対象分子の置き換え・クリア、またはダイアログの終了で最適化を停止します。
+対象分子の置き換え・クリア、またはダイアログの終了で最適化を停止します。**Stop** の後の **Esc** では結果を残します（2026.12.24）。
 
 -----
 
@@ -53,4 +56,4 @@
 
 -----
 
-*このページは **Step Optimizer v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Step Optimizer v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -2,6 +2,9 @@
 
 **xTB Optimizer** performs quantum semi-empirical geometry optimizations using Grimme's extended tight-binding (xTB) methods (GFN2-xTB and GFN1-xTB) via the Python `tblite` library and ASE, executed asynchronously on a background thread.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.10.19 or earlier.** A run that reached the step limit without converging was announced as "Optimization complete". Optimize again any structure whose run used all the steps.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/XTB_Optimizer`) |
@@ -50,7 +53,7 @@ pip install tblite ase
 
 ## Usage notes
 
-Use **Cancel** to request a stop. A backend calculation may finish before cancellation takes effect; the dialog shows the cancellation status while waiting.
+Use **Cancel** to request a stop. A backend calculation may finish before cancellation takes effect; the dialog shows the cancellation status while waiting. XYZ files with metals or dummy atoms, loaded without the chemistry check, can be optimized too (2026.12.24).
 
 -----
 
@@ -63,4 +66,4 @@ Use **Cancel** to request a stop. A backend calculation may finish before cancel
 
 -----
 
-*This page documents **xTB Optimizer v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **xTB Optimizer v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

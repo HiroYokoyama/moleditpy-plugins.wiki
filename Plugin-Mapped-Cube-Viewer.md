@@ -2,6 +2,9 @@
 
 **Mapped Cube Viewer** maps scalar property data from one Gaussian Cube file (such as Electrostatic Potential, ESP) onto the 3D geometric isosurface generated from a second Cube file (such as Total Electron Density), producing classic ESP-mapped molecular surface plots.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.10.31 or earlier.** Two cubes of different molecules or positions were accepted without a message, and a file with several orbitals always showed the first one. Check such pictures.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Mapped_Cube_Viewer`) |
@@ -44,7 +47,7 @@ The plugin orchestrates the classic molecular electrostatic potential (MEP) mapp
 
 ## Usage notes
 
-Cube files support up to 256 MiB and 2,000,000 grid points. The header supplies units and grid geometry. Loading requires complete atom and field data, finite coordinates and independent grid axes.
+Cube files support up to 256 MiB and 10,000,000 grid points. The header supplies units and grid geometry. Loading requires complete atom and field data, finite coordinates and independent grid axes. A file with several orbitals or data sets has a selector for the one to show, and opening a cube asks before it replaces an unsaved structure (2026.12.24).
 
 -----
 
@@ -57,4 +60,4 @@ Cube files support up to 256 MiB and 2,000,000 grid points. The header supplies 
 
 -----
 
-*This page documents **Mapped Cube Viewer v2026.10.31**, and was last updated on 2026-11-03. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Mapped Cube Viewer v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

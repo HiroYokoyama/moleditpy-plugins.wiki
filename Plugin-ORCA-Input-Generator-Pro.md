@@ -3,6 +3,8 @@
 **ORCA Input Generator Pro** is the full-featured successor to the bundled "ORCA Input Generator" plugins — a single dialog that builds a complete ORCA `.inp` file (route line, resources, coordinates, blocks, constraints/scans, and even a second `$new_job`) with a live preview, and can round-trip an existing `.inp` back into the dialog for editing.
 
 > [!WARNING]
+> **Upgrade to v4.4.4 if you used v4.4.3 or earlier.** Check these inputs and rerun the affected jobs: relativistic (ZORA, DKH, X2C) jobs with RIJCOSX had the fitting basis `Def2/J`, which is not made for them; FOD analyses with another functional than TPSS ran at the temperature for TPSS; choosing UKS in the Search tab wrote `BrokenSym 1,1`; and typing a method name could switch off TD-DFT or ALPB. A hand-written `%tddft` or constraints block could be read back differently.
+>
 > **Upgrade to v4.4.3 if you used v4.4.2 or earlier.** Earlier versions could write an input that differs from what was set, without a message: a setting on the first line of a block was deleted (`%cpcm smd true` with more lines below was no longer an SMD job), a molecule changed while the dialog was open was saved with its old atoms and charge, a negative ONIOM total charge came back as 0 after reopening, and a solvent missing from the Keyword Builder's list got `CPCM(Water)` beside it. Check such inputs.
 
 | | |
@@ -81,7 +83,7 @@ Depending on the choice, extra group boxes appear: **Optimization Options** (for
 
 - **Method** dropdown spanning GGA, hybrid, meta-GGA, meta-hybrid, and double-hybrid functionals; the `3c` composite methods; HF; MP2/RI-MP2; CCSD and CCSD(T) (including DLPNO variants); and multireference methods (CASSCF, NEVPT2, MRCI, MR-MP2).
 - **Basis set** dropdown (default `def2-SVP`, editable with autocomplete), grouped as: Karlsruhe (`def2-SV(P)` through `def2-QZVPP`, plus the diffuse `def2-*PD` and minimally-augmented `ma-def2-*` variants), Dunning (`cc-pVDZ`–`cc-pV5Z` and `aug-cc-pVDZ`–`aug-cc-pV5Z`), Pople (`6-31G` through `6-311++G**`), Jensen (`pc-0`–`pc-3`, `aug-pc-1`, `aug-pc-2`), and NMR-specific `EPR-II`, `EPR-III`, `IGLO-II`, `IGLO-III`. Explicitly-correlated F12 methods get a separate CABS auxiliary-basis dropdown (e.g. `cc-pVDZ-F12-CABS`).
-- **Auxiliary basis** selector (Def2/J, Def2/JK, F12-CABS), a **relativistic method** selector (ZORA, IORA, DKH2, X2C, via `%rel`), and a **PNO-control** dropdown (LoosePNO / NormalPNO / TightPNO) for DLPNO methods. RI-MP2, DLPNO, HFLD and double-hybrid methods get the `/C` fitting basis of the orbital basis, or `AutoAux`, when none is given (4.4.3).
+- **Auxiliary basis** selector (Def2/J, Def2/JK, F12-CABS), a **relativistic method** selector (ZORA, IORA, DKH2, X2C, via `%rel`), and a **PNO-control** dropdown (LoosePNO / NormalPNO / TightPNO) for DLPNO methods. RI-MP2, DLPNO, HFLD and double-hybrid methods get the `/C` fitting basis of the orbital basis, or `AutoAux`, when none is given (4.4.3). With a relativistic Hamiltonian, `Def2/J` becomes `SARC/J` (ZORA, DKH) or `X2C/J` (4.4.4).
 - **SCF Convergence** group: SCF threshold (SloppySCF → ExtremeSCF), damping (SlowConv / VerySlowConv), initial-guess selector (Default / PModel / Hueckel / HCore / PAtom / MOREAD), RI/RIJCOSX/COSX toggles, and broken-symmetry UKS `%scf BrokenSym n,m` fields.
 
 ### 3.3 Solvation/Dispersion
@@ -98,7 +100,7 @@ A table (columns: Type, Indices, Value, Scan?, Start, End, Steps) built by **cli
 
 ### 3.6 Advanced
 
-Property and print toggles: NBO, NPA, ChElPG, Hirshfeld/CM5, UCO, UNO, FOD, Polarizability and Hyperpolarizability (written as `%elprop`), EPR g-tensor and ZFS (written as `%eprnmr`), RI-SOMF(1X) spin–orbit coupling, NoRI, FrozenCore/NoFrozenCore, LargePrint/MiniPrint/PrintBasis, and KeepDens/KeepInts.
+Property and print toggles: NBO, NPA, ChElPG, Hirshfeld/CM5, UCO, UNO, FOD, Polarizability and Hyperpolarizability (written as `%elprop`), EPR g-tensor and ZFS (written as `%eprnmr`), RI-SOMF(1X) spin–orbit coupling, NoRI, FrozenCore/NoFrozenCore, LargePrint/MiniPrint/PrintBasis, and KeepDens/KeepInts. FOD is written as `! FOD` for TPSS/def2-TZVP and as `%scf SmearTemp` for other functionals, with an editable temperature (4.4.4).
 
 ### 3.7 Blocks & Search
 
@@ -124,7 +126,7 @@ To revisit a previous job, use **Load Input File...** to load an existing `.inp`
 
 ## 5. Input preservation and calculation conditions
 
-Existing inputs appear verbatim in Preview. Direct edits take priority. **Recover Conditions from Text** recovers supported controls without regenerating the source. Only **Reset/Refresh Preview** regenerates from controls and the displayed structure; unsupported commands can be discarded by that explicit operation. Projects store optional `input_text` only when the source needs preserving.
+Existing inputs appear verbatim in Preview. Direct edits take priority. **Recover Conditions from Text** recovers supported controls without regenerating the source. Only **Reset/Refresh Preview** regenerates from controls and the displayed structure; unsupported commands can be discarded by that explicit operation. Projects store optional `input_text` only when the source needs preserving. It asks first when something would be lost, and a note says when the text has other atoms or coordinates than the main window (4.4.4).
 
 Regeneration honors Bohr units and ghost-atom identity. Undefined linear Z-matrix reference planes fall back to Cartesian rather than exporting NaN values.
 
@@ -140,4 +142,4 @@ Generated charge/spin, CPU and memory settings, and automatic references chosen 
 
 -----
 
-*This page documents **ORCA Input Generator Pro v4.4.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v4.4.4**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

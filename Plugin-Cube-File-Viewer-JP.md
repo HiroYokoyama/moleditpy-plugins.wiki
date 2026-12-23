@@ -2,6 +2,9 @@
 
 **Cube File Viewer** は、Gaussian Cube 形式（`.cube`, `.cub`）の 3D スカラー空間グリッドデータを読み込み、分子軌道、電子密度、静電ポテンシャル、スピン密度などの等値面（アイソサーフェス）を MoleditPy の 3D ビューア内に直接レンダリングするプラグインです。
 
+> [!WARNING]
+> **v2026.10.31 以前をお使いの方は v2026.12.24 へ更新してください。** 軌道が複数入ったファイルでは、何も知らせずに常に最初の軌道を表示していました。該当する図を確認してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Cube_File_Viewer`) |
@@ -36,7 +39,7 @@
 
 ## 利用上の注意
 
-Cube ファイルは256 MiB、2,000,000グリッド点まで対応します。単位とグリッド形状はヘッダーから読み取ります。読み込みには完全な原子・フィールドデータ、有限の座標、独立したグリッド軸が必要です。
+Cube ファイルは256 MiB、10,000,000グリッド点まで対応します。単位とグリッド形状はヘッダーから読み取ります。読み込みには完全な原子・フィールドデータ、有限の座標、独立したグリッド軸が必要です。軌道やデータが複数あるファイルでは、表示するものを選べます。未保存の構造を置き換える前には確認します（2026.12.24）。
 
 -----
 
@@ -49,4 +52,4 @@ Cube ファイルは256 MiB、2,000,000グリッド点まで対応します。�
 
 -----
 
-*このページは **Cube File Viewer v2026.10.31** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Cube File Viewer v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

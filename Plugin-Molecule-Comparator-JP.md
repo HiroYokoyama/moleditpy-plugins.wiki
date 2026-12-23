@@ -2,6 +2,9 @@
 
 **Molecule Comparator** は、複数の 3D 分子構造を同時に読み込んで重ね合わせ（アライメント）を行い、二乗平均平方根偏差（RMSD）を算出して構造差を評価・エクスポートするプラグインです。
 
+> [!WARNING]
+> **v2026.12.23 以前をお使いの方は v2026.12.24 へ更新してください。** 等価な水素が多い分子では RMSD が実際より大きくなることがありました。基準を変えたり項目を削除したりした後も、以前の値が表に残っていました。「Atom IDs」は元素が違っていても値を出していました。該当する場合は比較し直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Molecule_Comparator`) |
@@ -63,4 +66,4 @@ XYZ 座標は有限値が必要です。重ね合わせは処理が正常に完�
 
 -----
 
-*このページは **Molecule Comparator v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Molecule Comparator v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

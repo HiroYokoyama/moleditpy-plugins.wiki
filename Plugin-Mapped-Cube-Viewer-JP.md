@@ -2,6 +2,9 @@
 
 **Mapped Cube Viewer** は、第1の Gaussian Cube ファイル（電子密度など）から生成した 3D 等値面上に、第2の Cube ファイル（静電ポテンシャルなど）のスカラー値を補間マッピングし、計算化学で広く用いられる「ESP マップ電子密度曲面（MEP サーフェス）」を生成・可視化するプラグインです。
 
+> [!WARNING]
+> **v2026.10.31 以前をお使いの方は v2026.12.24 へ更新してください。** 分子や位置が異なる 2 つの cube をメッセージなしで受け付けていました。軌道が複数入ったファイルでは、常に最初の軌道を表示していました。該当する図を確認してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Mapped_Cube_Viewer`) |
@@ -44,7 +47,7 @@
 
 ## 利用上の注意
 
-Cube ファイルは256 MiB、2,000,000グリッド点まで対応します。単位とグリッド形状はヘッダーから読み取ります。読み込みには完全な原子・フィールドデータ、有限の座標、独立したグリッド軸が必要です。
+Cube ファイルは256 MiB、10,000,000グリッド点まで対応します。単位とグリッド形状はヘッダーから読み取ります。読み込みには完全な原子・フィールドデータ、有限の座標、独立したグリッド軸が必要です。軌道やデータが複数あるファイルでは、表示するものを選べます。未保存の構造を置き換える前には確認します（2026.12.24）。
 
 -----
 
@@ -57,4 +60,4 @@ Cube ファイルは256 MiB、2,000,000グリッド点まで対応します。�
 
 -----
 
-*このページは **Mapped Cube Viewer v2026.10.31** を対象に、2026-11-03 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Mapped Cube Viewer v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -3,6 +3,8 @@
 **Structural Updater** は、2D分子エディタで置換基や結合を変更した際、既存の3D立体配座全体を壊すことなく、変更部分のみをインテリジェントに既存の3Dモデルへ反映・局所最適化するプラグインです。
 
 > [!WARNING]
+> **v2026.12.23 以前をお使いの方は v2026.12.24 へ更新してください。** 1 回の **Apply 2D Changes to 3D** で立体化学と他の部分を同時に変えると、3D 構造が別の異性体になることがありました。既存の原子どうしに引いた結合は 3D で閉じていませんでした。原子を削除した後も、拘束の原子番号は古いままでした。該当する構造と最適化を確認してください。
+>
 > **v2026.10.27 以前をお使いの方は v2026.12.23 へ更新してください。** 以前のバージョンでは、原子を削除した後の 2 回目の **Apply 2D Changes to 3D** で、原子が隣の原子の位置に置かれていました。該当する構造は 3D 変換をやり直してください。
 
 | | |
@@ -51,4 +53,4 @@
 
 -----
 
-*このページは **Structural Updater v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Structural Updater v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

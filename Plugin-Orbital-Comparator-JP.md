@@ -2,6 +2,9 @@
 
 **Orbital Comparator** は、最大4つの Gaussian Cube ファイル（`.cube`, `.cub`）を同時に読み込み、独立した等値面閾値（アイソバリュー）、カラー、不透明度、表示／非表示を設定して MoleditPy の 3D ビューア内で重ね合わせ比較できるプラグインです。
 
+> [!WARNING]
+> **v2026.11.05 以前をお使いの方は v2026.12.24 へ更新してください。** 軌道が複数入ったファイルでは、常に最初の軌道を表示していました。未保存の確認で **Cancel** を押した後や **File > New** の後に、別の分子の上に軌道が描かれることもありました。該当する図を確認してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Orbital_Comparator`) |
@@ -46,7 +49,7 @@
 
 ## 利用上の注意
 
-スロットを選択して使用する Cube の分子構造を指定します。**Load Structure** で構造を取り込み、**Refresh** でローブとカメラを更新します。各スロットにグリッド、原子数、単位を表示します。Cube は256 MiB、2,000,000点まで読み込めます。
+スロットを選択して使用する Cube の分子構造を指定します。**Load Structure** で構造を取り込み、**Refresh** でローブとカメラを更新します。各スロットにグリッド、原子数、単位を表示します。Cube は256 MiB、10,000,000点まで読み込めます。軌道やデータが複数あるファイルでは、表示するものを選べます。未保存の構造を置き換える前には確認します（2026.12.24）。
 
 -----
 
@@ -59,4 +62,4 @@
 
 -----
 
-*このページは **Orbital Comparator v2026.11.05** を対象に、2026-11-05 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Orbital Comparator v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

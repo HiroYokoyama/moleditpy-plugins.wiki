@@ -2,6 +2,9 @@
 
 **NWChem Input Generator** は、MoleditPy の 3D 分子構造から高機能計算化学ソフトウェア [NWChem](https://nwchemgit.github.io/) の入力ファイル（`.nw`）を生成するプラグインです。DFT、HF/SCF、高精度電子相関計算、重元素擬ポテンシャルの注意喚起を提供します。
 
+> [!WARNING]
+> **v2026.11.14 以前をお使いの方は v2026.12.24 へ更新してください。** Rb 以降の元素を含む def2 のジョブには有効内殻ポテンシャルがなく、結果は誤りです。入力を作り直して計算し直してください。`6-311G**` は Psi4 や Gaussian と同じ球面調和型になりました。以前のエネルギーと混ぜて比べないでください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/NWChem_Input_Generator`) |
@@ -32,7 +35,7 @@
 ## 2. 基底関数と重元素の自動検出
 
 - **標準基底関数**: 6-31G, 6-31G*, 6-311G**, cc-pVDZ, cc-pVTZ, def2-SVP, def2-TZVP, STO-3G。
-- **重元素チェック機能**: 構造中に遷移金属や重元素（$Z > 36$）が含まれる場合、有効内殻ポテンシャル（ECP）や相対論的擬ポテンシャル基底（`lanl2dz` や `def2-ecp` など）の必要性を自動的に判定してユーザーに通知します。
+- **重元素チェック機能**: 構造中に遷移金属や重元素（$Z > 36$）が含まれる場合、def2 基底を使うよう知らせます。def2 基底では、対応する有効内殻ポテンシャル（`def2-ecp`）を入力に書きます。選んだ基底に NWChem がその元素を持たない場合は、入力を作りません（2026.12.24）。
 
 -----
 
@@ -40,7 +43,7 @@
 
 - **`geometry ... end`**: オングストローム単位の直交座標を出力。座標の勝手な再配向や対称化を防ぐため、`units angstroms` とともに `noautoz noautosym` を自動設定。
 - **`memory` 指定**: スタック・ヒープ・全体配列を含めたメモリ使用量の上限を設定可能。
-- **ユーザープリセットとプレビュー**: シンタックスプレビュー画面および設定プリセットの保存・再利用機能。
+- **ユーザープリセットとプレビュー**: シンタックスプレビュー画面および設定プリセットの保存・再利用機能。ダイアログを開いたときにプリセットは適用されません。使うものを一覧から選びます（2026.12.24）。
 
 -----
 
@@ -61,4 +64,4 @@ DFT の選択に対応する XC キーワードを生成します。電子相関
 
 -----
 
-*このページは **NWChem Input Generator v2026.11.14** を対象に、2026-11-14 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NWChem Input Generator v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

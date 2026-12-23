@@ -2,6 +2,9 @@
 
 **PySCF Input Generator** writes standalone, executable Python scripts for the [PySCF](https://pyscf.org/) (Python-based Simulations of Chemistry Framework) package from molecular geometries in MoleditPy, configuring Hartree-Fock, DFT, and post-HF electron correlation methods.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.11.14 or earlier.** The functional `lda` ran exchange only, without correlation: rerun those jobs. `6-31g*`, `6-31+g*` and `6-31++g**` now use the six Cartesian d functions they are defined with, which changes the energies; do not mix old and new ones. CCSD(T) energies were printed even when CCSD had not converged.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/PySCF_Input_Generator`) |
@@ -42,7 +45,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Charge and spin**: Automatic deduction of molecular charge and spin multiplicity from RDKit.
 - **Solvation models**: Optional inclusion of ddCOSMO implicit solvent blocks.
 - **Geometry optimization**: Optional geometry-optimization integration within the output script.
-- **Presets and preview**: Real-time syntax preview of the generated Python script and user preset storage.
+- **Presets and preview**: Real-time syntax preview of the generated Python script and user preset storage. No preset is applied when the dialog opens; choose one from the list (2026.12.24).
 
 -----
 
@@ -63,4 +66,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **PySCF Input Generator v2026.11.14**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PySCF Input Generator v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

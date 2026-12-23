@@ -2,6 +2,9 @@
 
 **Psi4 Input Generator** generates structured input decks (`.in`) for the open-source quantum chemistry package [Psi4](https://psicode.org/) directly from 3D molecular structures in MoleditPy.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.11.14 or earlier.** The reference saved in a preset, for example ROHF, was replaced by UHF when the dialog opened or a setting changed. Check the `reference` line of such inputs.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Psi4_Input_Generator`) |
@@ -43,7 +46,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - **`molecule {...}` block**: Formats standard Psi4 molecular geometry blocks including explicit charge, spin multiplicity, and Cartesian coordinates in Angstroms or Bohrs.
 - **`set {...}` block**: Appends global configuration options (e.g. `scf_type df`, `guess sad`, `e_convergence 1e-8`).
-- **User presets**: Save and reload custom calculation templates.
+- **User presets**: Save and reload custom calculation templates. No preset is applied when the dialog opens; choose one from the list (2026.12.24).
 - **Live preview**: Interactive syntax preview pane.
 
 -----
@@ -65,4 +68,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **Psi4 Input Generator v2026.11.14**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Psi4 Input Generator v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

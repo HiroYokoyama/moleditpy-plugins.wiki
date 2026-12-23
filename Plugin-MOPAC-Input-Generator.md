@@ -33,14 +33,14 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 2. Keyword controls and presets
 
 - **Custom keywords**: Free-text line to append site-specific or advanced MOPAC keywords (e.g. `EPS=78.4` for COSMO solvent models, `PULAY`, `GEO-OK`).
-- **Preset management**: Save frequently used combinations of methods, keywords, and title blocks as named user presets, or delete outdated presets.
+- **Preset management**: Save frequently used combinations of methods, keywords, and title blocks as named user presets, or delete outdated presets. No preset is applied when the dialog opens; choose one from the list (2026.12.24).
 - **Live preview**: Real-time syntax-highlighted preview of the complete three-line header and Cartesian coordinates block before saving to disk.
 
 -----
 
 ## Usage notes
 
-The thermochemistry template uses `PM7 FORCE THERMO`. Set charge and spin through their controls. UHF/RHF/C.I. keywords must be compatible; high-spin RHF requires explicit C.I./open-shell settings.
+The thermochemistry template writes two jobs: a PM7 optimization, then `PM7 PRECISE OLDGEO FORCE THERMO` on its result (2026.12.24; before, MOPAC stopped for most drawn geometries). A preset saved with the old `PM7 FORCE THERMO` keeps it. Set charge and spin through their controls. UHF/RHF/C.I. keywords must be compatible; high-spin RHF requires explicit C.I./open-shell settings.
 
 With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It saves the input file (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
 
@@ -55,4 +55,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **MOPAC Input Generator v2026.11.14**, and was last updated on 2026-11-14. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MOPAC Input Generator v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

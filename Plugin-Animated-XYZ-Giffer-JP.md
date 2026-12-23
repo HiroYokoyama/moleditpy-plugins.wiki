@@ -48,7 +48,7 @@
 
 ## 利用上の注意
 
-XYZ 軌跡は3Dビューアーで1フレームずつ再生します。
+XYZ 軌跡は3Dビューアーで1フレームずつ再生します。メインウィンドウの分子を置き換える前に確認します。GIF の速度は 1/100 秒単位で最大 50 FPS です。実際の速度を表示します（2026.12.24）。
 
 -----
 
@@ -61,4 +61,4 @@ XYZ 軌跡は3Dビューアーで1フレームずつ再生します。
 
 -----
 
-*このページは **Animated XYZ Giffer v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Animated XYZ Giffer v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

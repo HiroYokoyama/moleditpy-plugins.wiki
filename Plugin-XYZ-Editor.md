@@ -3,6 +3,8 @@
 **XYZ Editor** provides a comprehensive table-based inspector and editor for Cartesian atomic coordinates, element symbols, custom labels, and ghost atoms, with interactive two-way synchronization with MoleditPy's 3D viewport.
 
 > [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.12.23 or earlier.** 3D constraints kept their old atom numbers after atoms were deleted, so a constrained optimization could hold the wrong atoms. Repeat such optimizations.
+>
 > **Upgrade to v2026.12.23 if you used v2026.12.10 or earlier.** In earlier versions **Adjust H** saturated complete rings with an aromatic N-H (indole became octahydroindole), and changing or deleting a ring atom could turn aromatic rings into single bonds with radicals. Load the original file again for such structures.
 
 | | |
@@ -66,4 +68,4 @@ Coordinate edits preserve the molecule’s atom properties and require finite va
 
 -----
 
-*This page documents **XYZ Editor v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **XYZ Editor v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

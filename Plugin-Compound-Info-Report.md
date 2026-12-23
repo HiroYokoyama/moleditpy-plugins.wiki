@@ -45,7 +45,7 @@ Compiles comprehensive chemical information for synthesized or studied compounds
 
 ## Usage notes
 
-Reports include validated identifiers and charged/isotopic masses. PubChem responses support up to 8 MiB. Use Cancel to stop a pending report.
+Reports include validated identifiers and charged/isotopic masses. PubChem responses support up to 8 MiB. Use Cancel to stop a pending report. CAS numbers keep the order of PubChem, main number first; with 2026.12.23 or earlier the main one could be missing.
 
 -----
 
@@ -57,4 +57,4 @@ Reports include validated identifiers and charged/isotopic masses. PubChem respo
 
 -----
 
-*This page documents **Compound Info Report v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Compound Info Report v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

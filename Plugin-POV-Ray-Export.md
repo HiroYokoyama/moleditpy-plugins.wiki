@@ -23,7 +23,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Rendering style parity**: Faithfully translates MoleditPy's current rendering style (`ball_and_stick`, `stick`, `wireframe`), bond radii, multi-bond offsets, atom radii, and background color into POV-Ray primitives (spheres, cylinders, smooth cylinders).
 - **Physical materials and lighting**: Generates realistic finishes with diffuse reflection, specular highlights, Phong shading, ambient occlusion, and multi-source balanced studio lighting.
 - **Double/triple bond planar alignment**: Automatically calculates bond normal directions using neighboring atom positions to arrange double and triple bonds coplanarly.
-- **Every bond is exported**: dative (coordination) bonds read from MOL/SDF files, and zero-order or hydrogen bonds, are written as single cylinders, as MoleditPy's 3D view draws them.
+- **Every bond is exported**: dative (coordination) bonds read from MOL/SDF files, and zero-order or hydrogen bonds, are written as single cylinders, as MoleditPy's 3D view draws them. Colors match the 3D view, and aromatic circles are exported as rings. A 3D style of another plugin is written as ball and stick, with a message (2026.12.24). Perspective pictures made with 2026.11.20 or earlier are smaller than in the 3D view.
 - **High-resolution ready**: Automatically outputs command-line rendering suggestions with antialiasing flags tailored to your screen resolution.
 
 -----
@@ -54,4 +54,4 @@ Command-line flags explained:
 
 -----
 
-*This page documents **POV-Ray Export v2026.11.20**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **POV-Ray Export v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

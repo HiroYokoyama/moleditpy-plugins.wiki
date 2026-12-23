@@ -2,6 +2,9 @@
 
 **Molecule Comparator** compares, aligns, and overlays multiple 3D molecular structures concurrently, computing Root Mean Square Deviations (RMSD) and exporting aligned geometries.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.12.23 or earlier.** The RMSD could be too high for molecules with many equivalent hydrogens, old values stayed in the table after the reference was changed or an entry removed, and "Atom IDs" gave a value even when the elements differ. Compare again in those cases.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Molecule_Comparator`) |
@@ -63,4 +66,4 @@ XYZ coordinates must be finite. Alignment applies to the active comparison entri
 
 -----
 
-*This page documents **Molecule Comparator v2026.12.23**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molecule Comparator v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -33,7 +33,7 @@
 ## 2. 基本的な操作手順
 
 1. `Plugin ▸ PubChem Name Resolver` を開きます。
-2. 入力欄に化合物名やCAS番号（例: `Ibuprofen`）を入力し、Enterキーを押すか **Search** をクリックします。
+2. 入力欄に化合物名やCAS番号（例: `Ibuprofen`）を入力し、Enterキーを押すか **Search** をクリックします。`(+/-)-menthol` のように `/` を含む名前も検索できます。サーバーのエラーを「Not found」と表示することもなくなりました（2026.12.24）。
 3. テーブルに表示された候補一覧を確認します。
 4. 目的の分子を選択し、**Load into MoleditPy** をクリックします。
 
@@ -48,4 +48,4 @@
 
 -----
 
-*このページは **PubChem Name Resolver v2026.10.29** を対象に、2026-10-28 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PubChem Name Resolver v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

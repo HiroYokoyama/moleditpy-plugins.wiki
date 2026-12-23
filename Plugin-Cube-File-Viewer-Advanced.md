@@ -2,6 +2,9 @@
 
 **Cube File Viewer Advanced** enhances volumetric Gaussian Cube file visualization with advanced post-processing effects, including Physically Based Rendering (PBR), Screen Space Ambient Occlusion (SSAO), depth peeling for transparent isosurfaces, and tone mapping.
 
+> [!WARNING]
+> **Upgrade to v2026.12.24 if you used v2026.11.21 or earlier.** A file with several orbitals always showed the first one, without saying so. Check such pictures.
+
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Cube_File_Viewer_Advanced`) |
@@ -37,8 +40,8 @@ While the standard Cube File Viewer focuses on basic geometric isosurfaces, the 
 
 ## Usage notes
 
-Cube files support up to 256 MiB and 2,000,000 grid points. The header supplies units and grid geometry. Loading requires complete atom and field data, finite coordinates and independent grid axes.
-\nOpening a new cube closes the viewer that is already open, also when the new one comes from another plugin or a script (for example through the MCP Server), so an earlier viewer no longer removes the new viewer's isosurfaces.
+Cube files support up to 256 MiB and 10,000,000 grid points. The header supplies units and grid geometry. Loading requires complete atom and field data, finite coordinates and independent grid axes. A file with several orbitals or data sets has a selector for the one to show, and opening a cube asks before it replaces an unsaved structure (2026.12.24).
+Opening a new cube closes the viewer that is already open, also when the new one comes from another plugin or a script (for example through the MCP Server), so an earlier viewer no longer removes the new viewer's isosurfaces.
 
 -----
 
@@ -51,4 +54,4 @@ Cube files support up to 256 MiB and 2,000,000 grid points. The header supplies 
 
 -----
 
-*This page documents **Cube File Viewer Advanced v2026.11.21**, and was last updated on 2026-11-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Cube File Viewer Advanced v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
