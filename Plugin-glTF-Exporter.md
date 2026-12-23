@@ -2,6 +2,9 @@
 
 **glTF Exporter** saves the MoleditPy 3D view as a **glTF 2.0** model, the open 3D format that Blender, PowerPoint, Windows 3D Viewer, web viewers and most 3D software read. The file keeps the colors, gloss and transparency of the view, and it carries the current camera.
 
+> [!WARNING]
+> **Upgrade to v1.0.2 if you used v1.0.1 or earlier.** Earlier versions exported color-mapped surfaces (mapped ESP surfaces, NICS planes and probe spheres) in one flat color, without a message. Export such scenes again.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_gltf_exporter`](https://github.com/HiroYokoyama/moleditpy_gltf_exporter) |
@@ -24,7 +27,7 @@ The plugin takes whatever the 3D view shows, so it works with other plugins with
 - **Molecules** in any 3D style, with element colors and half-colored bonds.
 - **[CIF Viewer](./Plugin-CIF-Viewer) crystals**, with unit-cell lines and axes turned into tubes.
 - **Orbitals and other isosurfaces** from the cube viewers, with their transparency.
-- **Other meshes** that plugins add to the 3D view.
+- **Other meshes** that plugins add to the 3D view. Color-mapped surfaces keep their colors (1.0.2).
 
 Lines and wireframes become tubes as thick as they look on screen. Colors are converted from sRGB to the linear values glTF requires, so the model does not look washed out.
 
@@ -75,4 +78,4 @@ One glTF unit is one angstrom. Scale the model in the target program if it needs
 
 -----
 
-*This page documents **glTF Exporter v1.0.1**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **glTF Exporter v1.0.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

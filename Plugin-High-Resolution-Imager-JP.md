@@ -27,7 +27,7 @@
 ## 2. エクスポートオプション
 
 - **背景透過出力**: アルファチャンネル付きの背景透過 PNG 画像を出力可能。学術論文原稿、PowerPoint プレゼンテーション、ポスター発表資料などに背景色を気にせず美しく貼り付けられます。
-- **画像フォーマット**: PNG, JPEG, TIFF, BMP 形式に対応。
+- **画像フォーマット**: PNG, JPEG, TIFF, BMP 形式に対応。JPEG と BMP は透過に対応しないため、透過を選んだ場合は白背景になります（2026.12.23。以前は既定の背景で JPEG の保存が失敗していました）。
 - **ジャギーの解消**: 高解像度でのスーパーサンプリングにより、原子球の輪郭や光沢ハイライトのジャギーが極限まで滑らかになります。
 
 -----
@@ -41,4 +41,4 @@
 
 -----
 
-*このページは **High Resolution Imager v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **High Resolution Imager v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

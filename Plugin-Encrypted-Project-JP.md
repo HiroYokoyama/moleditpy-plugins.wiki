@@ -2,6 +2,9 @@
 
 **Encrypted Project** は、MoleditPyのプロジェクトファイルをパスワード付きのAES-128認証付き暗号化形式（`.pmeenc`）で保存し、未発表の分子構造や機密研究データを安全に保護するセキュリティプラグインです。
 
+> [!WARNING]
+> **v2026.10.19 以前をお使いの方は v2026.12.23 へ更新してください。** 以前のバージョンでは、開いている `.pmeenc` で Ctrl+S を押しても暗号化ファイルは更新されませんでした。平文の `.pmeprj` の保存が提案され、その後の保存はすべて**暗号化されていない**ファイルに書かれていました。`.pmeenc` と同じ場所に `.pmeprj` がないか確認してください。そちらの内容のほうが新しいことがあります。開いて `File ▸ Export ▸ Export Encrypted (.pmeenc)...` で書き出し直し、新しいファイルが開けることを確かめてから、平文のファイルを削除してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/Encrypted_Project`) |
@@ -21,7 +24,7 @@
 
 - **Fernet 暗号化標準**: AES-128（CBCモード、PKCS7パディング）およびHMAC-SHA256認証タグを組み合わせ、データの盗聴と改ざんを確実に防ぎます。
 - **堅牢な鍵導出**: 入力されたパスワードは、暗号論的に安全な16バイトのソルトと100,000回のストレッチングを行う `PBKDF2HMAC-SHA256` によって暗号化鍵に変換されます。
-- **シームレスな上書き保存**: `.pmeenc` ファイルを開いた後は、通常のショートカット `Ctrl+S` (`File ▸ Save Project`) を押すだけで、そのセッションの暗号鍵を用いて自動的に再暗号化保存されます（毎回パスワードを入力する必要はありません）。
+- **シームレスな上書き保存**: `.pmeenc` ファイルを開いた後は、通常のショートカット `Ctrl+S` (`File ▸ Save Project`) を押すだけで、そのセッションの暗号鍵を用いて自動的に再暗号化保存されます（毎回パスワードを入力する必要はありません）。未保存の確認で「Yes」を選んだときも同じです。`.pmeenc` を開いている間、もう一方の項目は **Save Project As (Not Encrypted)...** になり、平文のファイルを書く前に警告します（2026.12.23）。
 - **ドラッグ＆ドロップ対応**: `.pmeenc` ファイルをMoleditPyウィンドウにドラッグ＆ドロップすると、パスワード入力ダイアログが表示され、即座に復号・展開されます。
 - **メモリ上のセキュリティ**: ドキュメントの新規作成やクリア時には、メモリ内の暗号鍵とソルトが直ちに消去されます。
 
@@ -64,4 +67,4 @@
 
 -----
 
-*このページは **Encrypted Project v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Encrypted Project v2026.12.23** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

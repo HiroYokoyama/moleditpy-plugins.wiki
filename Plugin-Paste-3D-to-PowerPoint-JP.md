@@ -2,6 +2,9 @@
 
 **Paste 3D to PowerPoint** は、MoleditPy の 3D 表示を **PowerPoint の 3D モデル**としてクリップボードにコピーするプラグインです。PowerPoint で Ctrl+V を押すと、スライド上で回転できる 3D モデルとして貼り付けられます。PowerPoint の「ターンテーブル」アニメーションを付ければ、スライドショー中に回転させることもできます。オフラインで動き、発表時にアドインは不要で、PowerPoint を外部から操作することもありません。
 
+> [!WARNING]
+> **v1.0.1 以前をお使いの方は v1.0.2 へ更新してください。** 以前のバージョンでは、カラーマップの付いた面（ESP マップ、NICS の平面やプローブ球など）が、メッセージなしで単色で貼り付け・書き出しされていました。該当するスライドとファイルは作り直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_paste_3d_to_powerpoint`](https://github.com/HiroYokoyama/moleditpy_paste_3d_to_powerpoint) |
@@ -24,7 +27,7 @@
 - **分子:** どの 3D スタイルでも書き出せます。元素ごとの色や、半分ずつ色の違う結合も保ちます。
 - **[CIF Viewer](./Plugin-CIF-Viewer-JP) の結晶:** 単位格子の線や軸線は、管（チューブ）にして書き出します。
 - **軌道などの等値面:** cube ビューアで表示した等値面を、半透明のまま書き出します。
-- **その他:** 他のプラグインが 3D 表示に追加したメッシュも書き出します。
+- **その他:** 他のプラグインが 3D 表示に追加したメッシュも書き出します。カラーマップの付いた面は色を保ちます（1.0.2）。
 
 貼り付けたモデルは、画面の向き・色・光沢・透明度を保ちます。PowerPoint には透視投影のカメラしかないため、平行投影の画面は狭い視野角（既定 10°）で再現します。
 
@@ -92,4 +95,4 @@
 
 -----
 
-*このページは **Paste 3D to PowerPoint v1.0.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Paste 3D to PowerPoint v1.0.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

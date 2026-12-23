@@ -2,6 +2,9 @@
 
 **glTF Exporter** は、MoleditPy の 3D 表示を **glTF 2.0** モデルとして保存します。glTF は Blender、PowerPoint、Windows の 3D ビューアー、Web ビューアーなど多くの 3D ソフトが読めるオープンな形式です。画面の色・光沢・透明度を保ち、現在のカメラも書き込みます。
 
+> [!WARNING]
+> **v1.0.1 以前をお使いの方は v1.0.2 へ更新してください。** 以前のバージョンでは、カラーマップの付いた面（ESP マップ、NICS の平面やプローブ球など）が、メッセージなしで単色で書き出されていました。該当するシーンは書き出し直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_gltf_exporter`](https://github.com/HiroYokoyama/moleditpy_gltf_exporter) |
@@ -24,7 +27,7 @@
 - **分子**: どの 3D スタイルでも、元素色と色分けされた結合を含めて書き出します。
 - **[CIF Viewer](./Plugin-CIF-Viewer-JP) の結晶**: 単位格子の線や軸は管（チューブ）になります。
 - **軌道などの等値面**: cube ビューアーの表示を透明度ごと書き出します。
-- **その他のメッシュ**: プラグインが 3D 表示に追加したもの。
+- **その他のメッシュ**: プラグインが 3D 表示に追加したもの。カラーマップの付いた面は色を保ちます（1.0.2）。
 
 線とワイヤーフレームは、画面上の太さの管になります。色は sRGB から glTF が求める線形値に変換するため、白っぽく褪せて見えることはありません。
 
@@ -75,4 +78,4 @@ glTF の 1 単位は 1 Å です。別の大きさが必要なら、読み込み
 
 -----
 
-*このページは **glTF Exporter v1.0.1** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **glTF Exporter v1.0.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

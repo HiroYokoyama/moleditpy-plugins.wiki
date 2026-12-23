@@ -2,6 +2,9 @@
 
 **Paste 3D to PowerPoint** copies the MoleditPy 3D view to the clipboard as a **native PowerPoint 3D model**. Press Ctrl+V in PowerPoint and the structure arrives as a model that can be rotated on the slide. Add PowerPoint's Turntable animation and it spins during the slide show. It works offline, needs no add-in when presenting and does not drive PowerPoint.
 
+> [!WARNING]
+> **Upgrade to v1.0.2 if you used v1.0.1 or earlier.** Earlier versions pasted and exported color-mapped surfaces (mapped ESP surfaces, NICS planes and probe spheres) in one flat color, without a message. Make such slides and files again.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_paste_3d_to_powerpoint`](https://github.com/HiroYokoyama/moleditpy_paste_3d_to_powerpoint) |
@@ -24,7 +27,7 @@ The plugin takes whatever the 3D view shows, so it works with other plugins with
 - **Molecules** in any 3D style, with element colors and half-colored bonds.
 - **[CIF Viewer](./Plugin-CIF-Viewer) crystals**, with unit-cell lines and axes turned into tubes.
 - **Orbitals and other isosurfaces** from the cube viewers, with their transparency.
-- **Other meshes** that plugins add to the 3D view.
+- **Other meshes** that plugins add to the 3D view. Color-mapped surfaces keep their colors (1.0.2).
 
 The pasted model keeps the current viewing direction, colors, gloss and opacity. PowerPoint has only perspective cameras, so a parallel-projection view is pasted with a narrow field of view (10° by default).
 
@@ -92,4 +95,4 @@ Colors are converted from sRGB to the linear values glTF requires. Without this 
 
 -----
 
-*This page documents **Paste 3D to PowerPoint v1.0.1**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Paste 3D to PowerPoint v1.0.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -30,7 +30,7 @@ Like Auto Rotator, Rotation Giffer mathematically orbits the **camera** around t
 - **Rotation axes**: Orbit around absolute Global axes ($X, Y, Z$) or relative View axes (Roll, Pitch/Elevation, Yaw/Azimuth).
 - **Direction**: Toggle forward or reverse orbital direction.
 - **Total rotation angle**: Adjustable from $10^\circ$ to $3600^\circ$ (multiple full rotations).
-- **Frame count and framerate**: Customize total frame count (e.g. 36, 72, 120 frames) and playback FPS (frames per second) to balance file size against fluid motion.
+- **Frame count and framerate**: Customize total frame count (e.g. 36, 72, 120 frames) and playback FPS (frames per second) to balance file size against fluid motion. The FPS setting applies to every GIF (2.0.1).
 - **Resolution**: Independent width and height controls.
 
 -----
@@ -39,7 +39,7 @@ Like Auto Rotator, Rotation Giffer mathematically orbits the **camera** around t
 
 - **Super Sample Anti-Aliasing (SSAA)**: Renders frames internally at higher resolution before downsampling, eliminating jagged edges on bonds and atom spheres.
 - **Adaptive color quantization**: Employs optimized 256-color palette quantization to eliminate banding artifacts common in standard GIF encoders.
-- **Transparent backgrounds**: With `Pillow` installed, generates masked GIFs with true transparency, allowing seamless embedding into slides, websites, or publications.
+- **Transparent backgrounds**: Generates masked GIFs with true transparency, allowing seamless embedding into slides, websites, or publications.
 
 -----
 
@@ -52,4 +52,4 @@ Like Auto Rotator, Rotation Giffer mathematically orbits the **camera** around t
 
 -----
 
-*This page documents **Rotation Giffer v2.0.0**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Rotation Giffer v2.0.1**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

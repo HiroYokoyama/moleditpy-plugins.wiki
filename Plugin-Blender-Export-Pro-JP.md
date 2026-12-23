@@ -2,6 +2,9 @@
 
 **Blender Export Pro** は、[Blender](https://www.blender.org/) 向けのスタイリッシュで芸術的に変形された 3D シーン生成スクリプト（`bpy`）を出力するプラグインです。36 種類の豊富なプリセットと、MoleditPy 画面上で質感を事前確認できるライブプレビュー描画スタイルを備えています。
 
+> [!WARNING]
+> **v2.0.1 以前をお使いの方は v2.0.2 へ更新してください。** 以前のバージョンでは、`.glb` と `.usda` で二重・三重・芳香族結合が単結合として書かれ、Blender スクリプトでは原子ごとの色が消えるか同じ元素の全原子に広がっていました。また、パネルを開いたことがあると、プロジェクトに保存されたスタイルが前のプロジェクトの値で上書きされることがありました。該当するモデルとスクリプトは書き出し直し、上書きされたスタイルは設定して保存し直してください。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_blender-export-pro`](https://github.com/HiroYokoyama/moleditpy_blender-export-pro) |
@@ -41,7 +44,7 @@
 タブ別に細やかなシーン調整が可能です：
 - **Presets**: プリセットの選択・プレビュー、独自設定の JSON 保存・読み込み
 - **Atoms**: 原子の半径スケーリング、ポリゴン分割数、頂点ベベル、有機的な変形
-- **Bonds**: 結合シリンダーの太さ、2色分割、テーパー、曲線スプライン結合
+- **Bonds**: 結合シリンダーの太さ、2色分割、テーパー、曲線スプライン結合多重結合は `.glb` と `.usda` でも 2〜3 本で描きます（2.0.2）。1 本にするには **Render double/triple bonds** のチェックを外します。
 - **Deformation**: ランダムな歪み、格子変形（スカッシュ＆ストレッチ）、手描き風の揺らぎノイズ
 - **Material**: Principled BSDF シェーダー設定、ラフネス、メタリック、サブサーフェス・スキャッタリング（SSS）、透過・屈折ガラス、放射光、輪郭線（Toon アウトライン）
 - **Scene & Export**: カメラ焦点距離、スタジオ照明（3点照明）、HDRI 環境光、レンダラー選択（Eevee / Cycles）、出力解像度
@@ -63,4 +66,4 @@
 
 -----
 
-*このページは **Blender Export Pro v2.0.1** を対象に、2026-10-30 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Blender Export Pro v2.0.2** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
