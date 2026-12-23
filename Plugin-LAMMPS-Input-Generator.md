@@ -2,6 +2,9 @@
 
 **LAMMPS Input Generator** writes a LAMMPS data file and a matching `in.*` script for the structure open in MoleditPy, with a live preview of both files and a list of checks before you save.
 
+> [!WARNING]
+> **Upgrade to v0.2.3 if you used v0.2.2 or earlier.** Atoms moved in the 3D view while the dialog was open could be saved with the coordinates of the last preview. Write such files again. A crystal of which only the asymmetric unit could be read, vacancies, partial occupancies and deuterium are now reported too.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_lammps_input_generator`](https://github.com/HiroYokoyama/moleditpy_lammps_input_generator) |
@@ -79,4 +82,4 @@ LAMMPS packages used: MOLECULE (always), KSPACE (`pppm`, `ewald`), RIGID (`fix s
 
 -----
 
-*This page documents **LAMMPS Input Generator v0.2.2**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **LAMMPS Input Generator v0.2.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

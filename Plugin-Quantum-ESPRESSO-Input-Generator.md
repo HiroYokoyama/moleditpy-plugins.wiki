@@ -3,6 +3,16 @@
 **Quantum ESPRESSO Input Generator** generates input files for the **pw.x** program of the [Quantum ESPRESSO](https://www.quantum-espresso.org/) suite from molecules or crystal structures, featuring live input file preview, automatic pseudopotential filename resolution, and comprehensive calculation controls.
 
 > [!WARNING]
+> **Upgrade to v0.17.5 if you used v0.17.4 or earlier.** Earlier versions could write wrong inputs without an error:
+> - **A molecule changed while the dialog was open** (atoms moved in the 3D view) was written with its old geometry.
+> - **Automatic charge**: a supercell got the charge of one copy, or none once it was shown in 3D.
+> - **CIF files**: magnetic ones were read as the asymmetric unit only, labels such as `HO1` or `CD1` without a type symbol were read as holmium or cadmium, and rows that could not be read were skipped.
+> - **A crystal shown in the 3D view** became a cluster in a vacuum box when the generator was opened again.
+> - **Reduce to the primitive cell** removed real distortions of up to 0.1 Å.
+> - **`assume_isolated = 'esm'`** had no effect, because pw.x runs without ESM unless `esm_bc` is set. `esm_bc = 'bc1'` is written now.
+> 
+> Generate such inputs again.
+>
 > Versions before 0.17.4 read ICSD CIF files wrongly without any error. ICSD writes 0 as `.`, and those sites were dropped, so every atom at the origin or on a coordinate plane disappeared (KMnF3 came out as a lone K). A site labelled `Wat` was read as tungsten instead of oxygen. If you built an input from an ICSD CIF with an older version, load the CIF again in 0.17.4 or later and regenerate the input. Also before 0.17.4, `md` and `vc-md` inputs for a symmetric crystal stopped at the second step in pw.x (`checkallsym`); they now write `nosym = .true.`.
 
 | | |
@@ -116,4 +126,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v0.17.4**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Input Generator v0.17.5**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

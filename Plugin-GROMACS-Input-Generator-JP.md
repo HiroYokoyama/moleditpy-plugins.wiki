@@ -2,6 +2,9 @@
 
 **GROMACS Input Generator** は、MoleditPy で開いている分子や MD 系から、そのまま実行できる GROMACS の入力一式を書き出します。周期ボックス付きの座標、`moleditpy-mdff` 力場ファイルから作るトポロジー、エネルギー最小化・平衡化・本計算の `.mdp`、インデックスファイル、実行スクリプトです。オプションを変えるたびに、すべてのファイルがプレビューに反映されます。
 
+> [!WARNING]
+> **v0.2.2 以前をお使いの方は v0.2.3 へ更新してください。** ダイアログを開いたまま 3D ビューで原子を動かすと、最後のプレビュー時の座標が保存されることがありました。該当するファイルは書き出し直してください。非対称単位しか読めなかった結晶、空孔、部分占有、重水素についても警告が表示されるようになりました。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_gromacs_input_generator`](https://github.com/HiroYokoyama/moleditpy_gromacs_input_generator) |
@@ -81,4 +84,4 @@ MoleditPy は元に戻す操作とプロジェクト保存で `moleditpy_cell` �
 
 -----
 
-*このページは **GROMACS Input Generator v0.2.2** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GROMACS Input Generator v0.2.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

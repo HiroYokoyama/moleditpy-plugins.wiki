@@ -103,4 +103,4 @@ PDB ファイルから開いたタンパク質を、Amber ff14SB での MD 用�
 
 -----
 
-*このページは **MD System Builder v0.3.5** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **MD System Builder v0.3.6** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

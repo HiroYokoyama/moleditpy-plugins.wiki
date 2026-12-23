@@ -1,6 +1,14 @@
 # Plugin: PySCF Calculator
 
 > [!WARNING]
+> **Upgrade to v5.1.5 if you used v5.1.4 or earlier.** Save your project before you update. Version 5.1.4 and earlier had silent bugs ("Wrong results"):
+> - **Free energy of symmetric molecules**: the rotational symmetry number was too low for rounded or slightly imperfect geometries (3 instead of 12 for CH₄), and G was off by 0.7 to 1.9 kcal/mol in the cases tested. The log and the thermochemistry table show the number used.
+> - **Enable Symmetry**: a geometry that was not stationary could be called "consistent with a minimum".
+> - **Relaxed scans**: the final energy of a point could belong to another SCF solution than its geometry.
+> - **Frequency and scan viewers**: Run could use the geometry from before an edit, saving a project during an animation stored the displaced structure, and the scan viewer could replace a molecule opened since.
+> - **A convergence tolerance that is not a number** (`10^-10`) was replaced by the default without a message.
+> - **Reloading plugins** emptied the project's PySCF settings and result history.
+>
 > **Upgrade to v5.1.4 if you used v5.1.3 or earlier.** Version 5.1.3 and earlier had silent calculation bugs ("Wrong results"):
 > - **Linear molecules that were not exactly straight** were analysed as non-linear: one bending vibration was missing, and ZPE, entropy, H and G were wrong (N₂O: G by 1.6 kcal/mol). Redo frequency results of linear molecules that list 3N−6 modes instead of 3N−5.
 > - **Linear molecules with Enable Symmetry and the numerical Hessian** got bending vibrations near zero or imaginary. Solvated frequencies need the numerical Hessian, so they are affected too.
@@ -116,4 +124,4 @@ With an open-shell reference (UHF/UKS, ROHF/ROKS) the TDDFT table says that the 
 
 -----
 
-*This page documents **PySCF Calculator v5.1.4**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PySCF Calculator v5.1.5**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

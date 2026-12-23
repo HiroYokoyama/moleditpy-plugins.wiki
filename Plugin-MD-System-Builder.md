@@ -103,4 +103,4 @@ The cell is kept in the `moleditpy_cell` property (`{"lattice": [[...],[...],[..
 
 -----
 
-*This page documents **MD System Builder v0.3.5**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **MD System Builder v0.3.6**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

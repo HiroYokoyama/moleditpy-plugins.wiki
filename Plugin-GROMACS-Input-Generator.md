@@ -2,6 +2,9 @@
 
 **GROMACS Input Generator** writes a ready-to-run GROMACS input set from the molecule or MD system open in MoleditPy: coordinates with the periodic box, the topology from a `moleditpy-mdff` force-field file, `.mdp` files for minimisation, equilibration and production, an index file and run scripts. Every file is previewed live while you change the options.
 
+> [!WARNING]
+> **Upgrade to v0.2.3 if you used v0.2.2 or earlier.** Atoms moved in the 3D view while the dialog was open could be saved with the coordinates of the last preview. Write such files again. A crystal of which only the asymmetric unit could be read, vacancies, partial occupancies and deuterium are now reported too.
+
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_gromacs_input_generator`](https://github.com/HiroYokoyama/moleditpy_gromacs_input_generator) |
@@ -81,4 +84,4 @@ If `gmx` (or `gmx_mpi`) is on `PATH`, **Check with gmx grompp** runs `grompp` on
 
 -----
 
-*This page documents **GROMACS Input Generator v0.2.2**, and was last updated on 2026-12-13. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GROMACS Input Generator v0.2.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

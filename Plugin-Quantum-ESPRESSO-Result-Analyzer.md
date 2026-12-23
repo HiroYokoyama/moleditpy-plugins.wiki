@@ -73,4 +73,4 @@ There is no molecular orbital window: `pw.x` uses a plane-wave basis and does no
 
 -----
 
-*This page documents **Quantum ESPRESSO Result Analyzer v1.2.2**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Result Analyzer v1.2.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

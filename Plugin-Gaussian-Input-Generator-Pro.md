@@ -3,6 +3,15 @@
 **Gaussian Input Generator Pro** builds Gaussian 16 `.gjf`/`.com` input files in a single dialog — Link 0 commands, route section, coordinates, tail input, and an optional chained `--Link1--` job — with a live, directly-editable preview and recovery of supported conditions and geometry from existing input. The complete source text is preserved for commands outside the form's supported controls.
 
 > [!WARNING]
+> **Upgrade to v2.5.5 if you used v2.5.4 or earlier.** Earlier versions could write wrong inputs without an error:
+> - **A molecule changed while the dialog was open** (atoms moved in the 3D view) was written with its old geometry.
+> - **Automatic charge**: a supercell got the charge of one copy, or none once it was shown in 3D.
+> - **CIF files**: magnetic ones were read as the asymmetric unit only, labels such as `HO1` or `CD1` without a type symbol were read as holmium or cadmium, and rows that could not be read were skipped.
+> - **A crystal shown in the 3D view** became a cluster in a vacuum box when the generator was opened again.
+> - **Reduce to the primitive cell** removed real distortions of up to 0.1 Å.
+> 
+> Generate such inputs again.
+>
 > Versions before 2.5.4 read ICSD CIF files wrongly without any error. ICSD writes 0 as `.`, and those sites were dropped, so every atom at the origin or on a coordinate plane disappeared (KMnF3 came out as a lone K). A site labelled `Wat` was read as tungsten instead of oxygen. If you built an input from an ICSD CIF with an older version, load the CIF again in 2.5.4 or later and regenerate the input.
 
 | | |
@@ -109,4 +118,4 @@ Generated charge/spin, CPU and memory settings, and automatic references chosen 
 
 -----
 
-*This page documents **Gaussian Input Generator Pro v2.5.4**, and was last updated on 2026-12-18. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Input Generator Pro v2.5.5**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

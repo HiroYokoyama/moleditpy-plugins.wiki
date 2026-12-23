@@ -3,6 +3,17 @@
 **CP2K Input Generator** creates input files for the **Quickstep** electronic structure module of [CP2K](https://www.cp2k.org/) from molecules or periodic systems, featuring automatic basis set and GTH potential pairings, dual SCF strategies, and real-time input preview.
 
 > [!WARNING]
+> **Upgrade to v0.14.3 if you used v0.14.1 or earlier.** Earlier versions could write wrong inputs without an error:
+> - **A molecule changed while the dialog was open** (atoms moved in the 3D view) was written with its old geometry.
+> - **Automatic charge**: a supercell got the charge of one copy, or none once it was shown in 3D.
+> - **CIF files**: magnetic ones were read as the asymmetric unit only, labels such as `HO1` or `CD1` without a type symbol were read as holmium or cadmium, and rows that could not be read were skipped.
+> - **A crystal shown in the 3D view** became a cluster in a vacuum box when the generator was opened again.
+> - **Reduce to the primitive cell** removed real distortions of up to 0.1 Å.
+> - **Automatic k-point mesh**: even on hexagonal and primitive fcc lattices, which breaks the crystal's symmetry (equal bonds of graphene came out unequal). It is odd there now.
+> - **CELL_OPT of a slab or molecule** left the vacuum free to change. Every CELL_OPT input also lacked the stress tensor.
+> 
+> Generate such inputs again.
+>
 > Versions before 0.14.1 read ICSD CIF files wrongly without any error. ICSD writes 0 as `.`, and those sites were dropped, so every atom at the origin or on a coordinate plane disappeared (KMnF3 came out as a lone K). A site labelled `Wat` was read as tungsten instead of oxygen. If you built an input from an ICSD CIF with an older version, load the CIF again in 0.14.1 or later and regenerate the input.
 
 | | |
@@ -105,4 +116,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **CP2K Input Generator v0.14.1**, and was last updated on 2026-12-09. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **CP2K Input Generator v0.14.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

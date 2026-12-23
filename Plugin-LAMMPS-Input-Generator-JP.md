@@ -2,6 +2,9 @@
 
 **LAMMPS Input Generator** は、MoleditPy で開いている構造から LAMMPS のデータファイルと対応する `in.*` スクリプトを書き出します。2 つのファイルをライブでプレビューし、保存前に確認項目の一覧を表示します。
 
+> [!WARNING]
+> **v0.2.2 以前をお使いの方は v0.2.3 へ更新してください。** ダイアログを開いたまま 3D ビューで原子を動かすと、最後のプレビュー時の座標が保存されることがありました。該当するファイルは書き出し直してください。非対称単位しか読めなかった結晶、空孔、部分占有、重水素についても警告が表示されるようになりました。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_lammps_input_generator`](https://github.com/HiroYokoyama/moleditpy_lammps_input_generator) |
@@ -79,4 +82,4 @@ mdff の項と LAMMPS のスタイルの対応：
 
 -----
 
-*このページは **LAMMPS Input Generator v0.2.2** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **LAMMPS Input Generator v0.2.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

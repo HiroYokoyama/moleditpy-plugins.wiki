@@ -2,6 +2,9 @@
 
 **OpenMM Script Generator** は、単独で動く OpenMM の実行スクリプト、周期ボックス付きの PDB、独自分子用の OpenMM ForceField XML を書き出します。保存前にすべてのファイルをライブでプレビューできます。OpenMM はプラグインの依存関係ではなく、スクリプトの実行にだけ必要です。
 
+> [!WARNING]
+> **v0.2.2 以前をお使いの方は v0.2.3 へ更新してください。** ダイアログを開いたまま 3D ビューで原子を動かすと、最後のプレビュー時の座標が保存されることがありました。該当するファイルは書き出し直してください。非対称単位しか読めなかった結晶、空孔、部分占有、重水素についても警告が表示されるようになりました。
+
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_openmm_script_generator`](https://github.com/HiroYokoyama/moleditpy_openmm_script_generator) |
@@ -80,4 +83,4 @@ python run_system.py --platform CPU --steps 1000 --no-minimize
 
 -----
 
-*このページは **OpenMM Script Generator v0.2.2** を対象に、2026-12-13 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **OpenMM Script Generator v0.2.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
