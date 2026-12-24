@@ -12,6 +12,8 @@
 > **v6.4.0 以前をお使いの方は v6.4.1 へ更新してください。** 次の場合に、エラーなしで誤った結果が表示されていました: 出力に表がない遷移強度（ORCA 6 の EOM-CCSD の velocity 表現や CD スペクトルなど。0 と表示されていたものを「N/A」に変更）、3 つ以上の座標を動かす緩和スキャン（構造の異なる点が重なって表示される）。
 >
 > **v6.5.0 をお使いの方で、開殻フラグメントの EDA-NOCV を見た場合は v6.5.1 へ更新してください。** α と β のチャネルが 1 つの組として並び、合計が β だけの値になっていました。
+>
+> **v6.5.2 以前をお使いの方は v6.5.3 へ更新してください。** 未完了の構造最適化の軌道が最後の構造に描かれる、状態密度が出力にある最後の仮想軌道より上でゼロになる、多重極の表を出したジョブの SOC スペクトルが誤る、という問題を修正しました。
 
 **ORCA Result Analyzer** は ORCA の出力ファイル（`.out`）を解析する総合ツールです。SCF 収束、分子軌道、構造最適化/スキャン軌跡、力、原子電荷、双極子モーメント、振動数、熱化学、TD-DFT、NMR、結合解析、post-HF エネルギーといった解析カテゴリごとに1つずつボタンを備えたハブウィンドウを持ち、各ボタンはモードレスウィンドウを開くので複数の結果を同時に見比べられます。
 
@@ -179,4 +181,4 @@ moleditpy -r orca_result_analyzer parse job.out --job 1         # 複数ジョ�
 
 -----
 
-*このページは **ORCA Result Analyzer v6.5.2** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v6.5.3** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -12,6 +12,8 @@
 > **Upgrade to v6.4.1 if you used v6.4.0 or earlier** for either of these, which showed wrong results without an error: strengths that the output has no table for, such as the velocity gauge and CD spectrum of EOM-CCSD in ORCA 6 (shown as 0, now "N/A"); and relaxed scans over three or more coordinates (points of different geometry lay on top of each other).
 >
 > **Upgrade to v6.5.1 if you used v6.5.0** for the EDA-NOCV of open-shell fragments: the alpha and beta channels were listed as one set, with the sum of the beta channels only.
+>
+> **Upgrade to v6.5.3 if you used v6.5.2 or earlier**: orbitals of an unfinished optimization were drawn at the last geometry, the density of states was zero above the last printed virtual orbital, and spin-orbit spectra were wrong for jobs that also print the multipole tables.
 
 **ORCA Result Analyzer** is a comprehensive analyzer for ORCA output files (`.out`): a single hub window with one button per analysis category — SCF convergence, molecular orbitals, geometry optimization/scan trajectories, forces, atomic charges, dipole moment, vibrational frequencies, thermochemistry, TD-DFT, NMR, bond analysis, and post-HF energies — each opening its own modeless window so you can compare several at once.
 
@@ -179,4 +181,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.5.2**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.5.3**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
