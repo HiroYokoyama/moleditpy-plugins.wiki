@@ -65,6 +65,12 @@
 
 0.17.0 からは **Workflow** タブで複数ステップの計算を 1 つのジョブとして連結でき、すべての入力ファイルと `run_<prefix>.sh`（`JOB DONE` で終わらない最初のステップで停止）を一括生成できます。任意の事前 `relax`/`vc-relax`（最終のセルと原子位置を後続入力へ自動反映）、Γ 点・分散フォノン（`ph.x`、`q2r.x`、`matdyn.x`、`dynmat.x`）、Setyawan–Curtarolo の高対称 k 経路に沿うバンド構造（`pw.x` bands + `bands.x`）、高密度メッシュの DOS / PDOS（`pw.x` nscf + `dos.x` + `projwfc.x`）に対応し、**Submit to Cluster...** でスクリプト・入力・UPF ファイルをまとめて Job Manager へ渡せます。`vdw_corr = 'grimme-d3'` のフォノンでは、`ph.x` の前に `d3hess.x` を実行し、すべての pw.x 入力に `dftd3_threebody = .false.` を書きます（0.19.0）。Quantum ESPRESSO 7.2 以降が必要です。**Dielectric function** ステップ（0.20.0）は、メッシュの全 k 点を使う nscf 計算（`nosym`、`noinv`）の後に `epsilon.x` を実行します。エネルギー範囲とブロードニングを指定できます。絶縁体や分子では `occupations = fixed` を使い、Quantum ESPRESSO 7.5 以前ではノルム保存型の擬ポテンシャルを使ってください。
 
+1.1.0 からは次の機能があります。
+
+- **Charge density**、**Electrostatic potential**、**HOMO and LUMO at Γ** の各ステップは、`pp.x` で cube ファイルを書きます。スピン分極の計算では、スピン密度とスピンごとの軌道も書きます。
+- **Reaction path (neb.x)** は、現在の構造から 2 つ目の構造までの NEB 計算の入力を作ります。2 つ目の構造は、同じ原子を同じ順に並べた CIF か POSCAR、描いた分子では XYZ も使えます。**Optimise first: relax** を選ぶと、両端を先に最適化します。
+- **Extra steps** タブでは、ほかの Quantum ESPRESSO プログラムを Workflow の後に実行できます。`@ program.x name` の行がステップの始まりで、その下の行が入力です。**Insert** でテンプレートを挿入できます（ELF、平面平均、STM、ラマン、Hubbard U、TDDFT、EELS、弾道伝導など）。
+
 -----
 
 ## 3. 物理設定とネームリスト
@@ -130,4 +136,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Input Generator v1.0.0** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Input Generator v1.1.0** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

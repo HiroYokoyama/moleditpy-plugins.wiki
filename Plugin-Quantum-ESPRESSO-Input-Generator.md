@@ -65,6 +65,12 @@ Namelists `&IONS` and `&CELL` are dynamically included only when required by the
 
 From 0.17.0, a **Workflow** tab chains multi-step runs into one job and writes every input together with a `run_<prefix>.sh` script that stops at the first step without `JOB DONE`: optional initial `relax`/`vc-relax` (copying the final cell and atomic positions into subsequent inputs), Gamma-point or dispersion phonons (`ph.x`, `q2r.x`, `matdyn.x`, `dynmat.x`), band structure along Setyawan–Curtarolo high-symmetry k-paths (`pw.x` bands + `bands.x`), and denser-mesh DOS / projected DOS (`pw.x` nscf + `dos.x` + `projwfc.x`). **Submit to Cluster...** submits the script, inputs, and optionally scanned UPF files together to Job Manager. With `vdw_corr = 'grimme-d3'`, a phonon workflow runs `d3hess.x` before `ph.x` and writes `dftd3_threebody = .false.` into every pw.x input (0.19.0). This needs Quantum ESPRESSO 7.2 or later. The **Dielectric function** step (0.20.0) runs `epsilon.x` after an nscf run on every k point of the mesh (`nosym`, `noinv`), with a chosen energy range and broadening. Use `occupations = fixed` for an insulator or a molecule, and norm-conserving pseudopotentials with Quantum ESPRESSO 7.5 or earlier.
 
+From 1.1.0:
+
+- **Charge density**, **Electrostatic potential** and **HOMO and LUMO at Γ** steps write cube files with `pp.x`. A spin-polarised run also gives the spin density and one set of orbitals per spin.
+- **Reaction path (neb.x)** writes a nudged elastic band run from the current structure to a second one with the same atoms in the same order (CIF, POSCAR, or XYZ for a drawn molecule). With **Optimise first: relax**, both ends are relaxed first.
+- The **Extra steps** tab runs any other Quantum ESPRESSO program after the Workflow steps. A line `@ program.x name` starts a step and the lines below it are its input. **Insert** adds a template: ELF, planar average, STM, Raman, Hubbard U, TDDFT, EELS, ballistic conductance and others.
+
 -----
 
 ## 3. Physical settings and namelists
@@ -130,4 +136,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v1.0.0**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Input Generator v1.1.0**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
