@@ -9,6 +9,8 @@
 >
 > **v2.5.1 以前をお使いの方は v2.5.2 へ更新してください。** 次の場合に、エラーなしで誤った結果が表示されていました: `TDA`・`CIS` による励起状態の構造最適化の各ステップのエネルギー（基底状態の値が表示される）、1 つのファイルに Forward と Reverse の IRC がある場合、checkpoint に保存した自然軌道（占有数がエネルギーとして表示される）、アスタリスクで出力された軌道エネルギー、Hartree-Fock の後に続く CASSCF の電子密度と静電ポテンシャル、`SCF=XQC` を使った rigid scan、実行中の構造最適化、同じフォルダーに同名の `.log` と `.out` がある場合の軌道キューブ。
 >
+> **v2.5.2 以前で、自然遷移軌道（`Pop=(NTO,SaveNTO)`）を保存した checkpoint をお使いの方は v2.5.3 へ更新してください。** 重みが軌道エネルギーとして表示され、隣にある出力の分子軌道とも置き換わっていたため、TD-DFT ウィンドウの `8 -> 9` などの番号が別の軌道を指していました。
+>
 > **v2.4.0 以前をお使いの方は v2.4.1 へ更新してください。** 次の場合に、エラーなしで誤った結果が表示されていました: 複数ジョブのファイル（中性分子の軌道とカチオンの電荷のように、別のジョブの値が並ぶことがある）、3 つ以上の座標を動かすスキャン（構造の異なる点が重なって表示される）、実行中の MP2・結合クラスター・ダブルハイブリッド・TD-DFT の最適化や rigid スキャン（最後の点が SCF エネルギーになることがある）。該当するファイルは v2.4.1 で開き直し、画像や書き出しを作り直してください。
 
 **Gaussian Result Analyzer** は、Gaussian の出力（`.log`、`.out`）と formatted checkpoint（`.fchk`、`.fch`）を読み、軌道、基準振動、スペクトル、電荷、最適化経路を解析ウィンドウで表示します。MoleditPy のウィンドウの隣で動き、軌道・基準振動・スキャン点を選ぶと MoleditPy の 3D 表示が追従します。パーサーと軌道エンジンは実際の Gaussian 16 の出力で確認しています。
@@ -67,6 +69,8 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 
 `.log`/`.out` と `.fchk`/`.fch` は、同じ **Open** ボタン、File ▸ Open、ドロップで開けます。どちらかを開くと、同じ名前で同じジョブのもう一方が隣にあればそれも使うので、`Pop=Full` のないジョブでも `formchk job.chk job.fchk` で 3D の軌道を表示できます。checkpoint だけでも、構造、軌道、電荷、双極子、力、基準振動、励起状態、最適化ステップが得られます。
 
+checkpoint に自然遷移軌道や自然軌道があり、出力に分子軌道がある場合は、MO ウィンドウのボタンで切り替えられます（2.5.3）。checkpoint には自然遷移軌道であることが書かれていないので、`.log`/`.out` を隣に置いてください。
+
 一部の解析で route セクションに必要なキーワード：
 
 | 解析 | route キーワード |
@@ -115,4 +119,4 @@ moleditpy -r gaussian_result_analyzer parse job.log --job 2         # Link1 の 
 
 -----
 
-*このページは **Gaussian Result Analyzer v2.5.2** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Result Analyzer v2.5.3** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

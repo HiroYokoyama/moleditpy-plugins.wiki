@@ -9,6 +9,8 @@
 >
 > **Upgrade to v2.5.2 if you used v2.5.1 or earlier** for any of these, which showed wrong results without an error: step energies of excited-state optimizations with `TDA` or `CIS` (the ground state's were shown); a forward and a reverse IRC in one file; natural orbitals saved in a checkpoint (occupations were shown as energies); orbital energies printed as asterisks; density and potential of CASSCF jobs that follow a Hartree-Fock job; rigid scans with `SCF=XQC`; running optimizations; and orbital cubes of a `.log` and a `.out` with the same name in one folder.
 >
+> **Upgrade to v2.5.3 if you used v2.5.2 or earlier** with a checkpoint that holds natural transition orbitals (`Pop=(NTO,SaveNTO)`): their weights were shown as orbital energies, and they replaced the molecular orbitals of the output beside it, so numbers such as `8 -> 9` in the TD-DFT window pointed to other orbitals.
+>
 > **Upgrade to v2.4.1 if you used v2.4.0 or earlier** for any of these, which showed wrong results without an error: files with several jobs (values of one job could stand beside those of another, such as a neutral molecule's orbitals with its cation's charge); scans over three or more coordinates (points of different geometry lay on top of each other); and running MP2, coupled-cluster, double-hybrid or TD-DFT optimizations and rigid scans (the last point could have the SCF energy). Reopen such files in v2.4.1 and redo the affected pictures and exports.
 
 **Gaussian Result Analyzer** reads Gaussian output (`.log`, `.out`) and formatted checkpoints (`.fchk`, `.fch`) and presents them as analysis windows: orbitals, vibrational modes, spectra, charges and optimisation paths. It works beside the MoleditPy window: pick an orbital, a normal mode or a scan point, and MoleditPy's 3D view follows. The parsers and the orbital engine are checked against real Gaussian 16 output.
@@ -67,6 +69,8 @@ The main window has one button per analysis, enabled when the output holds the d
 
 The `.log`/`.out` and the `.fchk`/`.fch` open through the same **Open** button, File ▸ Open or a drop. Opening either one also uses the other when it sits beside it with the same name and comes from the same job, so a job without `Pop=Full` still shows 3D orbitals from `formchk job.chk job.fchk`. A checkpoint alone gives structure, orbitals, charges, dipole, forces, modes, excited states and optimisation steps.
 
+When the checkpoint holds natural transition orbitals or natural orbitals and the output its own molecular orbitals, a button in the MO window switches between them (2.5.3). A checkpoint does not say that it holds natural transition orbitals, so keep the `.log`/`.out` beside it.
+
 Keywords some analyses need in the route section:
 
 | Analysis | Route keywords |
@@ -115,4 +119,4 @@ Every feature — including spherical and Cartesian `s`–`i` orbitals (checked 
 
 -----
 
-*This page documents **Gaussian Result Analyzer v2.5.2**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v2.5.3**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
