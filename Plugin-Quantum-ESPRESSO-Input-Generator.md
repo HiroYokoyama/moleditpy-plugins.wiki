@@ -68,7 +68,7 @@ From 0.17.0, a **Workflow** tab chains multi-step runs into one job and writes e
 From 1.1.0:
 
 - **Charge density**, **Electrostatic potential** and **HOMO and LUMO at Γ** steps write cube files with `pp.x`. A spin-polarised run also gives the spin density and one set of orbitals per spin.
-- **Reaction path (neb.x)** writes a nudged elastic band run from the current structure to a second one with the same atoms in the same order (CIF, POSCAR, or XYZ for a drawn molecule). With **Optimise first: relax**, both ends are relaxed first.
+- **Reaction path (neb.x)** writes a nudged elastic band run from the current structure to a second one with the same atoms in the same order (CIF, POSCAR, or XYZ for a molecule). From 1.1.1 the start can also be a file, so nothing has to be open in MoleditPy. With **Optimise first: relax**, both ends are relaxed first.
 - The **Extra steps** tab runs any other Quantum ESPRESSO program after the Workflow steps. A line `@ program.x name` starts a step and the lines below it are its input. **Insert** adds a template: ELF, planar average, STM, Raman, Hubbard U, TDDFT, EELS, ballistic conductance and others.
 
 -----
@@ -136,4 +136,4 @@ With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** app
 
 -----
 
-*This page documents **Quantum ESPRESSO Input Generator v1.1.0**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Input Generator v1.1.1**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

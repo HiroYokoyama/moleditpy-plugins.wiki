@@ -68,7 +68,7 @@
 1.1.0 からは次の機能があります。
 
 - **Charge density**、**Electrostatic potential**、**HOMO and LUMO at Γ** の各ステップは、`pp.x` で cube ファイルを書きます。スピン分極の計算では、スピン密度とスピンごとの軌道も書きます。
-- **Reaction path (neb.x)** は、現在の構造から 2 つ目の構造までの NEB 計算の入力を作ります。2 つ目の構造は、同じ原子を同じ順に並べた CIF か POSCAR、描いた分子では XYZ も使えます。**Optimise first: relax** を選ぶと、両端を先に最適化します。
+- **Reaction path (neb.x)** は、現在の構造から 2 つ目の構造までの NEB 計算の入力を作ります。2 つ目の構造は、同じ原子を同じ順に並べた CIF か POSCAR、分子では XYZ も使えます。1.1.1 からは開始構造もファイルで指定でき、MoleditPy で構造を開いていなくても作れます。**Optimise first: relax** を選ぶと、両端を先に最適化します。
 - **Extra steps** タブでは、ほかの Quantum ESPRESSO プログラムを Workflow の後に実行できます。`@ program.x name` の行がステップの始まりで、その下の行が入力です。**Insert** でテンプレートを挿入できます（ELF、平面平均、STM、ラマン、Hubbard U、TDDFT、EELS、弾道伝導など）。
 
 -----
@@ -136,4 +136,4 @@
 
 -----
 
-*このページは **Quantum ESPRESSO Input Generator v1.1.0** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Quantum ESPRESSO Input Generator v1.1.1** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
