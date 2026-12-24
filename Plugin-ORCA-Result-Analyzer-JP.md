@@ -48,6 +48,22 @@ HOMO/LUMO タグ付きの軌道エネルギー/占有数テーブル。3D の cu
 
 **Compare MOs**（MO テーブルの右クリックメニューまたは行選択から到達）は最大4軌道を同時に表示し、それぞれ独自のローブカラー、等値、不透明度、スタイルを持ちます。デフォルトは HOMO/LUMO/LUMO+1/HOMO-1、不足している cube はオンデマンドで生成、**Sync Iso** ボタンですべてのスロットを最初のスロットの等値レベルに合わせられます。
 
+### Electron Density / ESP
+
+`Analysis ▸ Electron Density / ESP`（6.5.0）では、電子密度、スピン密度、電子密度の等値面に色付けした静電ポテンシャル（ESP）を表示します。等値、色、不透明度、グリッドは、それぞれ別に設定できます。ESP のカラーマップは Mapped Cube Viewer と同じで（既定は `jet_r`、負が赤）、色の範囲は変更でき、**Fit to Surface** で面上の値に合わせられます。面上の最小値と最大値は a.u. と kcal/mol で表示します。いずれも出力に書かれた軌道から計算するので、MO のキューブと同じキーワードが必要です。MP2 や結合クラスターの後は、参照軌道のものになります。計算済みのキューブと ESP は再利用します。結果は ORCA 自身のキューブファイルと `orca_vpot` に一致します（[6.5.0 のリリースノート](https://github.com/HiroYokoyama/moleditpy_orca_result_analyzer_plugin/releases/tag/v6.5.0) を参照）。
+
+### Analysis メニューのその他の項目（6.5.0）
+
+- **Density of States**: 軌道エネルギーからの全状態密度。α と β は上下に分けて描きます。
+- **EPR / Mössbauer**: g 行列、ゼロ磁場分裂、超微細結合、電場勾配、四極子分裂、核位置の電子密度、交換相互作用 J。
+- **Spin-Orbit Coupling / NTO**: 一重項と三重項の間の行列要素と、自然遷移軌道。スピン軌道補正後のスペクトルは、TDDFT ウィンドウの `States` で選べます。
+- **Vibronic Spectrum (ESD)**: 吸収、蛍光、りん光のスペクトルと、その Franck-Condon / Herzberg-Teller 成分、速度定数。曲線は出力の隣にある ORCA の `.spectrum` ファイルから読みます。
+- **Solvation**: CPCM、SMD、MOIST のエネルギー項と設定、ORCA 7 の GSOLV のまとめ。
+- **Interaction Energy (EDA / LED)**: EDA-NOCV の各項とチャネル、局所エネルギー分割。
+- **Conformers (GOAT)**: エネルギーとボルツマン分布。`.finalensemble.xyz` が出力の隣にあれば、選んだ配座を 3D に表示します。
+
+VCD スペクトルは **Frequencies** のスペクトルウィンドウに、回転定数、四極子モーメント、分極率、計算時間は **Properties** にあります。
+
 ### Optimization / Scan
 
 ステップごとのエネルギープロットをインタラクティブに表示 — 点をクリックするとそのステップの3D構造を読み込みます。絶対/相対エネルギーの切り替え（kJ/mol, kcal/mol, eV, Eh）、対数スケールオプション、調整可能な FPS での Play/Pause 軌跡アニメーション。プロットは画像として、軌跡アニメーション全体は GIF としてエクスポートできます。 2 つの座標を動かすスキャンは 2D エネルギーマップで表示されます。3 つ以上の座標の場合（6.4.1）は、選んだ 2 つをマップにし、残りは選択した値に固定します。**Graph Settings...** に、絶対/相対エネルギー・単位・対数表示・X 軸のほか、タイトル、軸ラベル、文字サイズ、色、等高線の数、線上の数値、軸の入れ替え、エネルギー上限をまとめました。変更はすぐ反映され、グラフの設定は次回も使われます。**Unselect** で、選択中の点の印を消してからグラフを保存できます。
@@ -161,4 +177,4 @@ moleditpy -r orca_result_analyzer parse job.out --job 1         # 複数ジョ�
 
 -----
 
-*このページは **ORCA Result Analyzer v6.4.1** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v6.5.0** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

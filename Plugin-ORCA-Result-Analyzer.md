@@ -48,6 +48,22 @@ An orbital-energy/occupancy table with HOMO/LUMO tagging. Generates 3D cube isos
 
 **Compare MOs** (reachable from the MO table's right-click menu, or by selecting a row) shows up to 4 orbitals at once, each with its own lobe colors, isovalue, opacity, and style; defaults to HOMO/LUMO/LUMO+1/HOMO-1; generates missing cubes on demand; a **Sync Iso** button matches all slots to the first slot's contour level.
 
+### Electron Density / ESP
+
+`Analysis ▸ Electron Density / ESP` (6.5.0) draws the electron density, the spin density, or the electrostatic potential mapped on an isosurface of the electron density. Each keeps its own isovalue, colors, opacity and grid. The potential uses the color maps of the Mapped Cube Viewer (`jet_r` by default: red where negative), with an adjustable range and **Fit to Surface**, and its lowest and highest values on the surface are given in a.u. and kcal/mol. All three are computed from the printed orbitals, so they need the same keywords as MO cubes; after MP2 or coupled cluster they are those of the reference orbitals. Finished cubes and potentials are reused. The results agree with ORCA's own cube files and with `orca_vpot` (see the [6.5.0 release notes](https://github.com/HiroYokoyama/moleditpy_orca_result_analyzer_plugin/releases/tag/v6.5.0)).
+
+### More in the Analysis menu (6.5.0)
+
+- **Density of States**: total density of states from the orbital energies, alpha and beta mirrored.
+- **EPR / Mössbauer**: g-matrix, zero-field splitting, hyperfine couplings, electric field gradient, quadrupole splitting, density at the nucleus and exchange coupling J.
+- **Spin-Orbit Coupling / NTO**: singlet-triplet matrix elements and natural transition orbitals. The spin-orbit corrected spectrum is under `States` in the TDDFT window.
+- **Vibronic Spectrum (ESD)**: absorption, fluorescence and phosphorescence with their Franck-Condon and Herzberg-Teller parts, and the rate constant. The curve is read from ORCA's `.spectrum` file beside the output.
+- **Solvation**: energy terms and settings of CPCM, SMD and MOIST, and the GSOLV summary of ORCA 7.
+- **Interaction Energy (EDA / LED)**: EDA-NOCV terms and channels, and the local energy decomposition.
+- **Conformers (GOAT)**: energies and Boltzmann populations; selecting a conformer draws it when the `.finalensemble.xyz` file lies beside the output.
+
+A VCD spectrum is in the spectrum window of **Frequencies**, and **Properties** has the rotational constants, quadrupole moment, polarizabilities and timings.
+
 ### Optimization / Scan
 
 An interactive energy-vs-step plot — click a point to load that step's 3D structure. Absolute/Relative energy toggle (kJ/mol, kcal/mol, eV, Eh), a log-scale option, and Play/Pause trajectory animation with adjustable FPS. Export the plot as an image, or the whole trajectory animation as a GIF. A scan over two coordinates is drawn as a 2D energy map. With three or more coordinates (6.4.1), the map shows two chosen ones and the others are held at selectable values. **Graph Settings...** holds absolute/relative energy, unit, log scale and X axis, together with titles, labels, fonts, colors, contour levels, line labels, swapped axes and an energy limit; these apply at once, and the graph options are remembered. **Unselect** hides the mark of the current step before you save the graph.
@@ -161,4 +177,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.4.1**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.5.0**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
