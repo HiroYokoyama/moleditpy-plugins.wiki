@@ -10,6 +10,8 @@
 > **Upgrade to v6.4.0 if you used v6.3.0 or earlier** for any of these, which showed wrong results without an error: open-shell NBO tables (one spin set was shown as the whole molecule, and the singly occupied orbital of a radical was missing); spin-flip TD-DFT (multiplicity, energies and intensities of the states); the multiplicity and convergence of CASSCF jobs; and relaxed scans over two coordinates (points of different geometry lay on top of each other). Reopen such files in v6.4.0 and redo the affected pictures and exports.
 >
 > **Upgrade to v6.4.1 if you used v6.4.0 or earlier** for either of these, which showed wrong results without an error: strengths that the output has no table for, such as the velocity gauge and CD spectrum of EOM-CCSD in ORCA 6 (shown as 0, now "N/A"); and relaxed scans over three or more coordinates (points of different geometry lay on top of each other).
+>
+> **Upgrade to v6.5.1 if you used v6.5.0** for the EDA-NOCV of open-shell fragments: the alpha and beta channels were listed as one set, with the sum of the beta channels only.
 
 **ORCA Result Analyzer** is a comprehensive analyzer for ORCA output files (`.out`): a single hub window with one button per analysis category — SCF convergence, molecular orbitals, geometry optimization/scan trajectories, forces, atomic charges, dipole moment, vibrational frequencies, thermochemistry, TD-DFT, NMR, bond analysis, and post-HF energies — each opening its own modeless window so you can compare several at once.
 
@@ -177,4 +179,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.5.0**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.5.1**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

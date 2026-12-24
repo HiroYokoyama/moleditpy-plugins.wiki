@@ -10,6 +10,8 @@
 > **v6.3.0 以前をお使いの方は v6.4.0 へ更新してください。** 次の場合に、エラーなしで誤った結果が表示されていました: 開殻計算の NBO の表（片方のスピンの値が分子全体の値として表示され、ラジカルの不対電子の軌道が抜ける）、spin-flip TD-DFT（状態の多重度・エネルギー・強度）、CASSCF の多重度と収束の表示、2 つの座標を動かす緩和スキャン（構造の異なる点が重なる）。該当する出力は v6.4.0 で開き直し、図とエクスポートを作り直してください。
 >
 > **v6.4.0 以前をお使いの方は v6.4.1 へ更新してください。** 次の場合に、エラーなしで誤った結果が表示されていました: 出力に表がない遷移強度（ORCA 6 の EOM-CCSD の velocity 表現や CD スペクトルなど。0 と表示されていたものを「N/A」に変更）、3 つ以上の座標を動かす緩和スキャン（構造の異なる点が重なって表示される）。
+>
+> **v6.5.0 をお使いの方で、開殻フラグメントの EDA-NOCV を見た場合は v6.5.1 へ更新してください。** α と β のチャネルが 1 つの組として並び、合計が β だけの値になっていました。
 
 **ORCA Result Analyzer** は ORCA の出力ファイル（`.out`）を解析する総合ツールです。SCF 収束、分子軌道、構造最適化/スキャン軌跡、力、原子電荷、双極子モーメント、振動数、熱化学、TD-DFT、NMR、結合解析、post-HF エネルギーといった解析カテゴリごとに1つずつボタンを備えたハブウィンドウを持ち、各ボタンはモードレスウィンドウを開くので複数の結果を同時に見比べられます。
 
@@ -177,4 +179,4 @@ moleditpy -r orca_result_analyzer parse job.out --job 1         # 複数ジョ�
 
 -----
 
-*このページは **ORCA Result Analyzer v6.5.0** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v6.5.1** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
