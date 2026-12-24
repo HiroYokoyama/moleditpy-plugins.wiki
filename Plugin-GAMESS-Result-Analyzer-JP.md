@@ -7,6 +7,8 @@
 >
 > **v2.3.0 以前をお使いの方は v2.4.0 へ更新してください。** 次の場合に、エラーなしで誤った結果が表示されていました: MP2 IRC の鞍点、`RUNTYP=SURFACE` 計算、数値 hessian で始まる MP2 の構造探索・数値勾配の最適化・coupled-cluster の hessian のエネルギー、エンタルピー、Gibbs エネルギー、開殻計算の NBO の表、CIS 計算の電荷・結合次数・双極子モーメント（励起状態の値が表示される）、収束しなかった SCF のエネルギー（0 と表示される）。該当する出力は v2.4.0 で開き直し、図とエクスポートを作り直してください。
 >
+> **v2.5.1 以前をお使いの方は v2.5.2 へ更新してください。** 次の場合に、エラーなしで誤った結果が表示されていました: PCM・SMD 計算の双極子モーメント（分子と空洞表面の電荷を合わせた値が表示される）、Morokuma 解析と `RUNTYP=FFIELD` のエネルギー、`NUMGRD=.TRUE.` を使った `RUNTYP=GRADIENT` のエネルギー・構造・軌道、同じフォルダーに同名の `.log` と `.out` がある場合の軌道キューブ。また、v2.5.2 から軌道番号は GAMESS の出力と同じ 1 始まりです（出力の MO 8 は、以前は「7」と表示されていました）。
+>
 > **v2.4.0 以前をお使いの方は v2.4.1 へ更新してください。** 次の場合に、エラーなしで誤った結果が表示されていました: 励起状態の Hessian（TD-DFT・MRSF・spin-flip・CIS）のエンタルピーと Gibbs エネルギー（基準の SCF エネルギーに加算されていた）、TD-DFT・spin-flip・MRSF の電荷・結合次数・双極子（励起状態の値が断りなく表示される）、`RUNTYP=MEX` のエネルギー・多重度・スピン（2 番目の状態の値が表示される）。該当するファイルは v2.4.1 で開き直し、書き出しを作り直してください。
 
 **GAMESS Result Analyzer** は、GAMESS (US) の出力（`.log`、`.out`）を読み、軌道、基準振動、スペクトル、電荷、最適化経路を解析ウィンドウで表示します。MoleditPy のウィンドウの隣で動き、軌道・基準振動・最適化ステップを選ぶと MoleditPy の 3D 表示が追従します。パーサーと軌道エンジンは GAMESS 2024 R2 の実際の出力で確認しています。
@@ -107,4 +109,4 @@ moleditpy -r gamess_result_analyzer xyz job.log --all -o path.xyz # 全ステッ
 
 -----
 
-*このページは **GAMESS Result Analyzer v2.5.1** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GAMESS Result Analyzer v2.5.2** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
