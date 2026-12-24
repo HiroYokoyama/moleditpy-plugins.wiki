@@ -46,6 +46,12 @@ The main window has one button per analysis, enabled when the output holds the d
 - **NMR**: shieldings and J couplings, with simulated spectra. From 1.6.0 ghost centres (Bq, e.g. NICS points) are flagged: the window shows real nuclei only, the formula leaves them out, and the parsed data lists each ghost point with its NICS value (−σ).
 - **NBO**: natural orbitals and second-order E(2) interactions.
 - **Post-HF energies**: MP2, CCSD and CCSD(T) corrections; D3 dispersion.
+- **Electron Density / ESP** (2.5.0, `Analysis` menu): the electron density, the spin density, or the electrostatic potential mapped on an isosurface of the electron density. Each keeps its own isovalue, colors, opacity and grid. The potential has the color maps of the Mapped Cube Viewer (`jet_r` by default: red where negative), an adjustable range and **Fit to Surface**. They are computed from the occupied orbitals of the log (same keywords as for 3D orbitals) or the checkpoint; after MP2, coupled cluster or TD-DFT they are those of the SCF orbitals. The results agree with `cubegen` at every grid point (see the [release notes](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/releases/tag/v2.5.0)).
+- **Density of States** (2.5.0): total density of states from the orbital energies, alpha and beta mirrored.
+- **Vibronic Spectrum (FC / HT)** (2.5.0): the spectrum of `Freq=FC`, `HT` or `FCHT` in nm, eV or cm⁻¹, with its parts by number of excited modes and the assigned bands. A **VCD** spectrum (`Freq=VCD`) is in the spectrum window of Frequencies.
+- **EPR** (2.5.0): g tensor, isotropic Fermi contact and anisotropic spin-dipole couplings.
+- **Solvation** and **Counterpoise Correction** (2.5.0): settings and non-electrostatic energies of PCM and SMD; corrected energies and BSSE.
+- **Properties** (2.5.0) also lists rotational constants, quadrupole to hexadecapole moments, static and dynamic polarizability and hyperpolarizability, and optical rotation.
 
 **Periodic (PBC) jobs**: the translation vectors in the orientation tables, and a formatted checkpoint's "Translation vectors", are read as the unit cell rather than as three dummy atoms. **File ▸ Attach Unit Cell (PBC)** stores the cell on the loaded molecule (`moleditpy_cell`), so the Large System Viewer draws it and the MD input generators can use it. A job periodic in fewer than three dimensions keeps its atoms but carries no cell.
 
@@ -107,4 +113,4 @@ Every feature — including spherical and Cartesian `s`–`i` orbitals (checked 
 
 -----
 
-*This page documents **Gaussian Result Analyzer v2.4.1**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v2.5.0**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

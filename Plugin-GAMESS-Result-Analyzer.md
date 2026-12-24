@@ -46,6 +46,13 @@ The main window has one button per analysis, enabled when the output holds the d
 - **NMR**: GIAO shieldings, with a stick spectrum. From 1.4.0 ghost centres (nuclear charge 0, e.g. NICS points) are flagged: the window shows real nuclei only, the formula no longer shows them as X, and the parsed data lists each ghost point with its NICS value (−σ).
 - **Bond analysis**: Mayer bond orders.
 - **Post-HF energies**: MP2, SCS-MP2, CCSD and CCSD(T); dispersion corrections.
+- **Electron Density / ESP** (2.5.0, `Analysis` menu): the electron density, the spin density, or the electrostatic potential mapped on an isosurface of the electron density. Each keeps its own isovalue, colors, opacity and grid. The potential has the color maps of the Mapped Cube Viewer (`jet_r` by default: red where negative), an adjustable range and **Fit to Surface**. They are computed from the occupied orbitals; after MP2, coupled cluster or TD-DFT they are those of the SCF orbitals. The results agree with the grids GAMESS writes itself (`$ELDENS`, `$ELPOT`) at every point (see the [release notes](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer/releases/tag/v2.5.0)).
+- **Density of States** (2.5.0): total density of states from the orbital energies, alpha and beta mirrored.
+- **Properties at Nuclei** (2.5.0): spin density, electron density, electrostatic potential, electric field and field gradient.
+- **Interaction Energy (EDA)** (2.5.0): LMOEDA, CMOEDA and Kitaura-Morokuma decompositions.
+- **Spin-Orbit Coupling** (2.5.0): coupling constants between CI roots, and the spin-mixed states.
+- **Solvation** (2.5.0): energy terms and settings of PCM and SMD.
+- **Properties** (2.5.0) also lists rotational constants, quadrupole and octupole moments, polarizability and hyperpolarizability.
 
 `.log` and `.out` are shared with other programs, so the header is checked first and another program's output goes on to the plugin that handles it.
 
@@ -100,4 +107,4 @@ Every feature is covered by a real GAMESS job in the repository's tests; the orb
 
 -----
 
-*This page documents **GAMESS Result Analyzer v2.4.1**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Result Analyzer v2.5.0**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
