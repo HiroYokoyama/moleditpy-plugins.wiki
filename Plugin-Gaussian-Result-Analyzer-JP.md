@@ -69,7 +69,7 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 
 `.log`/`.out` と `.fchk`/`.fch` は、同じ **Open** ボタン、File ▸ Open、ドロップで開けます。どちらかを開くと、同じ名前で同じジョブのもう一方が隣にあればそれも使うので、`Pop=Full` のないジョブでも `formchk job.chk job.fchk` で 3D の軌道を表示できます。checkpoint だけでも、構造、軌道、電荷、双極子、力、基準振動、励起状態、最適化ステップが得られます。
 
-checkpoint に自然遷移軌道や自然軌道があり、出力に分子軌道がある場合は、MO ウィンドウのボタンで切り替えられます（2.5.3）。checkpoint には自然遷移軌道であることが書かれていないので、`.log`/`.out` を隣に置いてください。
+checkpoint に自然遷移軌道や自然軌道があり、出力に分子軌道がある場合は、MO ウィンドウのボタンで切り替えられます（2.5.3）。どの励起状態の遷移軌道かは題名に表示されます（2.5.4）。checkpoint に入るのは 1 つの状態の分だけなので（`Density=Transition=N`）、状態ごとに NTO の計算を分けてください。checkpoint には自然遷移軌道であることが書かれていないので、`.log`/`.out` を隣に置いてください。
 
 一部の解析で route セクションに必要なキーワード：
 
@@ -119,4 +119,4 @@ moleditpy -r gaussian_result_analyzer parse job.log --job 2         # Link1 の 
 
 -----
 
-*このページは **Gaussian Result Analyzer v2.5.3** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Result Analyzer v2.5.4** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

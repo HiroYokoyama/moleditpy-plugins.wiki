@@ -69,7 +69,7 @@ The main window has one button per analysis, enabled when the output holds the d
 
 The `.log`/`.out` and the `.fchk`/`.fch` open through the same **Open** button, File ▸ Open or a drop. Opening either one also uses the other when it sits beside it with the same name and comes from the same job, so a job without `Pop=Full` still shows 3D orbitals from `formchk job.chk job.fchk`. A checkpoint alone gives structure, orbitals, charges, dipole, forces, modes, excited states and optimisation steps.
 
-When the checkpoint holds natural transition orbitals or natural orbitals and the output its own molecular orbitals, a button in the MO window switches between them (2.5.3). A checkpoint does not say that it holds natural transition orbitals, so keep the `.log`/`.out` beside it.
+When the checkpoint holds natural transition orbitals or natural orbitals and the output its own molecular orbitals, a button in the MO window switches between them (2.5.3). The title says which excited state the transition orbitals belong to (2.5.4); a checkpoint holds those of one state (`Density=Transition=N`), so run one NTO job per state. A checkpoint does not say that it holds natural transition orbitals, so keep the `.log`/`.out` beside it.
 
 Keywords some analyses need in the route section:
 
@@ -119,4 +119,4 @@ Every feature — including spherical and Cartesian `s`–`i` orbitals (checked 
 
 -----
 
-*This page documents **Gaussian Result Analyzer v2.5.3**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v2.5.4**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
