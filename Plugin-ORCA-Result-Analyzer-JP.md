@@ -54,7 +54,7 @@ HOMO/LUMO タグ付きの軌道エネルギー/占有数テーブル。3D の cu
 
 ### Electron Density / ESP
 
-`Analysis ▸ Electron Density / ESP`（6.5.0）では、電子密度、スピン密度、電子密度の等値面に色付けした静電ポテンシャル（ESP）を表示します。等値、色、不透明度、グリッドは、それぞれ別に設定できます。ESP のカラーマップは Mapped Cube Viewer と同じで（既定は `jet_r`、負が赤）、色の範囲は変更でき、**Fit to Surface** で面上の値に合わせられます。面上の最小値と最大値は a.u. と kcal/mol で表示します。いずれも出力に書かれた軌道から計算するので、MO のキューブと同じキーワードが必要です。MP2 や結合クラスターの後は、参照軌道のものになります。計算済みのキューブと ESP は再利用します。結果は ORCA 自身のキューブファイルと `orca_vpot` に一致します（[6.5.0 のリリースノート](https://github.com/HiroYokoyama/moleditpy_orca_result_analyzer_plugin/releases/tag/v6.5.0) を参照）。
+`Analysis ▸ Electron Density / ESP`（6.5.0）では、電子密度、スピン密度、電子密度の等値面に色付けした静電ポテンシャル（ESP）を表示します。等値、色、不透明度、グリッドは、それぞれ別に設定できます。計算結果は保存され、**Regenerate** を押すまで再利用されます（6.5.4。ESP は等値面の値ごとに保存）。使われたグリッドもウィンドウに表示されます。ESP のカラーマップは Mapped Cube Viewer と同じで（既定は `jet_r`、負が赤）、色の範囲は変更でき、**Fit to Surface** で面上の値に合わせられます。面上の最小値と最大値は a.u. と kcal/mol で表示します。いずれも出力に書かれた軌道から計算するので、MO のキューブと同じキーワードが必要です。MP2 や結合クラスターの後は、参照軌道のものになります。計算済みのキューブと ESP は再利用します。結果は ORCA 自身のキューブファイルと `orca_vpot` に一致します（[6.5.0 のリリースノート](https://github.com/HiroYokoyama/moleditpy_orca_result_analyzer_plugin/releases/tag/v6.5.0) を参照）。
 
 ### Analysis メニューのその他の項目（6.5.0）
 
@@ -181,4 +181,4 @@ moleditpy -r orca_result_analyzer parse job.out --job 1         # 複数ジョ�
 
 -----
 
-*このページは **ORCA Result Analyzer v6.5.3** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v6.5.4** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

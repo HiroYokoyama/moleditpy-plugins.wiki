@@ -54,7 +54,7 @@ An orbital-energy/occupancy table with HOMO/LUMO tagging. Generates 3D cube isos
 
 ### Electron Density / ESP
 
-`Analysis ▸ Electron Density / ESP` (6.5.0) draws the electron density, the spin density, or the electrostatic potential mapped on an isosurface of the electron density. Each keeps its own isovalue, colors, opacity and grid. The potential uses the color maps of the Mapped Cube Viewer (`jet_r` by default: red where negative), with an adjustable range and **Fit to Surface**, and its lowest and highest values on the surface are given in a.u. and kcal/mol. All three are computed from the printed orbitals, so they need the same keywords as MO cubes; after MP2 or coupled cluster they are those of the reference orbitals. Finished cubes and potentials are reused. The results agree with ORCA's own cube files and with `orca_vpot` (see the [6.5.0 release notes](https://github.com/HiroYokoyama/moleditpy_orca_result_analyzer_plugin/releases/tag/v6.5.0)).
+`Analysis ▸ Electron Density / ESP` (6.5.0) draws the electron density, the spin density, or the electrostatic potential mapped on an isosurface of the electron density. Each keeps its own isovalue, colors, opacity and grid. A finished result is saved and reused, for every isovalue of the potential too, until **Regenerate** is pressed (6.5.4); the window shows the grid it was made with. The potential uses the color maps of the Mapped Cube Viewer (`jet_r` by default: red where negative), with an adjustable range and **Fit to Surface**, and its lowest and highest values on the surface are given in a.u. and kcal/mol. All three are computed from the printed orbitals, so they need the same keywords as MO cubes; after MP2 or coupled cluster they are those of the reference orbitals. Finished cubes and potentials are reused. The results agree with ORCA's own cube files and with `orca_vpot` (see the [6.5.0 release notes](https://github.com/HiroYokoyama/moleditpy_orca_result_analyzer_plugin/releases/tag/v6.5.0)).
 
 ### More in the Analysis menu (6.5.0)
 
@@ -181,4 +181,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.5.3**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.5.4**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

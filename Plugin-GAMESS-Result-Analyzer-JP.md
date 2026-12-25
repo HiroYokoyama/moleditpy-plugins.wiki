@@ -48,7 +48,7 @@
 - **NMR**：GIAO 遮蔽定数とスティックスペクトル。1.4.0 から、ゴースト中心（核電荷 0、NICS の点など）を区別します。ウィンドウには実在の核だけを表示し、組成式に X として出さず、読み取ったデータには各ゴースト点を NICS 値（−σ）付きで載せます。
 - **結合解析**：Mayer 結合次数。
 - **post-HF エネルギー**：MP2、SCS-MP2、CCSD、CCSD(T) と分散補正。
-- **Electron Density / ESP**（2.5.0、`Analysis` メニュー）: 電子密度、スピン密度、電子密度の等値面に色付けした静電ポテンシャル（ESP）を表示します。等値、色、不透明度、グリッドは、それぞれ別に設定できます。ESP のカラーマップは Mapped Cube Viewer と同じで（既定は `jet_r`、負が赤）、色の範囲は変更でき、**Fit to Surface** で面上の値に合わせられます。占有軌道から計算し、MP2、結合クラスター、TD-DFT の後は SCF 軌道のものになります。結果は GAMESS 自身が書くグリッド（`$ELDENS`、`$ELPOT`、全格子点で比較） に一致します（[リリースノート](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer/releases/tag/v2.5.0)を参照）。
+- **Electron Density / ESP**（2.5.0、`Analysis` メニュー）: 電子密度、スピン密度、電子密度の等値面に色付けした静電ポテンシャル（ESP）を表示します。等値、色、不透明度、グリッドは、それぞれ別に設定できます。計算結果は保存され、**Regenerate** を押すまで再利用されます（2.5.3。ESP は等値面の値ごとに保存）。使われたグリッドもウィンドウに表示されます。ESP のカラーマップは Mapped Cube Viewer と同じで（既定は `jet_r`、負が赤）、色の範囲は変更でき、**Fit to Surface** で面上の値に合わせられます。占有軌道から計算し、MP2、結合クラスター、TD-DFT の後は SCF 軌道のものになります。結果は GAMESS 自身が書くグリッド（`$ELDENS`、`$ELPOT`、全格子点で比較） に一致します（[リリースノート](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer/releases/tag/v2.5.0)を参照）。
 - **Density of States**（2.5.0）: 軌道エネルギーからの全状態密度。α と β は上下に分けて描きます。構造最適化の出力では、GAMESS が出力した最後の仮想軌道までを描きます。
 - **Properties at Nuclei**（2.5.0）: 核位置のスピン密度、電子密度、静電ポテンシャル、電場、電場勾配。
 - **Interaction Energy (EDA)**（2.5.0）: LMOEDA、CMOEDA、Kitaura-Morokuma のエネルギー分割。
@@ -109,4 +109,4 @@ moleditpy -r gamess_result_analyzer xyz job.log --all -o path.xyz # 全ステッ
 
 -----
 
-*このページは **GAMESS Result Analyzer v2.5.2** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GAMESS Result Analyzer v2.5.3** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

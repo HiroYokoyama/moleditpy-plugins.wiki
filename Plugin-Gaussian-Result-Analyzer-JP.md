@@ -50,7 +50,7 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 - **NMR**：遮蔽定数と J 結合、シミュレートしたスペクトル。1.6.0 から、ゴースト中心（Bq、NICS の点など）を区別します。ウィンドウには実在の核だけを表示し、組成式から除き、読み取ったデータには各ゴースト点を NICS 値（−σ）付きで載せます。
 - **NBO**：自然軌道と二次摂動 E(2) 相互作用。
 - **post-HF エネルギー**：MP2、CCSD、CCSD(T) の補正と D3 分散。
-- **Electron Density / ESP**（2.5.0、`Analysis` メニュー）: 電子密度、スピン密度、電子密度の等値面に色付けした静電ポテンシャル（ESP）を表示します。等値、色、不透明度、グリッドは、それぞれ別に設定できます。ESP のカラーマップは Mapped Cube Viewer と同じで（既定は `jet_r`、負が赤）、色の範囲は変更でき、**Fit to Surface** で面上の値に合わせられます。占有軌道から計算し（キーワードは 3D 軌道と同じ。checkpoint でも可）、MP2、結合クラスター、TD-DFT の後は SCF 軌道のものになります。結果は `cubegen`（全格子点で比較） に一致します（[リリースノート](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/releases/tag/v2.5.0)を参照）。
+- **Electron Density / ESP**（2.5.0、`Analysis` メニュー）: 電子密度、スピン密度、電子密度の等値面に色付けした静電ポテンシャル（ESP）を表示します。等値、色、不透明度、グリッドは、それぞれ別に設定できます。計算結果は保存され、**Regenerate** を押すまで再利用されます（2.5.5。ESP は等値面の値ごとに保存）。使われたグリッドもウィンドウに表示されます。ESP のカラーマップは Mapped Cube Viewer と同じで（既定は `jet_r`、負が赤）、色の範囲は変更でき、**Fit to Surface** で面上の値に合わせられます。占有軌道から計算し（キーワードは 3D 軌道と同じ。checkpoint でも可）、MP2、結合クラスター、TD-DFT の後は SCF 軌道のものになります。結果は `cubegen`（全格子点で比較） に一致します（[リリースノート](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/releases/tag/v2.5.0)を参照）。
 - **Density of States**（2.5.0）: 軌道エネルギーからの全状態密度。α と β は上下に分けて描きます。
 - **Vibronic Spectrum (FC / HT)**（2.5.0）: `Freq=FC`、`HT`、`FCHT` のスペクトルを nm、eV、cm⁻¹ で表示し、励起モード数ごとの成分と帰属したバンドも示します。**VCD** スペクトル（`Freq=VCD`）は Frequencies のスペクトルウィンドウにあります。
 - **EPR**（2.5.0）: g テンソル、等方的 Fermi 接触結合、異方的スピン双極子結合。
@@ -119,4 +119,4 @@ moleditpy -r gaussian_result_analyzer parse job.log --job 2         # Link1 の 
 
 -----
 
-*このページは **Gaussian Result Analyzer v2.5.4** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Result Analyzer v2.5.5** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
