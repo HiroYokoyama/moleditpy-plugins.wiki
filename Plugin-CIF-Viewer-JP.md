@@ -92,20 +92,22 @@ Thermal Ellipsoids スタイルが選択されている状態で CIF 以外の�
 
 -----
 
-## 利用上の注意
+## 8. 利用上の注意
 
 格子長は正数、角度は0°と180°の間の有限値を指定します。CIF は64 MiB、展開後は100,000原子、周期的結合解析は5,000サイトまで対応します。大きな Packing 表示では **Keep connected** をオフにしてください。水素の表示制御には水素同位体も含めます。
 
 -----
 
-## 8. See also
+## 9. プラグイン開発者向け
+
+ほかのプラグインは `mw.moleditpy_cif_viewer`（`api_version` 1、`structure()`、`path()`）を通じて、読み込まれている構造を取得できます。契約の内容は `cif_viewer/api.py` に記載されています。File > New（または別のファイルを開くこと）で CIF は読み込み解除され、`structure()` は None を返します。
+
+-----
+
+## 10. See also
 
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export-JP)
-
-## プラグイン開発者向け
-
-ほかのプラグインは `mw.moleditpy_cif_viewer`（`api_version` 1、`structure()`、`path()`）を通じて、読み込まれている構造を取得できます。契約の内容は `cif_viewer/api.py` に記載されています。File > New（または別のファイルを開くこと）で CIF は読み込み解除され、`structure()` は None を返します。
 
 -----
 

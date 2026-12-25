@@ -144,6 +144,10 @@ A supercomputer's login node is shared by hundreds of people. Its load is theirs
 
 `Extensions ▸ Job Manager ▸ About` shows the plugin's version, repository and licence.
 
+### Sharing host settings
+
+**Hosts... → Export...** and **Import...** share host profiles (and optional bundled presets) as `.pmejhst` JSON files. Local-only paths and auth material (`key_path`, `equal_path`, `server_id`, `server_key_path`, `server_ca_file`) are stripped on export and ignored on import. Any string field can include `{{ASK}}`, `{{ASK:Label}}`, or `{{ASK:Label|default}}` placeholders so the importer is prompted once per label in a single dialog, while blank fields stay blank without prompting. A shared host file cannot run commands on the importing computer: ssh options that run or load something locally, and a jump host starting with `-`, are refused, and a host with login commands or a local or WSL backend is listed for confirmation and imported switched off.
+
 -----
 
 ## 3. Submitting a job
@@ -495,6 +499,20 @@ in the **File** menu, and **Reopen with Encoding** reads it again as another. A 
 over 5 MB shows only its end and cannot be edited. The window also has **New**,
 **Open**, **Print**, **Replace**, **Go to Line**, line numbers and zoom.
 
+### File Browser, SSH Terminal and job numbering
+
+**File Browser** is a built-in modeless window. Double-clicking a non-binary file or choosing **Open in Text Viewer** shows text while keeping the browser open. **Open in MoleditPy** hands the file to the application and closes the browser. Its buttons occupy one row in a wider window. A file Text Viewer also has **Open in MoleditPy**. An accepted handoff passes the original full file to the editor and closes the viewer and its originating File Browser. Cancellation/refusal leaves both windows open. Unsupported extensions are rejected before clearing the editor; plain `.txt` files retain their existing OpenBabel import protection.
+
+Job Server hosts reuse bounded, expiring authentication state in process memory across monitor and file operations, so a poll does not create a new session/authentication event. Credentials and TLS trust remain checked, device revocation remains enforced, and bearer tokens are not saved to disk.
+
+**File Browser** beside **SSH Terminal** on the toolbar, and under **Tools**, opens the same window on a host's whole remote root, for what a queue left beside the jobs or a job the list no longer knows. For a Job Server host it shows the folders the server lets you see, read page by page, and downloads selected files or folders without a shell. A folder is read from the host only when you open it, so a root holding many files does not slow the window, and one folder shows at most 50,000 rows. **Refresh** reads the root and the open folders again. Hidden names are not listed. The filter covers the folders opened so far. A small loading window appears when a folder or a file takes more than a moment, and **Cancel** stops waiting. Each open fetches the file again, since it may still be being written, and a file over 100 MiB asks first. Saving an edit made here changes only the local copy, not the file on the host.
+
+The toolbar **SSH Terminal** chooses a host and remembers the last selection. It starts OpenSSH in the system terminal at the normal login home directory. A job's context-menu **SSH Terminal Here** starts at that job's directory. The interactive terminal supports TUI programs without an additional Python terminal library.
+
+**No.** numbers jobs in Submitted order. The default sort is No. descending, with newest submissions first. Both `.pmejdb` and legacy `.pmejbs` store each job's `number`. Legacy JSON records gain v2 numbering when explicitly saved, but remain JSON until Convert is chosen. Reading alone never converts or rewrites a file. The default command for dropped `.sh` files is `bash {input}`.
+
+Additional downloads retain earlier downloaded-file records. Files fetched from the host become local rows in the File Browser and can be reopened as text without downloading again. Refreshing the list keeps the active filter and distinguishes same-named files in different folders. Result downloads also protect the original input files when using Job Server.
+
 -----
 
 ## 6. Submitting from other programs
@@ -731,21 +749,9 @@ Each chained job waits for one predecessor. Specify branching scheduler dependen
 
 Real-daemon validation passed for SLURM 21.08.5, OpenPBS 23.06.06 and Grid Engine 8.1.9. Verify site-specific behavior on your target cluster and report issues with the scheduler name, version and error text.
 
------
+PBS and SGE scheduled starts are formatted on the submission host, with its timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-### File Browser, SSH Terminal and job numbering
-
-**File Browser** is a built-in modeless window. Double-clicking a non-binary file or choosing **Open in Text Viewer** shows text while keeping the browser open. **Open in MoleditPy** hands the file to the application and closes the browser. Its buttons occupy one row in a wider window. A file Text Viewer also has **Open in MoleditPy**. An accepted handoff passes the original full file to the editor and closes the viewer and its originating File Browser. Cancellation/refusal leaves both windows open. Unsupported extensions are rejected before clearing the editor; plain `.txt` files retain their existing OpenBabel import protection.
-
-Job Server hosts reuse bounded, expiring authentication state in process memory across monitor and file operations, so a poll does not create a new session/authentication event. Credentials and TLS trust remain checked, device revocation remains enforced, and bearer tokens are not saved to disk.
-
-**File Browser** beside **SSH Terminal** on the toolbar, and under **Tools**, opens the same window on a host's whole remote root, for what a queue left beside the jobs or a job the list no longer knows. For a Job Server host it shows the folders the server lets you see, read page by page, and downloads selected files or folders without a shell. A folder is read from the host only when you open it, so a root holding many files does not slow the window, and one folder shows at most 50,000 rows. **Refresh** reads the root and the open folders again. Hidden names are not listed. The filter covers the folders opened so far. A small loading window appears when a folder or a file takes more than a moment, and **Cancel** stops waiting. Each open fetches the file again, since it may still be being written, and a file over 100 MiB asks first. Saving an edit made here changes only the local copy, not the file on the host.
-
-The toolbar **SSH Terminal** chooses a host and remembers the last selection. It starts OpenSSH in the system terminal at the normal login home directory. A job's context-menu **SSH Terminal Here** starts at that job's directory. The interactive terminal supports TUI programs without an additional Python terminal library.
-
-**No.** numbers jobs in Submitted order. The default sort is No. descending, with newest submissions first. Both `.pmejdb` and legacy `.pmejbs` store each job's `number`. Legacy JSON records gain v2 numbering when explicitly saved, but remain JSON until Convert is chosen. Reading alone never converts or rewrites a file. The default command for dropped `.sh` files is `bash {input}`.
-
-## Usage notes
+### Submitting and downloading
 
 Dependent submissions wait for the predecessor to reach the queue. A failed
 upload or timeout is reported instead of silently dropping an after-success
@@ -762,6 +768,8 @@ timestamps display a placeholder.
 
 Input paths appear in **File**, **Folder** and **Status** columns. Select rows to view/copy full paths; add files by picker, drag-and-drop or pasted lines. **Move up/down** sets which file supplies the first `{input}`. Rename duplicate upload filenames or submit them separately. Job Details provides **Files and folders** and **Full record and script** tabs.
 
+Batch submission reads the resources from each input and checks every job against the host budget first. The helper queue reserves tasks × CPUs per task. Details of archived and reconstructed lists are read-only.
+
 -----
 
 ## 10. See also
@@ -771,14 +779,6 @@ Input paths appear in **File**, **Folder** and **Status** columns. Select rows t
 - [Plugin: Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) — same, for `%oldchk`
 - [Plugin: ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) — opens a finished ORCA job's output automatically
 
-Additional downloads retain earlier downloaded-file records. Files fetched from the host become local rows in the File Browser and can be reopened as text without downloading again. Refreshing the list keeps the active filter and distinguishes same-named files in different folders. Result downloads also protect the original input files when using Job Server.
-
-Batch resource scanning reads each input separately and checks every job against the host budget before submission. Helper queues reserve tasks × CPUs per task and preserve job state when a queue query fails. Results from an earlier host selection or replaced job list are ignored. Archived/reconstructed details are read-only, and cancelling or failing to open a result keeps the File Browser open. OpenSSH transfers distinguish legacy SCP quoting from the SFTP default in OpenSSH 9+, while Paramiko drains both output streams and resolves Windows home paths through SFTP. Web job states refresh without requiring host usage sampling, and Tailscale name lookup runs in the background.
-
 -----
-
-PBS and SGE scheduled starts are formatted on the submission host, with its timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
-
-**Hosts... → Export...** and **Import...** share host profiles (and optional bundled presets) as `.pmejhst` JSON files. Local-only paths and auth material (`key_path`, `equal_path`, `server_id`, `server_key_path`, `server_ca_file`) are stripped on export and ignored on import. Any string field can include `{{ASK}}`, `{{ASK:Label}}`, or `{{ASK:Label|default}}` placeholders so the importer is prompted once per label in a single dialog, while blank fields stay blank without prompting. A shared host file cannot run commands on the importing computer: ssh options that run or load something locally, and a jump host starting with `-`, are refused, and a host with login commands or a local or WSL backend is listed for confirmation and imported switched off.
 
 *This page documents **Job Manager v3.24.6**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

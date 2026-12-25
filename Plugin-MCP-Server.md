@@ -87,6 +87,10 @@ Snapshots are written to `mcp_recovery/` next to the plugins folder (`last_snaps
 - The molecule-editing tools push an entry to MoleditPy's native Undo stack, so the user can revert an AI edit with **Ctrl+Z**; `push_undo_checkpoint` records one on demand (for example after `run_python`).
 - File tools never leave the configured base folder (reads: or a read-only folder you approved), an AI cannot widen file access without your Yes in the app, refuse to overwrite without `overwrite=true`, and `delete_file` requires `confirm=true`.
 
+Atom indices and formal charges must be integers. Fractional values, booleans and non-finite numbers are rejected before editing the molecule. Reaction anchors must name an existing atom; XYZ structure comparisons require finite coordinates.
+
+Reaction anchors must also belong to a reaction match; an unmatched anchor cannot silently select another site. JSON flags such as `confirm` and `overwrite` accept only `true` or `false`. XYZ exports validate ordering, precision, comments and finite coordinates; image saves use atomic/exclusive writes. File searches and source trees skip symbolic links and Windows reparse points.
+
 -----
 
 ## 3. Connecting AI clients
@@ -131,7 +135,7 @@ Clients without the extension (Cursor, Codex, older Claude Code, ...) still need
 
 -----
 
-## Usage notes
+## 4. Settings and security
 
 MCP requests use `Authorization: Bearer <token>`. Copy client configuration from **Status & Settings** and keep its token private.
 
@@ -143,15 +147,11 @@ The dialog contains **Server**, **File access** and **Client configuration** sec
 
 -----
 
-## 4. See also
+## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Job Manager](./Plugin-Job-Manager) — cluster calculation submission with its own local REST API
 - [Plugin: Python Console](./Plugin-Python-Console) — interactive in-app Python interpreter
-
-Atom indices and formal charges must be integers. Fractional values, booleans and non-finite numbers are rejected before editing the molecule. Reaction anchors must name an existing atom; XYZ structure comparisons require finite coordinates.
-
-Reaction anchors must also belong to a reaction match; an unmatched anchor cannot silently select another site. JSON flags such as `confirm` and `overwrite` accept only `true` or `false`. XYZ exports validate ordering, precision, comments and finite coordinates; image saves use atomic/exclusive writes. File searches and source trees skip symbolic links and Windows reparse points. Stopping the server cancels queued edits before the GUI bridge is retired, and a hidden Status dialog pauses its polling timer.
 
 -----
 

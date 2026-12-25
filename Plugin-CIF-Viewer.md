@@ -92,20 +92,22 @@ If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selec
 
 -----
 
-## Usage notes
+## 8. Usage notes
 
 Use positive cell lengths and finite angles between 0° and 180°. Limits are 64 MiB per CIF file, 100,000 expanded atoms and 5,000 sites for periodic connectivity. For larger packing views, turn off **Keep connected**. Hydrogen visibility controls include isotopic hydrogen.
 
 -----
 
-## 8. See also
+## 9. For plugin developers
+
+Other plugins can read the loaded structure through `mw.moleditpy_cif_viewer` (`api_version` 1, `structure()`, `path()`). The contract is documented in `cif_viewer/api.py`. File > New (or opening another file) unloads the CIF, and `structure()` returns None.
+
+-----
+
+## 10. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)
-
-## For plugin developers
-
-Other plugins can read the loaded structure through `mw.moleditpy_cif_viewer` (`api_version` 1, `structure()`, `path()`). The contract is documented in `cif_viewer/api.py`. File > New (or opening another file) unloads the CIF, and `structure()` returns None.
 
 -----
 
