@@ -23,7 +23,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Basis sets**: the def2 family (SV(P) to QZVPP) and the older def- and bare families.
 - **Jobs**: single point, geometry optimization, frequencies.
 - **Dispersion**: DFT-D3 (zero, BJ, BJ + three-body) and DFT-D4. **RI**: `$rij`, `$ricore`, `jbas`, MARI-J.
-- **Correlated and excited states**: RI-MP2, CC2, ADC(2), CCS, CIS, CIS(D) via `$ricc2` (SCS/SOS, `$freeze`, `$maxcor`, `$excitations`); TDDFT via escf (RPA or TDA). A `$ricc2` model always uses a Hartree-Fock reference (0.1.3).
+- **Correlated and excited states**: RI-MP2, CC2, ADC(2), CCS, CIS, CIS(D) via `$ricc2` (SCS/SOS, `$freeze`, `$maxcor`, `$excitations`); TDDFT via escf (RPA or TDA). A `$ricc2` model always uses a Hartree-Fock reference.
 - **Open shells, SCF damping, COSMO** (with optional dielectric or COSMO-RS output), population analysis and grid/cube output.
 - The SCF density convergence is tightened automatically before ricc2 and escf, as the manual recommends.
 
@@ -37,7 +37,7 @@ Only keywords checked against the program's official manual are written; the rep
 
 1. Load or draw a molecule and open `File ▸ Export ▸ TURBOMOLE Input...`.
 2. Choose method, basis and job; check the `control` and `coord` previews.
-3. Save the job directory. The job type is chosen by the program you run: `dscf` or `ridft` for a single point, `jobex` (`-ri`) for an optimization, `aoforce` for frequencies, `ricc2` or `escf` after the SCF. RI-MP2 and CC2 optimizations need `jobex -level cc2`. RI-MP2 and CC2 frequencies need `ricc2` and then `NumForce -central -level cc2`; the window shows the commands. Saving asks before it replaces an existing `control` or `coord` (0.1.4).
+3. Save the job directory. The job type is chosen by the program you run: `dscf` or `ridft` for a single point, `jobex` (`-ri`) for an optimization, `aoforce` for frequencies, `ricc2` or `escf` after the SCF. RI-MP2 and CC2 optimizations need `jobex -level cc2`. RI-MP2 and CC2 frequencies need `ricc2` and then `NumForce -central -level cc2`; the window shows the commands. Saving asks before it replaces an existing `control` or `coord`.
 
 -----
 

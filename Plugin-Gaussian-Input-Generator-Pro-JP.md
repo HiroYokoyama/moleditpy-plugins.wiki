@@ -49,7 +49,7 @@
 
 ### 3.1 Job Type
 
-SP, Opt, Freq, Opt+Freq, TS, Scan, IRC, Stability — 選択するとそれぞれ専用のオプショングループ（**Optimization Options**、**Freq Options**、CalcFC や MaxPoints を含む **IRC Options**）が表示されます。 IRC は、ルートに力の定数の別の取得元がない限り `CalcFC` 付きで書きます（2.5.6）。
+SP, Opt, Freq, Opt+Freq, TS, Scan, IRC, Stability — 選択するとそれぞれ専用のオプショングループ（**Optimization Options**、**Freq Options**、CalcFC や MaxPoints を含む **IRC Options**）が表示されます。 IRC は、ルートに力の定数の別の取得元がない限り `CalcFC` 付きで書きます。
 
 ### 3.2 Method/Basis
 
@@ -62,7 +62,7 @@ SP, Opt, Freq, Opt+Freq, TS, Scan, IRC, Stability — 選択するとそれぞ�
 
 ### 3.3 Solvation/Dispersion
 
-Gaussian の溶媒名リスト全体を伴う SCRF モデル（PCM, CPCM, SMD, IEFPCM, Dipole）、および分散補正（GD2, GD3, GD3BJ, PFD）。Dipole には空洞半径の入力欄があります（2.5.6）。
+Gaussian の溶媒名リスト全体を伴う SCRF モデル（PCM, CPCM, SMD, IEFPCM, Dipole）、および分散補正（GD2, GD3, GD3BJ, PFD）。Dipole には空洞半径の入力欄があります。
 
 ### 3.4 TD-DFT
 
@@ -90,7 +90,7 @@ MoleditPy の3Dビューアで2、3、または4個の原子をクリックし�
 
 ## 5. 入力の保持と計算条件
 
-既存入力は Preview に原文のまま表示します。直接編集したテキストが優先され、**Recover Conditions from Text** は原文を再生成せず対応項目を回収します。**Reset/Refresh Preview** を明示した場合だけ設定と表示構造から再生成します。フォームで扱えない命令は、この操作で失われる場合があります。原文が必要な場合だけ `.pmeprj` に `input_text` を保存します。**Reset/Refresh** は、設定から書き直せない内容を示して先に確認します（2.5.6）。
+既存入力は Preview に原文のまま表示します。直接編集したテキストが優先され、**Recover Conditions from Text** は原文を再生成せず対応項目を回収します。**Reset/Refresh Preview** を明示した場合だけ設定と表示構造から再生成します。フォームで扱えない命令は、この操作で失われる場合があります。原文が必要な場合だけ `.pmeprj` に `input_text` を保存します。**Reset/Refresh** は、設定から書き直せない内容を示して先に確認します。
 
 Bohr 指定の再生成でも物理的な構造と ghost atom を保持します。直線状の参照で内部座標が未定義になる場合は NaN を書かず Cartesian 表示へフォールバックします。
 

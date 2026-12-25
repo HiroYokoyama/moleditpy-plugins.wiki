@@ -29,7 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Real-Time Search by Name, Abbreviation or SMILES**:
   - Filter groups instantly by category dropdown or by typing in the search box (e.g. `phenyl`, `amino`, `nitrile`, shorthand like `CF3`, `COOH`, `OMe`, `tBu`, or SMILES like `c1ccccc1`, `C(=O)O`, `C#N`).
 - **Constrained Force-Field Relaxation**:
-  - Aligns the replacement group along the original bond vector at the group's own bond length, turns it to the orientation with the most clearance, and performs constrained **MMFF94 / UFF force field minimization**, optimizing the added group while holding the parent molecule rigid. Other molecules in the structure repel the group (2.1.3).
+  - Aligns the replacement group along the original bond vector at the group's own bond length, turns it to the orientation with the most clearance, and performs constrained **MMFF94 / UFF force field minimization**, optimizing the added group while holding the parent molecule rigid. Other molecules in the structure repel the group.
 - **Full Undo/Redo & State Persistence**:
   - Pushes checkpoints to MoleditPy's undo stack (`Ctrl+Z`) and preserves settings between sessions.
 

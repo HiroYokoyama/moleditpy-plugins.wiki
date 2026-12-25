@@ -21,7 +21,7 @@
 
 以下の4系統の構造入力をサポートしています：
 
-1. **現在の分子 (Current Molecule)**: MoleditPy のエディタ上の分子構造。指定した真空層マージンを持つ直交セルに配置されます。ゴースト原子・ダミー原子（NICS プローブの `Bq`・`H:`、`*`）は除外され、その数が警告に表示されます。平面波コードにはゴースト原子がなく、書き出すと実在の原子として扱われるためです。分子から電荷を読み取る設定はこのソースにのみ適用され、CIF の結晶は中性として書き出されます。分子に3方向すべて周期的な単位胞の記録（`moleditpy_cell`。Cell Editor、MD System Builder、結果解析プラグインが書き込みます）があれば、真空ボックスではなくその単位胞をそのまま使います。分子が引き伸ばされることはなく、単位胞が分子由来であることが概要に表示されます。スラブの記録は使いません（セルは全方向周期として書き出されるため）。新しい入力では、`tot_charge` と、不対電子がある場合の `nspin = 2` を分子から取ります。手で値を設定すると、この自動設定はオフになります（0.18.0）。
+1. **現在の分子 (Current Molecule)**: MoleditPy のエディタ上の分子構造。指定した真空層マージンを持つ直交セルに配置されます。ゴースト原子・ダミー原子（NICS プローブの `Bq`・`H:`、`*`）は除外され、その数が警告に表示されます。平面波コードにはゴースト原子がなく、書き出すと実在の原子として扱われるためです。分子から電荷を読み取る設定はこのソースにのみ適用され、CIF の結晶は中性として書き出されます。分子に3方向すべて周期的な単位胞の記録（`moleditpy_cell`。Cell Editor、MD System Builder、結果解析プラグインが書き込みます）があれば、真空ボックスではなくその単位胞をそのまま使います。分子が引き伸ばされることはなく、単位胞が分子由来であることが概要に表示されます。スラブの記録は使いません（セルは全方向周期として書き出されるため）。新しい入力では、`tot_charge` と、不対電子がある場合の `nspin = 2` を分子から取ります。手で値を設定すると、この自動設定はオフになります。
 2. **CIF ファイル**: ディスク上の `.cif` ファイルを直接読み込み、空間群対称操作を展開して入力構造とします。
 3. **CIF Viewer パネル**: MoleditPy の **CIF Viewer** パネルで表示中の結晶構造を再読み込み不要で直接インポートします。
 4. **手入力の単位胞 (Manual cell)**: 格子の長さと角度を手で入力し、開いている分子をその格子に配置します。直交座標はそのまま保ち単位胞に折り返すので、動くのは周期像だけです。
@@ -46,12 +46,12 @@
 
 `&IONS` や `&CELL` ネームリストは、選択した計算タイプに必要な場合のみ自動的に出力されます。
 
-0.17.0 からは **Workflow** タブで複数ステップの計算を 1 つのジョブとして連結でき、すべての入力ファイルと `run_<prefix>.sh`（`JOB DONE` で終わらない最初のステップで停止）を一括生成できます。任意の事前 `relax`/`vc-relax`（最終のセルと原子位置を後続入力へ自動反映）、Γ 点・分散フォノン（`ph.x`、`q2r.x`、`matdyn.x`、`dynmat.x`）、Setyawan–Curtarolo の高対称 k 経路に沿うバンド構造（`pw.x` bands + `bands.x`）、高密度メッシュの DOS / PDOS（`pw.x` nscf + `dos.x` + `projwfc.x`）に対応し、**Submit to Cluster...** でスクリプト・入力・UPF ファイルをまとめて Job Manager へ渡せます。`vdw_corr = 'grimme-d3'` のフォノンでは、`ph.x` の前に `d3hess.x` を実行し、すべての pw.x 入力に `dftd3_threebody = .false.` を書きます（0.19.0）。Quantum ESPRESSO 7.2 以降が必要です。**Dielectric function** ステップ（0.20.0）は、メッシュの全 k 点を使う nscf 計算（`nosym`、`noinv`）の後に `epsilon.x` を実行します。エネルギー範囲とブロードニングを指定できます。絶縁体や分子では `occupations = fixed` を使い、Quantum ESPRESSO 7.5 以前ではノルム保存型の擬ポテンシャルを使ってください。
+**Workflow** タブで複数ステップの計算を 1 つのジョブとして連結でき、すべての入力ファイルと `run_<prefix>.sh`（`JOB DONE` で終わらない最初のステップで停止）を一括生成できます。任意の事前 `relax`/`vc-relax`（最終のセルと原子位置を後続入力へ自動反映）、Γ 点・分散フォノン（`ph.x`、`q2r.x`、`matdyn.x`、`dynmat.x`）、Setyawan–Curtarolo の高対称 k 経路に沿うバンド構造（`pw.x` bands + `bands.x`）、高密度メッシュの DOS / PDOS（`pw.x` nscf + `dos.x` + `projwfc.x`）に対応し、**Submit to Cluster...** でスクリプト・入力・UPF ファイルをまとめて Job Manager へ渡せます。`vdw_corr = 'grimme-d3'` のフォノンでは、`ph.x` の前に `d3hess.x` を実行し、すべての pw.x 入力に `dftd3_threebody = .false.` を書きます。Quantum ESPRESSO 7.2 以降が必要です。**Dielectric function** ステップは、メッシュの全 k 点を使う nscf 計算（`nosym`、`noinv`）の後に `epsilon.x` を実行します。エネルギー範囲とブロードニングを指定できます。絶縁体や分子では `occupations = fixed` を使い、Quantum ESPRESSO 7.5 以前ではノルム保存型の擬ポテンシャルを使ってください。
 
-1.1.0 からは次の機能があります。
+ほかに次のステップがあります。
 
 - **Charge density**、**Electrostatic potential**、**HOMO and LUMO at Γ** の各ステップは、`pp.x` で cube ファイルを書きます。スピン分極の計算では、スピン密度とスピンごとの軌道も書きます。
-- **Reaction path (neb.x)** は、現在の構造から 2 つ目の構造までの NEB 計算の入力を作ります。2 つ目の構造は、同じ原子を同じ順に並べた CIF か POSCAR、分子では XYZ も使えます。1.1.1 からは開始構造もファイルで指定でき、MoleditPy で構造を開いていなくても作れます。**Optimise first: relax** を選ぶと、両端を先に最適化します。
+- **Reaction path (neb.x)** は、現在の構造から 2 つ目の構造までの NEB 計算の入力を作ります。2 つ目の構造は、同じ原子を同じ順に並べた CIF か POSCAR、分子では XYZ も使えます。開始構造もファイルで指定でき、MoleditPy で構造を開いていなくても作れます。**Optimise first: relax** を選ぶと、両端を先に最適化します。
 - **Extra steps** タブでは、ほかの Quantum ESPRESSO プログラムを Workflow の後に実行できます。`@ program.x name` の行がステップの始まりで、その下の行が入力です。**Insert** でテンプレートを挿入できます（ELF、平面平均、STM、ラマン、Hubbard U、TDDFT、EELS、弾道伝導など）。
 
 -----
@@ -61,7 +61,7 @@
 ### &SYSTEM の設定
 
 - **平面波カットオフ**: 波動関数の運動エネルギーカットオフ（`ecutwfc`）および電荷密度カットオフ（`ecutrho`。通常 Ultrasoft/PAW 向けに `8 × ecutwfc`、Norm-conserving 向けに `4 × ecutwfc` を推奨）の設定
-- **占有数とスメアリング**: 絶縁体・孤立分子用の固定占有数、または金属用の各種スメアリング（`smearing = 'gaussian'`, `'marzari-vanderbilt'`, `'methfessel-paxton'`, `'fermi-dirac'`）と `degauss` 値絶縁体や分子のフォノン計算で Born 有効電荷・IR 強度・LO-TO 分裂を得るには固定占有数が必要で、そうでない場合は Workflow タブが警告します（0.17.6）。`assume_isolated = 'makov-payne'` は `ibrav = 1` で書き、立方晶のセルが必要です（0.17.6）。
+- **占有数とスメアリング**: 絶縁体・孤立分子用の固定占有数、または金属用の各種スメアリング（`smearing = 'gaussian'`, `'marzari-vanderbilt'`, `'methfessel-paxton'`, `'fermi-dirac'`）と `degauss` 値絶縁体や分子のフォノン計算で Born 有効電荷・IR 強度・LO-TO 分裂を得るには固定占有数が必要で、そうでない場合は Workflow タブが警告します。`assume_isolated = 'makov-payne'` は `ibrav = 1` で書き、立方晶のセルが必要です。
 - **スピンと磁気モーメント**: スピン分極計算（`nspin = 2`）および元素ごとの初期磁化（`starting_magnetization`）
 - **DFT 汎関数の上書き**: 擬ポテンシャル内の記述に依存せず `input_dft` を明示指定可能
 - **ファンデルワールス補正 (`vdw_corr`)**: Grimme-D2 (`'grimme-d2'`), Grimme-D3 zero damping (`'dft-d3'`), Grimme-D3(BJ) (`'dft-d3bj'`), XDM (`'xdm'`), Tkatchenko-Scheffler (`'ts'`)
@@ -85,7 +85,7 @@
 ## 4. 擬ポテンシャルと ATOMIC_SPECIES
 
 擬ポテンシャル（UPF ファイル）の指定を強力にサポートします：
-- **ローカルフォルダのスキャン**: 手持ちの擬ポテンシャルフォルダ（SSSP や PseudoDojo など）を指定すると、構造中の元素に合致する UPF ファイル名を自動検出します。パターンに合うファイル、次に選んだ汎関数用のファイルを優先します。1 元素に複数のファイルがあるときは一覧から選べます（0.17.7）。
+- **ローカルフォルダのスキャン**: 手持ちの擬ポテンシャルフォルダ（SSSP や PseudoDojo など）を指定すると、構造中の元素に合致する UPF ファイル名を自動検出します。パターンに合うファイル、次に選んだ汎関数用のファイルを優先します。1 元素に複数のファイルがあるときは一覧から選べます。
 - **パターンマッチングのフォールバック**: 該当ファイルが見つからない場合、編集可能な命名パターン（例: `{El}.pbe-n-kjpaw_psl.1.0.0.UPF`）で自動補完します。
 - **原子量**: IUPAC 標準原子量を自動入力します。
 

@@ -37,13 +37,13 @@ How the mdff terms map to LAMMPS styles:
 | `fudge_lj`, `fudge_qq` | `special_bonds lj 0 0 f coul 0 0 f` |
 | SETTLE water, constraints | `fix shake` |
 
-Periodic systems with charges use `lj/cut/coul/long` with `pppm` (or `ewald`); non-periodic boxes use `lj/cut/coul/cut` with shrink-wrapped boundaries. Fully periodic boxes get the long-range dispersion correction (`pair_modify tail yes`, a checkbox, on by default from 0.2.4).
+Periodic systems with charges use `lj/cut/coul/long` with `pppm` (or `ewald`); non-periodic boxes use `lj/cut/coul/cut` with shrink-wrapped boundaries. Fully periodic boxes get the long-range dispersion correction (`pair_modify tail yes`, a checkbox, on by default).
 
 -----
 
 ## 2. Box
 
-The box is taken from, in this order: the molecule's `moleditpy_cell` property, the cell of the structure open in [CIF Viewer](./Plugin-CIF-Viewer), or a box you set (padding around the molecule, or lengths and angles, periodic or not). Triclinic cells are rotated into the LAMMPS restricted form, tilt factors are reduced where LAMMPS would refuse them, and atoms are wrapped into the box with image flags that keep molecules whole. The plugin keeps the cell in the project, since MoleditPy drops `moleditpy_cell` on undo and save. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at (a bad `pbc` used to be read as fully periodic).
+The box is taken from, in this order: the molecule's `moleditpy_cell` property, the cell of the structure open in [CIF Viewer](./Plugin-CIF-Viewer), or a box you set (padding around the molecule, or lengths and angles, periodic or not). Triclinic cells are rotated into the LAMMPS restricted form, tilt factors are reduced where LAMMPS would refuse them, and atoms are wrapped into the box with image flags that keep molecules whole. The plugin keeps the cell in the project, since MoleditPy drops `moleditpy_cell` on undo and save. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at.
 
 -----
 

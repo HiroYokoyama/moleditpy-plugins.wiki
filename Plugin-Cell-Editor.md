@@ -19,18 +19,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Features
 
-- **Cell editing**: set a/b/c and α/β/γ directly; atoms keep their Cartesian positions. Auto-fit shrinks or grows the cell to the smallest size containing the atoms (van der Waals aware, angles kept). The van der Waals margin now also applies to the a, b and c axes, so the same button can give a larger cell than before (0.5.7).
-- **Space groups**: all 230 groups from spglib. The editor holds the asymmetric unit and generates the full cell from it; the cell spin boxes enforce the crystal system's constraints (cubic a = b = c, hexagonal γ = 120°, ...). The symmetry operations of a CIF are used in the setting of the file, and that setting is kept in the saved CIF and the project (0.5.6).
+- **Cell editing**: set a/b/c and α/β/γ directly; atoms keep their Cartesian positions. Auto-fit shrinks or grows the cell to the smallest size containing the atoms (van der Waals aware, angles kept). The van der Waals margin also applies to the a, b and c axes.
+- **Space groups**: all 230 groups from spglib. The editor holds the asymmetric unit and generates the full cell from it; the cell spin boxes enforce the crystal system's constraints (cubic a = b = c, hexagonal γ = 120°, ...). The symmetry operations of a CIF are used in the setting of the file, and that setting is kept in the saved CIF and the project.
 - **Symmetry operations**: every operation in xyz notation. Selecting one highlights the atoms it generates; selecting a generated atom names the operation and source atom behind it.
 - **Symmetry elements in 3D** (View tab, off by default): rotation and screw axes, mirror and glide planes, inversion centres and rotoinversion axes, clipped to the cell.
 - **Direct dragging**: grab an atom in the main 3D view and move it in the camera plane. With a space group set, dragging a generated atom moves its source and every equivalent follows. Release commits one undo step; Esc cancels.
 - **Structure operations**: shift or rotate into the cell, fit to an axis, wrap into the cell, complete molecules split by the boundary, delete atoms by clicking.
-- **Atom, bond and group editing**: a table for the asymmetric unit (fractional or Cartesian, selecting a row highlights the atom and its symmetry equivalents in 3D from 0.5.0), element replacement (**Replace Element**), a bond editor with distance-based detection, and translation or rotation of one connected molecule.
-- **Move atoms with the cell** is on by default in every space group but P 1 (0.6.0): when a lattice constant changes, the fractional coordinates stay and the atoms keep their special positions.
-- **Build tab** (0.4.0): crystal prototypes (sc, fcc, bcc, hcp, diamond, rocksalt, zincblende, CsCl, fluorite, wurtzite, perovskite, rutile, graphene, h-BN), **Find Symmetry** (spglib), primitive/Niggli cells, integer supercell matrices, and `(hkl)` slabs with vacuum along any axis.
-- **Supercell display**: tile na × nb × nc for display, or **Apply Supercell as New Cell** to make the tiled structure the working cell in P 1 (up to 10,000 atoms). More than 10,000 displayed atoms are refused (0.5.7).
-- **Formats**: load CIF, POSCAR/CONTCAR and extended XYZ; export CIF (with space group and asymmetric-unit sites), POSCAR, Quantum ESPRESSO cards and extended XYZ (0.4.0).
-- **Project persistence** (0.5.1): saves and restores the cell, asymmetric unit, space group and bonds inside MoleditPy project files (`.pmeprj`).
+- **Atom, bond and group editing**: a table for the asymmetric unit (fractional or Cartesian, selecting a row highlights the atom and its symmetry equivalents in 3D), element replacement (**Replace Element**), a bond editor with distance-based detection, and translation or rotation of one connected molecule.
+- **Move atoms with the cell** is on by default in every space group but P 1: when a lattice constant changes, the fractional coordinates stay and the atoms keep their special positions.
+- **Build tab**: crystal prototypes (sc, fcc, bcc, hcp, diamond, rocksalt, zincblende, CsCl, fluorite, wurtzite, perovskite, rutile, graphene, h-BN), **Find Symmetry** (spglib), primitive/Niggli cells, integer supercell matrices, and `(hkl)` slabs with vacuum along any axis.
+- **Supercell display**: tile na × nb × nc for display, or **Apply Supercell as New Cell** to make the tiled structure the working cell in P 1 (up to 10,000 atoms). More than 10,000 displayed atoms are refused.
+- **Formats**: load CIF, POSCAR/CONTCAR and extended XYZ; export CIF (with space group and asymmetric-unit sites), POSCAR, Quantum ESPRESSO cards and extended XYZ.
+- **Project persistence**: saves and restores the cell, asymmetric unit, space group and bonds inside MoleditPy project files (`.pmeprj`).
 - **Undo/redo**: 50 steps in the panel; the host's Ctrl+Z still drives the host's history.
 
 -----
@@ -42,7 +42,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 3. **Apply to MoleditPy** records a host undo checkpoint and marks the project modified.
 4. Hand the structure to a periodic input generator (VASP, Quantum ESPRESSO, CP2K, Gaussian PBC), which uses the recorded cell, or save it as CIF.
 
-Bonds crossing the cell boundary are not drawn, and displayed positions are not wrapped unless you use **Wrap**. From 0.5.1 the cell and space group are saved inside MoleditPy project files (`.pmeprj`) and restored when the project is reopened.
+Bonds crossing the cell boundary are not drawn, and displayed positions are not wrapped unless you use **Wrap**.
 
 -----
 

@@ -64,7 +64,7 @@ For the two scan job types, **Configure Scan** opens a dialog that asks you to c
 ## 3. Visualization tab
 
 - **Result Folder** — read-only path plus **Load Result Folder...**, which auto-detects either a checkpoint-based result (`pyscf.chk` / `checkpoint.chk`) or a scan result folder (`scan_results.csv` + `scan_trajectory.xyz`).
-- **Load Optimized Structure** — pulls the optimized geometry back into the main 2D/3D editor (shown only for optimizations from 5.1.0; single-point, frequency, and TD-DFT jobs no longer overwrite edits in the editor).
+- **Load Optimized Structure** — pulls the optimized geometry back into the main 2D/3D editor (shown only for optimizations).
 - **Post-Calculation Analysis** group: an auto-populated list of orbitals/properties (occupied/virtual MOs, HOMO/LUMO, density options), a manual MO-index entry for custom orbitals, **Generate & Visualize Selected** (builds cube files on demand), **Show Orbital Energy Diagram**, and **Show Thermodynamic Properties** (enabled only after a Frequency job).
 - **Visualization Controls** (for MO/density cubes): isovalue (0.0001–10.0, default 0.04), separate positive/negative color pickers, and an opacity slider (default 40%).
 - **ESP Mapping Controls** (shown only for mapped/ESP surfaces): surface isovalue (default 0.004), min/max color-range with a **Fit** button (auto-fits to the surface's value distribution), a colormap dropdown (jet, jet_r, bwr, bwr_r, seismic, seismic_r, coolwarm, coolwarm_r, viridis, viridis_r — default jet_r), and opacity.

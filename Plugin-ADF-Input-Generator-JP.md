@@ -20,11 +20,11 @@
 ## 1. 書き出す内容
 
 - **ジョブ**：一点計算、構造最適化、振動数。振動数はマニュアルどおり `Task SinglePoint` ＋ `Properties NormalModes Yes` で書きます（AMS に `Task Frequencies` はありません）。
-- **基底関数**：マニュアルにある Slater 型の一覧（SZ〜QZ4P と AUG/、ET/、Corr/、POLTDDFT/ 系）と凍結内殻の設定。Hartree-Fock か混成汎関数を選ぶと、frozen core は None になります（0.1.4）。frozen core の有無が違うエネルギーは比較しないでください。
-- **XC 汎関数**：Hartree-Fock、LDA、マニュアルにある GGA、混成汎関数、TPSS/TPSSh、LibXC の一部（M06 系、CAM-B3LYP、HSE06、ωB97X など）。LibXC を選ぶと、マニュアルの要求どおり全電子基底に切り替えます。TPSS、TPSSh と SSB-D の構造最適化も全電子になります（0.1.2）。
+- **基底関数**：マニュアルにある Slater 型の一覧（SZ〜QZ4P と AUG/、ET/、Corr/、POLTDDFT/ 系）と凍結内殻の設定。Hartree-Fock か混成汎関数を選ぶと、frozen core は None になります。frozen core の有無が違うエネルギーは比較しないでください。
+- **XC 汎関数**：Hartree-Fock、LDA、マニュアルにある GGA、混成汎関数、TPSS/TPSSh、LibXC の一部（M06 系、CAM-B3LYP、HSE06、ωB97X など）。LibXC を選ぶと、マニュアルの要求どおり全電子基底に切り替えます。TPSS、TPSSh と SSB-D の構造最適化も全電子になります。
 - **分散補正**：D3、D3-BJ、D4、dDsC、UFF、MBD、旧 DFT-D。
-- **電荷と多重度**は分子から取り、開殻には `Unrestricted` と `SpinPolarization` を付けます。あり得ない組み合わせは断り、XYZ Editor のゴースト原子は `Gh.C` の形で書きます（0.1.3）。
-- **詳細設定**：数値精度、相対論（既定は ZORA スカラー）、SCF と最適化の収束、TDDFT の励起。X2C と RA-X2C は全電子基底の一点計算だけに使えます（0.1.3）。
+- **電荷と多重度**は分子から取り、開殻には `Unrestricted` と `SpinPolarization` を付けます。あり得ない組み合わせは断り、XYZ Editor のゴースト原子は `Gh.C` の形で書きます。
+- **詳細設定**：数値精度、相対論（既定は ZORA スカラー）、SCF と最適化の収束、TDDFT の励起。X2C と RA-X2C は全電子基底の一点計算だけに使えます。
 - 原子の一覧はダイアログで編集できるので、分子を読み込まずに入力を書いたり直したりもできます。
 
 プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。

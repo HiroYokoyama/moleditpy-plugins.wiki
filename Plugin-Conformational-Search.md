@@ -43,7 +43,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## Usage notes
 
-The search uses the molecule selected at launch and ranks conformers by finite energies. Cancellation may wait for conformer generation to finish. Each conformer is optimized until it converges (up to 10000 steps); one that does not is listed last as "(not converged)", without a rank (2026.12.23). Large molecules take longer than before.
+The search uses the molecule selected at launch and ranks conformers by finite energies. Cancellation may wait for conformer generation to finish. Each conformer is optimized until it converges (up to 10000 steps); one that does not is listed last as "(not converged)", without a rank. Large molecules take longer than before.
 
 -----
 

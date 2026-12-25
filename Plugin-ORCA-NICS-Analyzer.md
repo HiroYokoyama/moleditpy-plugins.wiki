@@ -25,7 +25,7 @@ A typical NICS study workflow:
 3. Run ORCA to compute magnetic shielding tensors.
 4. Open the resulting `.out` file in **ORCA NICS Analyzer** (or directly hand off from **ORCA Result Analyzer**).
 
-The plugin reads the isotropic shielding $\sigma_{\mathrm{iso}}$ and, when ORCA printed it, the full shielding tensor, computing NICS values defined as the negative of the magnetic shielding ($\mathrm{NICS} = -\sigma$). $\mathrm{NICS}_{zz}$ is the tensor projected onto a chosen axis: the probe-grid normal by default (the ICSS convention), or the nearest ring normal, a lab axis, or a manual vector. Where the grid normal does not follow the ring normal, the normal of the ring nearest to each probe is used instead, and the summary says so (0.8.4).
+The plugin reads the isotropic shielding $\sigma_{\mathrm{iso}}$ and, when ORCA printed it, the full shielding tensor, computing NICS values defined as the negative of the magnetic shielding ($\mathrm{NICS} = -\sigma$). $\mathrm{NICS}_{zz}$ is the tensor projected onto a chosen axis: the probe-grid normal by default (the ICSS convention), or the nearest ring normal, a lab axis, or a manual vector. Where the grid normal does not follow the ring normal, the normal of the ring nearest to each probe is used instead, and the summary says so.
 
 -----
 
@@ -64,7 +64,7 @@ When **ORCA Result Analyzer** opens a finished calculation that contains `Bq` gh
 
 ## Usage notes
 
-Shielding tensors and NICS data use the corresponding ORCA calculation. Cube input requires finite field values, independent axes, matching atom coordinates and complete data counts. Use supported single-field cubes. A scan is plotted against the height above one ring, and the summary warns when the grid normal is tilted by more than 14° against the ring normal (0.8.5).
+Shielding tensors and NICS data use the corresponding ORCA calculation. Cube input requires finite field values, independent axes, matching atom coordinates and complete data counts. Use supported single-field cubes. A scan is plotted against the height above one ring, and the summary warns when the grid normal is tilted by more than 14° against the ring normal.
 
 -----
 

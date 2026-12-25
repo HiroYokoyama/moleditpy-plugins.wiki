@@ -37,7 +37,7 @@ Before anything is sent, the plugin refuses structures with more than one fragme
 - **Show multiplets** splits each signal by its estimated couplings at the chosen spectrometer frequency (on by default for $^{1}\mathrm{H}$).
 - **Table**: atom index, type, shift, multiplicity, J, and CASCADE's **confidence** (High / Moderate / Low). For $^{13}\mathrm{C}$ the type is C / CH / CH2 / CH3, and the coupling columns show the $^{1}\mathrm{H}$-coupled multiplicity and $^{1}J_{\mathrm{CH}}$.
 - **3D synchronization**: hovering or clicking a peak or a row highlights the atoms in MoleditPy's 3D view (without moving the camera). Picking an atom in 3D selects its row.
-- Symmetry-equivalent atoms are averaged into one signal (optional), and the table exports to **CSV**. Two equal groups on one end of a double bond keep separate shifts unless they are really equivalent (2.0.5).
+- Symmetry-equivalent atoms are averaged into one signal (optional), and the table exports to **CSV**. Two equal groups on one end of a double bond keep separate shifts unless they are really equivalent.
 
 Settings (nucleus, frequency, display options) are remembered in `settings.json` next to the plugin.
 

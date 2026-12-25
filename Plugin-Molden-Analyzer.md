@@ -29,7 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 | `[FREQ]`, `[FR-COORD]`, `[FR-NORM-COORD]`, `[INT]` | Normal modes and IR spectrum |
 | `[GEOCONV]`, `[GEOMETRIES]` (XYZ) | Optimization steps and energy profile |
 
-Orbitals are evaluated from the basis set and coefficients in the file and were checked against cube files ORCA wrote for the same orbitals (restricted and unrestricted, up to `i` functions); they agree to the precision the cube is printed at. Writer conventions are handled automatically (1.0.0): contraction coefficients given for normalized primitives or with the primitive norm folded in (as `orca_2mkl` writes them), the inverted signs `orca_2mkl` uses for `l=3..6` (`f`–`i`), and Cartesian normalization/ordering conventions for Turbomole, CFOUR, and Psi4. Symmetry-ordered `[MO]` blocks sort by energy for HOMO/LUMO detection, `[FR-COORD]` is preferred over `[Atoms]` for normal modes, and ECP nuclear charges no longer misidentify elements.
+Orbitals are evaluated from the basis set and coefficients in the file and were checked against cube files ORCA wrote for the same orbitals (restricted and unrestricted, up to `i` functions); they agree to the precision the cube is printed at. Writer conventions are handled automatically: contraction coefficients given for normalized primitives or with the primitive norm folded in (as `orca_2mkl` writes them), the inverted signs `orca_2mkl` uses for `l=3..6` (`f`–`i`), and Cartesian normalization/ordering conventions for Turbomole, CFOUR, and Psi4. Symmetry-ordered `[MO]` blocks sort by energy for HOMO/LUMO detection, `[FR-COORD]` is preferred over `[Atoms]` for normal modes, and elements are identified correctly with ECP nuclear charges.
 
 A Molden file records neither the charge nor the multiplicity, and the plugin does not guess them: both are shown as unknown, and no bond orders are assigned for an invented charge.
 
@@ -37,7 +37,7 @@ A Molden file records neither the charge nor the multiplicity, and the plugin do
 
 ## 2. Windows
 
-- **MO Analysis**: orbital list and energy diagram; isosurfaces drawn in the MoleditPy 3D view. From 1.2.0, multi-orbital cube generation uses shared-basis parallel evaluation and optimized cube writing (~3–3.5× faster with byte-identical output), and MO presets also save and restore Grid Resolution and Calc Boundary Margin.
+- **MO Analysis**: orbital list and energy diagram; isosurfaces drawn in the MoleditPy 3D view. MO presets also save the grid resolution and boundary margin.
 - **Frequencies**: normal modes with IR intensities, displacement arrows and animation.
 - **Geometry steps**: the energy profile across an optimization, with each step's structure.
 

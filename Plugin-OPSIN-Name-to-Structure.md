@@ -60,7 +60,7 @@ Every name gets a row — successes *and* failures — so nothing disappears qui
 | Formula | Molecular formula, computed locally by RDKit |
 | SMILES | Canonical SMILES |
 | InChIKey | Standard InChIKey |
-| Status | `OK`, `OK, but ambiguous: ...`, `OK, but stereo ignored: ...` (2.0.4, needs OPSIN 2.9.0 or later), or **the reason OPSIN itself gave** for rejecting the name |
+| Status | `OK`, `OK, but ambiguous: ...`, `OK, but stereo ignored: ...` (needs OPSIN 2.9.0 or later), or **the reason OPSIN itself gave** for rejecting the name |
 
 The **#** column is what makes input order a sort order like any other: click any header to sort by it, click **#** to get back to the order you typed.
 

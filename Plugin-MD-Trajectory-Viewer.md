@@ -41,7 +41,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 | `.trr` | GROMACS | single or double precision; frames with only velocities or forces are skipped | per frame, triclinic | per frame |
 | `.dcd` | CHARMM, NAMD, OpenMM, X-PLOR, MDAnalysis | single precision; either byte order, fixed atoms, 4D files | per frame when written | from the header (ISTART, NSAVC, DELTA) |
 
-The structure file (`.gro`, or the first model of a `.pdb` / `.ent`) supplies elements, names, residues and bonds; only the coordinates come from the trajectory. It is chosen in this order, taking the first with the right atom count: the structure already open in the Large System Viewer, a file with the trajectory's name (`run.xtc` → `run.gro`), the usual GROMACS names (`md`, `confout`, `prod`, `npt`, `nvt`, `em`, `conf`, ...), then any other structure file in the folder. When the open structure is from another folder and the trajectory has a structure file of its own name, that file is used (0.1.6).
+The structure file (`.gro`, or the first model of a `.pdb` / `.ent`) supplies elements, names, residues and bonds; only the coordinates come from the trajectory. It is chosen in this order, taking the first with the right atom count: the structure already open in the Large System Viewer, a file with the trajectory's name (`run.xtc` → `run.gro`), the usual GROMACS names (`md`, `confout`, `prod`, `npt`, `nvt`, `em`, `conf`, ...), then any other structure file in the folder. When the open structure is from another folder and the trajectory has a structure file of its own name, that file is used.
 
 -----
 

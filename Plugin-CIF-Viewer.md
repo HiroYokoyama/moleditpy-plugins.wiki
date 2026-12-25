@@ -30,7 +30,7 @@ Opening or dragging in a `.cif` file docks a control panel with five tabs: **Str
 - A summary box: unit-cell atom count, currently-rendered atom count, inferred bond count, and the current supercell repetition. View errors appear in the summary box.
 - **Export CIF** — writes the currently rendered supercell (including any duplicated/connectivity-fixed atoms) back out as a new `.cif` file. Occupancies are kept, and a mixed site (e.g. Fe 0.3 / Ni 0.7 on one position) is written as one line per element.
 - **Occupancy and mixed sites** — partial occupancies are read from the file for every atom. When two elements share a position, the one with the higher occupancy is drawn, while the powder pattern and the export use the full composition.
-- **Fallback reader** — if pymatgen cannot read a file, the built-in reader takes over. It follows CIF quoting rules, so primed labels such as `C1'` and `O5''` (nucleotides, sugars) load, and it finds the coordinate loop even when the anisotropic-displacement loop comes first. It applies the symmetry of the file, and a note under the file name says that it was used, or that something was left out or assumed (2.1.6).
+- **Fallback reader** — if pymatgen cannot read a file, the built-in reader takes over. It follows CIF quoting rules, so primed labels such as `C1'` and `O5''` (nucleotides, sugars) load, and it finds the coordinate loop even when the anisotropic-displacement loop comes first. It applies the symmetry of the file, and a note under the file name says that it was used, or that something was left out or assumed.
 
 -----
 
@@ -105,7 +105,7 @@ Use positive cell lengths and finite angles between 0° and 180°. Limits are 64
 
 ## For plugin developers
 
-From v2.1.0, other plugins can read the loaded structure through `mw.moleditpy_cif_viewer` (`api_version` 1, `structure()`, `path()`). The contract is documented in `cif_viewer/api.py`. From v2.1.1, File > New (or opening another file) unloads the CIF, and `structure()` returns None.
+Other plugins can read the loaded structure through `mw.moleditpy_cif_viewer` (`api_version` 1, `structure()`, `path()`). The contract is documented in `cif_viewer/api.py`. File > New (or opening another file) unloads the CIF, and `structure()` returns None.
 
 -----
 

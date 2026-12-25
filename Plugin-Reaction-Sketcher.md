@@ -41,7 +41,7 @@ The sketcher provides specialized reaction arrows:
 
 - **Brackets**: Insert square brackets `[...]`, parentheses `(...)`, or curly braces `{...}` around transition states or repeating units, with optional charge or label attachments.
 - **Geometric shapes**: Draw circles and ellipses to highlight functional groups or reaction centers.
-- **Grouping**: Select multiple items (atoms, bonds, text, arrows) and press **Ctrl+G** (in Reaction Mode only) to group them into a single manipulable unit. Press **Ctrl+U** to ungroup; while you are editing text the same shortcut underlines instead. From 4.1.0 **Copy 2D Image** is **Ctrl+Alt+C**, because Ctrl+Shift+C is MoleditPy's Clear All, and it is removed when you leave Reaction Mode.
+- **Grouping**: Select multiple items (atoms, bonds, text, arrows) and press **Ctrl+G** (in Reaction Mode only) to group them into a single manipulable unit. Press **Ctrl+U** to ungroup; while you are editing text the same shortcut underlines instead. **Copy 2D Image** is **Ctrl+Alt+C**, because Ctrl+Shift+C is MoleditPy's Clear All, and it is removed when you leave Reaction Mode.
 - **Alignment and distribution**: Align selected elements to top, bottom, left, right, or horizontal/vertical centers. Distribute items evenly with single-click actions.
 - **Flip in place**: Mirror the selection about its own centre, horizontally or vertically. Arrows and freehand strokes are reflected exactly, single-sided brackets swap side (`[` becomes `]`), and text labels stay upright and readable.
 

@@ -43,7 +43,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - **`molecule {...}` block**: Formats standard Psi4 molecular geometry blocks including explicit charge, spin multiplicity, and Cartesian coordinates in Angstroms or Bohrs.
 - **`set {...}` block**: Appends global configuration options (e.g. `scf_type df`, `guess sad`, `e_convergence 1e-8`).
-- **User presets**: Save and reload custom calculation templates. No preset is applied when the dialog opens; choose one from the list (2026.12.24).
+- **User presets**: Save and reload custom calculation templates. No preset is applied when the dialog opens; choose one from the list.
 - **Live preview**: Interactive syntax preview pane.
 
 -----

@@ -32,7 +32,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 2. Basis sets and heavy atom awareness
 
 - **Standard basis sets**: 6-31G, 6-31G*, 6-311G**, cc-pVDZ, cc-pVTZ, def2-SVP, def2-TZVP, STO-3G.
-- **Heavy element detection**: Automatically scans molecular composition for transition metals or heavy post-transition elements ($Z > 36$), asking for a def2 basis set. With one, the matching effective core potential (`def2-ecp`) is written to the input. An element that NWChem does not have in the chosen basis set is refused (2026.12.24).
+- **Heavy element detection**: Automatically scans molecular composition for transition metals or heavy post-transition elements ($Z > 36$), asking for a def2 basis set. With one, the matching effective core potential (`def2-ecp`) is written to the input. An element that NWChem does not have in the chosen basis set is refused.
 
 -----
 
@@ -40,7 +40,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - **`geometry ... end`**: Outputs C1 Cartesian coordinates in Angstroms (`units angstroms`), disabling automatic symmetry reorientation (`noautoz noautosym`) when exact coordinate preservation is desired.
 - **`memory` directive**: Configurable total memory allocation across stack, heap, and global arrays.
-- **User presets & preview**: Syntax-highlighted live preview pane and named preset management. No preset is applied when the dialog opens; choose one from the list (2026.12.24).
+- **User presets & preview**: Syntax-highlighted live preview pane and named preset management. No preset is applied when the dialog opens; choose one from the list.
 
 -----
 

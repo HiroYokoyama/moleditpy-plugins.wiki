@@ -26,7 +26,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
   - **Looping**: Optional continuous looping for presentation and inspection.
   - **Comment metadata**: Displays frame titles, energies, or comments parsed directly from the XYZ header line.
 - **Dynamic bond recalculation**:
-  - **Dynamic Bonds mode**: Uses RDKit distance thresholds to re-detect bonds on every frame, perfect for chemical reactions, bond breaking, or isomerization trajectories. **Charge** is the total charge used to find double and aromatic bonds; if none fit, single bonds are drawn and the player says so. Labels that name no element are shown as dummy atoms (`*`) and listed (2026.12.23).
+  - **Dynamic Bonds mode**: Uses RDKit distance thresholds to re-detect bonds on every frame, perfect for chemical reactions, bond breaking, or isomerization trajectories. **Charge** is the total charge used to find double and aromatic bonds; if none fit, single bonds are drawn and the player says so. Labels that name no element are shown as dummy atoms (`*`) and listed.
   - **Static topology mode**: Retains initial connectivity while updating 3D atomic coordinates.
 - **Animated GIF export**:
   - Exports the trajectory directly to an optimized `.gif` animation using Pillow.
@@ -46,7 +46,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## Usage notes
 
-XYZ trajectories play one frame at a time in the 3D viewer. The player asks before it replaces the molecule of the main window. A GIF stores its speed in steps of 1/100 s, up to 50 FPS; the real speed is shown (2026.12.24).
+XYZ trajectories play one frame at a time in the 3D viewer. The player asks before it replaces the molecule of the main window. A GIF stores its speed in steps of 1/100 s, up to 50 FPS; the real speed is shown.
 
 -----
 

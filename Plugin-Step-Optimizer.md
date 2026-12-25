@@ -40,7 +40,7 @@ Standard 3D optimization algorithms run behind the scenes and update the display
 
 ## Usage notes
 
-Optimization stops when its molecule is replaced or cleared, or when the dialog closes. **Esc** after **Stop** keeps the result (2026.12.24).
+Optimization stops when its molecule is replaced or cleared, or when the dialog closes. **Esc** after **Stop** keeps the result.
 
 -----
 

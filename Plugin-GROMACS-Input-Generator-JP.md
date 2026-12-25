@@ -21,7 +21,7 @@
 
 ## 1. 書き出すファイル
 
-- `conf.gro`：ボックスは分子の `moleditpy_cell`（三斜晶も可）、CIF Viewer のセル、余白付きの外接ボックス、または長さと角度の直接指定から取ります。余白の既定値は片側 1.2 nm です（0.2.5。以前は 1.0 nm）。
+- `conf.gro`：ボックスは分子の `moleditpy_cell`（三斜晶も可）、CIF Viewer のセル、余白付きの外接ボックス、または長さと角度の直接指定から取ります。余白の既定値は片側 1.2 nm です。
 - `topol.top` と、分子タイプごとの `.itp`。
 - `em.mdp`、`nvt.mdp`、`npt.mdp`、`md.mdp`。
 - `index.ndx`：System、Protein、Water、Ion、Water_and_ions、non-Water_and_ions、Other、non-Water の各グループ。
@@ -37,11 +37,11 @@
 
 パラメータは次の順に取ります。
 
-1. **`moleditpy-mdff` ファイル**（`*.mdff.json`）：[Force Field Builder](./Plugin-Force-Field-Builder-JP) が書き出したものです。元素が分子と一致するかを確認します。調和型の結合と角度、周期型の proper（funct 9）・improper（funct 4）ねじれ、ファイルの fudge 係数による 1-4 ペア、拘束、SETTLE の水を書き出します。結合則 1・2・3 に対応します。原子名はファイルから取るので、タンパク質は PDB の原子名を保ちます。読めないファイルや分子に合わないファイルがあると **Save files...** は止まります（0.2.4）。
+1. **`moleditpy-mdff` ファイル**（`*.mdff.json`）：[Force Field Builder](./Plugin-Force-Field-Builder-JP) が書き出したものです。元素が分子と一致するかを確認します。調和型の結合と角度、周期型の proper（funct 9）・improper（funct 4）ねじれ、ファイルの fudge 係数による 1-4 ペア、拘束、SETTLE の水を書き出します。結合則 1・2・3 に対応します。原子名はファイルから取るので、タンパク質は PDB の原子名を保ちます。読めないファイルや分子に合わないファイルがあると **Save files...** は止まります。
 2. **組み込みの表**：ファイルが扱わないものに使います。TIP3P または SPC/E の水（剛体、SETTLE。`-DFLEXIBLE` で調和型の結合に切り替え）と単原子イオン（Joung-Cheatham の Li, Na, K, Rb, Cs, F, Cl, Br, I、Li-Merz 12-6 の Mg, Ca, Sr, Ba, Zn）で、選んだ水モデルに合わせた値です。
 3. **スケルトン**：それ以外の分子には、原子と結合と `TODO` 印だけの `.itp` を書きます。パラメータを付けるまで `grompp` が意図的に止まります。
 
-位置拘束をオンにすると、拘束する分子タイプごとに拘束ファイルを書き、平衡化の段階で `-DPOSRES` により有効にします。10 個を超える分子タイプは溶媒とみなして拘束しません。「Restrained types」で指定もできます（0.2.4）。
+位置拘束をオンにすると、拘束する分子タイプごとに拘束ファイルを書き、平衡化の段階で `-DPOSRES` により有効にします。10 個を超える分子タイプは溶媒とみなして拘束しません。「Restrained types」で指定もできます。
 
 -----
 
@@ -49,7 +49,7 @@
 
 右手系のセルは、座標と一緒に GROMACS の向き（a を x 軸、b を xy 平面）へ回転し、GROMACS の制限内に縮約します。カットオフがボックスの最小幅の半分を超える場合は、`grompp` の前に知らせます。
 
-MoleditPy は元に戻す操作とプロジェクト保存で `moleditpy_cell` プロパティを落とします。プラグインは最後に見たセルを覚えてプロジェクトに保存し、読み込み後に原子数が一致すれば分子に戻します。`moleditpy_cell` の記録は正しい場合にだけ使います：有限で縮退していない 3×3 の格子、`pbc` があればちょうど3つの真偽値（省略時は全方向周期）、`origin` があれば3つの有限値。形式が崩れた記録は推測で補わずに無視します（以前は不正な `pbc` を全方向周期として読んでいました）。
+MoleditPy は元に戻す操作とプロジェクト保存で `moleditpy_cell` プロパティを落とします。プラグインは最後に見たセルを覚えてプロジェクトに保存し、読み込み後に原子数が一致すれば分子に戻します。`moleditpy_cell` の記録は正しい場合にだけ使います：有限で縮退していない 3×3 の格子、`pbc` があればちょうど3つの真偽値（省略時は全方向周期）、`origin` があれば3つの有限値。形式が崩れた記録は推測で補わずに無視します。
 
 ![Box and coordinates](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gromacs_input_generator/main/docs/images/dialog_box_gro.png)
 

@@ -35,7 +35,7 @@ Compiles comprehensive chemical information for synthesized or studied compounds
 
 ## 2. Report formatting and export
 
-- **Embedded 2D structure rendering**: Embeds a vector or high-resolution 2D chemical diagram of the compound. The numbers come from the same 2D drawing (2026.12.23); a line in the window says so when the 3D structure is a different compound.
+- **Embedded 2D structure rendering**: Embeds a vector or high-resolution 2D chemical diagram of the compound. The numbers come from the same 2D drawing; a line in the window says so when the 3D structure is a different compound.
 - **Multi-format output**: Export reports directly to print-ready HTML (styled with modern typography), PDF, or plain text for lab notebook integration.
 
 -----

@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | selectable optimization method **PMEFF (v1.5.2)** + `Analysis ▸ Optimize with PMEFF` + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
+| Menu location | selectable optimization method **PMEFF** + `Analysis ▸ Optimize with PMEFF` + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
 | Extra dependencies | NumPy, RDKit |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue, and [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization) for how MoleditPy's built-in optimization methods compare.
@@ -19,7 +19,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue, and [Tips for
 
 ## 1. Overview
 
-PMEFF is selected through the main application’s **Optimize 3D** action. Choose "PMEFF (v1.5.2)" to calculate on a molecule copy in a background worker with a progress/cancel dialog. Optimization and single-point results use the status bar; only the minimum check opens a compact result dialog with **Details…** for the complete data. Settings and metal-coordination overrides are also available.
+PMEFF is selected through the main application’s **Optimize 3D** action. Choose "PMEFF" to calculate on a molecule copy in a background worker with a progress/cancel dialog. Optimization and single-point results use the status bar; only the minimum check opens a compact result dialog with **Details…** for the complete data. Settings and metal-coordination overrides are also available.
 
 -----
 
@@ -34,7 +34,7 @@ PMEFF is selected through the main application’s **Optimize 3D** action. Choos
 - **Hydrogen bonds** (optional) — geometry-dependent D–H···A term for N/O/F/S donors/acceptors: a 12-6 radial term times `min(cos(∠DHA), 0)²`, favoring 180° and tapering to zero at 90°.
 - **Dispersion** (optional) — Becke-Johnson-damped C₆/r⁶, layered on top of the LJ term.
 
-Electronic effects (QEq + shielded Coulomb) also assign square-planar targets to 4-coordinate d⁸ metals (Ni, Pd, Pt, Rh, Ir, Au) and octahedral targets to 6-coordinate d-block metals — this is what the **Metal Geometry Override** table (§4) lets you correct when the automatic guess is wrong. Hypervalent main-group atoms get their VSEPR shape, also with electronic effects off (2.0.2).
+Electronic effects (QEq + shielded Coulomb) also assign square-planar targets to 4-coordinate d⁸ metals (Ni, Pd, Pt, Rh, Ir, Au) and octahedral targets to 6-coordinate d-block metals — this is what the **Metal Geometry Override** table (§4) lets you correct when the automatic guess is wrong. Hypervalent main-group atoms get their VSEPR shape, also with electronic effects off.
 
 -----
 
@@ -80,7 +80,7 @@ The optimizer runs a FIRE 2.0 minimizer far from the minimum, handing off to an 
 
 1. Draw or load a rough 3D structure, especially one with unusual metal coordination.
 2. If needed, open **PMEFF Metal Geometry Override...** to set the correct coordination geometry for ambiguous metal centers before optimizing.
-3. Select "PMEFF (v1.5.2)" as the Optimize 3D method and run it.
+3. Select "PMEFF" as the Optimize 3D method and run it.
 4. Run **PMEFF Minimum Check (Vibrational)** to inspect imaginary modes and residual force. Assess stationarity using both modes and residual force.
 5. Optionally run **PMEFF Single-Point Energy** for a term-by-term energy breakdown.
 6. Hand the cleaned-up geometry to the ORCA, PySCF, or Gaussian plugins for a real DFT calculation.

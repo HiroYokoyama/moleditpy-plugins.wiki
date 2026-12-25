@@ -23,7 +23,7 @@ When molecules with long alkyl chains (e.g. fatty acids, lipids, surfactant tail
 
 All-Trans Optimizer:
 - Identifies contiguous linear aliphatic carbon chains.
-- Rotates dihedral torsion angles strictly to $180^\circ$ (anti-periplanar / trans). A branch that would touch the rest of the molecule gets a staggered 60° angle instead, and a remaining close contact is reported (2026.12.24).
+- Rotates dihedral torsion angles strictly to $180^\circ$ (anti-periplanar / trans). A branch that would touch the rest of the molecule gets a staggered 60° angle instead, and a remaining close contact is reported.
 - Straightens the chains into canonical planar zigzag geometries instantly.
 - Operates purely through analytical coordinate geometry rather than stochastic minimization, completing in milliseconds even on large lipid molecules.
 

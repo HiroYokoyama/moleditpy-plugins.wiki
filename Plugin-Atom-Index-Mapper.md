@@ -21,7 +21,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Features
 
-- **Match Indices** renumbers the loaded molecule into the reference file's order. Constraints saved in MoleditPy take the new numbers (0.3.1).
+- **Match Indices** renumbers the loaded molecule into the reference file's order. Constraints saved in MoleditPy take the new numbers.
   - *Minimal change* (default) looks for the order that crosses the fewest energy barriers. Mappings are ranked by bonds formed or broken, then stereo inversions (tetrahedral centres, cis/trans double bonds), then the change in bond lengths and angles, and only then the overall RMSD. Rotations about single bonds and other conformational differences cost nothing, so a CH2 or methyl never ends up with inverted handedness and the two oxygens of a COOH are never swapped into a fake proton transfer.
   - The cheapest alternatives are listed as candidates; double-click one to use it.
   - *Closest shape* (the earlier behaviour) and *Distance* (frames already on top of each other) remain available, and *Pinned pairs* (`1:3, 5:8`, reference:loaded) force a choice.
@@ -31,7 +31,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Superimpose** rotates and moves the loaded molecule onto the reference, atom *i* onto atom *i* (Kabsch), fitted on all atoms, heavy atoms or the picked atoms. The shape is never changed.
 - **Compare in 3D**: overlay the reference as the same model as the loaded molecule (one scene, as in Molecule Comparator) or as thin translucent sticks. Only each molecule's carbon skeleton is recoloured by default, so heteroatoms keep their element colours. Atom numbers for both structures, dotted lines joining atom *i* to atom *i* with pairs beyond a threshold shown in red and counted, and an option to leave hydrogens out.
 - **Path animation**: build 3-500 frames by IDPP or linear interpolation in the background (progress bar, cancel), with selectable pre-alignment (*All atoms*, *Heavy atoms*, *Selected atoms* or *None* to keep the current coordinate frame) and bond lengths and angles held so no atom drifts away. Play them between the start (green) and end (orange) with bonds forming and breaking, scrub with a slider, export a multi-frame XYZ as a NEB initial path, or take any frame as the new coordinates (a transition-state guess). Before matching, the path follows the files' own numbering, showing what a NEB program would do with them.
-- **Status badges** show whether the reference is loaded, the atom order matches, the molecule is fitted (with its RMSD) and a path is built. The atom-order badge is orange when equal numbers hold the same element but differ in bonds or stereo (0.3.1).
+- **Status badges** show whether the reference is loaded, the atom order matches, the molecule is fitted (with its RMSD) and a path is built. The atom-order badge is orange when equal numbers hold the same element but differ in bonds or stereo.
 - Reads XYZ (multi-frame too, defaulting to the last frame), MOL, SDF, MOL2 and PDB, chosen with **Browse...** or dropped on the window. XYZ bonds come from the geometry; other formats use the file's bonds and bond orders unless *Take bonds from the geometry* is ticked.
 - Every change is a single undo step. The renumbered order is what MoleditPy exports, saves and passes to input generators.
 

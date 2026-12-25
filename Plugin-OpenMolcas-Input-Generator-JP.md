@@ -27,8 +27,8 @@
 
 - 座標は `&GATEWAY` に直接書き、対称性は C1。基底関数は ANO-RCC、ANO-S、ANO-L、ANO-R1、cc-pVXZ、aug-cc-pVXZ、Pople 系のプリセット（自由入力も可）。
 - ネイティブの KSDFT 汎関数（B3LYP、PBE、PBE0、M06 系など）による DFT。開殻は UHF ＋ ZSpin。RICD（コレスキー分解）も選べます。
-- PCM 溶媒（マニュアルの21種）、凍結内殻付きの MP2。開殻の MP2 は受け付けません。**Root to optimize** で、構造最適化と振動数計算が追う CI ルートを選びます（既定は最も低いルート。0.1.3）。**MP2: correlate all electrons** で凍結内殻を外せます（0.1.4）。
-- CASSCF/RASSCF の活性空間と状態平均、IPEA・虚数シフト付きの単一状態または MS-CASPT2、スピン軌道 RASSI、`&SLAPAF` による遷移状態探索。`FindTS` は、プラグインが書き出さない拘束条件を必要とするため、0.1.5 で外しました。XYZ Editor のゴースト原子は書き出せません。その旨を表示し、保存しません（0.1.5）。
+- PCM 溶媒（マニュアルの21種）、凍結内殻付きの MP2。開殻の MP2 は受け付けません。**Root to optimize** で、構造最適化と振動数計算が追う CI ルートを選びます（既定は最も低いルート。0.1.3）。**MP2: correlate all electrons** で凍結内殻を外せます。
+- CASSCF/RASSCF の活性空間と状態平均、IPEA・虚数シフト付きの単一状態または MS-CASPT2、スピン軌道 RASSI、`&SLAPAF` による遷移状態探索。XYZ Editor のゴースト原子は書き出せません。その旨を表示し、保存しません。
 
 プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。
 
@@ -36,7 +36,7 @@
 
 ## 2. 典型的なワークフロー
 
-1. 分子を読み込むか描き、`File ▸ Export ▸ OpenMolcas Input (.input)...` を開きます。座標と形式電荷は分子から取ります。その後の分子の編集にも追従します。手で直した座標は **Reload from editor** を押すまで残ります（0.1.4）。
+1. 分子を読み込むか描き、`File ▸ Export ▸ OpenMolcas Input (.input)...` を開きます。座標と形式電荷は分子から取ります。その後の分子の編集にも追従します。手で直した座標は **Reload from editor** を押すまで残ります。
 2. ジョブと手法を選びます。プレビューはその都度更新されます。
 3. 保存します（既定は `molcas.input`）。端末からは `moleditpy -r openmolcas_input_generator generate water.xyz --method DFT --job OPT` でも書き出せます。
 

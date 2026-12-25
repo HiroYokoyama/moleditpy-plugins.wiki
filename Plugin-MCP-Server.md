@@ -28,7 +28,7 @@ The Model Context Protocol (MCP) provides an open standard for connecting AI mod
 
 ## 2. Capabilities and AI tools exposed
 
-AI assistants connecting to the server gain access to 53 structured tools. Version 3.0.0 merged related tools into fewer, broader ones (listed below) and added recovery tools. The 15 old names (`enter_3d_mode`, `exit_3d_mode`, `refresh_ui`, `refresh_3d_view`, `fit_2d_view`, `reset_3d_camera`, `set_cpk_color_override`, `reset_cpk_color_override`, `set_bond_color_override`, `add_hydrogens`, `remove_hydrogens`, `clear_overlay`, `get_plugin_dir`, `get_file_io_config`, `list_app_source_tree`) are no longer listed but still work when called, so older prompts and scripts keep running.
+AI assistants connecting to the server gain access to 53 structured tools. The 15 names of version 2 (`enter_3d_mode`, `exit_3d_mode`, `refresh_ui`, `refresh_3d_view`, `fit_2d_view`, `reset_3d_camera`, `set_cpk_color_override`, `reset_cpk_color_override`, `set_bond_color_override`, `add_hydrogens`, `remove_hydrogens`, `clear_overlay`, `get_plugin_dir`, `get_file_io_config`, `list_app_source_tree`) are not listed but still work when called, so older prompts and scripts keep running.
 
 ### Molecular inspection
 - `get_current_molecule`: SMILES, molecular formula, molecular weight, atom and bond counts, and whether 3D coordinates exist. A structure loaded with distance-based bonds only still reports its formula and weight (without SMILES).
@@ -42,16 +42,16 @@ AI assistants connecting to the server gain access to 53 structured tools. Versi
 ### Molecular manipulation
 - `load_molecule_by_name`: Query PubChem online (e.g. "Load ibuprofen") and render the structure directly onto the canvas.
 - `load_molecule_from_smiles`, `load_from_mol_block`, `show_xyz_in_viewer`: Load structures from SMILES, a MOL/SDF block, or an XYZ block.
-- `load_molecule_by_name`, `load_molecule_from_smiles` and `load_from_mol_block` replace what is on the canvas (2.2.2): they clear the canvas and the current molecule first, with an undo checkpoint, as `clear_canvas` does. The canvas is cleared only after the input parses or the PubChem lookup succeeds, so a failed load changes nothing. `clear=false` adds the molecule to the drawing instead.
+- `load_molecule_by_name`, `load_molecule_from_smiles` and `load_from_mol_block` replace what is on the canvas: they clear the canvas and the current molecule first, with an undo checkpoint, as `clear_canvas` does. The canvas is cleared only after the input parses or the PubChem lookup succeeds, so a failed load changes nothing. `clear=false` adds the molecule to the drawing instead.
 - `load_xyz_file`: Load an `.xyz` file from the base folder without pasting coordinates. Multi-frame files (optimization trajectories) are supported: `frame` picks one (default: the last).
 - XYZ loading never stops on MoleditPy's charge dialog: pass `charge` for an ion, or `skip_chemistry=true` for distance-based bonds only. Without either, a structure whose bonds cannot be assigned at charge 0 loads with distance-based bonds and the result says so. The camera is re-fitted to each new structure unless `keep_camera=true` (for stepping through frames).
-- An XYZ with transition metals, lanthanides or actinides, whose bond orders RDKit cannot assign, loads with distance-based bonds; MoleditPy 5.3.1's confirmation for this is answered for you (2.2.2). The result names those elements and says that a given `charge` was not applied to them.
+- An XYZ with transition metals, lanthanides or actinides, whose bond orders RDKit cannot assign, loads with distance-based bonds; MoleditPy 5.3.1's confirmation for this is answered for you. The result names those elements and says that a given `charge` was not applied to them.
 - Loading XYZ replaces the current document. If it has unsaved changes (MCP edits such as `edit_bonds` count), `show_xyz_in_viewer` and `load_xyz_file` return an error and load nothing, instead of stopping on MoleditPy's "Unsaved Changes" dialog. Save first, or pass `discard_unsaved=true` to discard the changes and load. Any other dialog that opens during an MCP call is reported as an error naming it, rather than a time-out.
 - `apply_reaction_smarts`, `hydrogens` (`action`: `add` or `remove`), `set_atom_charge`, `delete_atoms`: Edit the current molecule directly; each re-sanitizes and rejects a result that is not a valid structure.
 - `edit_bonds`: Add or remove bonds by atom index pairs, the way the Bond Editor plugin does: the 3D coordinates are kept and one undo step is recorded. Useful for long or partial contacts that distance-based bonding leaves out; an edit above normal valence is kept and reported rather than refused.
 - `trigger_3d_conversion`: Generate 3D coordinates (ETKDG embedding + force-field optimization). Waits until the conversion has finished (or reports why it failed); pass `wait: false` to return immediately.
 - `optimize_geometry`: Refine the **existing** 3D conformer with MMFF94 or UFF.
-- `run_python`: Execute Python / RDKit code on MoleditPy's main thread with full access to the plugin context (`ctx`). It is not a sandbox: the code runs with your full access to the computer. Since 2.2.0, **Status & Settings ▸ run_python tool** decides whether a client may use it: **Allowed** (default) runs without asking, **Ask each time** shows the code in a MoleditPy dialog and runs it only on Yes, and **Off** refuses it and leaves it out of the tool list. The file-access limits below bind a client only while this is set to Ask each time or Off.
+- `run_python`: Execute Python / RDKit code on MoleditPy's main thread with full access to the plugin context (`ctx`). It is not a sandbox: the code runs with your full access to the computer. **Status & Settings ▸ run_python tool** decides whether a client may use it: **Allowed** (default) runs without asking, **Ask each time** shows the code in a MoleditPy dialog and runs it only on Yes, and **Off** refuses it and leaves it out of the tool list. The file-access limits below bind a client only while this is set to Ask each time or Off.
 - `clear_canvas`, `check_chemistry`: Clear the editor and run the valence check.
 
 ### 3D visualization and camera
@@ -73,9 +73,9 @@ AI assistants connecting to the server gain access to 53 structured tools. Versi
 - `get_plugin_dev_manual`, `get_app_source`: Read the plugin development manual and the installed MoleditPy source (`get_app_source` with a directory path, such as `.`, lists it).
 - `reload_plugins`: Load a plugin written into the plugin folder (its path is in `get_app_info`) without restarting; the plugin menus are rebuilt so they call the reloaded code.
 - `list_available_plugins`, `open_plugin_installer`: Search the official plugin registry and open the Plugin Installer for the user.
-- `get_app_info`: The one call to start with (3.0.0): MoleditPy and MCP Server versions, the open document (file, unsaved changes, 2D or 3D view), the plugin folder, the file-access setup, any open dialogs, and how many "already deleted" Qt object errors have been logged.
+- `get_app_info`: The one call to start with: MoleditPy and MCP Server versions, the open document (file, unsaved changes, 2D or 3D view), the plugin folder, the file-access setup, any open dialogs, and how many "already deleted" Qt object errors have been logged.
 
-### Recovery (3.0.0)
+### Recovery
 When an AI edit leaves the editor in a bad state, for example after errors saying an internal Qt object "has already been deleted", these tools recover it without your having to step in. Each is meant to be used after asking you.
 - `close_dialogs`: Close modal dialogs left open (a stuck error box or prompt); a `title` filter picks one, and `include_modeless=true` also closes tool windows.
 - `reset_document`: Save the document to a recovery snapshot, rebuild the editor from it, and verify that the molecule, file path, unsaved flag and view came back unchanged. Closes MoleditPy's error dialogs and clears the stale-error count. The undo history is cleared.
@@ -121,11 +121,11 @@ If another MoleditPy instance is already serving the configured port, starting t
 
 Reloading plugins stops the running server and starts it again with the reloaded code, so the port is never left held by the old copy.
 
-### Agent skill (2.3.0)
+### Agent skill
 
-The plugin ships an agent skill, `mcp_server/skills/moleditpy-mcp/SKILL.md`, that teaches an assistant how to use these tools well (take coordinates from the live molecule, checkpoint the undo stack after `run_python` edits, set up the file sandbox before writing, recipes for QM inputs and plugin authoring). From 3.0.0 it also has a troubleshooting table for the recovery tools.
+The plugin ships an agent skill, `mcp_server/skills/moleditpy-mcp/SKILL.md`, that teaches an assistant how to use these tools well (take coordinates from the live molecule, checkpoint the undo stack after `run_python` edits, set up the file sandbox before writing, recipes for QM inputs and plugin authoring). It also has a troubleshooting table for the recovery tools.
 
-Since 2.3.0 the server serves it through the MCP Skills extension (`skills/list`, `skills/get`, `resources/read`, declared in `server/discover`). A client that supports it, such as Claude Code 2.1.331 or later, loads the skill from the running plugin, so it always matches the installed version; in Claude Code it appears as `moleditpy:moleditpy-mcp`. The extension belongs to protocol 2026-07-28, so leave **Protocol** on `auto` or `modern`.
+The server serves it through the MCP Skills extension (`skills/list`, `skills/get`, `resources/read`, declared in `server/discover`). A client that supports it, such as Claude Code 2.1.331 or later, loads the skill from the running plugin, so it always matches the installed version; in Claude Code it appears as `moleditpy:moleditpy-mcp`. The extension belongs to protocol 2026-07-28, so leave **Protocol** on `auto` or `modern`.
 
 Clients without the extension (Cursor, Codex, older Claude Code, ...) still need a copy: copy the `skills/moleditpy-mcp` folder from the installed plugin folder into their skills directory (for Claude Code, `~/.claude/skills/`), and copy it again after updating the plugin.
 
@@ -135,9 +135,9 @@ Clients without the extension (Cursor, Codex, older Claude Code, ...) still need
 
 MCP requests use `Authorization: Bearer <token>`. Copy client configuration from **Status & Settings** and keep its token private.
 
-A connected assistant acts on text it reads, such as a structure file, a compound record or the plugin registry. Choose **Ask each time** or **Off** for `run_python` unless you need unattended code execution and trust everything the assistant will read. Since 2.2.0, UNC and device paths (for example `\\server\share`) are refused by `request_read_folder`, `set_file_io_config` and absolute reads, and the write and delete tools refuse the plugin's own `settings.json`.
+A connected assistant acts on text it reads, such as a structure file, a compound record or the plugin registry. Choose **Ask each time** or **Off** for `run_python` unless you need unattended code execution and trust everything the assistant will read. UNC and device paths (for example `\\server\share`) are refused by `request_read_folder`, `set_file_io_config` and absolute reads, and the write and delete tools refuse the plugin's own `settings.json`.
 
-From version 2.1.0, all MCP settings are saved in `mcp_server/settings.json` inside the installed plugin folder: the port, auto-start, protocol mode, authentication token, base folder, allowed extensions and read-only folders. The Plugin Installer keeps this file when updating, and release packages do not contain it. The first launch after upgrading imports the existing values from MoleditPy's shared settings, so configured clients keep working; the old keys are left in place but no longer read. Deleting the file runs the import again, and a malformed file is reported and left untouched. The file holds the token, so keep it private and out of source control and shared plugin folders.
+All MCP settings are saved in `mcp_server/settings.json` inside the installed plugin folder: the port, auto-start, protocol mode, authentication token, base folder, allowed extensions and read-only folders. The Plugin Installer keeps this file when updating, and release packages do not contain it. A malformed file is reported and left untouched. The file holds the token, so keep it private and out of source control and shared plugin folders.
 
 The dialog contains **Server**, **File access** and **Client configuration** sections. Select a folder row to view or copy its path. **Add…**, **Remove selected** and **Clear all…** manage read-only permissions. The read/write folder takes priority when a path belongs to both permission lists.
 
@@ -151,7 +151,7 @@ The dialog contains **Server**, **File access** and **Client configuration** sec
 
 Atom indices and formal charges must be integers. Fractional values, booleans and non-finite numbers are rejected before editing the molecule. Reaction anchors must name an existing atom; XYZ structure comparisons require finite coordinates.
 
-Reaction anchors must also belong to a reaction match; an unmatched anchor cannot silently select another site. JSON flags such as `confirm` and `overwrite` accept only `true` or `false`. XYZ exports validate ordering, precision, comments and finite coordinates; image saves use atomic/exclusive writes. File searches and source trees skip symbolic links and Windows reparse points. Stopping the server cancels queued edits before the GUI bridge is retired, and a hidden Status dialog pauses its polling timer. Version 3.0.1 further tightened origin/host and CORS preflight validation, protocol/header checks, symlink/sandbox file writes (with a non-hardlink fallback), and server/GUI lifecycle safety.
+Reaction anchors must also belong to a reaction match; an unmatched anchor cannot silently select another site. JSON flags such as `confirm` and `overwrite` accept only `true` or `false`. XYZ exports validate ordering, precision, comments and finite coordinates; image saves use atomic/exclusive writes. File searches and source trees skip symbolic links and Windows reparse points. Stopping the server cancels queued edits before the GUI bridge is retired, and a hidden Status dialog pauses its polling timer.
 
 -----
 

@@ -19,11 +19,11 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. What it writes
 
-- **Methods**: HF, DFT (Kohn-Sham), MP2, CCSD, CCSD(T), MP2-F12, CCSD(T)-F12, CASSCF and MRCI with a basic active space. Open shells get the open-shell commands `uccsd`, `uccsd(t)`, `uccsd(t)-f12` and `df-rmp2-f12` (0.1.2); inputs of earlier versions named the closed-shell program there and have to be written again.
-- **DFT functionals**: B3LYP, B3LYP3, BLYP, BP86, PBE, PBE0, TPSS, TPSSh, M06, M06-2X, M06-L. In Molpro, B3LYP uses VWN5; B3LYP3 is the VWN3 form that Gaussian calls B3LYP (0.1.3).
+- **Methods**: HF, DFT (Kohn-Sham), MP2, CCSD, CCSD(T), MP2-F12, CCSD(T)-F12, CASSCF and MRCI with a basic active space. Open shells get the open-shell commands `uccsd`, `uccsd(t)`, `uccsd(t)-f12` and `df-rmp2-f12`.
+- **DFT functionals**: B3LYP, B3LYP3, BLYP, BP86, PBE, PBE0, TPSS, TPSSh, M06, M06-2X, M06-L. In Molpro, B3LYP uses VWN5; B3LYP3 is the VWN3 form that Gaussian calls B3LYP.
 - **Basis sets**: cc-pVXZ, aug-cc-pVXZ, cc-pVXZ-F12, def2 (written under Molpro's short names SV(P), SVP, TZVP, ...) and Pople sets.
 - **Jobs**: single point, optimization (`OPTG`), optimization + frequencies, transition-state search, EOM-CCSD excitations. EOM-CCSD is for closed shells only.
-- **Options**: density fitting (`DF-`), COSMO (HF/DFT), Mulliken populations, dipole/quadrupole properties, `GPRINT`, memory, `symmetry,nosym`. Ghost atoms of the XYZ Editor cannot be written: the plugin says so and saves nothing (0.1.4).
+- **Options**: density fitting (`DF-`), COSMO (HF/DFT), Mulliken populations, dipole/quadrupole properties, `GPRINT`, memory, `symmetry,nosym`. Ghost atoms of the XYZ Editor cannot be written: the plugin says so and saves nothing.
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
 
@@ -32,7 +32,7 @@ Only keywords checked against the program's official manual are written; the rep
 ## 2. Typical workflow
 
 1. Load or draw a molecule and open `File ▸ Export ▸ Molpro Input...` (or the Plugins menu entry).
-2. Choose method, basis and job; adjust the preview if needed. Edits made by hand are kept until **Reset/Refresh Preview** (0.1.3).
+2. Choose method, basis and job; adjust the preview if needed. Edits made by hand are kept until **Reset/Refresh Preview**.
 3. **Save Input File...**, or **Submit to Cluster...** to hand it to Job Manager.
 
 -----

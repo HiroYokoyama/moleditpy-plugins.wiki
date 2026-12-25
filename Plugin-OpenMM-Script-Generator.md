@@ -22,7 +22,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue, and [MD Syste
 ## 1. Files written
 
 - `run_<name>.py`: one Python script with every setting in a `CONFIG` block at the top. It needs only OpenMM (plus openmmforcefields when you ask for it).
-- `<name>.pdb`: the system with residue and atom names, a `CRYST1` record for periodic boxes, `TER` records and `CONECT` for non-standard residues. Each part of a protein with a missing loop ends with its own `TER` (0.2.4), so OpenMM no longer bonds across the gap; earlier versions refused such proteins.
+- `<name>.pdb`: the system with residue and atom names, a `CRYST1` record for periodic boxes, `TER` records and `CONECT` for non-standard residues. Each part of a protein with a missing loop ends with its own `TER`, so OpenMM does not bond across the gap.
 - `<name>_mdff.xml`: an OpenMM ForceField XML converted from a moleditpy-mdff file, when one is given.
 - `<name>_<RES>.sdf`: one SDF per small-molecule residue when openmmforcefields parameterises them.
 
@@ -42,19 +42,19 @@ Before it creates the system, the script names any residue no force field covers
 - Small molecules from a **moleditpy-mdff** file ([Force Field Builder](./Plugin-Force-Field-Builder)), converted to ForceField XML.
 - Or from **openmmforcefields** (OpenFF/SMIRNOFF or GAFF).
 
-**mdff conversion.** Every molecule type becomes one residue template, pinned by name in `createSystem(residueTemplates=...)`, and every atom gets its own atom type, so charges and Lennard-Jones parameters are the mdff values exactly. OpenMM matches templates on the bond graph alone, so symmetry-equivalent atoms can be matched in any order: terms that are the same under every symmetry go into the XML, and the others (asymmetric charges, angles, torsions, several impropers on one centre, duplicate bonds, constraints) are added by the script after `createSystem`, by atom name. The 1-4 scaling of the file must agree with the built-in force field (Amber 0.8333/0.5, CHARMM 1.0/1.0); the dialog refuses combinations OpenMM would reject. When the script also adds hydrogens or extra particles, it needs OpenMM 8.1 or newer (0.2.5).
+**mdff conversion.** Every molecule type becomes one residue template, pinned by name in `createSystem(residueTemplates=...)`, and every atom gets its own atom type, so charges and Lennard-Jones parameters are the mdff values exactly. OpenMM matches templates on the bond graph alone, so symmetry-equivalent atoms can be matched in any order: terms that are the same under every symmetry go into the XML, and the others (asymmetric charges, angles, torsions, several impropers on one centre, duplicate bonds, constraints) are added by the script after `createSystem`, by atom name. The 1-4 scaling of the file must agree with the built-in force field (Amber 0.8333/0.5, CHARMM 1.0/1.0); the dialog refuses combinations OpenMM would reject. When the script also adds hydrogens or extra particles, it needs OpenMM 8.1 or newer.
 
-**Proteins from Force Field Builder** (0.1.3) are not converted. Their molecule type is marked `Amber ff14SB (proteins)`, which is the force field in `amber14-all.xml`, so the protein atoms are written as ordinary PDB residues and OpenMM assigns them from its own residue templates. The other molecule types of the file are converted as above. With CHARMM36 selected, such a file is an error.
+**Proteins from Force Field Builder** are not converted. Their molecule type is marked `Amber ff14SB (proteins)`, which is the force field in `amber14-all.xml`, so the protein atoms are written as ordinary PDB residues and OpenMM assigns them from its own residue templates. The other molecule types of the file are converted as above. With CHARMM36 selected, such a file is an error.
 
 -----
 
 ## 3. Box and simulation settings
 
-- **Box**: the molecule's `moleditpy_cell` or the CIF Viewer cell, rotated into OpenMM's reduced orientation (triclinic included); a padded box; explicit lengths; or no box. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at (a bad `pbc` used to be read as fully periodic).
+- **Box**: the molecule's `moleditpy_cell` or the CIF Viewer cell, rotated into OpenMM's reduced orientation (triclinic included); a padded box; explicit lengths; or no box. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at.
 - **Simulation**: PME, LJ-PME, Ewald or cut-off electrostatics, dispersion correction, constraints, rigid water, hydrogen mass repartitioning, Langevin middle or Verlet integrator, temperature, friction, time step, Monte Carlo barostat, minimisation and number of steps.
 - **Output**: DCD, extended XYZ (with `Lattice=`), PDB trajectory, state-data CSV, checkpoints, and the platform (CUDA, OpenCL, CPU, Reference) with its precision.
 - **Presets**: vacuum quick test, solvated NVT, solvated NPT, and NPT with HMR at 4 fs; your own presets can be saved.
-- **Checks** before saving: cut-off against the box, missing water model, a force field that disagrees with the mdff 1-4 scaling, an mdff file that does not match the molecule, and residues with no parameters. CHARMM36 with LJ-PME or with a moleditpy-mdff file is refused (0.2.5).
+- **Checks** before saving: cut-off against the box, missing water model, a force field that disagrees with the mdff 1-4 scaling, an mdff file that does not match the molecule, and residues with no parameters. CHARMM36 with LJ-PME or with a moleditpy-mdff file is refused.
 - **Check with OpenMM**: with an interpreter that has OpenMM, the dialog runs `run_<name>.py --check` in a separate process, which builds the system and prints its forces and initial energy.
 
 The settings and the cell are stored with the project.

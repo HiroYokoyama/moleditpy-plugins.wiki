@@ -20,11 +20,11 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 1. What it writes
 
 - **Jobs**: single point, geometry optimization and frequencies. Frequencies are written the documented way, `Task SinglePoint` plus `Properties NormalModes Yes`; AMS has no `Task Frequencies`.
-- **Basis sets**: the documented Slater-type list (SZ to QZ4P and the AUG/, ET/, Corr/ and POLTDDFT/ families) with the frozen-core setting. Choosing Hartree-Fock or a hybrid sets the frozen core to None (0.1.4); do not compare energies with and without a frozen core.
-- **XC functionals**: Hartree-Fock, LDA, the documented GGAs, hybrids, TPSS/TPSSh and a LibXC subset (M06 family, CAM-B3LYP, HSE06, ωB97X, ...); a LibXC choice switches to an all-electron basis, as the manual requires. TPSS, TPSSh and SSB-D optimizations are all-electron too (0.1.2).
+- **Basis sets**: the documented Slater-type list (SZ to QZ4P and the AUG/, ET/, Corr/ and POLTDDFT/ families) with the frozen-core setting. Choosing Hartree-Fock or a hybrid sets the frozen core to None; do not compare energies with and without a frozen core.
+- **XC functionals**: Hartree-Fock, LDA, the documented GGAs, hybrids, TPSS/TPSSh and a LibXC subset (M06 family, CAM-B3LYP, HSE06, ωB97X, ...); a LibXC choice switches to an all-electron basis, as the manual requires. TPSS, TPSSh and SSB-D optimizations are all-electron too.
 - **Dispersion**: D3, D3-BJ, D4, dDsC, UFF, MBD or the old DFT-D.
-- **Charge and multiplicity** from the molecule; open shells get `Unrestricted` and `SpinPolarization`. Impossible combinations are refused, and ghost atoms of the XYZ Editor are written as `Gh.C` (0.1.3).
-- **Advanced**: numerical quality, relativity (ZORA scalar by default), SCF and optimization convergence, TDDFT excitations. X2C and RA-X2C are written with all-electron basis sets and for single points only (0.1.3).
+- **Charge and multiplicity** from the molecule; open shells get `Unrestricted` and `SpinPolarization`. Impossible combinations are refused, and ghost atoms of the XYZ Editor are written as `Gh.C`.
+- **Advanced**: numerical quality, relativity (ZORA scalar by default), SCF and optimization convergence, TDDFT excitations. X2C and RA-X2C are written with all-electron basis sets and for single points only.
 - The atom list stays editable in the dialog, so an input can be written or fixed without a loaded molecule.
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.

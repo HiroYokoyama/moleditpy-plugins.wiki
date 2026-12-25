@@ -23,7 +23,7 @@
 - **基底関数**：def2 系（SV(P)〜QZVPP）と、従来の def- 系・接頭辞なしの系。
 - **ジョブ**：一点計算、構造最適化、振動数。
 - **分散補正**：DFT-D3（zero、BJ、BJ＋三体）と DFT-D4。**RI**：`$rij`、`$ricore`、`jbas`、MARI-J。
-- **電子相関と励起状態**：`$ricc2` による RI-MP2、CC2、ADC(2)、CCS、CIS、CIS(D)（SCS/SOS、`$freeze`、`$maxcor`、`$excitations`）、escf による TDDFT（RPA または TDA）。`$ricc2` のモデルは常に Hartree-Fock を参照にします（0.1.3）。
+- **電子相関と励起状態**：`$ricc2` による RI-MP2、CC2、ADC(2)、CCS、CIS、CIS(D)（SCS/SOS、`$freeze`、`$maxcor`、`$excitations`）、escf による TDDFT（RPA または TDA）。`$ricc2` のモデルは常に Hartree-Fock を参照にします。
 - **開殻、SCF のダンピング、COSMO**（誘電率の指定や COSMO-RS 用の出力も可）、電子密度解析、グリッド・キューブ出力。
 - ricc2 と escf の前には、マニュアルの推奨どおり SCF の密度収束を自動で厳しくします。
 
@@ -37,7 +37,7 @@
 
 1. 分子を読み込むか描き、`File ▸ Export ▸ TURBOMOLE Input...` を開きます。
 2. 手法・基底関数・ジョブを選び、`control` と `coord` のプレビューを確認します。
-3. ジョブディレクトリを保存します。ジョブの種類は実行するプログラムで決まります：一点計算は `dscf` または `ridft`、最適化は `jobex`（`-ri`）、振動数は `aoforce`、SCF のあとに `ricc2` や `escf`。RI-MP2 と CC2 の構造最適化には `jobex -level cc2` が必要です。RI-MP2 と CC2 の振動数には `ricc2` と、続けて `NumForce -central -level cc2` が必要です（コマンドはウィンドウに表示されます）。既存の `control` や `coord` を置き換える前には確認します（0.1.4）。
+3. ジョブディレクトリを保存します。ジョブの種類は実行するプログラムで決まります：一点計算は `dscf` または `ridft`、最適化は `jobex`（`-ri`）、振動数は `aoforce`、SCF のあとに `ricc2` や `escf`。RI-MP2 と CC2 の構造最適化には `jobex -level cc2` が必要です。RI-MP2 と CC2 の振動数には `ricc2` と、続けて `NumForce -central -level cc2` が必要です（コマンドはウィンドウに表示されます）。既存の `control` や `coord` を置き換える前には確認します。
 
 -----
 

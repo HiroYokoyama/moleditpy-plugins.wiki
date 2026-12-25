@@ -36,8 +36,7 @@ without depending on `sacct` or site-specific `qstat -f` parsing.
 ## 2. Adding a host
 
 `Hosts…` opens a dialog for hostname, user, scheduler, and a remote working
-directory; **Test Connection** checks it before you rely on it. From 3.14.2
-the up and down arrows beside the host list set the order every host picker
+directory; **Test Connection** checks it before you rely on it. The up and down arrows beside the host list set the order every host picker
 uses, so a cluster used daily need not sit below rarely used ones; hosts not
 yet moved follow alphabetically. Four backends are available:
 
@@ -53,7 +52,7 @@ blocks on an invisible password prompt and no password ever reaches the
 process table. A host that only accepts passwords needs the paramiko backend
 with *Ask for a password when connecting* ticked. Passwords are never written
 to disk — held in memory for the session, asked for again after a restart.
-Unknown host keys are rejected, not silently trusted. From 3.11.1 a host whose key differs from the one on file is refused with a warning and nothing to accept, on both backends. Accepting a new key appends one line to `known_hosts` and leaves the rest of the file untouched. The paramiko backend reads `@cert-authority` lines and refuses `@revoked` keys.
+Unknown host keys are rejected, not silently trusted. A host whose key differs from the one on file is refused with a warning and nothing to accept, on both backends. Accepting a new key appends one line to `known_hosts` and leaves the rest of the file untouched. The paramiko backend reads `@cert-authority` lines and refuses `@revoked` keys.
 
 Running on **Windows natively** needs nothing installed: the wrapper, the
 status checks and the plugin's own commands are all PowerShell, which ships
@@ -81,7 +80,7 @@ Web UI. Job Server 0.6.0 or later is needed for a direct LAN connection.
 
 When a Job Server cannot be reached, polling backs off but retries at least
 every 2 minutes (an SSH host waits up to 15), so a brief drop recovers by
-itself; **Refresh Now** (F5) retries at once. From 3.20.0 the error says why
+itself; **Refresh Now** (F5) retries at once. The error says why
 in plain words: the name did not resolve, the connection was refused, or the
 server did not answer in time. A `myserver.local` name depends on mDNS, which
 is unreliable on Windows and on networks that block it; give the server PC a
@@ -96,11 +95,11 @@ server has it selected. This needs Job Server 0.6.2 and Job Manager 3.9.2 or lat
 a name for the first time replaces the server's local CA, so choose **Trust local server CA...**
 again on each PC.
 
-A job's file list, **Job Files** (called File Browser before 3.18.0), needs no download or mirror: with nothing local, it lists the job's
+A job's file list, **Job Files**, needs no download or mirror: with nothing local, it lists the job's
 directory on the host, and opening a file there downloads it first. Double-clicking a finished
-job opens it too. **Download** remains the way to fetch several files at once or choose a folder. From 3.10.0 the browser also lists the host's files after some have been downloaded: local rows appear at once and the host listing is merged in when it arrives.
+job opens it too. **Download** remains the way to fetch several files at once or choose a folder. The browser also lists the host's files after some have been downloaded: local rows appear at once and the host listing is merged in when it arrives.
 
-From 3.18.0 the file lists sort by a click on a header (name, size, type, location), folders
+The file lists sort by a click on a header (name, size, type, location), folders
 first and names in natural order (`step2` before `step10`); sizes sort by bytes. Folders start
 closed, and the folder holding the main output is opened. The main output is chosen by
 extension first (`.out`, `.log`, ..., `.xyz`); between files of the same extension the one
@@ -109,29 +108,29 @@ own result. **Tail File** and **Download** list files in the same order: Tail Fi
 folder of the file it picks, Download opens every folder with a ticked file, and a filter in
 Tail File opens every folder with a match.
 
-**Log** (called Tail Log before 3.18.2) leads the row of buttons below the job table. A
+**Log** leads the row of buttons below the job table. A
 double-click on a job runs Details, Log or Job Files depending on the job's state; the button
 it would press is tinted light green while the job is selected. Once a job has ended,
 **Download when the job ends** in Details is greyed out; the name, fetch patterns and results
 folder stay editable for a later Download.
 
-From 3.11.0 a job waiting on a Job Server shows its place in the queue: **State** reads `PENDING (3 ahead)` or `PENDING (next in line)`, and **Details** has a **Queue position** row. An older server does not report it. From 3.10.1 **Sign in to Job Server...** and **Trust server CA...** show a loading window while they wait; **Cancel** stops waiting, and a device or CA the server already accepted is still saved.
+A job waiting on a Job Server shows its place in the queue: **State** reads `PENDING (3 ahead)` or `PENDING (next in line)`, and **Details** has a **Queue position** row. An older server does not report it. **Sign in to Job Server...** and **Trust server CA...** show a loading window while they wait; **Cancel** stops waiting, and a device or CA the server already accepted is still saved.
 
-From 3.13.0 **Hold**, **Release**, **Force Run Now** and **Set Priority...** work on Job Server jobs too. Hold needs Job Server 0.13 or later, and a held job shows **HELD**; force run and priority need an administrator account on the server. A Job Server job may reserve 0 cores and 0 memory, for a script that only waits. Once signed in, the host form shows **Sign out** instead of a second sign-in button: it revokes this device on the server and deletes its saved credential, after which **Sign in to Job Server...** returns. (3.12.0 first let a host sign in again without being deleted.)
+**Hold**, **Release**, **Force Run Now** and **Set Priority...** work on Job Server jobs too. Hold needs Job Server 0.13 or later, and a held job shows **HELD**; force run and priority need an administrator account on the server. A Job Server job may reserve 0 cores and 0 memory, for a script that only waits. Once signed in, the host form shows **Sign out** instead of a second sign-in button: it revokes this device on the server and deletes its saved credential, after which **Sign in to Job Server...** returns.
 
-From 3.13.3 a Job Server job that is waiting only for a free slot shows the server's own word, **QUEUED**, with its place in the queue as before (`QUEUED (3 ahead)`). A job waiting on a dependency still shows as held, with the reason. Double-clicking a QUEUED Job Server job, or opening its details, treats it as not yet started.
+A Job Server job that is waiting only for a free slot shows the server's own word, **QUEUED**, with its place in the queue (`QUEUED (3 ahead)`). A job waiting on a dependency still shows as held, with the reason. Double-clicking a QUEUED Job Server job, or opening its details, treats it as not yet started.
 
-From 3.15.0 **Reload List** also asks each Job Server host for its jobs and adds the waiting or running ones the list lacks — a job submitted from the server's web page, or from another computer signed in as the same user. From then on they are polled, tailed, cancelled and downloaded like any other. Finished jobs are not imported.
+**Reload List** also asks each Job Server host for its jobs and adds the waiting or running ones the list lacks — a job submitted from the server's web page, or from another computer signed in as the same user. From then on they are polled, tailed, cancelled and downloaded like any other. Finished jobs are not imported.
 
-From 3.14.0 a result fetched from a Job Server is checked against the SHA-256 the server sends with that download, instead of first asking the server to hash every file in the job folder. A large job that had just finished, or one still running, could take longer to hash than the 30-second timeout, and the fetch failed; that no longer happens.
+A result fetched from a Job Server is checked against the SHA-256 the server sends with that download.
 
 ### Host Monitor
 
-`Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average. A Job Server host's card (from 3.10.0) shows the server PC's CPU and memory, its running and waiting jobs, the reserved share of the CPU budget and whether the queue is paused. Hiding or restoring a card applies to the browser page too.
+`Extensions ▸ Job Manager ▸ Host Monitor` shows live CPU load and memory history for all configured hosts in real time while the window is open. Sampling stops immediately when the window closes to avoid touching login nodes unnecessarily. Each host card displays an instantaneous CPU meter alongside the kernel's three load averages (1, 5, and 15 minutes, parsed directly from `/proc/loadavg` or `uptime`). On Windows hosts where run-queue averages do not exist, only the instantaneous load is shown rather than misrepresenting CPU usage as a queue average. A Job Server host's card shows the server PC's CPU and memory, its running and waiting jobs, the reserved share of the CPU budget and whether the queue is paused. Hiding or restoring a card applies to the browser page too.
 
-From 3.21.0 a host with an NVIDIA GPU also gets a purple GPU meter (the mean use of every GPU; the tooltip lists each one) and a GPU history graph, and the queue line counts reserved GPUs beside cores and memory. GPUs are read with `nvidia-smi`, found even when it is not on `PATH` (WSL's `/usr/lib/wsl/lib`, Windows' NVSMI folder). **View ▸ Show GPUs** hides the GPU display; it changes only what is shown, not what is sampled.
+A host with an NVIDIA GPU also gets a purple GPU meter (the mean use of every GPU; the tooltip lists each one) and a GPU history graph, and the queue line counts reserved GPUs beside cores and memory. GPUs are read with `nvidia-smi`, found even when it is not on `PATH` (WSL's `/usr/lib/wsl/lib`, Windows' NVSMI folder). **View ▸ Show GPUs** hides the GPU display; it changes only what is shown, not what is sampled.
 
-**Checking on it from a phone.** Tick **Serve the Host Monitor to a browser** under **Web Monitor** in **Settings…** and the same cards, meters and job lists are served as a web page — with or without the Host Monitor window open, and from the tray process too once MoleditPy has closed. Hosts are sampled only while someone is looking, and sampling stops six minutes after the last request. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg --https=8770 8770`, which **Links and Tailscale…** can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The theme button cycles **Auto → Light → Dark**; Auto (the default) follows the device's own light/dark setting, including a switch made while the tab is open. You can also choose how often the page polls. From 3.21.0 its bars use the desktop window's colours — CPU green, memory blue, GPU purple — instead of turning amber and red with the value, and it shows the GPU bar under the same **Show GPUs** setting. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing. From 3.22.5 the page is published on its own tailnet HTTPS port — the same number as its local port, 8770 by default — rather than on 443, where a Job Server on the same machine is published; **Unpublish** withdraws only that port, and whether it is published is read from Tailscale when the dialog opens.
+**Checking on it from a phone.** Tick **Serve the Host Monitor to a browser** under **Web Monitor** in **Settings…** and the same cards, meters and job lists are served as a web page — with or without the Host Monitor window open, and from the tray process too once MoleditPy has closed. Hosts are sampled only while someone is looking, and sampling stops six minutes after the last request. The page is **read-only** — nothing on it cancels, submits, downloads or deletes — and the socket binds `127.0.0.1` and nothing else; reaching it from elsewhere is [Tailscale](https://tailscale.com)'s job (`tailscale serve --bg --https=8770 8770`, which **Links and Tailscale…** can run for you and then hand you the real tailnet link, with **Unpublish** to withdraw it). The theme button cycles **Auto → Light → Dark**; Auto (the default) follows the device's own light/dark setting, including a switch made while the tab is open. You can also choose how often the page polls. Its bars use the desktop window's colours — CPU green, memory blue, GPU purple — instead of turning amber and red with the value, and it shows the GPU bar under the same **Show GPUs** setting. Serving over the tailnet needs HTTPS enabled on that tailnet; serving on `127.0.0.1` needs nothing. The page is published on its own tailnet HTTPS port — the same number as its local port, 8770 by default — rather than on 443, where a Job Server on the same machine is published; **Unpublish** withdraws only that port, and whether it is published is read from Tailscale when the dialog opens.
 
 ### Shared login nodes
 
@@ -159,30 +158,30 @@ all). A **Script preview** tab shows the exact wrapper before you submit, and
 the whole form saves as a named preset with **Save** beside the Preset list;
 **Delete** removes one after asking. **★ Default** makes the selected preset
 the host's default. The star is used only when **New submission starts from**
-(below) is set to the host's default preset; from 3.18.4 its tooltip says
+(below) is set to the host's default preset; its tooltip says
 whether that setting is on, and starring a preset while it is off tells you
 what to change.
 
 What a new submission fills in is set under **Settings ▸ Submit ▸ New
-submission starts from**: the host's default preset (the default from 3.22.3; a host
+submission starts from**: the host's default preset (the default; a host
 with no starred preset still opens an empty form), an empty form, or the
 preset last used on that host. Resubmit always starts from the job's
 own settings. The ticks in the submit window — download results
 automatically, download every output file, take cores and memory from the
 input, open the results in MoleditPy — apply to that one job; their starting
-state is set in the same Settings group (from 3.16.0). From 3.20.0 *Download
+state is set in the same Settings group. *Download
 results automatically* starts **off**: results stay on the host until you ask
 for them, unless you turn it on in Settings or for the job.
 
-From 3.19.0 the submit window has a **Note** field: free text kept with the
+The submit window has a **Note** field: free text kept with the
 job, shown in the list's **Note** column (full text in the tooltip) and
 changed later with **Job ▸ Edit Note...**; **Details** lists every change in
 the note history. A note sent to a Job Server is stored there too, read back
-from the server and kept on Resubmit. From 3.19.1 an input dropped on the
+from the server and kept on Resubmit. An input dropped on the
 window replaces a preset's cores and memory with the ones the input asks
 for.
 
-From 3.18.4 the submit window lists only enabled hosts. A host switched off in
+The submit window lists only enabled hosts. A host switched off in
 the Hosts dialog cannot be picked, and a remembered last host, a Resubmit or a
 mirror match that names one falls back to an enabled host. With every host
 switched off, the window says so instead of asking for a new host profile.
@@ -192,16 +191,16 @@ memory and core requests, so the wizard fills those fields in on its own —
 ORCA's `%maxcore` is *per core* and gets multiplied out — without overwriting
 anything already typed by hand. GAMESS inputs are not read: `MWORDS` is per
 compute process and the process count is on the `rungms` command line rather
-than in the input, so the preset's figure applies (from 3.22.5; before, `MWORDS`
-was booked as the memory of the whole job). From 3.22.5 Psi4's `KiB`, `MiB`,
+than in the input, so the preset's figure applies (before, `MWORDS`
+was booked as the memory of the whole job). Psi4's `KiB`, `MiB`,
 `GiB` and `TiB` units are understood too.
 
-From 3.24.5 the cores of the input are shared among the **Tasks** instead of being multiplied by them, rounded up where they do not divide evenly. For ORCA on SLURM they go into **Tasks** with one CPU each (`--ntasks=8`), because ORCA's MPI takes its slots from the task count; a **Tasks** value typed by hand is kept.
+The cores of the input are shared among the **Tasks** instead of being multiplied by them, rounded up where they do not divide evenly. For ORCA on SLURM they go into **Tasks** with one CPU each (`--ntasks=8`), because ORCA's MPI takes its slots from the task count; a **Tasks** value typed by hand is kept.
 
 ### Commands, templates and placeholders
 
 `{input}` is the first input file and `{stem}` its name without the
-extension. From 3.14.3 `{1}`, `{2}`, ... name the files in the input list in
+extension. `{1}`, `{2}`, ... name the files in the input list in
 order (the list shows those numbers), and `{all}` is every file, separated by
 spaces. Only braces count, so `${1}` stays the shell's positional parameter.
 A number past the end of the list is refused at submit. In a batch each job
@@ -210,8 +209,7 @@ dropdown shows the full list. The `[input]` spelling and `{basename}` are
 retired: a saved preset or API call still using one is refused with the
 brace spelling to use instead.
 
-The same program often lives at a different path on each machine. From 3.16.0
-saved commands and per-extension defaults can belong to one host or to every
+The same program often lives at a different path on each machine. Saved commands and per-extension defaults can belong to one host or to every
 host, and a host's own is used first there: the Template dropdown offers
 both (*Save current command for <host>...* and *...for every host...*).
 Switching host replaces a command that was filled in automatically, never one
@@ -232,7 +230,7 @@ The scheduler scripts follow each queue's own conventions: PBS runs the script u
 
 ### GPUs
 
-From 3.21.0 a preset has a **GPUs** field for NVIDIA GPUs. SLURM gets `#SBATCH --gres=gpu:N`, PBS gets `ngpus=N` on its nodes line, the helper queue reserves them (see [the helper queue](#4-the-helper-queue)), and a Job Server 1.10.0 or later reserves them on the server; an older server refuses the request before anything is uploaded. The submit window refuses a request larger than the host's or the server's GPU budget. Leave it at 0 for a CPU-only job. From 3.21.1 a script can ask for GPUs too, with `gpus` in the local API or `moleditpy-job submit --gpus N`, and a Job Server host's status reports its GPU budget and how many are reserved.
+A preset has a **GPUs** field for NVIDIA GPUs. SLURM gets `#SBATCH --gres=gpu:N`, PBS gets `ngpus=N` on its nodes line, the helper queue reserves them (see [the helper queue](#4-the-helper-queue)), and a Job Server 1.10.0 or later reserves them on the server; an older server refuses the request before anything is uploaded. The submit window refuses a request larger than the host's or the server's GPU budget. Leave it at 0 for a CPU-only job. A script can ask for GPUs too, with `gpus` in the local API or `moleditpy-job submit --gpus N`, and a Job Server host's status reports its GPU budget and how many are reserved.
 
 ### Reusing another job's file
 
@@ -255,7 +253,7 @@ The source job need not have finished yet: picking an active job chains the
 new submission to start only once it succeeds, and the copy is written
 directly into the generated wrapper script — run after whatever already
 gates the job's start — so it is only ever attempted once the file actually
-exists. From 3.22.5, with a chain or slot limit in force, the new job also waits for the source itself — it joins the source's lane or waits on it directly — and the submission is refused when it can do neither, so a relayed job never reads a file the source is still writing.
+exists. With a chain or slot limit in force, the new job also waits for the source itself — it joins the source's lane or waits on it directly — and the submission is refused when it can do neither, so a relayed job never reads a file the source is still writing.
 
 ### Work that is already on the host
 
@@ -271,8 +269,7 @@ prepared directory without overwriting each other's results.
 "Run this after that one" uses each scheduler's own mechanism
 (`--dependency=afterok`, `-W depend`, `-hold_jid`), or — where there is no
 queue at all — a wrapper that waits for the previous process. Ask for
-`afterany` when the jobs are independent of each other's success. From 3.14.3
-the "Run after the job already queued on this host" box starts unticked, so
+`afterany` when the jobs are independent of each other's success. The "Run after the job already queued on this host" box starts unticked, so
 a new job is never silently held behind the last one. A job
 stranded behind a failure under a dependency the queue can never satisfy is
 shown as `BLOCKED`, not a permanently misleading `PENDING`.
@@ -301,7 +298,7 @@ first. Hold **Shift** while dropping to get one window and one job with every
 file uploaded to it, for a command that wants more than one input. The likeliest
 input goes first, because the first file names the job and fills `{input}`;
 **Move up / Move down** changes that. Files dropped on an open submit window join
-that job. From 3.23.0 a job being submitted is numbered last in the job list while its files upload, rather than No. 1. To run the same command on many files, add them with **Add files...**
+that job. A job being submitted is numbered last in the job list while its files upload, rather than No. 1. To run the same command on many files, add them with **Add files...**
 and tick **Submit each file as its own job**.
 
 A drop always copies: the original file stays where it is, even when **Shift** is
@@ -328,7 +325,7 @@ readable over `ssh`, keeps moving with MoleditPy closed, and exits by itself
 once the queue is empty. A slot is released the moment a job writes its exit code, not when its process is finally reaped, so the next job starts at once even in a container whose init never reaps. A chained-lane mode is available too, for hosts
 where nothing at all may be left running unattended.
 
-From 3.21.0 NVIDIA GPUs are a third budget beside cores and memory. Set the
+NVIDIA GPUs are a third budget beside cores and memory. Set the
 host's **GPUs available** under `Hosts…`, or let it be detected. A job that
 asks for GPUs waits until that many are free and is pinned to them through
 `CUDA_VISIBLE_DEVICES`; a job that asks for none is not pinned at all, and a
@@ -336,14 +333,13 @@ forced job shares busy ones. Dispatch stays in priority and submission order:
 a job that does not fit — for GPUs as for cores or memory — holds the ones
 behind it.
 
-From 3.21.2 a job that asks for **0 CPUs** reserves no cores, as on a Job
+A job that asks for **0 CPUs** reserves no cores, as on a Job
 Server: it starts even while a calculation holds every core. That suits a job
 that only waits, and a GPU job whose work is on the device (0 CPUs, 1 GPU still
-waits for its GPU). Before 3.21.2 the helper counted 0 as one core.
+waits for its GPU).
 
 On a native Windows host, submitting returns at once even while the queue —
-or the job itself — runs for hours. (Before 2.4.0 a Windows submission
-waited for the helper's queue, or for the job, to finish.)
+or the job itself — runs for hours.
 
 The helper's own runner script is named after the plugin's own version
 (`moleditpy_runner_v<version>.sh` / `.ps1`), not a content hash — a stale
@@ -361,25 +357,25 @@ time, and when it was submitted and last updated — newest submission first by
 default, an order that does not shuffle as jobs are polled. A double click
 opens the log while a job runs and the result once it has finished. Whether
 a job's results open in MoleditPy when they arrive is a tick in the submit
-window, kept with the job (from 3.14.4; it was a global setting before), and
+window, kept with the job (it was a global setting before), and
 they open once, after the download that runs by itself when the job ends.
 Downloading a running job's outputs, to look at a log part way through, is a
-snapshot: from 3.16.1 it no longer counts as the job's results, so the
+snapshot: it does not count as the job's results, so the
 finished outputs are still fetched when the job ends. Status survives closing the window, closing the project, and
 restarting MoleditPy — tracking resumes by itself at launch. Click a column
 header to sort (by the real elapsed seconds and real timestamp, not the
-formatted text) and type to filter across every column at once. From 3.13.2 the drop-down
+formatted text) and type to filter across every column at once. The drop-down
 beside the filter box narrows the list by state: All jobs (the default), Running and
 waiting, Running, Waiting, Finished, or Failed or cancelled. It uses the state shown in
-the State column, so a held job counts as waiting. From 3.24.1 the chosen state filter and
+the State column, so a held job counts as waiting. The chosen state filter and
 table sort column/order stay intact across closing and reopening the Job Monitor window,
 plugin reloads, and process handoffs between MoleditPy and the tray/standalone process
 (with no file written to disk), resetting to the defaults when the Job Manager quits
-completely. From 3.24.2, taking over a tray process that had the Job Monitor window open
+completely. Taking over a tray process that had the Job Monitor window open
 automatically reopens it in MoleditPy, and the Local API port is released before the
 instance beacon drops so MoleditPy binds it immediately without waiting.
 
-From 3.24.0, waiting Job Server jobs can change or clear their `After job` dependency
+Waiting Job Server jobs can change or clear their `After job` dependency
 (including `chain_any`) after submission via **Change After Job...** in the context and
 **Job** menus, the local API (`POST /api/v1/jobs/{id}/dependency`), or the CLI
 (`after <job_id> [after_job] [--chain-any]`). Requires Job Server 1.13.0 or later.
@@ -436,7 +432,7 @@ off by default) lets MoleditPy quit for real while the Job Manager carries on
 alone in the tray — polling, notifying, downloading and serving the web monitor.
 Opening MoleditPy again takes the jobs back. By default this applies only when
 the Job Manager was opened in that session; taking it back from the tray
-counts as opening it, and from 3.16.2 that survives updating the plugin from
+counts as opening it, and that survives updating the plugin from
 the Plugin Installer during the session.
 
 ### Notifications
@@ -530,7 +526,7 @@ API...`. Nothing listens, and no token is even written to disk, on a machine
 where the plugin is merely installed. Ticking the box shows the URL and the
 token a client needs, and starts the API again at every launch until you
 untick it. In the standalone Job Manager the switch is under
-**Settings... ▸ Local API...**; from 3.4.0 the standalone app and its tray
+**Settings... ▸ Local API...**; the standalone app and its tray
 process resume the API at launch just as the plugin does.
 
 With several MoleditPy windows open, they share one API: if another running
@@ -546,14 +542,14 @@ python -m job_manager.api_client submit h2o.inp \
 python -m job_manager.api_client wait <job id> --download
 ```
 
-Several files can go up with one job, and they keep the order they are listed in: `{1}`, `{2}`, ... name them in that order, `{input}` is the first and `{all}` is every one of them, on SSH, helper and Job Server hosts alike (`files=[...]` in `JobManagerClient.submit`). From 3.23.0 `GET /ping` states this in `files_order` and `command_placeholders`, and `moleditpy-job submit --help` shows a multi-file example:
+Several files can go up with one job, and they keep the order they are listed in: `{1}`, `{2}`, ... name them in that order, `{input}` is the first and `{all}` is every one of them, on SSH, helper and Job Server hosts alike (`files=[...]` in `JobManagerClient.submit`). `GET /ping` states this in `files_order` and `command_placeholders`, and `moleditpy-job submit --help` shows a multi-file example:
 
 ```bash
 python -m job_manager.api_client submit opt.inp guess.gbw \
     --host mycluster --command "prog {1} --restart {2}"
 ```
 
-From 3.17.0 the same commands run however Job Manager was installed:
+The same commands run however Job Manager was installed:
 
 | Installed as | Run |
 |---|---|
@@ -562,7 +558,7 @@ From 3.17.0 the same commands run however Job Manager was installed:
 | A copy of the `job_manager` folder | `python -m job_manager.api_client submit ...` |
 
 The plugin installed from the registry has no `moleditpy-job` launcher, so
-`moleditpy -r job_manager` now takes the commands itself. Given a command
+`moleditpy -r job_manager` takes the commands itself. Given a command
 (`submit`, `wait`, `download`, `hosts`, ...) it opens no window and does not
 bring a running one to the front; without one it opens the Job Monitor as
 before. The command asks the Job Manager that is already running, so a
@@ -593,7 +589,7 @@ downloading, tailing a log and listing a job's remote files, and also:
   on the same host with `relay_source_dir` and `relay_filenames`;
 - **how busy a host is** — cores, load and memory, and on a helper queue what
   is running, what is waiting in the order it will start, and how many jobs are
-  ahead of each (`GET /hosts/{id}/status`). From 3.13.1 a Job Server host answers too,
+  ahead of each (`GET /hosts/{id}/status`). A Job Server host answers too,
   with the server's CPU, memory and queue (`queue.kind` is `job_server`);
 - **files anywhere on the host** — list a directory, a file's size and sha256,
   and download files by path (`/hosts/{id}/files`, `/file`, `/download`);
@@ -631,8 +627,7 @@ clients look. A request may carry `submit_options` (see above), which are applie
 
 ## 7. Standalone mode
 
-Job Manager and its Host Monitor both run without MoleditPy at all. From 3.3.4
-Job Manager is also published on PyPI, so it can be installed without MoleditPy:
+Job Manager and its Host Monitor both run without MoleditPy at all. Job Manager is also published on PyPI, so it can be installed without MoleditPy:
 
 ```bash
 pip install moleditpy-job-manager
@@ -648,23 +643,20 @@ plugin; only opening a result in the molecular editor needs MoleditPy. See
 [Job Manager without MoleditPy](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/docs/STANDALONE.md)
 for the optional `ssh` and `job-server` extras.
 
-From 3.14.1, with MoleditPy 5.3.0 or later, the installed plugin also starts
+With MoleditPy 5.3.0 or later, the installed plugin also starts
 without opening the editor: `moleditpy -r job_manager` opens the Job Monitor,
 and `moleditpy -r job_manager -m` the Host Monitor. `moleditpy --list-plugins`
-shows which installed plugins can be started this way. `--help` (or `-h`) now
-prints the options and exits, instead of opening or raising a window.
+shows which installed plugins can be started this way. `--help` (or `-h`)
+prints the options and exits.
 
 A `.bat` wrapping `pythonw -m job_manager` (so no console window stays open)
 makes either one a double-click desktop shortcut on Windows. Only one
 standalone Job Manager runs at a time: starting another brings the running
-one's monitor forward instead. From 3.11.1 this also holds when two start at the same moment: the running process holds an operating-system lock, which is released if it crashes. **Open in MoleditPy** buttons are hidden in the standalone app. From 3.22.4, starting MoleditPy while a standalone monitor is running closes the standalone one, takes over tracking and reopens the monitor inside MoleditPy, as it already did for the background tray process; before, both tracked the same jobs and fought over the local API (8765) and web monitor (8770) ports.
+one's monitor forward instead. This also holds when two start at the same moment: the running process holds an operating-system lock, which is released if it crashes. **Open in MoleditPy** buttons are hidden in the standalone app. Starting MoleditPy while a standalone monitor is running closes the standalone one, takes over tracking and reopens the monitor inside MoleditPy.
 
-From 3.3.1, instance liveness uses a stdlib loopback responder with a random
+Instance liveness uses a stdlib loopback responder with a random
 per-start token. The registration is written once and removed on exit; there
 are no periodic heartbeat writes. Window/stop requests write only when requested.
-After upgrading from 3.3.0 or earlier, close all existing Job Manager monitors
-and tray processes before restarting. The old file-heartbeat detection has
-been removed.
 
 -----
 
@@ -686,7 +678,7 @@ run for days.
 
 ### SQLite lists, Save As and Convert
 
-Version 3.3.0 uses **`.pmejdb` (SQLite)** for new internal lists and portable
+**`.pmejdb` (SQLite)** is used for new internal lists and portable
 saved/shared lists. **File ▸ Save As...** offers both `.pmejdb` and legacy JSON
 `.pmejbs`; both extensions support File Import and drag-and-drop. Settings remain
 in `settings.json`. Result contents and host credentials are not embedded in lists.
@@ -709,7 +701,7 @@ record with **File ▸ Rebuild from Folder...**: one entry per directory that ho
 outputs, saved beside them. Nothing in a rebuilt list can be submitted,
 cancelled or polled, since there is no host behind any of it.
 
-From 3.20.0 every job leaves a record of itself, `.moleditpy_job.json`, in its
+Every job leaves a record of itself, `.moleditpy_job.json`, in its
 directory on the host beside the exit-code sentinel: name, host, queue id,
 preset, the command it ran, who submitted it from which machine and folder,
 and its note with the note history. It comes back with every download, so a
@@ -735,7 +727,7 @@ directory each get their own record (`.moleditpy_job_<id>.json`).
 
 ## 9. Queue and connection scope
 
-Each chained job waits for one predecessor. Specify branching scheduler dependencies in *Extra directives*. The helper queue uses FIFO with core, memory and (from 3.21.0) GPU budgets and supports **Force run**. The local API uses the same machine’s loopback address.
+Each chained job waits for one predecessor. Specify branching scheduler dependencies in *Extra directives*. The helper queue uses FIFO with core, memory and GPU budgets and supports **Force run**. The local API uses the same machine’s loopback address.
 
 Real-daemon validation passed for SLURM 21.08.5, OpenPBS 23.06.06 and Grid Engine 8.1.9. Verify site-specific behavior on your target cluster and report issues with the scheduler name, version and error text.
 
@@ -745,9 +737,9 @@ Real-daemon validation passed for SLURM 21.08.5, OpenPBS 23.06.06 and Grid Engin
 
 **File Browser** is a built-in modeless window. Double-clicking a non-binary file or choosing **Open in Text Viewer** shows text while keeping the browser open. **Open in MoleditPy** hands the file to the application and closes the browser. Its buttons occupy one row in a wider window. A file Text Viewer also has **Open in MoleditPy**. An accepted handoff passes the original full file to the editor and closes the viewer and its originating File Browser. Cancellation/refusal leaves both windows open. Unsupported extensions are rejected before clearing the editor; plain `.txt` files retain their existing OpenBabel import protection.
 
-Job Server hosts reuse bounded, expiring authentication state in process memory across monitor and file operations, so each poll no longer creates a new session/authentication event. Credentials and TLS trust remain checked, device revocation remains enforced, and bearer tokens are not saved to disk.
+Job Server hosts reuse bounded, expiring authentication state in process memory across monitor and file operations, so a poll does not create a new session/authentication event. Credentials and TLS trust remain checked, device revocation remains enforced, and bearer tokens are not saved to disk.
 
-**File Browser** beside **SSH Terminal** on the toolbar, and under **Tools**, opens the same window on a host's whole remote root, for what a queue left beside the jobs or a job the list no longer knows. For a Job Server host (from 3.9.4) it shows the folders the server lets you see, read page by page, and downloads selected files or folders without a shell. A folder is read from the host only when you open it, so a root holding many files does not slow the window, and one folder shows at most 50,000 rows. **Refresh** reads the root and the open folders again. Hidden names are not listed. The filter covers the folders opened so far. A small loading window appears when a folder or a file takes more than a moment, and **Cancel** stops waiting. Each open fetches the file again, since it may still be being written, and a file over 100 MiB asks first. Saving an edit made here changes only the local copy, not the file on the host.
+**File Browser** beside **SSH Terminal** on the toolbar, and under **Tools**, opens the same window on a host's whole remote root, for what a queue left beside the jobs or a job the list no longer knows. For a Job Server host it shows the folders the server lets you see, read page by page, and downloads selected files or folders without a shell. A folder is read from the host only when you open it, so a root holding many files does not slow the window, and one folder shows at most 50,000 rows. **Refresh** reads the root and the open folders again. Hidden names are not listed. The filter covers the folders opened so far. A small loading window appears when a folder or a file takes more than a moment, and **Cancel** stops waiting. Each open fetches the file again, since it may still be being written, and a file over 100 MiB asks first. Saving an edit made here changes only the local copy, not the file on the host.
 
 The toolbar **SSH Terminal** chooses a host and remembers the last selection. It starts OpenSSH in the system terminal at the normal login home directory. A job's context-menu **SSH Terminal Here** starts at that job's directory. The interactive terminal supports TUI programs without an additional Python terminal library.
 
@@ -785,8 +777,8 @@ Batch resource scanning reads each input separately and checks every job against
 
 -----
 
-Version 3.2.0 fixes legacy SCP downloads from directories containing spaces and formats PBS/SGE scheduled starts on the submission host, including target-date timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
+PBS and SGE scheduled starts are formatted on the submission host, with its timezone rules. A separate [real-scheduler validation workflow](https://github.com/HiroYokoyama/moleditpy_job_manager/blob/main/tests/real_schedulers/README.md) exercises disposable SLURM, OpenPBS and Grid Engine daemons over real SSH with synthetic jobs. It is **manual only**, with a retained dispatch script; routine push, PR and release events do not start it. Single-node results do not certify every Torque/commercial UGE version, MPI/GPU setup or site policy.
 
-From 3.22.0, **Hosts... → Export...** and **Import...** share host profiles (and optional bundled presets) as `.pmejhst` JSON files. Local-only paths and auth material (`key_path`, `equal_path`, `server_id`, `server_key_path`, `server_ca_file`) are stripped on export and ignored on import. Any string field can include `{{ASK}}`, `{{ASK:Label}}`, or `{{ASK:Label|default}}` placeholders so the importer is prompted once per label in a single dialog, while blank fields stay blank without prompting. From 3.22.5 a shared host file cannot run commands on the importing computer: ssh options that run or load something locally, and a jump host starting with `-`, are refused, and a host with login commands or a local or WSL backend is listed for confirmation and imported switched off.
+**Hosts... → Export...** and **Import...** share host profiles (and optional bundled presets) as `.pmejhst` JSON files. Local-only paths and auth material (`key_path`, `equal_path`, `server_id`, `server_key_path`, `server_ca_file`) are stripped on export and ignored on import. Any string field can include `{{ASK}}`, `{{ASK:Label}}`, or `{{ASK:Label|default}}` placeholders so the importer is prompted once per label in a single dialog, while blank fields stay blank without prompting. A shared host file cannot run commands on the importing computer: ssh options that run or load something locally, and a jump host starting with `-`, are refused, and a host with login commands or a local or WSL backend is listed for confirmation and imported switched off.
 
 *This page documents **Job Manager v3.24.6**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

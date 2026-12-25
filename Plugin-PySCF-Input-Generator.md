@@ -42,7 +42,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Charge and spin**: Automatic deduction of molecular charge and spin multiplicity from RDKit.
 - **Solvation models**: Optional inclusion of ddCOSMO implicit solvent blocks.
 - **Geometry optimization**: Optional geometry-optimization integration within the output script.
-- **Presets and preview**: Real-time syntax preview of the generated Python script and user preset storage. No preset is applied when the dialog opens; choose one from the list (2026.12.24).
+- **Presets and preview**: Real-time syntax preview of the generated Python script and user preset storage. No preset is applied when the dialog opens; choose one from the list.
 
 -----
 

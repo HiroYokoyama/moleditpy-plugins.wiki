@@ -60,7 +60,6 @@ Both move the focal point *and* the camera by the same vector, so the view direc
 
 The 2D sketch selection is deliberately **not** used. Selecting atoms on the 2D canvas has no bearing on where the 3D camera should point, and mixing the two would pull the focal point toward atoms you cannot see in the viewport.
 
-> Before v1.2.0 this button read the 2D selection only, which meant it silently did nothing when you had picked atoms in the 3D view. If the button appears to do nothing, check you are on v1.2.0 or later.
 
 -----
 

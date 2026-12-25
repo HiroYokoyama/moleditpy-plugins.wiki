@@ -21,7 +21,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - **Tolerant text parsing**: Automatically skips header lines, atom counts, energy comments, and blank lines. It extracts any rows formatted as `Element X Y Z` (e.g. `C  0.000  0.000  0.000`).
 - **Clipboard auto-fetch**: Opening the dialog automatically grabs text from the system clipboard and places it in the input editor.
-- **Topology reconstruction**: Automatically assigns 3D conformer coordinates and determines chemical bonds using standard covalent radii connectivity thresholds. As in File > Open, charge 0 is tried first and the charge prompt opens when it does not fit; the app's XYZ import settings apply (2026.12.23).
+- **Topology reconstruction**: Automatically assigns 3D conformer coordinates and determines chemical bonds using standard covalent radii connectivity thresholds. As in File > Open, charge 0 is tried first and the charge prompt opens when it does not fit; the app's XYZ import settings apply.
 - **Quick validation**: Displays atom counts, detected elements, and checks whether coordinates are valid before importing into the workspace.
 
 -----

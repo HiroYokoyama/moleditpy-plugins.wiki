@@ -39,18 +39,18 @@ Choose from 36 production presets spanning scientific, artistic, and whimsical a
 ## 3. Configuration panels
 
 The dialog organizes fine-grained scene controls across dedicated tabs:
-- **Presets**: Browse, preview, and load presets, or save custom configurations as JSON. Loading a preset resets all look settings, so nothing of the one before stays (2.1.0).
-- **Atoms**: Radii scaling, subdivisions, vertex beveling, and organic shape deformations. Settings for single atoms, bonds and rings belong to the molecule they were made for, and are not used while its atoms have changed (2.0.3).
-- **Bonds**: Cylinder thickness, dual-tone coloring, tapering, and curved spline options. Multiple bonds are drawn with two or three lines in `.glb` and `.usda` files too (2.0.2); untick **Render double/triple bonds** for single cylinders.
+- **Presets**: Browse, preview, and load presets, or save custom configurations as JSON. Loading a preset resets all look settings, so nothing of the one before stays.
+- **Atoms**: Radii scaling, subdivisions, vertex beveling, and organic shape deformations. Settings for single atoms, bonds and rings belong to the molecule they were made for, and are not used while its atoms have changed.
+- **Bonds**: Cylinder thickness, dual-tone coloring, tapering, and curved spline options. Multiple bonds are drawn with two or three lines in `.glb` and `.usda` files too; untick **Render double/triple bonds** for single cylinders.
 - **Deformation**: Random jiggle, lattice squash/stretch, hand-drawn wiggles, and mesh noise.
-- **Material**: Principled BSDF shaders, roughness, metallic, subsurface scattering (SSS), transmission/glass, emission, and toon outlines. `.glb` files carry the material too; the status bar names what a file format cannot hold (2.0.3).
+- **Material**: Principled BSDF shaders, roughness, metallic, subsurface scattering (SSS), transmission/glass, emission, and toon outlines. `.glb` files carry the material too; the status bar names what a file format cannot hold.
 - **Scene & Export**: Camera focal length, multi-light studio setups, HDRI environment lighting, render engine selection (Eevee / Cycles), and output resolution.
 
 -----
 
 ## 4. Live in-app preview
 
-The plugin registers a custom 3D rendering style named **Blender Export Pro (Preview)** in MoleditPy's 3D viewer. You can inspect atom scaling, bond splitting, and ring plate geometry directly in PyVista before generating the Blender script. From 2.1.0 it also shows roughness, bend, twist, subdivision and the background; the ground plane, HDRI images and melted metaballs are not shown.
+The plugin registers a custom 3D rendering style named **Blender Export Pro (Preview)** in MoleditPy's 3D viewer. You can inspect atom scaling, bond splitting, and ring plate geometry directly in PyVista before generating the Blender script. It also shows roughness, bend, twist, subdivision and the background; the ground plane, HDRI images and melted metaballs are not shown.
 
 -----
 

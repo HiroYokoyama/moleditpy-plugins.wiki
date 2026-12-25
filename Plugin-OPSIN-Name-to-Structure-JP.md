@@ -60,7 +60,7 @@ Java が無い場合でもウィンドウは開きます。バッチ処理の途
 | Formula | 分子式（RDKit がローカルで計算） |
 | SMILES | 正規化 SMILES |
 | InChIKey | 標準 InChIKey |
-| Status | `OK`、`OK, but ambiguous: ...`、`OK, but stereo ignored: ...`（2.0.4、OPSIN 2.9.0 以降が必要）、または **OPSIN 自身が示した却下理由** |
+| Status | `OK`、`OK, but ambiguous: ...`、`OK, but stereo ignored: ...`（OPSIN 2.9.0 以降が必要）、または **OPSIN 自身が示した却下理由** |
 
 **#** 列があることで、入力順も他と同じ「並び替え条件のひとつ」になります。任意のヘッダをクリックして並び替え、**#** をクリックすれば入力した順序に戻ります。
 

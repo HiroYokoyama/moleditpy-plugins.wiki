@@ -30,7 +30,7 @@ Like Auto Rotator, Rotation Giffer mathematically orbits the **camera** around t
 - **Rotation axes**: Orbit around absolute Global axes ($X, Y, Z$) or relative View axes (Roll, Pitch/Elevation, Yaw/Azimuth).
 - **Direction**: Toggle forward or reverse orbital direction.
 - **Total rotation angle**: Adjustable from $10^\circ$ to $3600^\circ$ (multiple full rotations).
-- **Frame count and framerate**: Customize total frame count (e.g. 36, 72, 120 frames) and playback FPS (frames per second) to balance file size against fluid motion. The FPS setting applies to every GIF (2.0.1). The speed goes up to 50 FPS and is rounded to the nearest one a GIF can store, in steps of 1/100 s (2.0.2). **Cancel** stops a run without writing a file.
+- **Frame count and framerate**: Customize total frame count (e.g. 36, 72, 120 frames) and playback FPS (frames per second) to balance file size against fluid motion. The FPS setting applies to every GIF. The speed goes up to 50 FPS and is rounded to the nearest one a GIF can store, in steps of 1/100 s. **Cancel** stops a run without writing a file.
 - **Resolution**: Independent width and height controls.
 
 -----

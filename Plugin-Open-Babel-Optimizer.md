@@ -1,6 +1,6 @@
 # Plugin: Open Babel Optimizer
 
-Optimize an existing 3D structure with MMFF94s, MMFF94, UFF, GAFF or Ghemical. The plugin preserves the atom list and connectivity; it does not perform the editor's ordinary conversion or Direct mode. GAFF and Ghemical refuse molecules with bonds or atoms they have no parameters for (1.0.2).
+Optimize an existing 3D structure with MMFF94s, MMFF94, UFF, GAFF or Ghemical. The plugin preserves the atom list and connectivity; it does not perform the editor's ordinary conversion or Direct mode. GAFF and Ghemical refuse molecules with bonds or atoms they have no parameters for.
 
 | | |
 | :--- | :--- |

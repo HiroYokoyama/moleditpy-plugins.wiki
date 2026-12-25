@@ -50,7 +50,7 @@ pip install tblite ase
 
 ## Usage notes
 
-Use **Cancel** to request a stop. A backend calculation may finish before cancellation takes effect; the dialog shows the cancellation status while waiting. XYZ files with metals or dummy atoms, loaded without the chemistry check, can be optimized too (2026.12.24).
+Use **Cancel** to request a stop. A backend calculation may finish before cancellation takes effect; the dialog shows the cancellation status while waiting. XYZ files with metals or dummy atoms, loaded without the chemistry check, can be optimized too.
 
 -----
 

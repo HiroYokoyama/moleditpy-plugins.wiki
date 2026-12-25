@@ -111,7 +111,7 @@ cat "$VASP_PP_PATH/potpaw_PBE/C/POTCAR" \
     "$VASP_PP_PATH/potpaw_PBE/O/POTCAR" > POTCAR
 ```
 
-**0.14.2 での変更**: データセット名が VASP の現在の推奨（`Fe_pv`, `Co_pv`, `Ni_pv`, `Cu_pv`, `Mg_pv`, `Be_sv`, `Re_pv`, `Os_pv`、`Pr_3`〜`Lu_3`）に変わり、DFT+U・ハイブリッド・非共線の計算では `LASPH = .TRUE.` を書くようになりました。以前のバージョンで作った計算とは全エネルギーを比較できません。1 つの研究の中では、同じバージョンか同じデータセット名を使ってください。
+データセット名は VASP の現在の推奨（`Fe_pv`, `Co_pv`, `Ni_pv`, `Cu_pv`, `Mg_pv`, `Be_sv`, `Re_pv`, `Os_pv`、`Pr_3`〜`Lu_3`）に従い、DFT+U・ハイブリッド・非共線の計算では `LASPH = .TRUE.` を書きます。データセットが異なる計算の間では、全エネルギーを比較できません。1 つの研究の中では、同じバージョンか同じデータセット名を使ってください。
 
 -----
 

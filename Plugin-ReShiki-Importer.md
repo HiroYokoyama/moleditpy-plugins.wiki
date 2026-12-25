@@ -1,6 +1,6 @@
 # Plugin: ReShiki Importer
 
-**ReShiki Importer** opens [ReShiki](https://reshiki.com/) drawings (`.rsk`) in MoleditPy's 2D editor, and pastes structures copied in ReShiki, keeping their atoms, bonds, charges, radicals and wedge/hash stereo. Draw a structure in ReShiki, bring it into MoleditPy, and carry on to 3D conversion and input generation. Stereocentres of Haworth and Fischer projections arrive as R/S labels (0.5.2).
+**ReShiki Importer** opens [ReShiki](https://reshiki.com/) drawings (`.rsk`) in MoleditPy's 2D editor, and pastes structures copied in ReShiki, keeping their atoms, bonds, charges, radicals and wedge/hash stereo. Draw a structure in ReShiki, bring it into MoleditPy, and carry on to 3D conversion and input generation. Stereocentres of Haworth and Fischer projections arrive as R/S labels.
 
 > [!NOTE]
 > **ReShiki is a separate application by another author.** It is developed by Ameyanagi ([reshiki.com](https://reshiki.com/), source at [Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki)) and licensed MIT OR Apache-2.0. This plugin is not part of ReShiki: it only reads ReShiki's file and clipboard formats and contains none of its code. Please report problems with the importer to the plugin's repository, not to ReShiki.
@@ -43,15 +43,15 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 Coordinates are scaled to MoleditPy's bond length and centred in the view.
 
-**Left out, and reported:** reaction arrows, text, shapes, reaction schemes, isotope labels, centroid atoms of π-complexes and their bonds, hydrogen-interaction bonds, generic-structure sites (atom lists, link-node ranges, repeat units) and 3D models. Bonds ReShiki inferred from crystal distances are imported, with a note that their chemistry was never validated. The editor holds molecules, not figures. MoleditPy's 2D editor has no field for the number of hydrogens; from 0.5.3 the message counts the atoms that get another number than in ReShiki. Check metal hydrides imported earlier.
+**Left out, and reported:** reaction arrows, text, shapes, reaction schemes, isotope labels, centroid atoms of π-complexes and their bonds, hydrogen-interaction bonds, generic-structure sites (atom lists, link-node ranges, repeat units) and 3D models. Bonds ReShiki inferred from crystal distances are imported, with a note that their chemistry was never validated. The editor holds molecules, not figures. MoleditPy's 2D editor has no field for the number of hydrogens; the message counts the atoms that get another number than in ReShiki. Check metal hydrides imported earlier.
 
-**Format support:** written against ReShiki document format version 62 (ReShiki 0.18.0) from 0.5.1. A newer file still imports, with a note that its version is newer than the importer knows.
+**Format support:** written against ReShiki document format version 62 (ReShiki 0.18.0). A newer file still imports, with a note that its version is newer than the importer knows.
 
 -----
 
 ## Usage notes
 
-Supports ReShiki document format 62 (ReShiki 0.18.0). Newer formats are imported on a best-effort basis, with messages identifying unsupported content. From 0.5.0, an atom with more than 2 radical electrons (possible since format 37) is imported unchanged and counted in the status-bar note, rather than passed through silently. From 0.5.1, each connected aromatic ring system is kekulized on its own, so one ring that cannot be kekulized no longer turns every aromatic ring in the drawing into single bonds; a ring with an odd electron count, such as a neutral cyclopentadienyl, gets the one radical electron its count implies.
+Supports ReShiki document format 62 (ReShiki 0.18.0). Newer formats are imported on a best-effort basis, with messages identifying unsupported content. An atom with more than 2 radical electrons (possible since format 37) is imported unchanged and counted in the status-bar note, rather than passed through silently. Each connected aromatic ring system is kekulized on its own; a ring with an odd electron count, such as a neutral cyclopentadienyl, gets the one radical electron its count implies.
 
 -----
 

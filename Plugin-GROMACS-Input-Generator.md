@@ -21,7 +21,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue, and [MD Syste
 
 ## 1. Files written
 
-- `conf.gro` with the box: the molecule's `moleditpy_cell` (triclinic cells included), the CIF Viewer cell, a padded bounding box, or explicit lengths and angles. The default padding is 1.2 nm on each side (0.2.5; 1.0 nm before).
+- `conf.gro` with the box: the molecule's `moleditpy_cell` (triclinic cells included), the CIF Viewer cell, a padded bounding box, or explicit lengths and angles. The default padding is 1.2 nm on each side.
 - `topol.top` and one `.itp` per molecule type.
 - `em.mdp`, `nvt.mdp`, `npt.mdp`, `md.mdp`.
 - `index.ndx` with System, Protein, Water, Ion, Water_and_ions, non-Water_and_ions, Other and non-Water groups.
@@ -37,11 +37,11 @@ Molecules are found from the bonds (or from distances when there are none). Iden
 
 Parameters come from, in this order:
 
-1. **A `moleditpy-mdff` file** (`*.mdff.json`) written by [Force Field Builder](./Plugin-Force-Field-Builder). The elements are checked against the molecule. Harmonic bonds and angles, periodic proper (funct 9) and improper (funct 4) torsions, 1-4 pairs with the file's fudge factors, constraints and SETTLE water are written. Combination rules 1, 2 and 3 are supported. Atom names come from the file, so a protein keeps its PDB names. A file that cannot be read or does not fit the molecule stops **Save files...** (0.2.4).
+1. **A `moleditpy-mdff` file** (`*.mdff.json`) written by [Force Field Builder](./Plugin-Force-Field-Builder). The elements are checked against the molecule. Harmonic bonds and angles, periodic proper (funct 9) and improper (funct 4) torsions, 1-4 pairs with the file's fudge factors, constraints and SETTLE water are written. Combination rules 1, 2 and 3 are supported. Atom names come from the file, so a protein keeps its PDB names. A file that cannot be read or does not fit the molecule stops **Save files...**.
 2. **Built-in tables** for what the file does not cover: TIP3P or SPC/E water (rigid, SETTLE; `-DFLEXIBLE` switches to harmonic bonds) and monatomic ions (Joung-Cheatham Li, Na, K, Rb, Cs, F, Cl, Br, I; Li-Merz 12-6 Mg, Ca, Sr, Ba, Zn), matched to the chosen water model.
 3. **A skeleton** for anything else: an `.itp` with the atoms and connectivity and `TODO` markers. `grompp` stops on it on purpose until the molecule is parameterised.
 
-With position restraints on, a restraint file is written for each restrained molecule type and switched on with `-DPOSRES` in the equilibration stages. Molecule types with more than 10 copies count as solvent and are not restrained; "Restrained types" names others (0.2.4).
+With position restraints on, a restraint file is written for each restrained molecule type and switched on with `-DPOSRES` in the equilibration stages. Molecule types with more than 10 copies count as solvent and are not restrained; "Restrained types" names others.
 
 -----
 
@@ -49,7 +49,7 @@ With position restraints on, a restraint file is written for each restrained mol
 
 Any right-handed cell is rotated into the GROMACS setting (a along x, b in the xy plane) together with the coordinates and reduced to the GROMACS limits. A cut-off longer than half the smallest box width is reported before `grompp` sees it.
 
-MoleditPy drops the `moleditpy_cell` property on undo and on project save. The plugin keeps the last cell it saw, stores it in the project and puts it back after loading when the atom count matches. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at (a bad `pbc` used to be read as fully periodic).
+MoleditPy drops the `moleditpy_cell` property on undo and on project save. The plugin keeps the last cell it saw, stores it in the project and puts it back after loading when the atom count matches. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at.
 
 ![Box and coordinates](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gromacs_input_generator/main/docs/images/dialog_box_gro.png)
 

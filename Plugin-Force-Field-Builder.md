@@ -22,11 +22,11 @@ See [Official Plugins](./Official-Plugins) for the full catalogue, and [MD Syste
 ## 1. Force fields
 
 - **OpenFF Sage 2.3.0** without extra packages: bonds, angles, proper and improper torsions and van der Waals parameters from the SMIRNOFF `.offxml`, matched with RDKit SMARTS (MDL aromaticity, last match wins, as in the OpenFF toolkit). With `openff-toolkit` installed, the assignment is compared term by term with the toolkit and any difference is listed under Warnings.
-- **Amber ff14SB for proteins** (0.2.0): a molecule made of standard amino-acid residues is parameterised from the ff14SB residue templates, including the N- and C-terminal forms, HIE / HID / HIP, ASH, GLH, LYN, CYX / CYM and the ACE / NME caps. Templates are matched on the bond graph, so hydrogen names do not matter and the protonation state is read from the hydrogens present. See [Proteins](#3-proteins).
+- **Amber ff14SB for proteins**: a molecule made of standard amino-acid residues is parameterised from the ff14SB residue templates, including the N- and C-terminal forms, HIE / HID / HIP, ASH, GLH, LYN, CYX / CYM and the ACE / NME caps. Templates are matched on the bond graph, so hydrogen names do not matter and the protonation state is read from the hydrogens present. See [Proteins](#3-proteins).
 - **GAFF / GAFF2** through `acpype` (antechamber), and **GAFF 2.11** through `openmmforcefields`, when those are installed.
 - **Water and ions** from tables: TIP3P, SPC/E and OPC3 water; Sage library charges and Lennard-Jones parameters for monatomic ions.
 
-Identical molecules (same graph and atom order) share one molecule type and are counted. MoleditPy's 3D conversion puts every hydrogen after all heavy atoms, which mixes the molecules of a multi-molecule system; the plugin offers to reorder the atoms molecule by molecule (undoable) before it assigns parameters. Charges imported before the reorder move with their atoms (0.2.8).
+Identical molecules (same graph and atom order) share one molecule type and are counted. MoleditPy's 3D conversion puts every hydrogen after all heavy atoms, which mixes the molecules of a multi-molecule system; the plugin offers to reorder the atoms molecule by molecule (undoable) before it assigns parameters. Charges imported before the reorder move with their atoms.
 
 -----
 
@@ -36,7 +36,7 @@ Identical molecules (same graph and atom order) share one molecule type and are 
 - Gasteiger, MMFF94, GFN2-xTB (`xtb`).
 - **Imported from a QM result**: ORCA, Gaussian, Q-Chem, Psi4 or xtb output, PySCF Calculator JSON, xtb `--json`, mol2 or a plain list. When a file holds several charge sets (RESP, CHELPG / Merz-Kollman ESP, MBIS, CM5, Hirshfeld, NPA, Loewdin, APT, Mulliken), the importer asks which to use, ESP-fitted charges first.
 - **RESP with AmberTools**: a Gaussian job run with `Pop=MK IOp(6/33=2)` is fitted with two-stage RESP by antechamber when AmberTools is on `PATH`.
-- A charge file may cover one molecule only: its charges go to every molecule with the same atom count and element order (a ligand computed alone, then solvated). A copy with another atom order is matched through its bonds; an isomer gets them by position, with a warning (0.2.9).
+- A charge file may cover one molecule only: its charges go to every molecule with the same atom count and element order (a ligand computed alone, then solvated). A copy with another atom order is matched through its bonds; an isomer gets them by position, with a warning.
 - Imported and xTB charges are averaged over symmetry-equivalent atoms, keeping the total; this can be switched off.
 
 Charges that are not the force field's own scheme are marked `[not FF scheme]` in the table and the output.
@@ -61,7 +61,7 @@ ff14SB has no CMAP and no virtual sites, so the result is complete in every outp
 - Colour the atoms by charge, or show charge or atom-type labels, in MoleditPy's 3D view.
 - Charges, sigma, epsilon (applied across the atom type) and every bond, angle and torsion can be edited in the tables; edits are marked as hand-made in the warnings.
 - Terms with no Sage match fall back to UFF-derived values and are listed; missing proper torsions are reported.
-- Settings and the assigned (and edited) parameters are saved with the MoleditPy project. Saving asks first when an atom or bond has no usable parameters, or when a setting changed after **Assign Parameters** (0.2.9).
+- Settings and the assigned (and edited) parameters are saved with the MoleditPy project. Saving asks first when an atom or bond has no usable parameters, or when a setting changed after **Assign Parameters**.
 
 ![Colour by charge with charge labels](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_force_field_builder/main/docs/images/view3d_charges.png)
 

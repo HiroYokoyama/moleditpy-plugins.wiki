@@ -25,8 +25,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 1. Security Architecture & Features
 
 - **Fernet encryption standard**: Employs AES-128 in CBC mode with PKCS7 padding and HMAC-SHA256 authentication to guarantee confidentiality and tamper resistance.
-- **Key derivation**: Passwords are stretched into encryption keys using `PBKDF2HMAC` with SHA-256 and 1,200,000 iterations (100,000 before 2026.12.24.1) alongside a cryptographically secure 16-byte random salt. Both are stored in the file header.
-- **Seamless save interception**: When a project is loaded from or exported to a `.pmeenc` file, pressing standard `Ctrl+S` (`File ▸ Save Project`) will automatically re-encrypt and update the file using the active session key without prompting for the password again. The "Yes" answer to the unsaved-changes question does the same. While a `.pmeenc` is open, the other entry is **Save Project As (Not Encrypted)...** and warns before it writes a plain file (2026.12.23).
+- **Key derivation**: Passwords are stretched into encryption keys using `PBKDF2HMAC` with SHA-256 and 1,200,000 iterations alongside a cryptographically secure 16-byte random salt. Both are stored in the file header.
+- **Seamless save interception**: When a project is loaded from or exported to a `.pmeenc` file, pressing standard `Ctrl+S` (`File ▸ Save Project`) will automatically re-encrypt and update the file using the active session key without prompting for the password again. The "Yes" answer to the unsaved-changes question does the same. While a `.pmeenc` is open, the other entry is **Save Project As (Not Encrypted)...** and warns before it writes a plain file.
 - **Drag-and-drop & file association**: `.pmeenc` files can be opened via drag-and-drop or standard open dialogs, triggering a password prompt before decrypting the model into memory.
 - **Memory security & clean reset**: Clearing or resetting the document wipes the derived key and salt from memory.
 
@@ -48,7 +48,7 @@ The exported `.pmeenc` file is encoded in JSON format with base64 components:
 ## 3. Typical Workflow
 
 1. Select `File ▸ Export ▸ Export Encrypted (.pmeenc)...`.
-2. Enter a strong password twice when prompted (2026.12.24).
+2. Enter a strong password twice when prompted.
 3. Save the `.pmeenc` file to disk.
 4. Subsequent `Ctrl+S` commands will transparently overwrite and encrypt the file during your session.
 5. To reopen, drag the `.pmeenc` file into MoleditPy and enter your password.

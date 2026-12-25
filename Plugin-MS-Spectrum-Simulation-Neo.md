@@ -34,7 +34,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Navigation**: Pan, zoom, and cursor tracking across the mass-to-charge ($m/z$) domain.
 - **Peak labeling**: Automatically annotates isotopic peak $m/z$ values and relative abundances within the molecular ion cluster.
 - **Export & reporting**: Export simulated spectra as high-resolution images, CSV peak tables, or PDF summary reports.
-- **Live synchronization**: Real-time synchronization with edits from the MoleditPy main window (supports both 2D and 3D molecular structures). Without a drawing (XYZ import) the 3D structure is used (2026.12.24).
+- **Live synchronization**: Real-time synchronization with edits from the MoleditPy main window (supports both 2D and 3D molecular structures). Without a drawing (XYZ import) the 3D structure is used.
 
 -----
 

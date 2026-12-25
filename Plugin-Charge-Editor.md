@@ -39,7 +39,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 2. Click an atom (e.g. an ionized nitrogen, oxygen, or metal center) in the 3D view.
 3. Use the spin box to set the **Formal Charge** or **Radical Electrons**.
 4. Read off the calculated **Total Charge** and **Spin Multiplicity** displayed in the summary banner.
-5. Click **Apply to Molecule** to commit the electronic state to MoleditPy's internal model. A charge that the atom cannot carry with its present bonds is refused: for NH4+ to NH3, remove a hydrogen first (2026.12.24).
+5. Click **Apply to Molecule** to commit the electronic state to MoleditPy's internal model. A charge that the atom cannot carry with its present bonds is refused: for NH4+ to NH3, remove a hydrogen first.
 
 -----
 

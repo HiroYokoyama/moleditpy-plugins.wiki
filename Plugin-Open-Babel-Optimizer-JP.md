@@ -1,6 +1,6 @@
 # Plugin: Open Babel Optimizer
 
-既存の3D構造を MMFF94s、MMFF94、UFF、GAFF、Ghemical で最適化します。原子の一覧と結合関係は保持されます。本体の通常の変換や Direct モードには、このプラグインは不要です。GAFF と Ghemical は、パラメータのない結合や原子を含む分子を受け付けません（1.0.2）。
+既存の3D構造を MMFF94s、MMFF94、UFF、GAFF、Ghemical で最適化します。原子の一覧と結合関係は保持されます。本体の通常の変換や Direct モードには、このプラグインは不要です。GAFF と Ghemical は、パラメータのない結合や原子を含む分子を受け付けません。
 
 | | |
 | :--- | :--- |

@@ -46,7 +46,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## Usage notes
 
-Use the slot selector to choose a cube’s molecular structure. **Load Structure** imports its geometry; **Refresh** redraws the lobes and fits the camera. Each slot shows grid, atom count and units. Cube loading supports up to 256 MiB and 10,000,000 points. A file with several orbitals or data sets has a selector for the one to show, and opening a cube asks before it replaces an unsaved structure (2026.12.24).
+Use the slot selector to choose a cube’s molecular structure. **Load Structure** imports its geometry; **Refresh** redraws the lobes and fits the camera. Each slot shows grid, atom count and units. Cube loading supports up to 256 MiB and 10,000,000 points. A file with several orbitals or data sets has a selector for the one to show, and opening a cube asks before it replaces an unsaved structure.
 
 -----
 

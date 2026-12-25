@@ -35,7 +35,7 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 | **Simple Input Line (`!`)** | ORCA のルートライン — 直接編集するか、**Builder...** ボタン（[§3](#3-キーワードビルダー) を参照）から対話的に組み立てます。 |
 | **Molecular Specification** | 電荷とスピン多重度のフィールド。 |
 | **Coordinate Format** | 座標ブロックの書式（例：プレーンな xyz）を選択します。「XYZ File (xyzfile)」を選ぶと **Use Job Manager relay tag** チェックボックスが現れ、ファイル名にリテラルな名前の代わりに編集可能なタグ（既定値 `[prevfile:.xyz]`）を入れられます — 入力を提出する際に [Job Manager](https://github.com/HiroYokoyama/moleditpy_job_manager) プラグインがこれを、選択したジョブの実際の座標ファイルに解決します。**Save as Default** でタグ文字列を新規ドキュメント用の既定値として保存できます。 |
-| **Advanced Blocks** | 一部のブロックは座標ブロックより前に、それ以外は後に置く必要があるため、生のブロックエディタが **Pre-Coord** と **Post-Coord** の2つのタブに分かれています。v4.4.0 からブロックテンプレート一覧はキーワードビルダーの **Blocks** タブへ統合され、Apply 時にメインダイアログへ同期されます。 |
+| **Advanced Blocks** | 一部のブロックは座標ブロックより前に、それ以外は後に置く必要があるため、生のブロックエディタが **Pre-Coord** と **Post-Coord** の2つのタブに分かれています。ブロックテンプレート一覧はキーワードビルダーの **Blocks** タブへ統合され、Apply 時にメインダイアログへ同期されます。 |
 | **ONIOM (QM/QM2)** | 2層の減算型 ONIOM で、設定欄の一番下、Second Job の直前にあります。**Assign QM Region...** で QM 領域（高レベル側）を選ぶダイアログが開きます。選ぶのは QM 側で、MM/QM2 側ではありません。選ばなかった原子はすべて QM2 で計算されます。3D ビューでのピッキングと「QM」ラベルは、このダイアログを開いている間だけ有効です。*Molecule* モードではクリックした原子がつながる分子全体を、*Atom* モードでは原子1つを追加・解除します（Move Group / Move Selected Atoms と同じ動作）。選択は積み重なり、**Clear** で空にします。**Box Selection: ON** にすると、矩形をドラッグして中の原子をまとめて追加できます（*Molecule* モードではその分子全体。Move Selected Atoms と同じ操作）。0始まりの番号を直接入力することもできます。**Color by Layer** で 3D ビューを色分けし（QM 赤、QM2 青）、以後のピッキングにも追従します。**Reset Colors** で色を戻します。QM2 法は `QM/XTB`、`QM/HF-3C`、`QM/PM3` など、またはカスタムの `QM/QM2`（`QM2CUSTOMMETHOD` と `QM2CUSTOMBASIS`）から選びます。ORCA 6.1 マニュアルの形式どおり、`QM/...` キーワードと、`QMAtoms {0:1 3:8} end`、`Charge_Total`、`Mult_Total` を含む `%qmmm` ブロックを書き出します。ONIOM 有効時、上の電荷・多重度は QM 領域のものです。系全体の値は ONIOM を最初に有効にしたときに上の値から引き継ぎます。振動計算には `NumFreq` を使ってください。 |
 | **Second Job (`$new_job`)** | ORCA の複合マルチジョブ構文用の、完全に独立したミニフォーム — 独自のリソース/`%maxcore`、独自の Simple Input Line、独自の Coordinates グループ、独自の任意 `%` ブロックを持ちます。ジョブ2が `* xyzfile` でジョブ1の構造を読み、ファイル名が空欄の場合は、ORCA がその構造を書き出す名前（保存した `.inp` の名前に `.xyz`）を使います。 |
 | **Input Preview** | 完全な `.inp` テキストを直接編集できます。読み込み・直接編集した原文を優先し、**Reset/Refresh Preview** を押した場合に設定と表示構造から再生成します。 |
@@ -46,7 +46,7 @@ ORCA の入力フォーマットは、ルートライン、リソース宣言、
 
 ## 3. キーワードビルダー
 
-Simple Input Line の **Builder...** をクリックすると、`!` ルートラインと `%` ブロックを部品ごとに組み立てるタブ付きサブダイアログが開きます。上部には **ORCA バージョンセレクタ**（`ORCA 7` / `6` / `5` / `4`、既定は `7`）、下部には組み立て中の行を表示する **Keyword Preview** ストリップがあります。選択バージョンで未対応のキーワードやブロックテンプレートはグレー表示・対応範囲ラベル付きになり、バージョン切替時も既存のルートキーワードは削除されずに保持されます。v4.4.2 からは、グローバル設定（ORCA バージョン、Auto Suffix）は変更の都度ではなくメインダイアログを閉じるときに一度だけ `settings.json` へ保存されます。Apply でルートと Blocks タブの内容がメインダイアログへ書き戻され、Cancel では変更されません。既存のルートのうちビルダーに対応するコントロールがないもの — `D3`、`UKS`、`DefGrid3` などのキーワードや、`MaxIter 500` などの `%` ブロック行 — は削除されずにそのまま引き継がれます。
+Simple Input Line の **Builder...** をクリックすると、`!` ルートラインと `%` ブロックを部品ごとに組み立てるタブ付きサブダイアログが開きます。上部には **ORCA バージョンセレクタ**（`ORCA 7` / `6` / `5` / `4`、既定は `7`）、下部には組み立て中の行を表示する **Keyword Preview** ストリップがあります。選択バージョンで未対応のキーワードやブロックテンプレートはグレー表示・対応範囲ラベル付きになり、バージョン切替時も既存のルートキーワードは削除されずに保持されます。グローバル設定（ORCA バージョン、Auto Suffix）は変更の都度ではなくメインダイアログを閉じるときに一度だけ `settings.json` へ保存されます。Apply でルートと Blocks タブの内容がメインダイアログへ書き戻され、Cancel では変更されません。既存のルートのうちビルダーに対応するコントロールがないもの — `D3`、`UKS`、`DefGrid3` などのキーワードや、`MaxIter 500` などの `%` ブロック行 — は削除されずにそのまま引き継がれます。
 
 ### 3.1 Job Type
 
@@ -78,7 +78,7 @@ Simple Input Line の **Builder...** をクリックすると、`!` ルートラ
 
 - **Method** ドロップダウン：GGA、ハイブリッド、メタ GGA、メタハイブリッド、二重ハイブリッド汎関数、`3c` 複合法、HF、MP2/RI-MP2、CCSD および CCSD(T)（DLPNO 変種を含む）、多参照法（CASSCF、NEVPT2、MRCI、MR-MP2）をカバーします。
 - **Basis set** ドロップダウン（デフォルト `def2-SVP`、オートコンプリート付きで編集可能）：Karlsruhe 系（`def2-SV(P)` から `def2-QZVPP` まで、加えて拡散関数付きの `def2-*PD` と最小拡張の `ma-def2-*` 変種）、Dunning 系（`cc-pVDZ`–`cc-pV5Z` と `aug-cc-pVDZ`–`aug-cc-pV5Z`）、Pople 系（`6-31G` から `6-311++G**` まで）、Jensen 系（`pc-0`–`pc-3`、`aug-pc-1`、`aug-pc-2`）、および NMR 用の `EPR-II`、`EPR-III`、`IGLO-II`、`IGLO-III` にグループ分けされています。明示的相関法（F12）を選ぶと、専用の CABS 補助基底ドロップダウン（例：`cc-pVDZ-F12-CABS`）が表示されます。
-- **Auxiliary basis** セレクタ（Def2/J、Def2/JK、F12-CABS）、**relativistic method** セレクタ（`%rel` 経由の ZORA、IORA、DKH2、X2C）、DLPNO 法用の **PNO-control** ドロップダウン（LoosePNO / NormalPNO / TightPNO）。RI-MP2、DLPNO、HFLD、ダブルハイブリッドでは、指定がなければ軌道基底に対応する `/C` 補助基底か `AutoAux` を付けます（4.4.3）。相対論ハミルトニアンでは、`Def2/J` の代わりに `SARC/J`（ZORA、DKH）か `X2C/J` を使います（4.4.4）。
+- **Auxiliary basis** セレクタ（Def2/J、Def2/JK、F12-CABS）、**relativistic method** セレクタ（`%rel` 経由の ZORA、IORA、DKH2、X2C）、DLPNO 法用の **PNO-control** ドロップダウン（LoosePNO / NormalPNO / TightPNO）。RI-MP2、DLPNO、HFLD、ダブルハイブリッドでは、指定がなければ軌道基底に対応する `/C` 補助基底か `AutoAux` を付けます。相対論ハミルトニアンでは、`Def2/J` の代わりに `SARC/J`（ZORA、DKH）か `X2C/J` を使います。
 - **SCF Convergence** グループ：SCF 閾値（SloppySCF → ExtremeSCF）、ダンピング（SlowConv / VerySlowConv）、初期推定選択（Default / PModel / Hueckel / HCore / PAtom / MOREAD）、RI/RIJCOSX/COSX トグル、対称性の破れた UKS 用の `%scf BrokenSym n,m` フィールド。
 
 ### 3.3 Solvation/Dispersion
@@ -95,11 +95,11 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 
 ### 3.6 Advanced
 
-プロパティ・出力トグル：NBO、NPA、ChElPG、Hirshfeld/CM5、UCO、UNO、FOD、Polarizability と Hyperpolarizability（`%elprop` として出力）、EPR g テンソルと ZFS（`%eprnmr` として出力）、RI-SOMF(1X) スピン軌道相互作用、NoRI、FrozenCore/NoFrozenCore、LargePrint/MiniPrint/PrintBasis、KeepDens/KeepInts。FOD は、TPSS/def2-TZVP では `! FOD`、他の汎関数では `%scf SmearTemp` として書き、温度は変更できます（4.4.4）。
+プロパティ・出力トグル：NBO、NPA、ChElPG、Hirshfeld/CM5、UCO、UNO、FOD、Polarizability と Hyperpolarizability（`%elprop` として出力）、EPR g テンソルと ZFS（`%eprnmr` として出力）、RI-SOMF(1X) スピン軌道相互作用、NoRI、FrozenCore/NoFrozenCore、LargePrint/MiniPrint/PrintBasis、KeepDens/KeepInts。FOD は、TPSS/def2-TZVP では `! FOD`、他の汎関数では `%scf SmearTemp` として書き、温度は変更できます。
 
 ### 3.7 Blocks・Search
 
-- **Blocks** タブ（v4.4.0–4.4.1）：ORCA 7 テンプレート（`%method (GPU)`、`%moist`、`%dhs`、`GhostFrags` 対応の `%frag`）、ORCA 6 テンプレート（`%goat`、`%docker`、`%solvator`、`%compound`）、さらに `%irc`、`%nbo`、`%symmetry`、`%xtb`、`%vpt2`、`%mecp`、`%conical`、`%eda` を含む全ブロックテンプレート一覧を備え、手編集を上書きせずに Pre-Coord / Post-Coord 欄へ追記します。Job Type で NEB / MD / IRC を選ぶと対応テンプレートが一度だけ自動追記されます。
+- **Blocks** タブ：ORCA 7 テンプレート（`%method (GPU)`、`%moist`、`%dhs`、`GhostFrags` 対応の `%frag`）、ORCA 6 テンプレート（`%goat`、`%docker`、`%solvator`、`%compound`）、さらに `%irc`、`%nbo`、`%symmetry`、`%xtb`、`%vpt2`、`%mecp`、`%conical`、`%eda` を含む全ブロックテンプレート一覧を備え、手編集を上書きせずに Pre-Coord / Post-Coord 欄へ追記します。Job Type で NEB / MD / IRC を選ぶと対応テンプレートが一度だけ自動追記されます。
 - **Search** タブ：ORCA 4〜7 の全シンプルキーワードとブロックテンプレートをバージョン対応表示付きで検索できます。
 
 -----
@@ -121,7 +121,7 @@ MoleditPy の **3D ビューア上で直接原子をクリック**して構築�
 
 ## 5. 入力の保持と計算条件
 
-既存入力は Preview に原文のまま表示します。直接編集したテキストが優先され、**Recover Conditions from Text** は原文を再生成せず対応項目を回収します。**Reset/Refresh Preview** を明示した場合だけ設定と表示構造から再生成します。フォームで扱えない命令は、この操作で失われる場合があります。原文が必要な場合だけ `.pmeprj` に `input_text` を保存します。失われるものがあるときは先に確認します。テキストの原子や座標がメインウィンドウと違うときも表示します（4.4.4）。
+既存入力は Preview に原文のまま表示します。直接編集したテキストが優先され、**Recover Conditions from Text** は原文を再生成せず対応項目を回収します。**Reset/Refresh Preview** を明示した場合だけ設定と表示構造から再生成します。フォームで扱えない命令は、この操作で失われる場合があります。原文が必要な場合だけ `.pmeprj` に `input_text` を保存します。失われるものがあるときは先に確認します。テキストの原子や座標がメインウィンドウと違うときも表示します。
 
 Bohr 指定の再生成でも物理的な構造と ghost atom を保持します。直線状の参照で内部座標が未定義になる場合は NaN を書かず Cartesian 表示へフォールバックします。
 

@@ -64,7 +64,7 @@
 ## 3. Visualization タブ
 
 - **Result Folder** — 読み取り専用のパスと **Load Result Folder...** ボタン。チェックポイントベースの結果（`pyscf.chk` / `checkpoint.chk`）とスキャン結果フォルダ（`scan_results.csv` + `scan_trajectory.xyz`）のどちらであるかを自動判定します。
-- **Load Optimized Structure** — 最適化されたジオメトリをメインの2D/3Dエディタに読み戻します（5.1.0 から最適化ジョブのみに表示。一点・振動数・TD-DFT ジョブがエディタ上の編集を上書きしなくなりました）。
+- **Load Optimized Structure** — 最適化されたジオメトリをメインの2D/3Dエディタに読み戻します（最適化ジョブのみに表示。一点・振動数・TD-DFT ジョブがエディタ上の編集を上書きしなくなりました）。
 - **Post-Calculation Analysis** グループ：自動生成された軌道/プロパティのリスト（占有/仮想 MO、HOMO/LUMO、密度オプション）、任意軌道のための手動 MO インデックス入力、**Generate & Visualize Selected**（オンデマンドで cube ファイルを構築）、**Show Orbital Energy Diagram**、**Show Thermodynamic Properties**（Frequency ジョブの後にのみ有効）。
 - **Visualization Controls**（MO/密度 cube 用）：等値（0.0001–10.0、デフォルト 0.04）、正/負を別々に指定できるカラーピッカー、不透明度スライダー（デフォルト 40%）。
 - **ESP Mapping Controls**（マッピング済み/ESP 表面の場合のみ表示）：表面等値（デフォルト 0.004）、**Fit** ボタン付きの最小/最大カラーレンジ（表面の値分布に自動フィット）、カラーマップのドロップダウン（jet, jet_r, bwr, bwr_r, seismic, seismic_r, coolwarm, coolwarm_r, viridis, viridis_r — デフォルト jet_r）、不透明度。

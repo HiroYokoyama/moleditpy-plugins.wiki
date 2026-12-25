@@ -23,12 +23,12 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - **Tasks**: single point, geometry optimisation, harmonic frequencies, and optimisation followed by frequencies.
 - **Models**: every released OrbMol model — OrbMol-v2 (adds a learned long-range Coulomb term, the default), OrbMol-v1 conservative (forces are exact energy gradients) and OrbMol-v1 direct (fastest; forces are predicted directly).
-- **Precision**: Automatic (default from 0.2.3: float32-highest for the tasks with frequencies, float32-high for the others), float32-high, float32-highest or float64.
+- **Precision**: Automatic (default: float32-highest for the tasks with frequencies, float32-high for the others), float32-high, float32-highest or float64.
 - **Properties**: total energy (eV, Hartree, kcal/mol), forces (max / RMS), and frequencies with imaginary modes marked and the zero-point energy. orb-models releases after 0.7.0 also report OrbMol-v2's experimental atomic charges and the dipole from them.
 - **Optimisation**: LBFGS, BFGS or FIRE (ASE), with a live graph of the energy and the largest force per step, a step table and Cancel. The optimised coordinates go back to the editor with an undo checkpoint.
 - **Frequencies**: numerical Hessian from the forces, with translations and rotations projected out.
 - **Vibrations**: as above; the stick spectrum shows band positions only, because orb-models 0.7.0 gives no atomic charges (later releases that report charges add approximate IR intensities).
-- **Charge and spin**: read from the molecule or set by hand; every model takes any charge and multiplicity. XYZ files with d- or f-block metals, or loaded without chemistry checks, carry no charge or spin: Run shows the values it would use and asks first (0.2.1; earlier versions stopped with an error).
+- **Charge and spin**: read from the molecule or set by hand; every model takes any charge and multiplicity. XYZ files with d- or f-block metals, or loaded without chemistry checks, carry no charge or spin: Run shows the values it would use and asks first.
 - **Device**: CPU, CUDA or automatic.
 - **Summary**: the energy on top and the other results in a labelled grid, with warnings highlighted and a Copy button for plain text. Calculations run on a background thread; the dialog stays responsive.
 - **Layout**: settings in a scrolling left column (the mouse wheel scrolls the column instead of changing the field under the pointer), the summary and result tabs on the right, as in the Tblite Calculator.

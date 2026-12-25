@@ -24,11 +24,11 @@ The plugin takes whatever the 3D view shows, so it works with other plugins with
 - **Molecules** in any 3D style, with element colors and half-colored bonds.
 - **[CIF Viewer](./Plugin-CIF-Viewer) crystals**, with unit-cell lines and axes turned into tubes.
 - **Orbitals and other isosurfaces** from the cube viewers, with their transparency.
-- **Other meshes** that plugins add to the 3D view. Color-mapped surfaces keep their colors (1.0.2).
+- **Other meshes** that plugins add to the 3D view. Color-mapped surfaces keep their colors.
 
 Lines and wireframes become tubes as thick as they look on screen. Colors are converted from sRGB to the linear values glTF requires, so the model does not look washed out.
 
-Text labels, 2D overlays, point sprites and volume renderings have no mesh and are left out. The status bar reports how many objects were skipped. Atoms and bonds drawn by [Large System Viewer](./Plugin-Large-System-Viewer) have no mesh either; a message says so (1.0.3).
+Text labels, 2D overlays, point sprites and volume renderings have no mesh and are left out. The status bar reports how many objects were skipped. Atoms and bonds drawn by [Large System Viewer](./Plugin-Large-System-Viewer) have no mesh either; a message says so.
 
 -----
 

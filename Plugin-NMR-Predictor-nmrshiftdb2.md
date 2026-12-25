@@ -25,7 +25,7 @@ Install the complete release ZIP through Plugin Manager. Keep `data/` and the no
 
 Choose a nucleus and reference solvent under `Analysis ▸ NMR Prediction (nmrshiftdb2)`. The choices are CDCl3, DMSO-d6, CD3OD, D2O, Acetone-d6, C6D6, Pyridine-d5, THF-d8, CD3CN and CCl4. References in the selected solvent always come first. Reference availability varies by solvent. Reported temperatures are restricted to 273–323 K; unreported temperatures are included. There is no temperature or concentration correction.
 
-**Fill missing shifts from all solvents** (on by default, since 4.2.0) gives a value to carbon-bound sites that the selected solvent does not cover. These values come from all solvents together, including spectra that name none, and still need three independent molecules. They ignore the solvent effect, so treat them as a rough guide, above all in C6D6 and D2O. Clear the option to use the selected solvent alone.
+**Fill missing shifts from all solvents** (on by default) gives a value to carbon-bound sites that the selected solvent does not cover. These values come from all solvents together, including spectra that name none, and still need three independent molecules. They ignore the solvent effect, so treat them as a rough guide, above all in C6D6 and D2O. Clear the option to use the selected solvent alone.
 
 On held-out molecules, CDCl3 alone gives a value for 49.6 % of 1H and 45.5 % of 13C targets (mean errors 0.130 and 1.68 ppm). The all-solvent data alone reaches 72.4 % and 68.7 % (0.163 and 1.81 ppm). The two tests use different sets of molecules, and the error of the filled sites alone was not measured.
 
@@ -46,9 +46,9 @@ All carbon-bound protons on one carbon receive the same group estimate. Individu
 ## 3. Interactive spectrum and 3D atom synchronization
 
 - **Interactive spectrum**: Visualized using Matplotlib with zoom, pan, and peak-picking tools. **Auto Fit** frames all peaks (±1 ppm for $^{1}\mathrm{H}$, ±10 ppm for $^{13}\mathrm{C}$).
-- **Line broadening** (on by default, since 2.5.0): Lorentzian lines, 1 Hz wide for $^{1}\mathrm{H}$ and 2 Hz for $^{13}\mathrm{C}$; adjustable, or switch it off for plain sticks.
-- **Multiplets** (since 2.5.0): **Show multiplets** splits each signal by its estimated couplings at the chosen spectrometer frequency (on by default for $^{1}\mathrm{H}$).
-- **Orange triangles** (since 4.2.0): Mark the shifts filled from all solvents, along the top edge of the spectrum.
+- **Line broadening** (on by default): Lorentzian lines, 1 Hz wide for $^{1}\mathrm{H}$ and 2 Hz for $^{13}\mathrm{C}$; adjustable, or switch it off for plain sticks.
+- **Multiplets**: **Show multiplets** splits each signal by its estimated couplings at the chosen spectrometer frequency (on by default for $^{1}\mathrm{H}$).
+- **Orange triangles**: Mark the shifts filled from all solvents, along the top edge of the spectrum.
 - **Hover cross-highlighting**: Hovering the cursor over any peak in the spectrum or over a row in the numerical results table dynamically highlights the corresponding atom in MoleditPy's 3D PyVista viewport.
 - **Table view**: Detailed list showing assigned atom index, chemical element, predicted chemical shift ($\delta$ in ppm), reference min/max, independent reference counts, match types, and estimated multiplicity and J. Exports to CSV.
 
@@ -56,7 +56,7 @@ All carbon-bound protons on one carbon receive the same group estimate. Individu
 
 ## 4. Coupling estimates
 
-nmrshiftdb2 predicts shifts only. The multiplicities and J values come from `coupling.py`, a small rule-based module shared with [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) (its version is shown in the About box): geminal 12 Hz (=CH2 2 Hz), vicinal 7 Hz across a freely rotating bond, a Karplus curve on the 3D dihedral across ring bonds, alkene cis 10 / trans 17 Hz, aromatic ortho 7.5 / meta 1.5 Hz, aldehyde 2.5 Hz, and for $^{13}\mathrm{C}$ the $^{1}\mathrm{H}$-coupled multiplicity with $^{1}J_{\mathrm{CH}}$ (125 / 157 / 159 / 249 Hz by hybridisation, plus heteroatom increments). OH/NH/SH protons are treated as exchanging. These are typical values for orientation, drawn first-order — not a fit to a measured spectrum. See the [CASCADE page](./Plugin-NMR-Predictor-CASCADE#3-coupling-estimates) for the full table. The groups on an amide nitrogen or a C=N are told apart by their position in the 3D structure; the reference data for them are few, and almost none exist for 1H (4.1.0).
+nmrshiftdb2 predicts shifts only. The multiplicities and J values come from `coupling.py`, a small rule-based module shared with [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) (its version is shown in the About box): geminal 12 Hz (=CH2 2 Hz), vicinal 7 Hz across a freely rotating bond, a Karplus curve on the 3D dihedral across ring bonds, alkene cis 10 / trans 17 Hz, aromatic ortho 7.5 / meta 1.5 Hz, aldehyde 2.5 Hz, and for $^{13}\mathrm{C}$ the $^{1}\mathrm{H}$-coupled multiplicity with $^{1}J_{\mathrm{CH}}$ (125 / 157 / 159 / 249 Hz by hybridisation, plus heteroatom increments). OH/NH/SH protons are treated as exchanging. These are typical values for orientation, drawn first-order — not a fit to a measured spectrum. See the [CASCADE page](./Plugin-NMR-Predictor-CASCADE#3-coupling-estimates) for the full table. The groups on an amide nitrogen or a C=N are told apart by their position in the 3D structure; the reference data for them are few, and almost none exist for 1H.
 
 -----
 

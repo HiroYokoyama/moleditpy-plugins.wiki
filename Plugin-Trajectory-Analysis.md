@@ -50,8 +50,8 @@ Selections: `all`, `none`; elements (`O`, `element O H`); `resname SOL WAT`; `na
 ## 3. Notes on the methods
 
 - **RDF**: normalised by the pair density of each frame, so g(r) tends to 1 for an uncorrelated system. With a cell, r max must stay below half the smallest cell width. Without a cell the bounding box of each frame is the volume, so g(r) is only qualitative.
-- **MSD**: coordinates are unwrapped frame by frame through the cell, so atoms must move less than half a cell width between analysed frames (keep the stride small). D = slope / (2 d), reported in Å²/ps and 10⁻⁵ cm²/s; the centre-of-mass drift of the whole system is removed by default, unless one selected molecule holds more than 10 % of the mass (0.1.7).
-- **RMSD / RMSF / Rg**: *Follow atoms through the cell* unwraps the trajectory from the first analysed frame, which assumes the molecules are whole there. RMSF is computed around the mean aligned position. Each of the three pages keeps its own settings (0.1.8).
+- **MSD**: coordinates are unwrapped frame by frame through the cell, so atoms must move less than half a cell width between analysed frames (keep the stride small). D = slope / (2 d), reported in Å²/ps and 10⁻⁵ cm²/s; the centre-of-mass drift of the whole system is removed by default, unless one selected molecule holds more than 10 % of the mass.
+- **RMSD / RMSF / Rg**: *Follow atoms through the cell* unwraps the trajectory from the first analysed frame, which assumes the molecules are whole there. RMSF is computed around the mean aligned position. Each of the three pages keeps its own settings.
 - **Density**: along the normal of the chosen cell axis, in g/cm³ or atoms/Å³; without a cell, a linear density per Å.
 - **Energies** are reported in the units the file uses.
 
@@ -61,7 +61,7 @@ Selections: `all`, `none`; elements (`O`, `element O H`); `resname SOL WAT`; `na
 
 1. Open `Analysis ▸ Trajectory Analysis...`.
 2. **Trajectory**: choose a file and press *Load*, or pick *Current molecule*.
-3. **Frames and time**: first and last frame, stride, and the time between frames in ps (0 uses the times in the file, such as GROMACS `t=` titles). CP2K times are read as fs, and a unit written after a time is used (0.1.7).
+3. **Frames and time**: first and last frame, stride, and the time between frames in ps (0 uses the times in the file, such as GROMACS `t=` titles). CP2K times are read as fs, and a unit written after a time is used.
 4. **Periodic cell**: from the file, from the molecule's `moleditpy_cell`, a custom cell, or none.
 5. **Analysis**: choose one, fill in its selections and press *Run* (Ctrl+Enter); long runs show progress and can be cancelled. Export the result as CSV or PNG.
 

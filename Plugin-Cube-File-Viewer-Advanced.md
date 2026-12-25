@@ -37,8 +37,8 @@ While the standard Cube File Viewer focuses on basic geometric isosurfaces, the 
 
 ## Usage notes
 
-Cube files support up to 256 MiB and 10,000,000 grid points. The header supplies units and grid geometry. Loading requires complete atom and field data, finite coordinates and independent grid axes. A file with several orbitals or data sets has a selector for the one to show, and opening a cube asks before it replaces an unsaved structure (2026.12.24).
-Opening a new cube closes the viewer that is already open, also when the new one comes from another plugin or a script (for example through the MCP Server), so an earlier viewer no longer removes the new viewer's isosurfaces.
+Cube files support up to 256 MiB and 10,000,000 grid points. The header supplies units and grid geometry. Loading requires complete atom and field data, finite coordinates and independent grid axes. A file with several orbitals or data sets has a selector for the one to show, and opening a cube asks before it replaces an unsaved structure.
+Opening a new cube closes the viewer that is already open, also when the new one comes from another plugin or a script (for example through the MCP Server).
 
 -----
 

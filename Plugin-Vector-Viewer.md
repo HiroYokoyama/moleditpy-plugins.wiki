@@ -20,7 +20,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 1. 3D vector rendering and anchoring
 
 - **Components**: Paste three Cartesian components ($v_x, v_y, v_z$), separated by spaces or commas. Fortran exponents such as `1.5D-01` are accepted. **Reverse Vector** draws it pointing the other way.
-- **Anchor**: Center of mass (default), geometric centroid, center of nuclear charge, or the coordinate origin. Ghost and dummy atoms do not count; before 2026.12.24 no arrow was drawn when there were any.
+- **Anchor**: Center of mass (default), geometric centroid, center of nuclear charge, or the coordinate origin. Ghost and dummy atoms do not count.
 - **Position**: The arrow's middle (default), tail or head sits on the anchor. Reversing a centered arrow keeps its middle in place.
 - **Arrow styling**: Scale (arrow length per unit of the vector), shaft **Width** in Å (constant however long the arrow is), resolution, opacity and color.
 

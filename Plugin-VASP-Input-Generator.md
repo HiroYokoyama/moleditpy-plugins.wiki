@@ -111,7 +111,7 @@ cat "$VASP_PP_PATH/potpaw_PBE/C/POTCAR" \
     "$VASP_PP_PATH/potpaw_PBE/O/POTCAR" > POTCAR
 ```
 
-**Changed in 0.14.2**: the dataset names follow VASP's current recommendation (`Fe_pv`, `Co_pv`, `Ni_pv`, `Cu_pv`, `Mg_pv`, `Be_sv`, `Re_pv`, `Os_pv`, and `Pr_3` to `Lu_3`), and `LASPH = .TRUE.` is written for DFT+U, hybrid and noncollinear runs. Total energies do not compare with runs made by earlier versions: keep one version, or one set of names, within a study.
+The dataset names follow VASP's current recommendation (`Fe_pv`, `Co_pv`, `Ni_pv`, `Cu_pv`, `Mg_pv`, `Be_sv`, `Re_pv`, `Os_pv`, and `Pr_3` to `Lu_3`), and `LASPH = .TRUE.` is written for DFT+U, hybrid and noncollinear runs. Total energies do not compare between different datasets: keep one set of names within a study.
 
 -----
 

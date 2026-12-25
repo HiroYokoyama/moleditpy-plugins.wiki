@@ -27,7 +27,7 @@ NICS is a computational probe of aromaticity based on magnetic shielding tensors
 - **Adjustable probe offset**: Customize the probe height from the default $1.0\ \mathrm{\AA}$ (e.g. $0.5\ \mathrm{\AA}$, $1.5\ \mathrm{\AA}$, $2.0\ \mathrm{\AA}$) or adjust heights to clear bulky substituents on puckered or non-planar macrocycles.
 
 ### Grid Probe Mode (`3D Edit ▸ NICS Grid (2D, 3D)...`)
-- **1D/2D planar grids**: Create a 2D rectangular grid of ghost probes across a molecular plane to generate 2D NICS contour maps. A ring-plane grid always contains the centre of the selected ring (3.0.1).
+- **1D/2D planar grids**: Create a 2D rectangular grid of ghost probes across a molecular plane to generate 2D NICS contour maps. A ring-plane grid always contains the centre of the selected ring.
 - **3D spatial boxes**: Define a 3D bounding box of regularly spaced probes for Iso-Chemical Shielding Surfaces (ICSS).
 
 -----

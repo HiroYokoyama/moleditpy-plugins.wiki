@@ -27,7 +27,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 2. Image export options
 
 - **Transparent background**: Export PNG images with clean alpha channel transparency, ready for immediate inclusion into journal manuscripts, PowerPoint slides, or posters.
-- **Format support**: Save directly to PNG, JPEG, TIFF, or BMP. JPEG and BMP have no transparency and get a white background when it is selected (2026.12.23; before, JPEG export failed with the default background). An SVG file has the chosen size but still contains a bitmap. Pictures narrower than the 3D view are no longer cut at the sides (2026.12.24).
+- **Format support**: Save directly to PNG, JPEG, TIFF, or BMP. JPEG and BMP have no transparency and get a white background when it is selected. An SVG file has the chosen size but still contains a bitmap.
 - **Antialiased edges**: High-resolution supersampling naturally smooths atomic silhouettes and specular highlights.
 
 -----

@@ -22,7 +22,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Composition calculation
 
-- **Formula from the molecule**: The molecular formula is taken from the structure in the main window, hydrogens included. With **Sync with Main Window** on, it follows your edits live; **Use 2D molecule** reads the 2D drawing so no 3D conversion is needed. Typing a formula yourself turns sync off. Without a drawing (XYZ import) the 3D structure is used (2026.12.24).
+- **Formula from the molecule**: The molecular formula is taken from the structure in the main window, hydrogens included. With **Sync with Main Window** on, it follows your edits live; **Use 2D molecule** reads the 2D drawing so no 3D conversion is needed. Typing a formula yourself turns sync off. Without a drawing (XYZ import) the 3D structure is used.
 - **Formula input**: Parentheses with multipliers are accepted (e.g. `(CH3)2SO`), and charge signs are ignored.
 - **Solvates**: Add an amount (0–20, in steps of 0.25) of a common solvent (water, CH2Cl2, CHCl3, MeOH, EtOH, MeCN, Et2O, EtOAc, acetone, THF, hexane, pentane, benzene, toluene, DMSO, DMF, HCl). Solvate notation can also be typed directly, e.g. `C8H10N4O2·0.5H2O`.
 - **Results**: The formula (Hill order, solvate included), the molecular weight, and the exact (monoisotopic) mass of the compound itself, without the solvate. A table lists each element's count and mass %.

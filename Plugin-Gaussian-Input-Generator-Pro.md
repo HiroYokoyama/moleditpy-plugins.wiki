@@ -49,7 +49,7 @@ Clicking **Builder...** opens "Gaussian Route Builder", a tabbed dialog with a l
 
 ### 3.1 Job Type
 
-SP, Opt, Freq, Opt+Freq, TS, Scan, IRC, Stability — each with its own option group when selected (**Optimization Options**, **Freq Options**, **IRC Options** including CalcFC and MaxPoints). IRC jobs are written with `CalcFC` unless the route names another source of force constants (2.5.6).
+SP, Opt, Freq, Opt+Freq, TS, Scan, IRC, Stability — each with its own option group when selected (**Optimization Options**, **Freq Options**, **IRC Options** including CalcFC and MaxPoints). IRC jobs are written with `CalcFC` unless the route names another source of force constants.
 
 ### 3.2 Method/Basis
 
@@ -62,7 +62,7 @@ SP, Opt, Freq, Opt+Freq, TS, Scan, IRC, Stability — each with its own option g
 
 ### 3.3 Solvation/Dispersion
 
-SCRF models (PCM, CPCM, SMD, IEFPCM, Dipole) with the full Gaussian solvent-name list, plus dispersion corrections (GD2, GD3, GD3BJ, PFD). Dipole has a field for the cavity radius (2.5.6).
+SCRF models (PCM, CPCM, SMD, IEFPCM, Dipole) with the full Gaussian solvent-name list, plus dispersion corrections (GD2, GD3, GD3BJ, PFD). Dipole has a field for the cavity radius.
 
 ### 3.4 TD-DFT
 
@@ -90,7 +90,7 @@ A table of ModRedundant freeze/scan rows built by clicking 2, 3, or 4 atoms in t
 
 ## 5. Input preservation and calculation conditions
 
-Existing inputs appear verbatim in Preview. Direct edits take priority. **Recover Conditions from Text** recovers supported controls without regenerating the source. Only **Reset/Refresh Preview** regenerates from controls and the displayed structure; unsupported commands can be discarded by that explicit operation. Projects store optional `input_text` only when the source needs preserving. **Reset/Refresh** lists what the settings cannot write again and asks first (2.5.6).
+Existing inputs appear verbatim in Preview. Direct edits take priority. **Recover Conditions from Text** recovers supported controls without regenerating the source. Only **Reset/Refresh Preview** regenerates from controls and the displayed structure; unsupported commands can be discarded by that explicit operation. Projects store optional `input_text` only when the source needs preserving. **Reset/Refresh** lists what the settings cannot write again and asks first.
 
 Regeneration honors Bohr units and ghost-atom identity. Undefined linear Z-matrix reference planes fall back to Cartesian rather than exporting NaN values.
 

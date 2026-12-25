@@ -45,7 +45,7 @@ Use a Python-installed MoleditPy environment with this plugin. Portable executab
 
 ## Usage notes
 
-Install the release ZIP through Plugin Manager. Open Babel runs in a separate Python process and is never imported into the editor. Startup and plugin-reload format discovery run without a dialog. Actual conversions retain progress and Cancel. From 2026.12.24, line notations and 2D drawings without hydrogens get a generated 3D structure with hydrogens (up to 300 heavy atoms, not optimized; the status bar says so). An import replaces the document, asks about unsaved changes first and cannot be undone.
+Install the release ZIP through Plugin Manager. Open Babel runs in a separate Python process and is never imported into the editor. Startup and plugin-reload format discovery run without a dialog. Actual conversions retain progress and Cancel. Line notations and 2D drawings without hydrogens get a generated 3D structure with hydrogens (up to 300 heavy atoms, not optimized; the status bar says so). An import replaces the document, asks about unsaved changes first and cannot be undone.
 
 The progress dialog provides **Cancel**. Conversion has a 30-second timeout and supports up to 32 MiB of input/output, 500 molecules and 10,000 atoms per molecule. Split larger files before converting.
 

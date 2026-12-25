@@ -10,7 +10,7 @@
 | 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | 選択可能な最適化手法 **PMEFF (v1.5.2)** + `Analysis ▸ Optimize with PMEFF` + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
+| メニュー位置 | 選択可能な最適化手法 **PMEFF** + `Analysis ▸ Optimize with PMEFF` + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
 | 追加の依存関係 | NumPy, RDKit |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を、MoleditPy 標準の最適化手法との比較については [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization-JP) を参照してください。
@@ -19,7 +19,7 @@
 
 ## 1. 概要
 
-PMEFF はメインアプリの **Optimize 3D** で選べる最適化手法です。"PMEFF (v1.5.2)" を選ぶと、分子のコピーをバックグラウンドで計算し、進捗とキャンセルのダイアログを表示します。最適化・単一点の結果はステータスバーに表示し、最小点チェックのみ簡潔な結果ダイアログと **Details…** からの全データ表示を利用できます。設定と金属配位ジオメトリの上書きも利用できます。
+PMEFF はメインアプリの **Optimize 3D** で選べる最適化手法です。"PMEFF" を選ぶと、分子のコピーをバックグラウンドで計算し、進捗とキャンセルのダイアログを表示します。最適化・単一点の結果はステータスバーに表示し、最小点チェックのみ簡潔な結果ダイアログと **Details…** からの全データ表示を利用できます。設定と金属配位ジオメトリの上書きも利用できます。
 
 -----
 
@@ -34,7 +34,7 @@ PMEFF はメインアプリの **Optimize 3D** で選べる最適化手法です
 - **Hydrogen bonds（水素結合、オプション）** — N/O/F/S のドナー/アクセプターに対する幾何依存の D–H···A 項：12-6 動径項 × `min(cos(∠DHA), 0)²`。180°を優先し、90°以下では水素結合補正をゼロにします。
 - **Dispersion（分散、オプション）** — LJ 項に重ねた Becke-Johnson ダンピング付き C₆/r⁶。
 
-電子効果（QEq + シールド付きクーロン）は、4配位の d⁸ 金属（Ni, Pd, Pt, Rh, Ir, Au）に平面四配位ターゲットを、6配位の d ブロック金属に八面体ターゲットを割り当てます — 自動判定が誤っている場合にこれを修正できるのが **Metal Geometry Override** テーブル（§4）です。超原子価の典型元素は、電子効果がオフでも VSEPR の形になります（2.0.2）。
+電子効果（QEq + シールド付きクーロン）は、4配位の d⁸ 金属（Ni, Pd, Pt, Rh, Ir, Au）に平面四配位ターゲットを、6配位の d ブロック金属に八面体ターゲットを割り当てます — 自動判定が誤っている場合にこれを修正できるのが **Metal Geometry Override** テーブル（§4）です。超原子価の典型元素は、電子効果がオフでも VSEPR の形になります。
 
 -----
 
@@ -80,7 +80,7 @@ PMEFF はメインアプリの **Optimize 3D** で選べる最適化手法です
 
 1. 特に金属配位が特殊な、大まかな3D構造を描画または読み込む。
 2. 必要であれば **PMEFF Metal Geometry Override...** を開き、最適化前に曖昧な金属中心の正しい配位ジオメトリを設定する。
-3. Optimize 3D の手法として "PMEFF (v1.5.2)" を選択して実行する。
+3. Optimize 3D の手法として "PMEFF" を選択して実行する。
 4. **PMEFF Minimum Check (Vibrational)** を実行し、虚数モードと残留力を確認する。モードと残留力を合わせて停留点を判断します。
 5. 必要に応じて **PMEFF Single-Point Energy** を実行し、項ごとのエネルギー内訳を確認する。
 6. クリーンアップした構造を ORCA、PySCF、Gaussian のプラグインに渡し、本格的な DFT 計算を行う。
