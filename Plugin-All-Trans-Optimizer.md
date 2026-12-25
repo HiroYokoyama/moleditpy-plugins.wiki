@@ -1,6 +1,6 @@
 # Plugin: All-Trans Optimizer
 
-**All-Trans Optimizer** is a geometric conformation utility that straightens alkyl chains, aliphatic linkers, and unbranched polymethylene segments into their extended all-trans (zigzag) planar conformations without requiring force-field energy minimization.
+**All-Trans Optimizer** is a geometric conformation utility that straightens alkyl chains, linkers and polymer segments into the extended all-trans (zigzag) conformation without force-field energy minimization.
 
 | | |
 | :--- | :--- |
@@ -17,15 +17,14 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Geometric chain straightening
+## 1. Chain straightening
 
-When molecules with long alkyl chains (e.g. fatty acids, lipids, surfactant tails, alkylated conjugated polymers) are generated via 2D-to-3D embedding or rough sketching, the carbon chains often adopt random gauche kinks, tangled coils, or folded conformations.
+2D-to-3D conversion or rough sketching often leaves long chains with gauche kinks or folds. **3D Edit ▸ All-Trans Optimizer** straightens them in one step. It needs a molecule with 3D coordinates.
 
-All-Trans Optimizer:
-- Identifies contiguous linear aliphatic carbon chains.
-- Rotates dihedral torsion angles strictly to $180^\circ$ (anti-periplanar / trans). A branch that would touch the rest of the molecule gets a staggered 60° angle instead, and a remaining close contact is reported.
-- Straightens the chains into canonical planar zigzag geometries instantly.
-- Operates purely through analytical coordinate geometry rather than stochastic minimization, completing in milliseconds even on large lipid molecules.
+- It works on rotatable (single, non-ring) backbone bonds in chains of C, N, O, P, S and Si.
+- Each dihedral is set to $180^\circ$ (trans). The longest chain is straightened first. A branch that would touch the rest of the molecule gets a staggered 60° angle instead.
+- The change is geometric only; no energy minimization is run. It can be undone.
+- If close contacts remain, a message reports the shortest one. Optimize the structure before using it.
 
 -----
 

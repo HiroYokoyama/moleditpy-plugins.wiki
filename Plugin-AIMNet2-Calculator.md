@@ -21,14 +21,14 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Features
 
-- **Tasks**: single point, geometry optimisation, harmonic frequencies, and optimisation followed by frequencies.
-- **Models**: every released AIMNet2 model — AIMNet2 (ωB97M-D3, general organic chemistry, closed shell, the default), AIMNet2-NSE (ωB97M, radicals, triplets and other open-shell species), AIMNet2-2025 (B97-3c, the recommended B97-3c model), AIMNet2-B97-3c (legacy), AIMNet2-rxn (bond breaking and transition-state regions, neutral only) and AIMNet2-Pd (B97-3c, implicit THF, palladium chemistry).
-- **Ensemble**: pick one of the four ensemble members of each model, or average all four.
+- **Tasks** (the **Task** list): single point, geometry optimisation, harmonic frequencies, and optimisation followed by frequencies.
+- **Models**: every released AIMNet2 model — AIMNet2 (ωB97M-D3, general organic chemistry, closed shell, the default), AIMNet2-NSE (ωB97M, radicals, triplets and other open-shell species), AIMNet2-2025 (B97-3c, the recommended B97-3c model), AIMNet2-B97-3c (legacy), AIMNet2-rxn (bond breaking and transition-state regions, neutral only) and AIMNet2-Pd (B97-3c, implicit THF, palladium chemistry). Energies from different models (ωB97M-D3, NSE, B97-3c, B97-3c 2025, rxn, Pd) must not be combined: compare energies only within one model.
+- **Ensemble**: pick one of the four ensemble members of each model, or average all four. The ensemble average combines energies and forces; it reports no partial charges and uses a numerical Hessian, so it is about four times slower (frequencies more than that).
 - **Properties**: total energy (eV, Hartree, kcal/mol), forces (max / RMS), and frequencies with imaginary modes marked and the zero-point energy.
 - **Atomic charges**: partial charges and the dipole from them.
-- **Optimisation**: LBFGS, BFGS or FIRE (ASE), with a live graph of the energy and the largest force per step, a step table and Cancel. The optimised coordinates go back to the editor with an undo checkpoint.
-- **Frequencies**: analytic Hessian from AIMNet2, with translations and rotations projected out.
-- **Vibrations**: as above; the stick spectrum carries approximate IR intensities from AIMNet2's atomic charges (point-charge dipole derivatives), a qualitative guide rather than a DFT IR spectrum.
+- **Optimisation**: LBFGS, BFGS or FIRE (ASE; force threshold 0.01 eV/Å and 500 steps by default), with a live graph of the energy and the largest force per step, a step table and Cancel. The optimised coordinates go back to the editor with an undo checkpoint.
+- **Frequencies**: analytic Hessian from AIMNet2, with translations and rotations projected out. Frequencies are meaningful only at a stationary point. The summary warns when the largest force is above 0.05 eV/Å; use Optimization + frequencies in that case.
+- **Vibrations**: the **Vibrations** tab lists the modes and plays the selected one. The stick spectrum carries approximate IR intensities from AIMNet2's atomic charges (point-charge dipole derivatives), a qualitative guide rather than a DFT IR spectrum.
 - **Charge and spin**: read from the molecule or set by hand. An open-shell molecule run with the default model switches to AIMNet2-NSE automatically; the other closed-shell models refuse it rather than silently computing it as closed shell.
 - **Device**: CPU, CUDA or automatic.
 - **Summary**: the energy on top and the other results in a labelled grid, with warnings highlighted and a Copy button for plain text. Calculations run on a background thread; the dialog stays responsive.
@@ -39,11 +39,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 H, B, C, N, O, F, Si, P, S, Cl, As, Se, Br, I. AIMNet2-Pd swaps As for Pd; AIMNet2-rxn supports H, C, N and O only. There are no other metals: for metal complexes use the [OrbMol Calculator](./Plugin-OrbMol-Calculator).
 
-## 3. Notes
+## 3. Environment
 
-- Energies from different models (ωB97M-D3, NSE, B97-3c, B97-3c 2025, rxn, Pd) must not be combined: compare energies only within one model.
-- Frequencies are meaningful only at a stationary point. The summary warns when the largest force is above 0.05 eV/Å; use Optimization + frequencies in that case.
-- The ensemble average combines energies and forces; it reports no partial charges and uses a numerical Hessian, so it is about four times slower (frequencies more than that).
 - `aimnet` and orb-models 0.7.0 require different versions of `nvalchemi-toolkit-ops`, so the AIMNet2 and OrbMol Calculators cannot share one Python environment with these releases.
 
 ## 4. Citation

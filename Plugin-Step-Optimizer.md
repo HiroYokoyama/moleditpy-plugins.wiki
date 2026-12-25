@@ -1,6 +1,6 @@
 # Plugin: Step Optimizer
 
-**Step Optimizer** is an interactive, step-by-step force-field optimization tool that animates each individual minimization step directly inside MoleditPy's 3D viewport, allowing visual monitoring of molecular relaxation pathways and early intervention.
+**Step Optimizer** is an interactive force-field optimizer that animates the minimization in MoleditPy's 3D view, so you can watch the structure relax and stop at any time.
 
 | | |
 | :--- | :--- |
@@ -17,30 +17,26 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Visual step-by-step minimization
+## 1. Step-by-step minimization
 
-Standard 3D optimization algorithms run behind the scenes and update the display only after completing hundreds of iterations. Step Optimizer instead exposes the inner minimization loop:
-- **Frame-by-frame animation**: Updates atom coordinates in the 3D viewport after each optimization step (or batch of steps).
-- **Observe relaxation pathways**: Watch rings unfold, steric clashes release, and hydrogen bonds form in real time.
-- **Early termination**: If the structure begins distorting toward an undesired local minimum or planar inversion, stop the calculation immediately and adjust the starting geometry.
+A normal optimization shows only the final structure. Step Optimizer redraws the 3D view while the minimization runs, so you can watch clashes release and stop early if the structure goes the wrong way. The molecule needs 3D coordinates.
 
 -----
 
-## 2. Controls and options
+## 2. Controls
 
-- **Step size and batches**: Configure how many force-field gradient steps are calculated between frame updates (e.g. 1 step, 5 steps, 10 steps).
-- **Play / Pause / Step**:
-  - **Play**: Continuously steps forward with adjustable animation playback speed.
-  - **Pause**: Halts relaxation at any point to inspect intermediate geometries.
-  - **Step**: Manually advance by exactly one iteration.
-- **Force field**: MMFF94s, MMFF94 or UFF; starts with MoleditPy's global setting.
-- **Energy display**: Displays real-time force-field potential energy ($\mathrm{kcal/mol}$) at each step.
+| Control | Notes |
+| :--- | :--- |
+| **Force Field** | MMFF94s, MMFF94 or UFF. Starts with MoleditPy's global setting |
+| **Steps per frame** | Minimization steps between redraws (1–200, default 1) |
+| **Max move/cycle (Å)** | Limits how far an atom moves between redraws (default 0.50; 0 is **Off**) |
+| **Start** | Runs until you press **Stop**; it does not stop by itself at convergence |
+| **Stop** | Stops and keeps the current structure as an undo step |
+| **Close** | Closes the dialog and keeps the current structure |
 
------
+The dialog shows the step count, the force-field energy in kcal/mol and the state.
 
-## Usage notes
-
-Optimization stops when its molecule is replaced or cleared, or when the dialog closes. **Esc** after **Stop** keeps the result.
+**Esc** during a run, or before the result is stored, restores the coordinates from the last **Start**. After **Stop**, **Esc** keeps the result. Optimization also stops when the molecule is replaced or cleared.
 
 -----
 

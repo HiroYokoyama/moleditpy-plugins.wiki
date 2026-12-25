@@ -1,6 +1,6 @@
 # Plugin: Conformational Search
 
-**Conformational Search** samples the potential energy surface of flexible molecules using RDKit's Distance Geometry with Experimental Torsion-Angle Preferences (ETKDG) method, minimizing and ranking low-energy conformers in an interactive results table with synchronized 3D preview.
+**Conformational Search** searches the conformations of flexible molecules with RDKit's ETKDG method, optimizes them with a force field and ranks them by energy, with a 3D preview.
 
 | | |
 | :--- | :--- |
@@ -17,33 +17,30 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. ETKDG sampling and force field minimization
+## 1. Sampling and minimization
 
-- **ETKDG method**: Generates diverse molecular conformers incorporating experimental torsion-angle knowledge extracted from the Cambridge Structural Database (CSD).
-- **Force field minimization**: Each generated conformer is optimized using either MMFF94 or UFF (following MoleditPy's global Optimize 3D force field setting).
-- **Conformer pool count**: User-configurable target conformer count (default: 30 conformers).
-- **Energy ranking**: Automatically calculates relative energies ($\Delta E$ in $\mathrm{kcal/mol}$) relative to the global lowest-energy conformer found.
+The plugin searches the molecule that is in the editor when you press **Run Search**. It needs 3D coordinates and should have explicit hydrogens. Molecules made of separate fragments (salts, complexes, dimers) are refused.
 
------
+| Setting | Notes |
+| :--- | :--- |
+| **Force Field** | MMFF94 or UFF. Starts from MoleditPy's global setting |
+| **Conformers** | Number of conformers to generate (1–1000, default 30) |
 
-## 2. Background execution and interactive controls
-
-- **Threaded execution**: The search algorithm runs in an independent background worker thread with a live progress bar, keeping the UI fully responsive.
-- **Stop button**: Long-running conformational searches can be halted at any time. Clicking **Stop** safely preserves and displays all conformers that have already been generated and optimized up to that point.
+Conformers are generated with ETKDG, which uses experimental torsion-angle preferences. Each is then optimized until it converges (up to 10000 steps). Large molecules take a while.
 
 -----
 
-## 3. Results table and 3D preview
+## 2. Running and stopping
 
-- **Energy-ranked table**: Displays conformer index, absolute energy, relative energy ($\Delta E$), and RMSD differences.
-- **Live 3D inspection**: Selecting any row in the table instantly updates the 3D PyVista viewport with that specific conformer.
-- **Apply to canvas**: Select the preferred low-energy conformer and apply it back to MoleditPy's active molecular model.
+The search runs in the background with a progress bar. **Stop** keeps the conformers optimized so far. It may wait for the current generation step to finish.
 
 -----
 
-## Usage notes
+## 3. Results and 3D preview
 
-The search uses the molecule selected at launch and ranks conformers by finite energies. Cancellation may wait for conformer generation to finish. Each conformer is optimized until it converges (up to 10000 steps); one that does not is listed last as "(not converged)", without a rank. Large molecules take longer than before.
+The table lists **Rank** and **Energy (kcal/mol)**, lowest first. A conformer that did not converge is listed last as "(not converged)", without a rank. Conformers with nearly equal energies are shown once; turn on **Show All Conformers (ignore energy redundancy)** to see all of them.
+
+Select a row to preview that conformer in the 3D view. **Close** keeps the previewed conformer as an undo step. **Esc** restores the geometry from before the search.
 
 -----
 

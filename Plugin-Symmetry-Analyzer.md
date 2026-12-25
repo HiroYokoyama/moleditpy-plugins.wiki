@@ -1,6 +1,6 @@
 # Plugin: Symmetry Analyzer
 
-**Symmetry Analyzer** detects molecular point-group symmetry using `pymatgen` and symmetrizes slightly distorted 3D molecular structures to their exact mathematical point group geometry.
+**Symmetry Analyzer** finds the point group of a molecule with `pymatgen` and symmetrizes slightly distorted 3D structures to that group.
 
 | | |
 | :--- | :--- |
@@ -11,31 +11,28 @@
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `3D Edit ▸ Symmetrize...` |
-| Extra dependencies | `pymatgen` (for PointGroupAnalyzer routines) |
+| Extra dependencies | `pymatgen` (`pip install pymatgen`) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Point group perception
+## 1. Point group analysis
 
-- **Schoenflies symbol identification**: Analyzes atomic coordinates and inertia tensors to detect point groups ($C_1, C_s, C_i, C_n, C_{nv}, C_{nh}, D_n, D_{nd}, D_{nh}, T_d, O_h, I_h$, etc.).
-- **Symmetry tolerance slider**: Interactive tolerance threshold parameter ($\mathrm{\AA}$) to detect approximate symmetry in structures optimized without strict symmetry constraints.
-- **Symmetry operations breakdown**: Lists identified symmetry elements (rotation axes $C_n$, mirror planes $\sigma$, inversion center $i$, improper axes $S_n$).
+Open **3D Edit ▸ Symmetrize...** with a molecule that has 3D coordinates and only real elements.
 
------
-
-## 2. Structure symmetrization
-
-- **Coordinate projection**: Projects atomic coordinates onto the exact symmetry subspaces of the detected point group, averaging equivalent bond lengths and angles.
-- **Pre-DFT preparation**: Essential for quantum chemistry programs (Gaussian, ORCA, GAMESS, PySCF) that exploit Abelian and non-Abelian symmetry to accelerate SCF iterations and assign irreducible representations to molecular orbitals.
-- **Interactive apply**: Preview symmetrized coordinate diffs before committing the changes to MoleditPy's main 3D canvas.
+1. Set **Min Tol (Å)** (default 0.01) and **Max Tol (Å)** (default 0.5). The plugin tests tolerances in this range. Above about 0.7 Å, distinct atoms merge and the results are not meaningful.
+2. Press **Analyze (Scan)**. The button becomes **Stop** during the scan; stopping still reports what was found.
+3. **Likely Point Groups** lists each group with the tolerance range that gives it, such as $C_{2v}$ or $T_d$. A nearly symmetric structure shows its higher group at looser tolerances.
+4. **Symmetry Operations** lists the operations of the selected group. Select one or more to draw the axes, planes or inversion center in the 3D view. **Operation Details** shows the matrix.
 
 -----
 
-## Usage notes
+## 2. Symmetrizing the structure
 
-Analysis requires real elements and finite coordinates. Rotation orders include repeated applications of each symmetry rotation. Scan cancellation may wait for the backend to finish.
+Select a group and press **Symmetrize Detected**. The atoms are averaged over the group's operations, and the result can be undone. There is no preview. Symmetrizing before a quantum chemistry calculation lets the program use the symmetry.
+
+If you change the molecule after a scan, run **Analyze (Scan)** again. If some atoms cannot be matched to a symmetry partner, the plugin asks before applying, because the result may scramble the geometry.
 
 -----
 

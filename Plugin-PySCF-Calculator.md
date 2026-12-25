@@ -43,7 +43,7 @@ The dialog has two tabs — **Calculation**, where you configure and run a job o
 | Basis Set | Pople (STO-3G through 6-311++G(3df,3pd)), Dunning cc-pVDZ/TZ/QZ/5Z and aug- variants, Karlsruhe def2-SVP/TZVP/QZVP/TZVPP/QZVPP, minimally-augmented "ma-" def2 variants, LANL2DZ |
 | Solvent | None (Vacuum), Water, Ethanol, Methanol, Acetone, THF, Chloroform, Dichloromethane, Toluene, Benzene — ddCOSMO, applied to every job type |
 | Dispersion | None, D3(BJ), D3(zero), D4 (needs `pyscf-dispersion`; not combined with ωB97X-V/ωB97M-V, which include VV10) |
-| Charge / Spin Multiplicity | Charge -5..5, Multiplicity Singlet..Sextet; **Auto Detect** button fills both from the loaded molecule (and runs automatically ~100&nbsp;ms after the dialog opens if a molecule is already loaded; this automatic run keeps a UKS/UHF you chose) |
+| Charge / Spin Multiplicity | Charge -5..5, Multiplicity Singlet..Sextet; **Auto Detect** button fills both from the loaded molecule (also runs when the dialog opens with a molecule loaded; that automatic run keeps a UKS/UHF you chose) |
 | Max Threads / Max Memory | 0 (auto) up to 64 threads; 500–256000&nbsp;MB |
 | Enable Symmetry / Break Initial Guess Symmetry | Checkboxes — the first uses the point group (input orientation is kept); the second starts a closed-shell UHF/UKS from a spin-broken guess (singlet diradicals, antiferromagnetic coupling) |
 | Max SCF Cycles | 1–2000, default 100 |
@@ -51,27 +51,29 @@ The dialog has two tabs — **Calculation**, where you configure and run a job o
 | DFT Grid Level | 0–9, default 3 |
 | Output Dir | Defaults to `~/PySCF_Results`, with a Browse button |
 
-Open-shell RHF/RKS jobs switch to UHF/UKS automatically. **Save as Default** persists the current settings as the starting point for future sessions (every option is also saved with the project). **Run Calculation** / **Stop** control a background worker thread; an indeterminate progress bar and a log pane update live. Everything a job reports — PySCF's output, its C libraries' output and the plugin's summaries — is also written to the job's `pyscf.out`.
+Open-shell RHF/RKS jobs switch to UHF/UKS automatically. **Save as Default** persists the current settings as the starting point for future sessions (every option is also saved with the project). **Run Calculation** starts the job in the background, with a progress bar and a live log. **Stop** cancels it; it may wait until the current PySCF routine finishes. Everything a job reports — PySCF's output, its C libraries' output and the plugin's summaries — is also written to the job's `pyscf.out`.
 
-Each job also writes `pyscf_input.py` (a standalone script reproducing its SCF) and logs the dipole moment and Mulliken charges. Frequency jobs check the number of imaginary modes against the job — none for a minimum, exactly one for a transition state — and warn otherwise; an SCF that does not converge is reported for every job type.
+Each job also writes `pyscf_input.py` (a standalone script reproducing its SCF) and logs the dipole moment and Mulliken charges. Frequency jobs check the number of imaginary modes against the job — none for a minimum, exactly one for a transition state — and warn otherwise; an SCF that does not converge is reported for every job type. With an open-shell reference (UHF/UKS, ROHF/ROKS) the TDDFT table says that the spin of the states is not determined, because triplets appear among the singlets.
 
 ### 2.1 Scan Configuration dialog
 
-For the two scan job types, **Configure Scan** opens a dialog that asks you to click 2, 3, or 4 atoms in the 3D viewer — the count determines whether the scan coordinate is a bond, angle, or dihedral (detected automatically). It shows the current selection, coordinate type, and current value, plus Start/End/Steps fields (default 10 steps). It temporarily switches the main window into measurement-selection mode and polls the 3D selection every 200&nbsp;ms so the preview stays live, restoring the previous mode when closed.
+For the two scan job types, **Configure Scan** opens a dialog that asks you to click 2, 3, or 4 atoms in the 3D viewer — the count determines whether the scan coordinate is a bond, angle, or dihedral (detected automatically). It shows the current selection, coordinate type, and current value, plus Start/End/Steps fields (default 10 steps). While it is open, the main window is in measurement-selection mode and the preview follows your selection. The previous mode is restored when you close it.
 
 -----
 
 ## 3. Visualization tab
 
 - **Result Folder** — read-only path plus **Load Result Folder...**, which auto-detects either a checkpoint-based result (`pyscf.chk` / `checkpoint.chk`) or a scan result folder (`scan_results.csv` + `scan_trajectory.xyz`).
-- **Load Optimized Structure** — pulls the optimized geometry back into the main 2D/3D editor (shown only for optimizations).
+- **Load Optimized Structure** — pulls the optimized geometry back into the main 2D/3D editor (enabled only for optimizations). A stopped, failed or unconverged optimization does not replace the structure in the editor by itself; use this button to load it.
 - **Post-Calculation Analysis** group: an auto-populated list of orbitals/properties (occupied/virtual MOs, HOMO/LUMO, density options), a manual MO-index entry for custom orbitals, **Generate & Visualize Selected** (builds cube files on demand), **Show Orbital Energy Diagram**, and **Show Thermodynamic Properties** (enabled only after a Frequency job).
 - **Visualization Controls** (for MO/density cubes): isovalue (0.0001–10.0, default 0.04), separate positive/negative color pickers, and an opacity slider (default 40%).
 - **ESP Mapping Controls** (shown only for mapped/ESP surfaces): surface isovalue (default 0.004), min/max color-range with a **Fit** button (auto-fits to the surface's value distribution), a colormap dropdown (jet, jet_r, bwr, bwr_r, seismic, seismic_r, coolwarm, coolwarm_r, viridis, viridis_r — default jet_r), and opacity.
 
+If the molecule was moved or replaced after the calculation, drawing a surface over it is reported in the log and the status bar.
+
 ### 3.1 Orbital Energy Diagram
 
-An interactive HOMO/LUMO energy-level plot: click a level to generate (if needed) and visualize its cube in 3D, drag to zoom, scroll to pan, double-click to reset the view to the HOMO–LUMO gap, toggle eV/Hartree units, and **Save to PNG** (auto-hides the UI chrome for a clean figure).
+An interactive HOMO/LUMO energy-level plot: click a level to generate (if needed) and visualize its cube in 3D, drag to zoom, scroll to pan, double-click to reset the view to the HOMO–LUMO gap, toggle eV/Hartree units, and **Save PNG** (hides the UI chrome for a clean figure).
 
 ### 3.2 Thermodynamic Properties dialog
 
@@ -86,14 +88,6 @@ A separate window (enabled after Frequency-type jobs) showing a table of thermoc
 3. Run Calculation — watch the log and progress bar, or Stop if needed.
 4. The dialog switches to the Visualization tab automatically on completion (or Load Result Folder to reopen a past job).
 5. Select orbitals/properties and Generate & Visualize; tune isovalue/colors/opacity or ESP colormap/range; open the Orbital Energy Diagram or Thermodynamic Properties as needed.
-
------
-
-## Usage notes
-
-Calculation and scan cancellation may wait for native routines to finish. Geometry imports use the selected import policy. Broken-symmetry initialization and TDDFT state counts are saved with the settings; each calculation has its own output folder.
-
-With an open-shell reference (UHF/UKS, ROHF/ROKS) the TDDFT table says that the spin of the states is not determined: triplets appear among the singlets. A surface drawn over a molecule that was moved or replaced since the calculation is reported in the log and the status bar. A stopped, failed or unconverged optimization is loaded without replacing the structure in the editor; **Load Optimized Structure** still does.
 
 -----
 

@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Analysis ▸ Strain Homodesmotic Reaction Generator` |
+| Menu location | `Analysis ▸ Homodesmotic Reaction (Strain Homodesmotic Reaction Generator)` |
 | Extra dependencies | `numpy`, `scipy` |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -24,17 +24,17 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Environments**: ketones, aldehydes, carboxylic acids, esters, amides and ureas, primary, secondary and tertiary amines, ethers and extended alkanes are detected and balanced.
 - **MILP**: SciPy finds the optimal set of balance species. If no exact solution exists, the unresolved draft is reported; there is no silent elemental fallback.
 - **One molecule, one species**: species are compared by canonical SMILES, so the same molecule written two ways cancels across the arrow. Reports still quote your SMILES as typed.
-- **Your own species**: add balance species, mark one **Required**, override the reference molecule proposed for an environment, or exclude a species you cannot compute. The reaction type is re-derived from the resulting equation, so a substitution that breaks the balance is reported as broken.
+- **Your own species**: add balance species, mark one **Required**, override the reference molecule proposed for an environment, or exclude a species you cannot compute. The reaction type is re-derived from the resulting equation, so a substitution that breaks the balance is reported as broken. Your entries are saved in the project file.
 - **Test Equation**: type or paste any reaction (a line copied from the report works) and have it graded by the same classifier; charge must balance as well as atoms. "Hypohomodesmotic" means that the carbon groups match but the types of the C-C bonds do not, so the energy can also contain a change in conjugation.
-- **One table** holds the whole draft: references, balance species and your entries. Sort by any column, load a species back into MoleditPy, and export as CSV, HTML or TXT. The HTML keeps the colour coding (target and reference cores, balancing cores, added species, your species, unresolved species). Loading a species asks whether to replace the open molecule or to add it beside; the report names alkenes without an E or Z label.
+- **One table** holds the whole draft: references, balance species and your entries. Sort by any column, press **Load Species** to open a species in MoleditPy, and press **Export Analysis** to save HTML, CSV or TXT. The HTML keeps the colour coding (target and reference cores, balancing cores, added species, your species, unresolved species). If a molecule is open, loading a species asks whether to replace it or to add the species beside it. The report names alkenes with no E or Z isomer chosen.
 
 -----
 
 ## 2. Typical workflow
 
-1. Open or draw the molecule and choose `Analysis ▸ Strain Homodesmotic Reaction Generator`.
+1. Open or draw the molecule and choose `Analysis ▸ Homodesmotic Reaction (Strain Homodesmotic Reaction Generator)`.
 2. Click **Analyze** and review the detected environments, the balance species and any unresolved entries.
-3. To use different molecules, press **Add Species...** (a balance species, optionally **Required**, or a reference-molecule override). **Edit Selected...** and **Remove Selected** also work on the solver's own rows: substitute a reference, adopt or exclude a chosen species, or lift an exclusion.
+3. To use different molecules, press **Add Species...** (a balance species, optionally **Required**, or a reference-molecule override). **Edit Selected...** and **Remove Selected** also work on the solver's own rows: substitute a reference, adopt or exclude a chosen species, or lift an exclusion. **Reset to Defaults** clears all your entries.
 4. Press **Analyze** again to apply the staged changes; the **Source** column shows where each row came from, including requests that could not be honoured.
 5. Export the report, and compute the energies of every species before using the equation.
 

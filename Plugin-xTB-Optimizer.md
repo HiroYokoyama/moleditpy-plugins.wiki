@@ -1,6 +1,6 @@
 # Plugin: xTB Optimizer
 
-**xTB Optimizer** performs quantum semi-empirical geometry optimizations using Grimme's extended tight-binding (xTB) methods (GFN2-xTB and GFN1-xTB) via the Python `tblite` library and ASE, executed asynchronously on a background thread.
+**xTB Optimizer** performs semi-empirical geometry optimizations using Grimme's extended tight-binding (xTB) methods (GFN2-xTB and GFN1-xTB) with the Python `tblite` library and ASE.
 
 | | |
 | :--- | :--- |
@@ -17,40 +17,39 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Semi-empirical tight-binding methods
+## 1. Settings
 
-Provides fast, quantum-mechanical geometry optimization beyond classical force fields:
-- **GFN2-xTB**: The default robust semi-empirical method incorporating anisotropic multipole electrostatics and D4 dispersion correction, accurate for broad organic and organometallic chemistries.
-- **GFN1-xTB**: Earlier GFN parametrization, useful for comparative studies.
-- **Charge and spin multiplicity**: Automatically determined from the RDKit molecular graph or user-specified.
-- **Electronic temperature**: Adjustable Fermi smearing temperature (default 300 K).
+| Setting | Default | Notes |
+| :--- | :--- | :--- |
+| **Method** | GFN2-xTB | GFN2-xTB includes multipole electrostatics and D4 dispersion. GFN1-xTB is the earlier parametrization, useful for comparison |
+| **Read charge and spin from the molecule** | On | Turn it off to set **Charge** and **Spin multiplicity** by hand |
+| **Force threshold (eV/Å)** | 0.05 | The optimization has converged when the largest atomic force is below this |
+| **Max steps** | 500 | Maximum number of LBFGS steps |
 
------
-
-## 2. Background execution and responsive UI
-
-- **Threaded optimization**: Geometry minimization runs on a dedicated background thread, preventing UI lockup during multi-step optimizations.
-- **Live energy tracking**: Displays step-by-step electronic energy and maximum force convergence metrics.
-- **Cancelable**: Stop button allows aborting long-running optimizations while retaining the lowest-energy intermediate geometry found so far.
+The molecule needs 3D coordinates and explicit hydrogens. Dummy atoms (`*`) are not accepted. XYZ files with metals, loaded without the chemistry check, can be optimized.
 
 -----
 
-## 3. Windows installation notes
+## 2. Running an optimization
 
-While `tblite-python` currently lacks prebuilt wheels on PyPI for Windows, precompiled binaries are available via Conda/Mamba:
+Press **Run**. The optimization runs in the background, and the dialog shows the energy and maximum force at each step, plus a log.
+
+When it finishes, the optimized coordinates are written back to the molecule as an undo step. If it reaches **Max steps** without converging, the last coordinates are still written back; press **Run** again to continue. If you loaded another molecule in the meantime, the result is discarded.
+
+**Cancel** stops the run at the next step and leaves the molecule unchanged. The current calculation step has to finish first.
+
+-----
+
+## 3. Installation notes
+
+PyPI has no Windows wheels for `tblite`, so install it from conda-forge:
 ```bash
 conda install -c conda-forge tblite-python ase
 ```
-On Linux and macOS, standard pip installation is supported:
+On Linux and macOS, you can also use pip:
 ```bash
 pip install tblite ase
 ```
-
------
-
-## Usage notes
-
-Use **Cancel** to request a stop. A backend calculation may finish before cancellation takes effect; the dialog shows the cancellation status while waiting. XYZ files with metals or dummy atoms, loaded without the chemistry check, can be optimized too.
 
 -----
 

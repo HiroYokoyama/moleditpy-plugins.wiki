@@ -1,6 +1,6 @@
 # Plugin: Complex Molecule Untangler
 
-**Complex Molecule Untangler** uses a stochastic Monte Carlo algorithm to resolve severe steric clashes, atomic overlaps, and collapsed coordinate topologies in highly congested or poorly initialized 3D molecular structures.
+**Complex Molecule Untangler** uses a Monte Carlo search over bond rotations to relieve steric clashes in crowded or poorly built 3D structures.
 
 | | |
 | :--- | :--- |
@@ -10,37 +10,35 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ Complex Molecule Untangler...` |
+| Menu location | `Plugin ▸ Complex Molecule Untangler` |
 | Extra dependencies | None (uses RDKit from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Problem: Severe steric clashes and force field failure
+## 1. What it does
 
-When structures are imported from legacy files, generated from rough 2D sketches, or created by pasting multiple fragments, atoms may accidentally sit directly on top of each other ($r < 0.5\ \mathrm{\AA}$).
-In such collapsed geometries:
-- Classical gradient-based optimizers (MMFF94, UFF) divide by zero or encounter extreme van der Waals repulsive gradients ($\sim r^{-12}$), causing coordinate explosions or failed embedding.
-- Quantum DFT codes fail to achieve SCF convergence.
+Rough sketches and 2D-to-3D conversion can leave parts of a flexible molecule pushed into each other. The Untangler looks for better rotations about its single bonds, giving a better starting geometry for force-field or DFT optimization.
 
 -----
 
-## 2. Monte Carlo untangling algorithm
+## 2. How to use it
 
-Complex Molecule Untangler resolves clashes using stochastic sampling:
-- Evaluates interatomic distance matrices across non-bonded atom pairs.
-- Perturbs overlapping fragments via random rotatable-bond torsions and rigid-body fragment displacements.
-- Accepts moves that reduce van der Waals overlap penalties, gently pulling tangled rings, catenanes, and congested cages apart.
-- Restores a clean, clash-free starting geometry ready for normal force-field or DFT minimization.
+1. Load a molecule with 3D coordinates.
+2. Choose **Plugin ▸ Complex Molecule Untangler**.
+3. Set **Force Field** (MMFF94 or UFF; starts from MoleditPy's global setting) and **Max Iterations** (100–10000, default 500).
+4. Press **Untangle Molecule**.
+
+Each iteration turns one random bond to a random angle and keeps the change only if the force-field energy goes down. A short optimization follows. The result can be undone and reports the final energy as "Final Score". It is discarded if you change the molecule during the run.
+
+If MMFF94 has no parameters for the molecule, choose UFF.
 
 -----
 
-## 3. When to use
+## 3. Limits
 
-- After pasting two molecules that ended up in the same spatial volume.
-- When 2D-to-3D conversion produces tangled macrocycles or knotted polymers.
-- When standard **Optimize 3D** fails with coordinate errors or produces distorted rings.
+Only rotatable bonds are turned. Ring bonds, and amide, ester and amidine bonds, stay as they are. Separate molecules that overlap are not moved apart, and knotted or interlocked rings cannot be undone this way. The search is random, so results differ between runs.
 
 -----
 
