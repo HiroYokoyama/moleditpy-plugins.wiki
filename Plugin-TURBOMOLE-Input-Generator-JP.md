@@ -10,7 +10,7 @@
 | 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | `File ▸ Export ▸ TURBOMOLE Input...` |
+| メニュー位置 | `File ▸ Export ▸ TURBOMOLE Input...` + Plugins menu |
 | 追加の依存関係 | なし（TURBOMOLE は入力の実行にだけ必要） |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
@@ -29,7 +29,7 @@
 
 プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。
 
-`coord` はボーア単位なので、オングストロームから変換します。このバージョンは実際の TURBOMOLE で実行して確かめていません。最初の計算では、出力の結合長をエディタと比べてから使ってください。Kr より重い元素では def2 基底が ECP を使うので、`$closed shells` の占有を確認してください。
+`coord` はボーア単位なので、オングストロームから変換します。このプラグインは実際の TURBOMOLE で実行して確かめていません。最初の計算では、出力の結合長をエディタと比べてから使ってください。Kr より重い元素では def2 基底が ECP を使うので、`$closed shells` の占有を確認してください。
 
 -----
 
@@ -37,7 +37,17 @@
 
 1. 分子を読み込むか描き、`File ▸ Export ▸ TURBOMOLE Input...` を開きます。
 2. 手法・基底関数・ジョブを選び、`control` と `coord` のプレビューを確認します。
-3. ジョブディレクトリを保存します。ジョブの種類は実行するプログラムで決まります：一点計算は `dscf` または `ridft`、最適化は `jobex`（`-ri`）、振動数は `aoforce`、SCF のあとに `ricc2` や `escf`。RI-MP2 と CC2 の構造最適化には `jobex -level cc2` が必要です。RI-MP2 と CC2 の振動数には `ricc2` と、続けて `NumForce -central -level cc2` が必要です（コマンドはウィンドウに表示されます）。既存の `control` や `coord` を置き換える前には確認します。
+3. **Save Job Directory...** で、選んだフォルダーに `coord` と `control` を書きます。既存のファイルを置き換える前には確認します。
+4. ジョブに応じたプログラムを実行します。コマンドはウィンドウに表示されます。
+
+| ジョブ | 実行するもの |
+| :--- | :--- |
+| 一点計算 | `dscf`（RI では `ridft`） |
+| 構造最適化 | `jobex`（RI では `jobex -ri`） |
+| 振動数 | SCF のあと `aoforce` |
+| RI-MP2 / CC2 の構造最適化 | `jobex -level cc2` |
+| RI-MP2 / CC2 の振動数 | SCF、`ricc2`、続けて `NumForce -central -level cc2` |
+| 電子相関・励起状態 | SCF のあと `ricc2` または `escf` |
 
 -----
 

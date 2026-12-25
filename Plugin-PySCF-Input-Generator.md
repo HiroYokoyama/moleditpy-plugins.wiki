@@ -1,6 +1,6 @@
 # Plugin: PySCF Input Generator
 
-**PySCF Input Generator** writes standalone, executable Python scripts for the [PySCF](https://pyscf.org/) (Python-based Simulations of Chemistry Framework) package from molecular geometries in MoleditPy, configuring Hartree-Fock, DFT, and post-HF electron correlation methods.
+**PySCF Input Generator** writes standalone, executable Python scripts for the [PySCF](https://pyscf.org/) (Python-based Simulations of Chemistry Framework) package from the molecule in MoleditPy, for Hartree-Fock, DFT and post-HF calculations. It does not run them: run the script wherever PySCF is installed, such as a cluster. To run PySCF inside MoleditPy, use [PySCF Calculator](./Plugin-PySCF-Calculator).
 
 | | |
 | :--- | :--- |
@@ -10,51 +10,38 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ PySCF Input Generator...` |
+| Menu location | `Plugin ▸ PySCF Input Generator...` |
 | Extra dependencies | None (uses RDKit, PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Role: Script generation vs. in-app calculation
+## 1. Settings
 
-- **Standalone Python script**: Rather than executing calculations inside MoleditPy (which the companion [PySCF Calculator](./Plugin-PySCF-Calculator) plugin does), this generator writes a self-contained `.py` script that can be transferred and executed on remote clusters, compute nodes, or Linux environments where PySCF is installed.
-- **Run anywhere**: The generated script imports `pyscf`, defines the molecule with Cartesian coordinates, builds the SCF/DFT object, runs the kernel, and prints energy and orbital diagnostics.
+- **Category**: Hartree-Fock, DFT or Post-HF (MP2, CCSD, CCSD(T)).
+- **Functional (DFT)**: B3LYP, PBE, BP86, BLYP, PW91, PBE0, B3PW91, HSE06, TPSS, TPSSh, SCAN, r2SCAN, M06-L, M06, M06-2X, M11, ωB97X-V, ωB97M-V, CAM-B3LYP, LRC-ωPBE, LRC-ωPBEh, LDA, SVWN.
+- **Reference**: RHF, UHF or ROHF for Hartree-Fock and post-HF; RKS, UKS or ROKS for DFT. For an open shell, RHF and RKS are written as UHF and UKS.
+- **Basis Set**: Pople, cc-pVXZ, aug-cc-pVXZ, def2, ma-def2 and LANL2DZ sets. ECPs are written for def2 sets beyond Kr and for LANL2DZ beyond Ne.
+- **Charge and multiplicity** are taken from the molecule. **Use Symmetry** is off by default.
+- **Calculation options**: memory (MB, default 4000), threads (0 = automatic), SCF cycles, DFT grid level and SCF tolerance.
+- **Solvent (ddCOSMO)**: water, ethanol, methanol, acetone, THF, chloroform, dichloromethane, toluene or benzene.
+- **Dispersion**: D3(BJ), D3(zero) or D4, for HF and DFT only, and not with the VV10 functionals (ωB97X-V, ωB97M-V). The script then needs `pyscf-dispersion`.
 
------
-
-## 2. Supported quantum-chemical methods
-
-- **Hartree-Fock (HF)**: RHF (closed shell), UHF (unrestricted open shell), and ROHF (restricted open shell).
-- **Density Functional Theory (DFT)**: Kohn-Sham DFT supporting standard functionals including B3LYP, PBE, PBE0, BLYP, BP86, CAM-B3LYP, and $\omega\mathrm{B97X-D}$.
-- **Post-Hartree-Fock Correlation**:
-  - **MP2**: Second-order Møller-Plesset perturbation theory.
-  - **CCSD**: Coupled-Cluster with Singles and Doubles.
-  - **CCSD(T)**: Coupled-Cluster with Singles, Doubles, and perturbative Triples.
-  - References: RHF, UHF, or ROHF reference states.
-- **Basis sets**: Pople sets (6-31G, 6-31G(d), 6-311G(d,p)), Dunning correlation-consistent sets (cc-pVDZ, cc-pVTZ, aug-cc-pVDZ), and def2 sets (def2-SVP, def2-TZVP).
+The script writes a checkpoint file named after the script and stops with an error if the SCF or CCSD does not converge. It prints only the CCSD(T) energies; add your own `print` lines for other results. Geometry optimization is not offered.
 
 -----
 
-## 3. Molecule definition and options
+## 2. Preview, presets and saving
 
-- **Charge and spin**: Automatic deduction of molecular charge and spin multiplicity from RDKit.
-- **Solvation models**: Optional inclusion of ddCOSMO implicit solvent blocks.
-- **Geometry optimization**: Optional geometry-optimization integration within the output script.
-- **Presets and preview**: Real-time syntax preview of the generated Python script and user preset storage. No preset is applied when the dialog opens; choose one from the list.
-
------
-
-## Usage notes
-
-Choose RHF, UHF, ROHF, RKS, UKS or ROKS as the HF/DFT reference. Memory, thread count, SCF cycles, grid level and convergence tolerance are editable. Generated scripts check charge/spin compatibility.
-
-With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It saves the script (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
+- The preview is editable Python. Changing a setting or pressing **Reset/Refresh Preview** rebuilds it, so edit by hand last.
+- **Save New...** stores the method, basis and calculation options under a name; **Delete** removes a preset. No preset is applied when the dialog opens.
+- **Save Python Script...** suggests `<open file name>_pyscf.py`, or `pyscf_job.py`.
+- With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** saves the script if needed, hands it to Job Manager and closes the dialog.
 
 -----
 
-## 4. See also
+## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: PySCF Calculator](./Plugin-PySCF-Calculator) — run PySCF calculations directly inside MoleditPy

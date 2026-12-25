@@ -1,6 +1,6 @@
 # Plugin: Psi4 Input Generator
 
-**Psi4 Input Generator** generates structured input decks (`.in`) for the open-source quantum chemistry package [Psi4](https://psicode.org/) directly from 3D molecular structures in MoleditPy.
+**Psi4 Input Generator** writes input files (`.dat` or `.in`) for the open-source quantum chemistry package [Psi4](https://psicode.org/) from the molecule in MoleditPy.
 
 | | |
 | :--- | :--- |
@@ -10,53 +10,36 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ Psi4 Input Generator...` |
+| Menu location | `Plugin ▸ Psi4 Input Generator...` |
 | Extra dependencies | None (uses RDKit, PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Tasks and quantum methods
+## 1. Settings
 
-- **Task directives**:
-  - `energy('method')`: Single-point energy calculation.
-  - `optimize('method')`: Equilibrium molecular geometry optimization.
-  - `frequency('method')`: Harmonic vibrational frequencies, IR intensities, and thermochemistry.
-  - `gradient('method')`: First derivatives of potential energy.
-- **Methods**:
-  - **Hartree-Fock & DFT**: HF, B3LYP, PBE, PBE0, B97-D, $\omega\mathrm{B97X-D}$, M06-2X, revPBE-D3.
-  - **Post-HF Wavefunction Methods**: MP2, SCS-MP2, DF-MP2, CCSD, CCSD(T).
-  - **SAPT (Symmetry-Adapted Perturbation Theory)**: SAPT0 for non-covalent interaction energy decomposition.
-- **Reference wavefunctions**: Auto-selects or allows explicit choice of `rhf`, `uhf`, `rohf`, `rks`, or `uks` based on molecular open-shell status.
+- **Task**: `energy`, `optimize`, `frequency` or `gradient`.
+- **Method**: scf (Hartree-Fock), b3lyp (default), pbe, mp2, ccsd(t), wB97X-D, m06-2x.
+- **Basis Set**: cc-pVDZ, cc-pVTZ, aug-cc-pVDZ, def2-SVP (default), def2-TZVP, 6-31G*, 6-311G**.
+- **Reference**: rhf, uhf, rohf, rks or uks. It follows the method and multiplicity. An open-shell job needs uhf, rohf or uks; scf, mp2 and ccsd(t) need rhf, uhf or rohf.
+- **Charge and multiplicity** are taken from the molecule.
+- **Memory** (GB) and **Threads**.
+
+The input has a `molecule` block in Ångström, a `set` block with the basis and reference, and the task line. It sends the output to `<file name>.out`. For other options, such as `scf_type df`, add them to `set` in the preview.
 
 -----
 
-## 2. Basis sets and memory allocation
+## 2. Preview, presets and saving
 
-- **Basis sets**: Pre-configured standard basis sets including Dunning sets (`cc-pVDZ`, `cc-pVTZ`, `aug-cc-pVDZ`), Pople split-valence sets (`6-31G(d)`, `6-311+G(d,p)`), and Karlsruhe def2 sets (`def2-SVP`, `def2-TZVP`).
-- **Memory & Threads**: Direct control over `memory` directives (e.g. `memory 8 GB`) and OpenMP thread settings (`set_num_threads(n)`).
-
------
-
-## 3. Molecule syntax and presets
-
-- **`molecule {...}` block**: Formats standard Psi4 molecular geometry blocks including explicit charge, spin multiplicity, and Cartesian coordinates in Angstroms or Bohrs.
-- **`set {...}` block**: Appends global configuration options (e.g. `scf_type df`, `guess sad`, `e_convergence 1e-8`).
-- **User presets**: Save and reload custom calculation templates. No preset is applied when the dialog opens; choose one from the list.
-- **Live preview**: Interactive syntax preview pane.
+- The preview is editable. Changing a setting or pressing **Reset/Refresh Preview** rebuilds it, so edit by hand last.
+- **Save New...** stores the task, method, basis, reference, memory and threads under a name; **Delete** removes a preset. No preset is applied when the dialog opens.
+- **Save Input File...** suggests the open file's name with `.dat`, or `psi4_job.dat`.
+- With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** saves the file if needed, hands it to Job Manager and closes the dialog.
 
 -----
 
-## Usage notes
-
-Choose an open-shell reference for open-shell jobs. HF and correlated methods require an HF reference. Export checks method/reference compatibility and uses the selected output destination.
-
-With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It saves the input file (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
-
------
-
-## 4. See also
+## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: PySCF Input Generator](./Plugin-PySCF-Input-Generator) — PySCF script generator

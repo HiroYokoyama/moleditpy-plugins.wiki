@@ -1,6 +1,6 @@
 # Plugin: MOPAC Input Generator
 
-**MOPAC Input Generator** prepares input files (`.mop` / `.dat`) for [MOPAC](http://openmopac.net/) semi-empirical calculations from 3D molecular structures in MoleditPy, featuring task templates, keyword management, and live input preview.
+**MOPAC Input Generator** prepares input files (`.mop` / `.dat`) for [MOPAC](http://openmopac.net/) semi-empirical calculations from the molecule in MoleditPy, with task templates, a keyword line, presets and an editable preview.
 
 | | |
 | :--- | :--- |
@@ -10,39 +10,30 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ MOPAC Input Generator...` |
+| Menu location | `Plugin ▸ MOPAC Input Generator...` |
 | Extra dependencies | None (uses RDKit, PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Features and templates
+## 1. Settings
 
-- **Semi-empirical Hamiltonians**: Select from standard semi-empirical methods, including PM7, PM6-D3H4, PM6, PM3, AM1, RM1, and MNDO.
-- **Task templates**:
-  - **Single Point Energy**: `1SCF` single-point calculation.
-  - **Geometry Optimization**: Standard BFGS or EF eigenvector following optimization.
-  - **Vibrational Frequency Analysis**: `FORCE` keyword calculation to compute IR spectra and thermodynamic properties.
-  - **Transition State Search**: `TS` saddle-point optimization.
-  - **Thermochemistry**: Calculate zero-point energy, enthalpy, and free energies.
-- **Charge and spin multiplicity**: Automatically calculates total molecular charge and spin multiplicity from the current RDKit molecule, formatting corresponding `CHARGE=n` and `SINGLET`/`DOUBLET`/`TRIPLET`/`MS=n` keywords.
+- **Template**: fills the keyword line with a starting point. Choose Optimization (PM7, PM6 or AM1), Single Point (PM7, `1SCF`), Thermodynamics (PM7) or Transition State (PM7 `TS`).
+- **Keywords**: the first line, `PM7 PRECISE` by default. Type any other method or MOPAC keyword here, for example `PM6-D3H4`, `EPS=78.4` (COSMO solvent) or `GEO-OK`.
+- **Disable Symmetry (NOSYM)**, plus the **Title** and **Comment** lines.
+- **Charge and multiplicity** are taken from the molecule. Set them with their own controls: they replace any `CHARGE`, `MS` or spin-state words in the keyword line. An open shell gets `UHF` unless you give `UHF`, `RHF` or `C.I.` yourself. High-spin `RHF` needs `C.I.`, and `UHF` cannot be combined with `RHF` or `C.I.`.
+
+The thermochemistry template writes two jobs: a `PM7 PRECISE` optimization, then `PM7 PRECISE OLDGEO FORCE THERMO` on its result.
 
 -----
 
-## 2. Keyword controls and presets
+## 2. Preview, presets and saving
 
-- **Custom keywords**: Free-text line to append site-specific or advanced MOPAC keywords (e.g. `EPS=78.4` for COSMO solvent models, `PULAY`, `GEO-OK`).
-- **Preset management**: Save frequently used combinations of methods, keywords, and title blocks as named user presets, or delete outdated presets. No preset is applied when the dialog opens; choose one from the list.
-- **Live preview**: Real-time syntax-highlighted preview of the complete three-line header and Cartesian coordinates block before saving to disk.
-
------
-
-## Usage notes
-
-The thermochemistry template writes two jobs: a PM7 optimization, then `PM7 PRECISE OLDGEO FORCE THERMO` on its result. A preset saved with the old `PM7 FORCE THERMO` keeps it. Set charge and spin through their controls. UHF/RHF/C.I. keywords must be compatible; high-spin RHF requires explicit C.I./open-shell settings.
-
-With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It saves the input file (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
+- The preview is editable. Changing a setting or pressing **Reset/Refresh Preview** rebuilds it, so edit by hand last.
+- **Save New...** stores the keywords, title, comment and NOSYM choice under a name; **Delete** removes a preset. No preset is applied when the dialog opens.
+- **Save Input File...** suggests the open file's name with `.mop`, or `mopac_job.mop`.
+- With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** saves the file if needed, hands it to Job Manager and closes the dialog.
 
 -----
 

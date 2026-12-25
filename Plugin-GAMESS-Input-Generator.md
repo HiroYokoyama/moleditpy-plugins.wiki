@@ -2,17 +2,17 @@
 
 > **Retired.** This plugin is no longer listed in the Plugin Installer. Use [GAMESS Input Generator Pro](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) instead; for an existing installation, the Plugin Installer shows it as the migration target. The page below is kept for reference.
 
-**GAMESS Input Generator** creates formatted input files (`.inp`) for the [GAMESS (US)](https://www.msg.chem.iastate.edu/gamess/) quantum chemistry package from 3D molecular structures in MoleditPy, supporting standard run types, SCF wavefunctions, DFT functionals, and Pople/Dunning basis sets.
+**GAMESS Input Generator** creates formatted input files (`.inp`) for the [GAMESS (US)](https://www.msg.chem.iastate.edu/gamess/) quantum chemistry package from 3D molecular structures in MoleditPy, with common run types, SCF types, DFT functionals and GAMESS built-in basis sets.
 
 | | |
 | :--- | :--- |
-| Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Gamess_Input_Generator`) |
+| Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/_old/Gamess_Input_Generator`) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ GAMESS Input Generator...` |
+| Menu location | `Plugin ▸ GAMESS Input Generator...` |
 | Extra dependencies | None (uses RDKit, PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -21,43 +21,25 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Run types and SCF controls
 
-- **Run types (`RUNTYP` in `$CONTRL`)**:
-  - `ENERGY`: Single point SCF / DFT energy.
-  - `OPTIMIZE`: Equilibrium geometry optimization.
-  - `HESSIAN`: Vibrational frequency analysis and thermodynamic properties.
-  - `GRADIENT`: Nuclear energy gradient computation.
-  - `SADPOINT`: Transition state saddle-point search.
-- **Wavefunction types (`SCFTYP` in `$CONTRL`)**:
-  - `RHF`: Restricted Hartree-Fock for closed-shell molecules.
-  - `UHF`: Unrestricted Hartree-Fock for open-shell systems.
-  - `ROHF`: Restricted Open-shell Hartree-Fock.
-  - `GVB`: Generalized Valence Bond.
-  - `MCSCF`: Multi-Configuration Self-Consistent Field.
-- **DFT functionals (`DFTTYP` in `$DFT`)**: B3LYP, PBE, PBE0, BLYP, CAM-B3LYP, M06-2X, and standard pure and hybrid functionals.
+- **Run type (`RUNTYP`)**: `ENERGY`, `OPTIMIZE` (default), `HESSIAN`, `SADPOINT`, `GRADIENT`.
+- **SCF type (`SCFTYP`)**: `RHF`, `UHF`, `ROHF`. Use `RHF` for singlets and `UHF` or `ROHF` for open shells. GVB and MCSCF are not offered, as they need more input blocks.
+- **DFT functional (`DFTTYP`)**: none (Hartree-Fock), B3LYP, PBE0, PBE, BLYP, SVWN, M06, M06-2X.
+- **NOSYM=1** (on by default), memory in `MWORDS`, charge and multiplicity.
 
 -----
 
 ## 2. Basis sets ($BASIS)
 
-Supports standard GAMESS internal basis sets:
-- **Pople split-valence sets**: `N31` (e.g. 6-31G, 6-31G(d), 6-31+G(d,p)) and `N21` (e.g. 3-21G).
-- **Slater & Minimal sets**: `STO` (STO-3G), `MINI`, `MIDI`.
-- **Triple-zeta sets**: `TZV` (Triple-Zeta Valence).
-- **Polarization and diffuse functions**: Readily configured diffuse (`NDFUNC`) and polarization (`NPFUNC`) exponents.
+- **GBASIS**: `N31` (default), `N21`, `STO`, `TZV`, `MINI`, `MIDI`. `NGAUSS` is set for `N31`, `N21` and `STO`.
+- **Polarization functions**: `NDFUNC` (d functions, heavy atoms) and `NPFUNC` (p functions, hydrogen), 0 to 3 each.
 
 -----
 
-## 3. Coordinate group ($DATA) and presets
+## 3. Coordinates, preview and presets
 
-- **Coordinate formatting**: Writes standard C1 symmetry `$DATA` blocks with atomic symbols, nuclear charges, and Cartesian coordinates in Angstroms (`COORD=CART`).
-- **User presets**: Save preferred run types, functionals, and basis set combinations as persistent named presets.
-- **Live input preview**: Dynamically updates the complete formatted GAMESS input deck in real time before writing to disk.
-
------
-
-## Usage notes
-
-Use RHF for singlets and UHF or ROHF for open shells. GVB/MCSCF require additional wavefunction blocks. Export checks basis/NGAUSS combinations and polarization counts.
+- `$DATA` is written under C1 symmetry with element symbols, nuclear charges and Cartesian coordinates in Ångström.
+- The preview is editable, and **Save Input File...** writes its text (`.inp`). Changing a setting or pressing **Reset/Refresh Preview** rebuilds it.
+- **User Presets** store combinations of settings under a name.
 
 -----
 

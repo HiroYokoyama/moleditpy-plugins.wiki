@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `File ▸ Export ▸ TURBOMOLE Input...` |
+| Menu location | `File ▸ Export ▸ TURBOMOLE Input...` + Plugins menu |
 | Extra dependencies | none (TURBOMOLE is needed only to run the input) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -29,7 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
 
-`coord` is in bohr, so the plugin converts from Ångström. This version has not been run against a real TURBOMOLE executable: check a bond length in your first calculation's output against the editor before trusting it. For elements beyond Kr the def2 sets use ECPs, so check the `$closed shells` occupation for heavy elements.
+`coord` is in bohr, so the plugin converts from Ångström. The plugin has not been run against a real TURBOMOLE executable: check a bond length in your first calculation's output against the editor before trusting it. For elements beyond Kr the def2 sets use ECPs, so check the `$closed shells` occupation for heavy elements.
 
 -----
 
@@ -37,7 +37,17 @@ Only keywords checked against the program's official manual are written; the rep
 
 1. Load or draw a molecule and open `File ▸ Export ▸ TURBOMOLE Input...`.
 2. Choose method, basis and job; check the `control` and `coord` previews.
-3. Save the job directory. The job type is chosen by the program you run: `dscf` or `ridft` for a single point, `jobex` (`-ri`) for an optimization, `aoforce` for frequencies, `ricc2` or `escf` after the SCF. RI-MP2 and CC2 optimizations need `jobex -level cc2`. RI-MP2 and CC2 frequencies need `ricc2` and then `NumForce -central -level cc2`; the window shows the commands. Saving asks before it replaces an existing `control` or `coord`.
+3. **Save Job Directory...** writes `coord` and `control` into the folder you choose. It asks before it replaces an existing one.
+4. Run the programs for your job. The window lists the commands.
+
+| Job | Run |
+| :--- | :--- |
+| Single point | `dscf`, or `ridft` with RI |
+| Optimization | `jobex`, or `jobex -ri` with RI |
+| Frequencies | SCF, then `aoforce` |
+| RI-MP2 / CC2 optimization | `jobex -level cc2` |
+| RI-MP2 / CC2 frequencies | SCF, `ricc2`, then `NumForce -central -level cc2` |
+| Correlated or excited states | SCF, then `ricc2` or `escf` |
 
 -----
 

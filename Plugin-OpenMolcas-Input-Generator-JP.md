@@ -10,7 +10,7 @@
 | 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | `File ▸ Export ▸ OpenMolcas Input (.input)...` |
+| メニュー位置 | `File ▸ Export ▸ OpenMolcas Input (.input)...` + Plugins menu |
 | 追加の依存関係 | なし（OpenMolcas は入力の実行にだけ必要） |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
@@ -27,8 +27,11 @@
 
 - 座標は `&GATEWAY` に直接書き、対称性は C1。基底関数は ANO-RCC、ANO-S、ANO-L、ANO-R1、cc-pVXZ、aug-cc-pVXZ、Pople 系のプリセット（自由入力も可）。
 - ネイティブの KSDFT 汎関数（B3LYP、PBE、PBE0、M06 系など）による DFT。開殻は UHF ＋ ZSpin。RICD（コレスキー分解）も選べます。
-- PCM 溶媒（マニュアルの21種）、凍結内殻付きの MP2。開殻の MP2 は受け付けません。**Root to optimize** で、構造最適化と振動数計算が追う CI ルートを選びます（既定は最も低いルート。0.1.3）。**MP2: correlate all electrons** で凍結内殻を外せます。
-- CASSCF/RASSCF の活性空間と状態平均、IPEA・虚数シフト付きの単一状態または MS-CASPT2、スピン軌道 RASSI、`&SLAPAF` による遷移状態探索。XYZ Editor のゴースト原子は書き出せません。その旨を表示し、保存しません。
+- PCM 溶媒（マニュアルの21種）。
+- 凍結内殻付きの MP2。**MP2: correlate all electrons** で凍結内殻を外せます。開殻の MP2 は受け付けません。
+- CASSCF/RASSCF の活性空間と状態平均。**Root to optimize** で、構造最適化と振動数計算が追う CI ルートを選びます（既定は最も低いルート）。
+- IPEA・虚数シフト付きの単一状態または MS-CASPT2、スピン軌道 RASSI、`&SLAPAF` による遷移状態探索。
+- XYZ Editor のゴースト原子は書き出せません。その旨を表示し、保存しません。
 
 プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。
 

@@ -12,7 +12,7 @@ This plugin is an independent project, not affiliated with or endorsed by the Go
 | Supported Python | `>=3.10` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Export ▸ GAMESS Input...` + `File ▸ Import ▸ GAMESS Input...` + `.inp` opener |
+| Menu location | `File ▸ Export ▸ GAMESS Input...` + `File ▸ Import ▸ GAMESS Input...` + `.inp` opener |
 | Extra dependencies | none |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue. It replaces the retired legacy GAMESS Input Generator.
@@ -23,16 +23,17 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It replaces t
 
 ## 1. Features
 
-- **Group builder**: tabs for method, basis, job and properties. It reads the groups you already have, changes only what you pick, and keeps every keyword it has no control for.
+- **Group builder** (**Builder...**): tabs for method, basis, job and properties. It reads the groups you already have, changes only what you pick, and keeps every keyword it has no control for.
 - **Run types**: `ENERGY`, `GRADIENT`, `OPTIMIZE`, `HESSIAN`, `SADPOINT`, `NMR`, `RAMAN`.
 - **Methods**: RHF, UHF and ROHF; 27 DFT functionals with D3 or D3(BJ); MP2; coupled cluster from LCCD to CR-CC(Q); TD-DFT.
 - **Basis sets**: 34 built-in sets; `ISPHER=1` is added for the ones that need it (correlation-consistent, PCseg, Sapporo, KTZV). Picking another set also adjusts `NGAUSS` and the added polarization and diffuse functions beside it.
 - **Solvent**: PCM with 17 named solvents, and SMD.
-- **Coordinates**: Cartesian under C1, Z-matrix, or Z-matrix with variables, in Angstrom or `UNITS=BOHR`. A ghost atom keeps its element's basis through a negative nuclear charge. A linear reference or a ghost in a Z-matrix falls back to Cartesian, and the window says so.
+- **Coordinates**: always written under C1; the plugin does not look for symmetry. Cartesian, Z-matrix, or Z-matrix with variables, in Angstrom or `UNITS=BOHR`. A ghost atom keeps its element's basis through a negative nuclear charge. A linear reference or a ghost in a Z-matrix falls back to Cartesian, and the window says so.
 - **Memory**: `MWORDS` and `MEMDDI`, with the size in GB beside them.
+- **Basis per atom**: `$DATA` with per-atom basis sets loads, but the window writes `$BASIS` only.
 - **Extra groups**: `$HESS`, `$DIPDR` and `$VEC` from a punch file go in as written, so Raman, a read Hessian and `MOREAD` work.
 - **Live preview** that you can edit; **Recover Conditions from Text** brings an edited or loaded input back into the controls. It follows the molecule, which is read again before saving and submitting; text edited by hand is kept.
-- **Loading** through File ▸ Import, File ▸ Open or a drop. `.inp` is ORCA's extension too, so the file's groups are checked first and anything else goes on to the plugin that handles it. Loading asks before it replaces the molecule of a project with unsaved changes, and can be undone.
+- **Loading** through File ▸ Import, File ▸ Open or a drop. `.inp` is ORCA's extension too, so the file's groups are checked first and anything else goes on to the plugin that handles it. A loaded input with other symmetry, `COORD=HINT`, `ZMTMPC`, `PRINAXIS` or `FRAGONLY` stays editable as text but draws no structure. Loading asks before it replaces the molecule of a project with unsaved changes, and can be undone.
 - **Presets**, an automatic file-name suffix by run type, session persistence, and **Submit to Cluster** when [Job Manager](./Plugin-Job-Manager) is installed.
 
 -----
@@ -53,16 +54,9 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It replaces t
 
 Opening a molecule with unpaired electrons, or raising the multiplicity, turns RHF into ROHF. The builder writes `HESS=CALC` for a saddle point.
 
------
+A note also appears for combinations the manual does not list: `TDDFT=EXCITE` with ROHF, coupled cluster with UHF, and ROHF coupled cluster other than CCSD and CR-CCL. Saving stays possible.
 
-## Usage notes
-
-- Input is written under C1; the plugin does not look for symmetry.
-- A note appears for combinations the manual does not list: `TDDFT=EXCITE` with ROHF, coupled cluster with UHF, and ROHF coupled cluster other than CCSD and CR-CCL. Saving stays possible.
-- A loaded input with other symmetry, `COORD=HINT`, `ZMTMPC`, `PRINAXIS` or `FRAGONLY` stays editable as text but draws no structure.
-- GAMESS has no scan keyword and the plugin has no constraint table, so neither is offered; there are no NBO controls, since the standard build has no NBO.
-- `$DATA` with per-atom basis sets loads, but the window writes `$BASIS` only.
-- The core count is not part of a GAMESS input; set it where you run the job.
+There is no scan (GAMESS has no scan keyword) and no NBO control (the standard build has no NBO). The core count is not part of a GAMESS input; set it where you run the job.
 
 -----
 

@@ -23,7 +23,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Methods**: HF; common DFT functionals (B3LYP, PBE, PBE0, SCAN family, M06 family, MN15, B97M-V, B97-D, CAM-B3LYP, ωB97 family, LRC-ωPBE, ...); MP2, RI-MP2 with the matching auxiliary basis, CCSD, CCSD(T), EOM-CCSD and ADC(2); frozen core. **Core electrons** chooses the Q-Chem default (frozen), frozen, all electrons or a number.
 - **Basis sets and ECPs**: Pople, def2, cc-pVXZ, aug-cc-pVXZ, LANL2DZ, Jensen pcseg, and user-defined `GEN` blocks. The ECP that belongs to the basis set is written automatically where an element needs it.
 - **Charge and multiplicity** from the molecule, radical-aware (triplet O₂ is not written as a singlet); unrestricted SCF for open shells. Ghost atoms of the XYZ Editor cannot be written: the plugin says so and saves nothing.
-- **Dispersion** D3, D3(0), D3(BJ), refused for functionals that already include one; **solvents** CPCM, IEFPCM and SMD; **TDDFT/TDA**; Mulliken populations, orbital printing and Molden output. For TDDFT in PCM the optical dielectric constant is written too; the default 1.78 is water, so set it for other solvents.
+- **Dispersion** D3, D3(0), D3(BJ), refused for HF, correlated methods and functionals that already include one; **solvents** CPCM, IEFPCM and SMD; **TDDFT/TDA**; Mulliken populations, orbital printing and Molden output. For TDDFT in PCM the optical dielectric constant is written too; the default 1.78 is water, so set it for other solvents.
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
 
@@ -33,7 +33,7 @@ Only keywords checked against the program's official manual are written; the rep
 
 1. Load or draw a molecule and open `File ▸ Export ▸ Q-Chem Input...`.
 2. Pick the job settings; the preview updates live.
-3. **Save Input File...** (the open file's name with `.in`). The input has not been run against a Q-Chem executable, as Q-Chem is commercial software.
+3. **Save Input File...** (the open file's name with `.in`, or `qchem_job.in`). The input has not been run against a Q-Chem executable, as Q-Chem is commercial software.
 
 -----
 

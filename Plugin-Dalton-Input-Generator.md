@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `File ▸ Export ▸ Dalton Input (.dal/.mol)...` |
+| Menu location | `File ▸ Export ▸ Dalton Input (.dal/.mol)...` + Plugins menu |
 | Extra dependencies | none (Dalton is needed only to run the input) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -25,7 +25,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Jobs**: single point, optimization (`.OPTIMIZE`), frequencies (`.VIBANA`), optimization + frequencies. Frequencies are for closed-shell HF and DFT without a solvent, and not for CAMB3LYP, as Dalton has no analytic Hessian elsewhere.
 - **Properties** for HF/DFT: NMR shielding, spin-spin coupling, magnetizability, polarizability, quadrupole moment, nuclear quadrupole coupling, dipole gradient.
 - **Excitation energies** by linear response (singlet or triplet), **PCM solvent** (18 solvents or a custom one), `.DIRECT` and `.PARALLEL`. A custom solvent needs the dielectric constant, the optical one and the solvent radius.
-- Charge goes into the `.mol` file and the multiplicity into `*SCF INPUT`, with an electron-count check. Combinations Dalton does not support (PCM with CC, properties with MP2, ...) are refused with an explanation. Charge and multiplicity come from the molecule. Radicals and triplets are written as high-spin restricted open-shell HF or DFT; MP2 and CC are refused for them. Ghost atoms of the XYZ Editor cannot be written: the plugin says so and saves nothing.
+- **Charge and multiplicity** come from the molecule. Charge goes into the `.mol` file and the multiplicity into `*SCF INPUT`, with an electron-count check. Radicals and triplets are written as high-spin restricted open-shell HF or DFT; MP2 and CC are refused for them. Ghost atoms of the XYZ Editor cannot be written: the plugin says so and saves nothing.
+- Combinations Dalton does not support (PCM with CC, properties with MP2, ...) are refused with an explanation.
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
 
@@ -35,7 +36,7 @@ Only keywords checked against the program's official manual are written; the rep
 
 1. Load or build a molecule and open `File ▸ Export ▸ Dalton Input (.dal/.mol)...`.
 2. Pick method, functional or CC model, basis and job; set charge, multiplicity and any properties, solvent or excitations.
-3. **Save Input...** writes `name.dal` and `name.mol` side by side. Run with `dalton name`. It asks before replacing an existing file.
+3. **Save Input...** writes `name.dal` and `name.mol` side by side. Run with `dalton name`. It asks before replacing an existing file. **Copy** puts the preview on the clipboard.
 
 -----
 

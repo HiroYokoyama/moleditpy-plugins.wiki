@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `File ▸ Export ▸ OpenMolcas Input (.input)...` |
+| Menu location | `File ▸ Export ▸ OpenMolcas Input (.input)...` + Plugins menu |
 | Extra dependencies | none (OpenMolcas is needed only to run the input) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -27,8 +27,11 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - Coordinates inline in `&GATEWAY`, symmetry C1; ANO-RCC, ANO-S, ANO-L, ANO-R1, cc-pVXZ, aug-cc-pVXZ and Pople basis presets (free text accepted).
 - DFT with the native KSDFT functionals (B3LYP, PBE, PBE0, M06 family, ...); UHF + ZSpin for open shells; optional RICD (Cholesky).
-- PCM solvent (the manual's 21 solvents); MP2 with frozen core. MP2 is refused for open shells. **Root to optimize** sets the CI root that an optimization or frequency job follows, the lowest by default. **MP2: correlate all electrons** switches the frozen core off.
-- CASSCF/RASSCF active spaces and state averaging; single-state or MS-CASPT2 with IPEA and imaginary shifts; spin-orbit RASSI; transition-state search in `&SLAPAF`. Ghost atoms of the XYZ Editor cannot be written: the plugin says so and saves nothing.
+- PCM solvent (the manual's 21 solvents).
+- MP2 with frozen core; **MP2: correlate all electrons** switches the frozen core off. MP2 is refused for open shells.
+- CASSCF/RASSCF active spaces and state averaging. **Root to optimize** sets the CI root that an optimization or frequency job follows, the lowest by default.
+- Single-state or MS-CASPT2 with IPEA and imaginary shifts; spin-orbit RASSI; transition-state search in `&SLAPAF`.
+- Ghost atoms of the XYZ Editor cannot be written: the plugin says so and saves nothing.
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
 

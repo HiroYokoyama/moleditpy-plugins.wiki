@@ -1,6 +1,6 @@
 # Plugin: CFOUR Input Generator（日本語）
 
-**CFOUR Input Generator** は、MoleditPy で開いている分子から [CFOUR](https://www.cfour.de/) の入力（`ZMAT`）を書き出し、入力全体をプレビューします。[Job Manager](./Plugin-Job-Manager-JP) があれば **Submit to Cluster...** で保存したファイルを渡せます。
+**CFOUR Input Generator** は、MoleditPy で開いている分子から [CFOUR](https://www.cfour.de/) の入力（`ZMAT`）を書き出し、入力全体をプレビューします。
 
 | | |
 | :--- | :--- |
@@ -10,7 +10,7 @@
 | 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | `File ▸ Export ▸ CFOUR Input (ZMAT)...` + `Extensions ▸ CFOUR Input Generator` |
+| メニュー位置 | `File ▸ Export ▸ CFOUR Input (ZMAT)...` + Plugins menu |
 | 追加の依存関係 | なし（CFOUR は入力の実行にだけ必要） |
 
 インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
@@ -24,11 +24,9 @@
 - **基底関数**：Pople 系、Dunning-Huzinaga 系、相関無撞着系（PVXZ、PCVXZ、AUG-PVXZ、D-AUG-PVXZ と cc- の綴り）、ANO 系。`GENBAS` にある別の名前も入力できます。
 - **状態**：電荷と多重度は分子から取ります（開殻は既定で UHF、ROHF も選択可）。`PROPS`、`FROZEN_CORE`、`SYMMETRY`、`SPHERICAL`。
 - **収束とリソース**：SCF と CC の収束・反復回数、`LINEQ_CONV`、`ABCDTYPE`、`CC_PROGRAM`、`MEMORY_SIZE`。
-- 座標は、一点計算では Å 単位のデカルト座標です。CFOUR のデカルト座標入力は一点計算にしか使えないため、構造最適化と振動数計算では Z-matrix（`COORD=INTERNAL`、最適化する変数に `*`）を書き出します。変換はマニュアルに従っていますが、CFOUR での実行は確認していないので、最初の出力を確認してください。XYZ Editor のゴースト原子は書き出せません。その旨を表示し、保存しません。
+- 座標は、一点計算では Å 単位のデカルト座標です。CFOUR のデカルト座標入力は一点計算にしか使えないため、構造最適化と振動数計算では Z-matrix（`COORD=INTERNAL`、最適化する変数に `*`）を書き出します。変換はマニュアルに従っていますが、CFOUR での実行は確認していないので、最初の出力を確認してください。Z-matrix では直線部分にダミー原子 `X` を使い、対称な分子の等しい座標にも別々の変数名を付けます。XYZ Editor のゴースト原子は書き出せません。その旨を表示し、保存しません。
 
 プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。
-
-Z-matrix はマニュアルの Molecular Geometry Input のページに従い、直線部分にはダミー原子 `X` を使います。対称な分子の等しい座標にも、別々の変数名を付けます。
 
 -----
 
@@ -36,7 +34,7 @@ Z-matrix はマニュアルの Molecular Geometry Input のページに従い、
 
 1. 分子を読み込むか描き、`File ▸ Export ▸ CFOUR Input (ZMAT)...` を開きます。
 2. ジョブ・手法・基底関数を選び、プレビューを確認します。
-3. **Save Input...** で保存します（CFOUR の要求どおり既定名は `ZMAT`）。実行には同じディレクトリに基底関数ファイル `GENBAS` も必要です。
+3. **Save Input...** で保存します（CFOUR の要求どおり既定名は `ZMAT`）。実行には同じディレクトリに基底関数ファイル `GENBAS` も必要です。[Job Manager](./Plugin-Job-Manager-JP) があれば、**Submit to Cluster...** で保存したファイルを渡せます。
 
 -----
 

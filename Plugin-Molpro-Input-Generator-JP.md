@@ -19,11 +19,12 @@
 
 ## 1. 書き出す内容
 
-- **手法**：HF、DFT（Kohn-Sham）、MP2、CCSD、CCSD(T)、MP2-F12、CCSD(T)-F12、基本的な活性空間による CASSCF と MRCI。開殻には開殻用のコマンド `uccsd`、`uccsd(t)`、`uccsd(t)-f12`、`df-rmp2-f12` を書きます。
+- **手法**：HF、DFT（Kohn-Sham）、MP2、CCSD、CCSD(T)、MP2-F12、CCSD(T)-F12、基本的な活性空間による CASSCF と MRCI。開殻には開殻用のコマンド `uccsd`、`uccsd(t)`、`uccsd(t)-f12`、`df-rmp2-f12` を書きます。F12 の手法には aug-cc-pVXZ か cc-pVXZ-F12 の基底関数が必要です。
 - **DFT 汎関数**：B3LYP、B3LYP3、BLYP、BP86、PBE、PBE0、TPSS、TPSSh、M06、M06-2X、M06-L。Molpro の B3LYP は VWN5 を使います。Gaussian の B3LYP と同じ VWN3 の形は B3LYP3 です。
 - **基底関数**：cc-pVXZ、aug-cc-pVXZ、cc-pVXZ-F12、def2（Molpro の短い名前 SV(P)、SVP、TZVP などで書き出し）、Pople 系。
 - **ジョブ**：一点計算、構造最適化（`OPTG`）、最適化＋振動数、遷移状態探索、EOM-CCSD の励起。EOM-CCSD は閉殻のみです。
-- **オプション**：密度フィッティング（`DF-`）、COSMO（HF/DFT）、Mulliken 電子密度解析、双極子・四極子、`GPRINT`、メモリ、`symmetry,nosym`。XYZ Editor のゴースト原子は書き出せません。その旨を表示し、保存しません。
+- **オプション**：密度フィッティング（`DF-`）、COSMO（HF/DFT）、Mulliken 電子密度解析、双極子・四極子、`GPRINT`、メモリ、`symmetry,nosym`。
+- **元素**：H〜Ca、Fe、Zn、Br、I。それ以外の元素は受け付けません。XYZ Editor のゴースト原子は書き出せません。その旨を表示し、保存しません。
 
 プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。
 
@@ -32,8 +33,8 @@
 ## 2. 典型的なワークフロー
 
 1. 分子を読み込むか描き、`File ▸ Export ▸ Molpro Input...`（または Plugins メニュー）を開きます。
-2. 手法・基底関数・ジョブを選び、必要ならプレビューを直します。手で直した内容は **Reset/Refresh Preview** を押すまで残ります。
-3. **Save Input File...** で保存するか、**Submit to Cluster...** で Job Manager に渡します。
+2. 手法・基底関数・ジョブを選び、必要ならプレビューを直します。手で直した内容は **Reset/Refresh Preview** を押すまで残ります。**User Presets** の **Save New...** で設定に名前を付けて保存し、**Delete** で削除します。
+3. **Save Input File...** で保存する（開いているファイル名に `.com`、または `molpro_job.com`）か、**Submit to Cluster...** で Job Manager に渡します。
 
 -----
 
