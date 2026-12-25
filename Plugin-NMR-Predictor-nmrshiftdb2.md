@@ -28,7 +28,11 @@ Plugin code is GPL-3.0-only. The bundled reference data is under the nmrshiftdb2
 
 Install the complete release ZIP through Plugin Manager. Keep `data/` and the notices with the code. The compressed reference index is loaded into memory on first use and reused within the session.
 
-Choose a nucleus and reference solvent under `Analysis ▸ NMR Prediction (nmrshiftdb2)`. The choices are CDCl3, DMSO-d6, CD3OD, D2O, Acetone-d6, C6D6, Pyridine-d5, THF-d8, CD3CN and CCl4. Only the selected solvent contributes references; no other solvent is used as a fallback. Reference availability varies by solvent. Reported temperatures are restricted to 273–323 K; unreported temperatures are included. There is no temperature or concentration correction.
+Choose a nucleus and reference solvent under `Analysis ▸ NMR Prediction (nmrshiftdb2)`. The choices are CDCl3, DMSO-d6, CD3OD, D2O, Acetone-d6, C6D6, Pyridine-d5, THF-d8, CD3CN and CCl4. References in the selected solvent always come first. Reference availability varies by solvent. Reported temperatures are restricted to 273–323 K; unreported temperatures are included. There is no temperature or concentration correction.
+
+**Fill missing shifts from all solvents** (on by default, since 4.2.0) gives a value to carbon-bound sites that the selected solvent does not cover. These values come from all solvents together, including spectra that name none, and still need three independent molecules. They ignore the solvent effect, so treat them as a rough guide, above all in C6D6 and D2O. Clear the option to use the selected solvent alone.
+
+On held-out molecules, CDCl3 alone gives a value for 49.6 % of 1H and 45.5 % of 13C targets (mean errors 0.130 and 1.68 ppm). The all-solvent data alone reaches 72.4 % and 68.7 % (0.163 and 1.81 ppm). The two tests use different sets of molecules, and the error of the filled sites alone was not measured.
 
 -----
 
@@ -40,7 +44,7 @@ Search keys include E/Z and tetrahedral configurations. Specified configurations
 
 All carbon-bound protons on one carbon receive the same group estimate. Individual diastereotopic H shifts, OH/NH/SH, enhanced stereo and non-tetrahedral stereo are unsupported. Charged molecules, radicals, disconnected structures, unsupported elements and isotope substitutions other than 1H/13C are rejected. The heavy-atom limit is 256.
 
-**Reference min/max are the contributing experimental values, not a confidence interval.** `Ref. molecules` counts independent molecular connectivities. A single reference with a zero range does not establish high accuracy. `Exact` identifies the same stereostructure; `Local (n)` gives the neighborhood radius in bonds. Partial coverage leaves missing sites unsupported, and no coverage produces an explicit reference-unavailable message.
+**Reference min/max are the contributing experimental values, not a confidence interval.** `Ref. molecules` counts independent molecular connectivities. A single reference with a zero range does not establish high accuracy. `Exact` identifies the same stereostructure; `Local (n)` gives the neighborhood radius in bonds. `All solvents (n)` marks a shift filled from all solvents; "no stereo" means that the configuration was ignored. Partial coverage leaves missing sites unsupported, and no coverage produces an explicit reference-unavailable message.
 
 -----
 
@@ -49,6 +53,7 @@ All carbon-bound protons on one carbon receive the same group estimate. Individu
 - **Interactive spectrum**: Visualized using Matplotlib with zoom, pan, and peak-picking tools. **Auto Fit** frames all peaks (±1 ppm for $^{1}\mathrm{H}$, ±10 ppm for $^{13}\mathrm{C}$).
 - **Line broadening** (on by default, since 2.5.0): Lorentzian lines, 1 Hz wide for $^{1}\mathrm{H}$ and 2 Hz for $^{13}\mathrm{C}$; adjustable, or switch it off for plain sticks.
 - **Multiplets** (since 2.5.0): **Show multiplets** splits each signal by its estimated couplings at the chosen spectrometer frequency (on by default for $^{1}\mathrm{H}$).
+- **Orange triangles** (since 4.2.0): Mark the shifts filled from all solvents, along the top edge of the spectrum.
 - **Hover cross-highlighting**: Hovering the cursor over any peak in the spectrum or over a row in the numerical results table dynamically highlights the corresponding atom in MoleditPy's 3D PyVista viewport.
 - **Table view**: Detailed list showing assigned atom index, chemical element, predicted chemical shift ($\delta$ in ppm), reference min/max, independent reference counts, match types, and estimated multiplicity and J. Exports to CSV.
 
@@ -69,10 +74,11 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Plugin: NMR 2D Predictor (nmrshiftdb2)](./Plugin-NMR-2D-Predictor-nmrshiftdb2) — HSQC, HMBC, COSY and NOESY correlation peaks from the 3D structure
 - [Plugin: NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) — $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ prediction with a graph neural network on a web server (sends the SMILES externally)
 - [Plugin: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — mass spectrometry molecular ion isotopic pattern simulation
 - [Plugin: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — quantum-chemical NMR shielding tensor analysis
 
 -----
 
-*This page documents **NMR Predictor (nmrshiftdb2) v4.1.0**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NMR Predictor (nmrshiftdb2) v4.2.0**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

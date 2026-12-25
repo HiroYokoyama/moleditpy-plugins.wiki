@@ -28,7 +28,11 @@
 
 公開 ZIP 全体を Plugin Manager でインストールします。`data/` とライセンス通知をコードと一緒に保持してください。圧縮された参照インデックスは初回の検索時にメモリへ読み込み、同じセッション内で再利用します。
 
-`Analysis ▸ NMR Prediction (nmrshiftdb2)` で核種と参照溶媒を選びます。CDCl3、DMSO-d6、CD3OD、D2O、Acetone-d6、C6D6、Pyridine-d5、THF-d8、CD3CN、CCl4 に対応します。選んだ溶媒の参照だけを使用し、別の溶媒で補完しません。参照数と対応範囲は溶媒によって異なります。報告温度は 273–323 K に制限し、温度未記載の測定も含めます。温度・濃度補正は行いません。
+`Analysis ▸ NMR Prediction (nmrshiftdb2)` で核種と参照溶媒を選びます。CDCl3、DMSO-d6、CD3OD、D2O、Acetone-d6、C6D6、Pyridine-d5、THF-d8、CD3CN、CCl4 に対応します。選んだ溶媒の参照を常に優先します。参照数と対応範囲は溶媒によって異なります。報告温度は 273–323 K に制限し、温度未記載の測定も含めます。温度・濃度補正は行いません。
+
+**Fill missing shifts from all solvents**（4.2.0 以降、既定で有効）は、選んだ溶媒に参照がない部位（炭素とそれに結合した水素）の値を補います。溶媒名の記載がない測定も含む全溶媒のデータを使い、この場合も 3 種以上の独立した分子を必要とします。溶媒効果は考慮しないので、C6D6 や D2O では特に目安として扱ってください。チェックを外すと、選んだ溶媒だけを使います。
+
+検証用に除外した分子では、CDCl3 だけで値が出るのは 1H の 49.6 %、13C の 45.5 % です（平均誤差 0.130 ppm と 1.68 ppm）。全溶媒のデータだけでは 72.4 % と 68.7 % です（0.163 ppm と 1.81 ppm）。両者は検証に使った分子が異なります。補った部位だけの誤差は測定していません。
 
 -----
 
@@ -40,7 +44,7 @@
 
 同じ炭素に結合する水素には同じグループ推定値を割り当てます。ジアステレオトピック水素の個別シフト、OH/NH/SH、拡張・非四面体立体化学は扱いません。荷電分子、ラジカル、複数フラグメント、未対応元素、1H/13C 以外の同位体置換を拒否し、重原子は 256 個までです。
 
-**参照 min/max は寄与した実験値の範囲で、信頼区間ではありません。** `Ref. molecules` は独立した分子結合構造の数です。1 参照で範囲がゼロでも高精度の根拠にはなりません。`Exact` は同じ立体構造、`Local (n)` は結合単位の検索半径を示します。参照が部分的なら未対応部位を示し、全くなければ参照不足を通知します。
+**参照 min/max は寄与した実験値の範囲で、信頼区間ではありません。** `Ref. molecules` は独立した分子結合構造の数です。1 参照で範囲がゼロでも高精度の根拠にはなりません。`Exact` は同じ立体構造、`Local (n)` は結合単位の検索半径を示します。`All solvents (n)` は全溶媒から補った値で、「no stereo」は立体配置を考慮していないことを示します。参照が部分的なら未対応部位を示し、全くなければ参照不足を通知します。
 
 -----
 
@@ -49,6 +53,7 @@
 - **スペクトルの描画**: Matplotlib によるスペクトル表示。拡大・縮小・パン操作に対応。**Auto Fit** は全ピークが収まる範囲を選びます（余白は $^{1}\mathrm{H}$ で ±1 ppm、$^{13}\mathrm{C}$ で ±10 ppm）。
 - **ブロードニング**（2.5.0 以降、既定で有効）: Lorentz 線形で、線幅は $^{1}\mathrm{H}$ 1 Hz、$^{13}\mathrm{C}$ 2 Hz。変更でき、オフにすればスティック表示になります。
 - **多重線表示**（2.5.0 以降）: **Show multiplets** で、選んだ分光計周波数での推定カップリングによる分裂を描きます（$^{1}\mathrm{H}$ では既定で有効）。
+- **オレンジの三角**（4.2.0 以降）: 全溶媒から補ったシフトの位置を、スペクトルの上端に示します。
 - **ホバー連動ハイライト**: スペクトル上のピーク、または結果一覧テーブルの行にマウスカーソルを合わせると、対応する原子が MoleditPy の 3D ビューア（PyVista）上でリアルタイムに強調表示されます。
 - **テーブル表示**: 各原子番号、元素種、予測化学シフト値（$\delta$, ppm）、参照の最小・最大値、独立参照分子数、一致種別、推定した多重度と J 値を一覧表示。CSV に書き出せます。
 
@@ -69,10 +74,11 @@ nmrshiftdb2 が予測するのはシフトだけです。多重度と J 値は `
 ## 5. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
+- [プラグイン: NMR 2D Predictor (nmrshiftdb2)](./Plugin-NMR-2D-Predictor-nmrshiftdb2-JP) — 3D 構造からの HSQC・HMBC・COSY・NOESY 相関ピーク予測
 - [プラグイン: NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE-JP) — Web サーバー上のグラフニューラルネットワークによる $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ 予測（SMILES を外部送信）
 - [プラグイン: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo-JP) — 質量分析（MS）分子イオン同位体パターンの予測・シミュレーション
 - [プラグイン: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer-JP) — 量子化学計算による NMR 磁気遮蔽テンソル解析
 
 -----
 
-*このページは **NMR Predictor (nmrshiftdb2) v4.1.0** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NMR Predictor (nmrshiftdb2) v4.2.0** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

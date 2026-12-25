@@ -81,7 +81,7 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
-- [Plugin: NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2) — offline $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ prediction with the same coupling estimates (needs Java, sends nothing)
+- [Plugin: NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2) — offline $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ prediction with the same coupling estimates (sends nothing)
 - [Plugin: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — quantum-chemical NMR shielding tensor analysis
 
 -----

@@ -71,6 +71,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Molibrary Browser](./Plugin-Molibrary-Browser) — [JP](./Plugin-Molibrary-Browser-JP)
 - [Molecule Styler](./Plugin-Molecule-Styler) — [JP](./Plugin-Molecule-Styler-JP)
 - [NICS Placer](./Plugin-NICS-Placer) — [JP](./Plugin-NICS-Placer-JP)
+- [NMR 2D Predictor (nmrshiftdb2)](./Plugin-NMR-2D-Predictor-nmrshiftdb2) — [JP](./Plugin-NMR-2D-Predictor-nmrshiftdb2-JP)
 - [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) — [JP](./Plugin-NMR-Predictor-CASCADE-JP)
 - [NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2) — [JP](./Plugin-NMR-Predictor-nmrshiftdb2-JP)
 - [NWChem Input Generator](./Plugin-NWChem-Input-Generator) — [JP](./Plugin-NWChem-Input-Generator-JP)
@@ -204,6 +205,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36 stylized presets |
 | [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) | Analysis | `Analysis ▸ NMR Prediction (CASCADE)...` | **sends the SMILES to an external server** — **[full page](./Plugin-NMR-Predictor-CASCADE)** |
 | [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | offline Python/RDKit; ten solvents |
+| [NMR 2D Predictor (nmrshiftdb2)](#nmr-2d-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ 2D NMR Prediction (nmrshiftdb2)...` | offline; HSQC, HMBC, COSY, NOESY |
 | [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | periodic |
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | periodic |
 | [Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer) | Analysis, DFT, File | `.out`/`.log`/`.pwo` opener + `Extensions ▸ Quantum ESPRESSO Result Analyzer` | `pw.x` + post-processing (bands, DOS/PDOS, phonons, MD, epsilon) — **[full page](./Plugin-Quantum-ESPRESSO-Result-Analyzer)** |
@@ -670,7 +672,11 @@ Predicts 1H and 13C NMR shifts with [CASCADE](https://nova.chem.colostate.edu/v2
 
 ### NMR Predictor (nmrshiftdb2)
 
-Estimates 1H and 13C chemical shifts locally from bundled nmrshiftdb2 experimental data using an original Python + RDKit search. No Java runtime is needed. Choose among ten solvents; search keys include E/Z and tetrahedral configurations. Results show reference min/max, independent reference counts and Exact / Local matches, leaving insufficiently supported sites unassigned. Min/max are not confidence intervals. Includes estimated couplings, multiplets, broadening, CSV export and 3D atom highlighting. `Analysis ▸ NMR Prediction (nmrshiftdb2)`. Code: GPL-3.0-only; reference data: nmrshiftdb2 Database License. **[Full page](./Plugin-NMR-Predictor-nmrshiftdb2)**
+Estimates 1H and 13C chemical shifts locally from bundled nmrshiftdb2 experimental data using an original Python + RDKit search. No Java runtime is needed. Choose among ten solvents; shifts the chosen solvent lacks are filled from all solvents and marked; search keys include E/Z and tetrahedral configurations. Results show reference min/max, independent reference counts and Exact / Local matches, leaving insufficiently supported sites unassigned. Min/max are not confidence intervals. Includes estimated couplings, multiplets, broadening, CSV export and 3D atom highlighting. `Analysis ▸ NMR Prediction (nmrshiftdb2)`. Code: GPL-3.0-only; reference data: nmrshiftdb2 Database License. **[Full page](./Plugin-NMR-Predictor-nmrshiftdb2)**
+
+### NMR 2D Predictor (nmrshiftdb2)
+
+Predicts HSQC, HMBC, COSY and NOESY correlation peaks from the 3D structure, or from a conformer ensemble, and places them at nmrshiftdb2 reference shifts. E/Z and tetrahedral configurations change the J values and NOEs. Selecting a peak marks both nuclei in 3D; CSV export covers all four experiments. The correlations have not been compared with measured 2D spectra. `Analysis ▸ 2D NMR Prediction (nmrshiftdb2)...`. Code: GPL-3.0-only; reference data: nmrshiftdb2 Database License. **[Full page](./Plugin-NMR-2D-Predictor-nmrshiftdb2)**
 
 ### Strain Homodesmotic Reaction Generator
 

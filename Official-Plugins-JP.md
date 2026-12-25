@@ -70,6 +70,7 @@
 - [Molecule Comparator (日本語)](./Plugin-Molecule-Comparator-JP) — [EN](./Plugin-Molecule-Comparator)
 - [Molecule Styler (日本語)](./Plugin-Molecule-Styler-JP) — [EN](./Plugin-Molecule-Styler)
 - [NICS Placer (日本語)](./Plugin-NICS-Placer-JP) — [EN](./Plugin-NICS-Placer)
+- [NMR 2D Predictor (nmrshiftdb2) (日本語)](./Plugin-NMR-2D-Predictor-nmrshiftdb2-JP) — [EN](./Plugin-NMR-2D-Predictor-nmrshiftdb2)
 - [NMR Predictor (CASCADE) (日本語)](./Plugin-NMR-Predictor-CASCADE-JP) — [EN](./Plugin-NMR-Predictor-CASCADE)
 - [NMR Predictor (nmrshiftdb2) (日本語)](./Plugin-NMR-Predictor-nmrshiftdb2-JP) — [EN](./Plugin-NMR-Predictor-nmrshiftdb2)
 - [NWChem Input Generator (日本語)](./Plugin-NWChem-Input-Generator-JP) — [EN](./Plugin-NWChem-Input-Generator)
@@ -203,6 +204,7 @@
 | [Blender Export Pro](#blender-export-pro) | Visualization | `Extensions ▸ Blender Export Pro...` | 36種類のスタイライズプリセット |
 | [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE-JP) | Analysis | `Analysis ▸ NMR Prediction (CASCADE)...` | **SMILES を外部サーバーに送信** — **[詳細ページ](./Plugin-NMR-Predictor-CASCADE-JP)** |
 | [NMR Predictor (nmrshiftdb2)](#nmr-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ NMR Prediction (nmrshiftdb2)` | ローカル Python/RDKit、10 種の溶媒 |
+| [NMR 2D Predictor (nmrshiftdb2)](#nmr-2d-predictor-nmrshiftdb2) | Analysis | `Analysis ▸ 2D NMR Prediction (nmrshiftdb2)...` | ローカル動作、HSQC・HMBC・COSY・NOESY |
 | [VASP Input Generator](#vasp-input-generator) | DFT, Generator | `Export ▸ VASP Input (POSCAR/INCAR)...` | 周期系 |
 | [Quantum ESPRESSO Input Generator](#quantum-espresso-input-generator) | DFT, Generator | `Export ▸ Quantum ESPRESSO Input (pw.x)...` | 周期系 |
 | [Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP) | Analysis, DFT, File | `.out`/`.log`/`.pwo` オープナー + `Extensions ▸ Quantum ESPRESSO Result Analyzer` | `pw.x` およびポストプロセス（バンド、DOS/PDOS、フォノン、MD、誘電関数） — **[詳細ページ](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP)** |
@@ -669,7 +671,11 @@ Paton グループの 3D グラフニューラルネットワーク [CASCADE](ht
 
 ### NMR Predictor (nmrshiftdb2)
 
-同梱の nmrshiftdb2 実験データを独自の Python + RDKit 検索で照合し、1H・13C 化学シフトをローカルで推定します。Java は不要です。10 種の溶媒を選択でき、E/Z と四面体立体配置を考慮します。結果には参照 min/max、独立参照分子数、Exact / Local 一致を表示し、参照不足の部位は未対応として示します。min/max は信頼区間ではありません。推定カップリング、多重線、ブロードニング、CSV、3D 原子ハイライトに対応します。`Analysis ▸ NMR Prediction (nmrshiftdb2)`。コードは GPL-3.0-only、参照データは nmrshiftdb2 Database License。**[専用ページ](./Plugin-NMR-Predictor-nmrshiftdb2-JP)**
+同梱の nmrshiftdb2 実験データを独自の Python + RDKit 検索で照合し、1H・13C 化学シフトをローカルで推定します。Java は不要です。10 種の溶媒を選択でき、選んだ溶媒にないシフトは全溶媒から補って印を付けます。E/Z と四面体立体配置を考慮します。結果には参照 min/max、独立参照分子数、Exact / Local 一致を表示し、参照不足の部位は未対応として示します。min/max は信頼区間ではありません。推定カップリング、多重線、ブロードニング、CSV、3D 原子ハイライトに対応します。`Analysis ▸ NMR Prediction (nmrshiftdb2)`。コードは GPL-3.0-only、参照データは nmrshiftdb2 Database License。**[専用ページ](./Plugin-NMR-Predictor-nmrshiftdb2-JP)**
+
+### NMR 2D Predictor (nmrshiftdb2)
+
+HSQC・HMBC・COSY・NOESY の相関ピークを 3D 構造または配座アンサンブルから予測し、nmrshiftdb2 の参照シフトの位置に表示します。E/Z と四面体立体配置に応じて J 値と NOE が変わります。ピークを選ぶと 3D 画面で両方の原子を強調し、4 種類すべてを CSV に書き出せます。相関は実測の 2D スペクトルと照合していません。`Analysis ▸ 2D NMR Prediction (nmrshiftdb2)...`。コードは GPL-3.0-only、参照データは nmrshiftdb2 Database License。**[専用ページ](./Plugin-NMR-2D-Predictor-nmrshiftdb2-JP)**
 
 ### Strain Homodesmotic Reaction Generator
 

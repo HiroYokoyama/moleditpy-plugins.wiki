@@ -63,6 +63,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Molibrary Browser](./Plugin-Molibrary-Browser) — [JP](./Plugin-Molibrary-Browser-JP)
   * [Molecule Styler](./Plugin-Molecule-Styler) — [JP](./Plugin-Molecule-Styler-JP)
   * [NICS Placer](./Plugin-NICS-Placer) — [JP](./Plugin-NICS-Placer-JP)
+  * [NMR 2D Predictor (nmrshiftdb2)](./Plugin-NMR-2D-Predictor-nmrshiftdb2) — [JP](./Plugin-NMR-2D-Predictor-nmrshiftdb2-JP)
   * [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) — [JP](./Plugin-NMR-Predictor-CASCADE-JP)
   * [NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2) — [JP](./Plugin-NMR-Predictor-nmrshiftdb2-JP)
   * [NWChem Input Generator](./Plugin-NWChem-Input-Generator) — [JP](./Plugin-NWChem-Input-Generator-JP)

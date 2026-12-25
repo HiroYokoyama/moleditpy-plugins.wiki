@@ -81,7 +81,7 @@ CASCADE の予測を利用する場合は次を引用してください：Y. Gua
 ## 5. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
-- [プラグイン: NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2-JP) — 同じカップリング推定を備えたオフラインの $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ 予測（Java が必要、外部送信なし）
+- [プラグイン: NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2-JP) — 同じカップリング推定を備えたオフラインの $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ 予測（外部送信なし）
 - [プラグイン: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer-JP) — 量子化学計算による NMR 磁気遮蔽テンソル解析
 
 -----

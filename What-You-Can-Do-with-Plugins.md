@@ -108,6 +108,7 @@ This guide is organized into two parts:
   4. **Strain & Homodesmotic Reactions**: Use [**`strain_homodesmotic_reaction_generator`**](./Plugin-Strain-Homodesmotic-Reaction-Generator) to classify atom bonding environments and construct a balanced homodesmotic equation for ring strain quantification.
   5. **Spectra & Adduct Prediction**:
      - NMR chemical shifts: [**`nmr_predictor_nmrshiftdb2`**](./Plugin-NMR-Predictor-nmrshiftdb2) ($^1\text{H}$ and $^{13}\text{C}$).
+     - 2D NMR correlation peaks: [**`nmr_2d_predictor_nmrshiftdb2`**](./Plugin-NMR-2D-Predictor-nmrshiftdb2) (HSQC, HMBC, COSY and NOESY).
       - Mass spectrometry & adducts: [**`ms_spectrum_simulation_neo`**](./Plugin-MS-Spectrum-Simulation-Neo) (molecular ion isotopic pattern simulator) and [**`compound_info_report`**](./Plugin-Compound-Info-Report) (printable synthesis sheet with $[M+H]^+$, $[M+Na]^+$, $[M-H]^-$ adducts).
 
 ---
@@ -219,7 +220,8 @@ This guide is organized into two parts:
 | Plot 2D NICS shielding contours & 3D ICSS isosurfaces | [**ORCA NICS Analyzer**](./Plugin-ORCA-NICS-Analyzer) | `orca_nics_analyzer` | Analyzes NICS shielding tensors from ORCA outputs: 1D scan profiles, 2D contour maps, and 3D ICSS cubes. | `pyvista`, `matplotlib` |
 | Map ESP onto electron density isosurface from two Cube files | [**Mapped Cube Viewer**](./Plugin-Mapped-Cube-Viewer) | `mapped_cube_viewer` | Maps property values (e.g. ESP) onto geometric isosurfaces (e.g. electron density) using two `.cube` files. | `pyvista`, `numpy` |
 | Compare up to 4 Cube files simultaneously in 3D | [**Orbital Comparator**](./Plugin-Orbital-Comparator) | `orbital_comparator` | Loads up to 4 Cube files side-by-side or overlaid with independent color maps, isovalues, and opacities. | `pyvista`, `numpy` |
-| Predict $^1\text{H}$ and $^{13}\text{C}$ NMR chemical shifts | [**NMR Predictor (nmrshiftdb2)**](./Plugin-NMR-Predictor-nmrshiftdb2) | `nmr_predictor_nmrshiftdb2` | Queries nmrshiftdb2 engine to predict $^1\text{H}$ and $^{13}\text{C}$ chemical shifts and displays spectra. | Java JRE |
+| Predict $^1\text{H}$ and $^{13}\text{C}$ NMR chemical shifts | [**NMR Predictor (nmrshiftdb2)**](./Plugin-NMR-Predictor-nmrshiftdb2) | `nmr_predictor_nmrshiftdb2` | Estimates $^1\text{H}$ and $^{13}\text{C}$ chemical shifts from bundled nmrshiftdb2 data and displays spectra. | Built-in |
+| Predict HSQC, HMBC, COSY and NOESY correlation peaks | [**NMR 2D Predictor (nmrshiftdb2)**](./Plugin-NMR-2D-Predictor-nmrshiftdb2) | `nmr_2d_predictor_nmrshiftdb2` | Derives correlations from the 3D structure or a conformer ensemble and marks both nuclei of a peak in 3D. | Built-in |
 | Simulate mass spectrometry molecular ion isotopic pattern | [**MS Spectrum Simulation Neo**](./Plugin-MS-Spectrum-Simulation-Neo) | `ms_spectrum_simulation_neo` | Simulates molecular ion peak isotopic distribution with Gaussian peak broadening. | Built-in |
 | Detect Schoenflies point group symmetry and symmetrize 3D | [**Symmetry Analyzer**](./Plugin-Symmetry-Analyzer) | `symmetry_analyzer` | Detects point group symmetry ($C_{2v}$, $D_{3h}$, $O_h$, etc.) and refines/symmetrizes coordinates. | `pymatgen` |
 | Align multiple conformations and calculate RMSD | [**Molecule Comparator**](./Plugin-Molecule-Comparator) | `molecule_comparator` | Aligns multiple structures in 3D space, calculates RMSD, and renders visual overlay with custom colors. | Built-in |
