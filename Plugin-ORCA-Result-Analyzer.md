@@ -1,7 +1,7 @@
 # Plugin: ORCA Result Analyzer
 
 > [!WARNING]
-> **Upgrade to v6.0.0 or later if you used v5.x or earlier.** MO cubes with `f` or `g` functions had wrong signs for `f(±3)` and `g(±3, ±4)`, which shifts orbital values by about 2–3% even for ordinary organic molecules and distorts virtual orbitals. Regenerate MO cubes and figures made with those versions.
+> **Upgrade if you used v3.11.1 or earlier.** The isosurfaces and cube files of MOs with `f` or `g` functions had the wrong shape (fixed in v3.12.0); `s`, `p` and `d` functions were correct. Regenerate MO cubes and figures made from basis sets with `f` or `g` functions.
 
 **ORCA Result Analyzer** is a comprehensive analyzer for ORCA output files (`.out`): a single hub window with one button per analysis category — SCF convergence, molecular orbitals, geometry optimization/scan trajectories, forces, atomic charges, dipole moment, vibrational frequencies, thermochemistry, TD-DFT, NMR, bond analysis, and post-HF energies — each opening its own modeless window so you can compare several at once.
 
