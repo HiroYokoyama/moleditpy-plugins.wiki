@@ -10,7 +10,7 @@
 | 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | `Export ▸ Copy 3D to PowerPoint`、`Export ▸ Export 3D Scene as glTF (.glb)...`、`Settings ▸ Paste 3D to PowerPoint...` |
+| メニュー位置 | `File ▸ Export ▸ Copy 3D to PowerPoint`、`File ▸ Export ▸ Export 3D Scene as glTF (.glb)...`、`Settings ▸ Paste 3D to PowerPoint...` |
 | 追加依存関係 | なし（MoleditPy 本体に含まれる NumPy、PyVista、PySide6 のみ） |
 
 全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
@@ -35,11 +35,11 @@
 ## 2. 使い方
 
 1. MoleditPy の 3D 表示を、見せたい向きに回します。
-2. `Export ▸ Copy 3D to PowerPoint` を選びます。エクスポートボタンのメニューにもあります。
+2. `File ▸ Export ▸ Copy 3D to PowerPoint` を選びます。**Export 3D** ボタンのメニューにもあります。
 3. PowerPoint で Ctrl+V を押します。貼り付けたモデルは、ドラッグでスライド上で回転できます。
 4. 回転させたい場合は、モデルを選んで **アニメーション ▸ ターンテーブル** を選び、**繰り返し** を「スライドの最後まで」にします。アニメーションはスライド側の設定なので、クリップボードでは運べません。
 
-`Export ▸ Export 3D Scene as glTF (.glb)...` を使うと、同じモデルをファイルに保存できます。PowerPoint では **挿入 ▸ 3D モデル ▸ このデバイス** で挿入します。他の glTF ビューアでも開けます。
+`File ▸ Export ▸ Export 3D Scene as glTF (.glb)...` を使うと、同じモデルをファイルに保存できます。PowerPoint では **挿入 ▸ 3D モデル ▸ このデバイス** で挿入します。他の glTF ビューアでも開けます。
 
 -----
 
@@ -76,7 +76,7 @@
 ## 5. 対応環境についての注意
 
 - **クリップボードへのコピーは Windows 専用です。** Office のクリップボード形式を Windows の形式名で書き込んでいるためです。Mac 版 Office は別の形式名を使っており、このバージョンでは対応していません。
-- macOS や Linux では、`Export ▸ Export 3D Scene as glTF (.glb)...` でファイルに保存し、PowerPoint で挿入してください。
+- macOS や Linux では、`File ▸ Export ▸ Export 3D Scene as glTF (.glb)...` でファイルに保存し、PowerPoint で挿入してください。
 - Windows で作ったスライドは、Mac 版 PowerPoint でもそのまま再生できます。
 
 -----

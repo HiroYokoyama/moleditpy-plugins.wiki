@@ -25,9 +25,12 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 2. Updating from versions before 2026.10.30
+## 2. If the dark background stays after disabling
 
-Earlier versions saved `background_color: "#2b2b2b"` and `icon_foreground: "#FFFFFF"` in `~/.moleditpy/settings.json`. Updating or disabling the plugin does not clear these, since they cannot be told apart from your own choices. To clear them, use **Settings ▸ Reset All Settings** and restart (this resets every preference, so set your colours again), or close MoleditPy, back up `settings.json`, restore the `background_color` you want and remove `icon_foreground`.
+Some older copies of the plugin saved `background_color: "#2b2b2b"` and `icon_foreground: "#FFFFFF"` in `~/.moleditpy/settings.json`. Updating or disabling the plugin does not clear these, since they cannot be told apart from your own choices. To clear them, do one of the following:
+
+- Use **Settings ▸ Reset All Settings** and restart. This resets every preference, so set your colors again.
+- Close MoleditPy, back up `settings.json`, restore the `background_color` you want and remove `icon_foreground`.
 
 -----
 

@@ -1,6 +1,6 @@
 # Plugin: 3D Molecule on 2D
 
-**3D Molecule on 2D** brings realistic 3D depth perception and interactive 3D rotation into MoleditPy's 2D canvas, allowing users to rotate molecules freely in three dimensions while sketching or preparing complex structures.
+**3D Molecule on 2D** shows depth on MoleditPy's 2D canvas and lets you rotate molecules there in three dimensions.
 
 | | |
 | :--- | :--- |
@@ -17,31 +17,46 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Integrated 3D depth cues
+## 1. Toolbar
 
-- **Distance fading**: Atoms and bonds are dynamically shaded based on their $z$-coordinate relative to the viewing plane. Foreground atoms retain their sharp element colors, while background atoms gradually fade, providing an immediate visual cue for 3D orientation directly within the 2D sketcher.
-- **Adjustable fade strength**: Configure the depth cue intensity in the settings dialog to match your monitor contrast or publication style preferences.
-- **Scene-wide and per-molecule modes**: Apply depth shading uniformly across all molecules on the canvas, or normalize depth independently within each separate chemical entity.
+The plugin adds three buttons to the plugin toolbar:
 
------
-
-## 2. Interactive 3D rotation on the 2D canvas
-
-- **Direct manipulation**: Rotate molecules around their center of mass directly on the 2D canvas by dragging an atom or bond.
-- **Molecule-wise rotation**: Rotating a single molecule in a multi-component sketch leaves the surrounding molecules undisturbed, ideal for positioning reactants, transition-state complexes, or co-crystals.
-- **Trackball-style orbiting**: Natural rotation mechanics following horizontal and vertical cursor movements.
+- **Clean Up 3D**: arranges the 2D drawing to match the 3D structure. If there is no usable 3D structure, it generates one first.
+- **Rotate 3D**: while it is on, drag an atom or bond to rotate that molecule around its center. Other molecules stay where they are.
+- **3D on 2D Settings...**: opens the settings.
 
 -----
 
-## 3. Workflow and compatibility
+## 2. Depth display
 
-- **Compatible with Reaction Sketcher**: Works seamlessly alongside Reaction Sketcher arrows, annotations, and brackets.
-- **Project persistence**: Rotation states and depth-cue settings are automatically saved in the project file via registered save/load handlers.
-- **Exporting**: When exporting the 2D view as PNG, SVG, or vector graphics, depth fade shading is preserved.
+Atoms and bonds fade toward white the farther back they are. The depth is judged within each molecule. The fade is also visible in exported 2D images.
 
 -----
 
-## 4. See also
+## 3. Settings
+
+Open them with `Settings ▸ 3D Molecule on 2D...`.
+
+| Setting | Default | Notes |
+| :--- | :--- | :--- |
+| Enable Plugin | on | |
+| Show 3D Depth Cues (Whiting) | on | The fade described above |
+| Strength | 80% | Strength of the fade |
+| Embed without Hydrogens (Cleaner) | on | Builds the 3D structure from the heavy atoms |
+| Force Direct Conversion | off | Uses the 2D coordinates directly; needs the option above |
+| 3D-to-2D Scale | 50 | Size of the drawing made from 3D coordinates (10 to 200) |
+
+-----
+
+## 4. Saving and exporting
+
+- The depth of each atom and the settings are saved in the project file, and Undo/Redo keeps the depth.
+- MOL export from the drawing includes the Z coordinates.
+- It can be used together with [Reaction Sketcher](./Plugin-Reaction-Sketcher).
+
+-----
+
+## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Reaction Sketcher](./Plugin-Reaction-Sketcher) — 2D reaction drawing tools

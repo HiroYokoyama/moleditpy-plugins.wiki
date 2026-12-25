@@ -1,6 +1,6 @@
 # Plugin: Atom Colorizer
 
-**Atom Colorizer** applies custom user-defined colors to individual atoms or atom selections directly within MoleditPy's 3D PyVista viewport, with colors persisting across project save and load sessions.
+**Atom Colorizer** sets your own colors for selected atoms in MoleditPy's 3D view. The colors are saved in the project file.
 
 | | |
 | :--- | :--- |
@@ -10,24 +10,26 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ Atom Colorizer...` |
+| Menu location | `Plugin ▸ Atom Colorizer` |
 | Extra dependencies | None (uses NumPy, PyVista, PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Custom atom coloring and selection
+## 1. Coloring atoms
 
-- **Selection mechanisms**: Select atoms by atom index list, by chemical element, or by direct clicking in the 3D viewport.
-- **Color picker**: Standard RGB/HSV color picker or quick palette buttons to tint specific functional groups, coordination centers, or isotopic labels.
-- **Resetting**: Revert selected atoms or the entire molecule back to standard CPK element colors.
+1. Open the window. It switches the 3D view to **3D Select** mode.
+2. Click atoms in the 3D view. Their indices (starting at 0) appear in the **Selection** box.
+3. Pick a color with **Choose Color** (red at first) and click **Apply Color**.
+
+**Reset to Element Colors** returns every atom to its element color. Closing the window clears the selection and restores the previous 3D mode.
 
 -----
 
-## 2. Project persistence
+## 2. Saving
 
-- **Session persistence**: Custom atom color mappings are saved directly into the `.pme` / `.pmeraw` project file via registered save and load handlers. Reopening the project restores your exact visual presentation.
+Colors are saved in the `.pmeprj` project file and restored when you reopen it. `File ▸ New` clears them.
 
 -----
 

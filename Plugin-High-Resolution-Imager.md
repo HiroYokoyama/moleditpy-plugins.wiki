@@ -1,6 +1,6 @@
 # Plugin: High Resolution Imager
 
-**High Resolution Imager** captures publication-ready screenshots of MoleditPy's 3D molecular viewport at arbitrary user-defined resolutions (up to 4K, 8K, or print-DPI standards) independent of your computer monitor's physical dimensions.
+**High Resolution Imager** saves a picture of MoleditPy's 3D view at a size you choose, independent of your screen size.
 
 | | |
 | :--- | :--- |
@@ -17,18 +17,20 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Offscreen supersampled rendering
+## 1. Taking a screenshot
 
-- **Monitor-independent resolution**: Render 3D images at dimensions far exceeding physical display boundaries (e.g. $3840 \times 2160$, $7680 \times 4320$, or 300/600 DPI print resolutions) using PyVista off-screen rendering buffers.
-- **Aspect ratio preservation**: Locks the current camera viewpoint, field-of-view, and perspective projection so the exported image exactly frames what is seen on screen.
+Choose `File ▸ Export ▸ High Resolution Screenshot...`. It is also in the **Export 3D** button's menu.
+
+- **Width** and **Height**: 100 to 20000 pixels (1920 × 1080 by default), or the presets **2K (1080p)**, **4K (2160p)** and **8K (4320p)**. Very large sizes can fail for lack of graphics memory.
+- The picture uses the current viewing direction. If it is narrower in shape than the 3D pane, the view is widened so that nothing is cut off at the sides.
 
 -----
 
-## 2. Image export options
+## 2. Background and formats
 
-- **Transparent background**: Export PNG images with clean alpha channel transparency, ready for immediate inclusion into journal manuscripts, PowerPoint slides, or posters.
-- **Format support**: Save directly to PNG, JPEG, TIFF, or BMP. JPEG and BMP have no transparency and get a white background when it is selected. An SVG file has the chosen size but still contains a bitmap.
-- **Antialiased edges**: High-resolution supersampling naturally smooths atomic silhouettes and specular highlights.
+- **Transparent Background** (default): PNG and TIFF files are transparent. Other formats get a white background.
+- **Current Background**, or **Custom Color** picked with **Select Color**.
+- Formats: PNG, JPEG, BMP, TIFF and SVG. An SVG file has the chosen size but holds a bitmap, not vector shapes.
 
 -----
 

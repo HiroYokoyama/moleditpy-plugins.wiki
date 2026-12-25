@@ -13,7 +13,7 @@
 | メニュー位置 | `3D Edit ▸ Atom Index Mapper...` |
 | 追加の依存関係 | なし（SciPy があれば割り当てに使用） |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
 ![Atom Index Mapper](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_atom_index_mapper/main/img/main.png)
 
@@ -24,7 +24,7 @@
 - **Match Indices**：読み込んだ分子を参照ファイルの原子順に付け直します。MoleditPy に保存した拘束も新しい番号になります。
   - *Minimal change*（デフォルト）は、越えるエネルギー障壁が最も少ない対応を探します。候補は、生成・切断する結合の数、次に立体の反転（四面体中心、二重結合のシス/トランス）、次に結合長と結合角の変化、最後に全体の RMSD の順で比べます。単結合まわりの回転などの配座の違いは数えないので、CH2 やメチル基の掌性が反転したり、COOH の 2 つの酸素が入れ替わって見かけのプロトン移動になったりはしません。
   - 次に安い対応が候補として並び、ダブルクリックでそれを使えます。
-  - *Closest shape*と *Distance*（すでに重なっているフレーム同士）も使え、*Pinned pairs*（`1:3, 5:8`、参照:読み込み分子）で対応を固定できます。
+  - *Closest shape* と *Distance*（すでに重なっているフレーム同士）も使え、*Pinned pairs*（`1:3, 5:8`、参照:読み込み分子）で対応を固定できます。
   - レポートには、一方の構造にしかない結合（反応で生成・切断する結合）、すべての立体の変化、RMSD、最大変位原子および各原子のずれを表示します。
   - オプションの *Superimpose after matching (Kabsch)*（デフォルト OFF）を使うと、Superimpose タブの *Fit on* 設定に従って番号付け直しと Kabsch 重ね合わせを 1 回の元に戻す操作でまとめて実行できます。
 - **3D ビューで手で付け直す**：ピックを有効にして、付けたい順に原子をクリックするか、ピックした原子に新しい番号を付けます（*Swap* または *Move*）。*Hydrogens follow their atom*（デフォルト）では、重原子の水素もその原子と一緒に付け直し、すぐ後ろに並べます。
@@ -48,7 +48,7 @@
 
 -----
 
-## 3. See also
+## 3. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP)、[Reaction Energy Diagram](./Plugin-Reaction-Energy-Diagram-JP)

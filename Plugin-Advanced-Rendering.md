@@ -1,6 +1,6 @@
 # Plugin: Advanced Rendering
 
-**Advanced Rendering** unlocks high-end graphics capabilities in MoleditPy's 3D PyVista viewer, incorporating Physically Based Rendering (PBR), Screen Space Ambient Occlusion (SSAO), Eye-Dome Lighting (EDL), depth peeling, and custom scene lighting.
+**Advanced Rendering** adds PBR atoms, lighting control and post-processing effects such as ambient occlusion and shadows to MoleditPy's 3D view.
 
 | | |
 | :--- | :--- |
@@ -17,33 +17,37 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Graphical effects and post-processing
+## 1. Styles and settings window
 
-The plugin integrates modern VTK post-processing passes:
-- **Physically Based Rendering (PBR)**: Realistic metallic sheens, surface roughness, and environment reflections on atom spheres and bond cylinders.
-- **Screen Space Ambient Occlusion (SSAO)**: Generates soft contact shadows between touching atoms, crevices, and deep pockets, creating immediate volumetric depth.
-- **Eye-Dome Lighting (EDL)**: Non-photorealistic edge shading that emphasizes fine contours and geometric silhouettes.
-- **Depth Peeling**: Resolves transparency artifacts for overlapping transparent surfaces.
-- **Anti-Aliasing**: Multi-Sample Anti-Aliasing (MSAA) and Fast Approximate Anti-Aliasing (FXAA).
+The plugin adds four 3D styles to the 3D style selector: **Ball & Stick**, **CPK**, **Wireframe** and **Stick**, each with **(Advanced Rendering)** after the name. The effects below work in these styles. The only exception is anti-aliasing.
+
+Open the settings with `Settings ▸ Advanced Graphics Settings`.
 
 -----
 
-## 2. Lighting and environment settings
+## 2. Scene tab
 
-- **Multi-light setups**: Configure key lights, fill lights, and rim lights with customizable color temperatures and intensity.
-- **Shadow mapping**: Toggle realistic directional shadow projections on the floor or between molecular fragments.
-- **Floor grid and reflections**: Optional ground reflection planes for presentation rendering.
-
------
-
-## 3. Presets and performance tuning
-
-- Selectable graphics quality presets (Low, Medium, High, Ultra) allow balancing visual fidelity against interactive frame rates on integrated GPUs.
-- Quick access via the 3D style dropdown on the main toolbar.
+- **Env Texture**: **Browse...** loads an image (PNG, JPEG or HDR) that lights PBR surfaces. **X** removes it. Without a texture, PBR surfaces look flat gray.
+- **Enable Shadows**, **SSAO (Ambient Occlusion)** and **Eye Dome Lighting**.
+- **Depth Peeling**: fixes the drawing order of overlapping transparent surfaces. It cannot be combined with shadows, SSAO or Eye Dome Lighting; turning one on turns the other off.
+- **Anti-Aliasing (MSAA)**.
+- **Lighting**: **Intensity**, **Azimuth** and **Elevation** of one main light that follows the camera.
 
 -----
 
-## 4. See also
+## 3. Atoms tab
+
+Tick **Enable Atom PBR**, then set **Metallic** and **Roughness**. These apply to the whole 3D scene while an Advanced Rendering style is active.
+
+-----
+
+## 4. Presets
+
+**Save** stores the current settings under a name, and **Del** removes a saved preset. **Default** is built in and cannot be overwritten. Settings and presets are kept in `advanced_graphics_settings.json` next to the plugin.
+
+-----
+
+## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: High Resolution Imager](./Plugin-High-Resolution-Imager) — export high-resolution screenshots

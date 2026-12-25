@@ -10,7 +10,7 @@
 | 対応 Python | `>=3.9` |
 | 対応 MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニューの場所 | `Export ▸ Export 3D Scene as glTF...` |
+| メニューの場所 | `File ▸ Export ▸ Export 3D Scene as glTF...` |
 | 追加の依存関係 | MoleditPy に含まれるもの以外なし（NumPy、PyVista、PySide6） |
 
 プラグインの一覧は [公式プラグイン](./Official-Plugins-JP) を参照してください。
@@ -35,7 +35,7 @@
 ## 2. 使い方
 
 1. MoleditPy の 3D 表示を回転・拡大して、見せたい向きにします。
-2. `Export ▸ Export 3D Scene as glTF...` を選びます。Export ボタンのドロップダウンにもあります。
+2. `File ▸ Export ▸ Export 3D Scene as glTF...` を選びます。**Export 3D** ボタンのメニューにもあります。
 3. ファイルダイアログの種類で形式を選んで保存します。
 
 | 形式 | ファイル |

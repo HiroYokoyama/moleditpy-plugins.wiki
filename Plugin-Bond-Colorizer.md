@@ -1,6 +1,6 @@
 # Plugin: Bond Colorizer
 
-**Bond Colorizer** allows custom coloring of chemical bonds in MoleditPy's 3D viewport, selecting bonds by index or connecting atom pairs, with settings preserved in the project file.
+**Bond Colorizer** sets your own colors for selected bonds in MoleditPy's 3D view. The colors are saved in the project file.
 
 | | |
 | :--- | :--- |
@@ -10,24 +10,26 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ Bond Colorizer...` |
+| Menu location | `Plugin ▸ Bond Colorizer` |
 | Extra dependencies | None (uses NumPy, PyVista, PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Bond selection and coloring
+## 1. Coloring bonds
 
-- **Targeting bonds**: Select bonds by internal bond index or by specifying the two bonded atom indices ($A-B$).
-- **Color choices**: Apply custom solid colors or highlight key linkages such as coordinating bonds, scissile bonds in reaction pathways, or hydrogen bonding contacts.
-- **Resetting**: Revert colored bonds back to default half-and-half element colors.
+1. Open the window. It switches the 3D view to **3D Select** mode.
+2. Click the atoms at both ends of each bond. The bonds appear as atom pairs such as `0-1, 2-3`. You can also enter bond IDs (starting at 0) in the first box.
+3. Pick a color with **Choose Color** (red at first) and click **Apply Color**.
+
+**Reset to Default Bond Color** removes the color from every bond. Closing the window clears the selection and restores the previous 3D mode.
 
 -----
 
-## 2. Project persistence
+## 2. Saving
 
-- **Saved state**: Bond color customizations are stored in the `.pme` / `.pmeraw` session file via registered save and load handlers.
+Colors are saved in the `.pmeprj` project file and restored when you reopen it. `File ▸ New` clears them.
 
 -----
 

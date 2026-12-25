@@ -17,40 +17,38 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Features & Playback Controls
+## 1. Loading a trajectory
 
-- **Multi-frame XYZ loading**: Reads concatenated `.xyz` or `.extxyz` files containing consecutive coordinate frames and comment lines.
-- **Playback panel**:
-  - **Frame navigation**: Slider and step buttons (`<<`, `>>`) to jump to any frame or step one-by-one.
-  - **Real-time playback**: Play / pause toggle with configurable speed (1 to 60 FPS).
-  - **Looping**: Optional continuous looping for presentation and inspection.
-  - **Comment metadata**: Displays frame titles, energies, or comments parsed directly from the XYZ header line.
-- **Dynamic bond recalculation**:
-  - **Dynamic Bonds mode**: Uses RDKit distance thresholds to re-detect bonds on every frame, perfect for chemical reactions, bond breaking, or isomerization trajectories. **Charge** is the total charge used to find double and aromatic bonds; if none fit, single bonds are drawn and the player says so. Labels that name no element are shown as dummy atoms (`*`) and listed.
-  - **Static topology mode**: Retains initial connectivity while updating 3D atomic coordinates.
-- **Animated GIF export**:
-  - Exports the trajectory directly to an optimized `.gif` animation using Pillow.
-  - Configurable FPS, resolution scaling, and loop counts.
+Open `File ▸ Animated XYZ Giffer...`. If the file open in the main window is `.xyz` or `.extxyz`, it is loaded at once. Otherwise click **Load XYZ**.
+
+A file holds frames one after another: an atom count, a comment line, then the atom lines. The files can be up to 256 MiB. The player shows frames in the main 3D view, one at a time. It asks before it replaces the molecule of the main window. When you close the player, the shown frame stays.
 
 -----
 
-## 2. Typical Workflow
+## 2. Playback
 
-1. Open `File ▸ Animated XYZ Giffer...` (or load an XYZ file in MoleditPy and launch the tool).
-2. Click **Load XYZ** if loading a separate trajectory file.
-3. Adjust the **FPS** spinner and toggle **Dynamic Bonds** depending on whether chemical connectivity changes over time.
-4. Click **Play** to preview the trajectory in MoleditPy's 3D viewport.
-5. Click **Save GIF** to export an animated GIF file for slides or publications.
+- The slider and the `<<` / `>>` buttons move between frames. **Play** / **Pause** runs the animation.
+- **FPS**: 1 to 60 (10 by default). **Loop Animation** is on by default.
+- The comment line of each frame, such as an energy, is shown under the frame number.
 
 -----
 
-## Usage notes
+## 3. Bonds
 
-XYZ trajectories play one frame at a time in the 3D viewer. The player asks before it replaces the molecule of the main window. A GIF stores its speed in steps of 1/100 s, up to 50 FPS; the real speed is shown.
+- **Dynamic Bonds** (on by default) finds the bonds again in every frame. Use it for reactions and isomerizations.
+- With it off, the bonds of the first frame are kept.
+- **Charge** is the total charge used to find double and aromatic bonds. If no bond orders fit, single bonds are drawn and the player says so.
+- Labels that name no element are shown as dummy atoms (`*`) and listed.
 
 -----
 
-## 3. See also
+## 4. Saving a GIF
+
+Click **Save GIF**. Set **FPS**, **Transparent Background** and **Loop Animation**, then choose the file. The picture has the size of the 3D view. A GIF stores its speed in steps of 1/100 s, up to 50 FPS; the dialog shows the real speed. Saving needs Pillow; without it the button is disabled.
+
+-----
+
+## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Rotation Giffer](./Plugin-Rotation-Giffer) — export 360-degree rotation animations as GIF

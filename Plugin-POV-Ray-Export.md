@@ -19,12 +19,12 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Key features
 
-- **Camera & viewport synchronization**: Reads current 3D viewport camera position, look-at focus point, up vector, field of view (FOV), and perspective/orthographic projection settings from MoleditPy's VTK plotter.
-- **Rendering style parity**: Faithfully translates MoleditPy's current rendering style (`ball_and_stick`, `stick`, `wireframe`), bond radii, multi-bond offsets, atom radii, and background color into POV-Ray primitives (spheres, cylinders, smooth cylinders).
-- **Physical materials and lighting**: Generates realistic finishes with diffuse reflection, specular highlights, Phong shading, ambient occlusion, and multi-source balanced studio lighting.
-- **Double/triple bond planar alignment**: Automatically calculates bond normal directions using neighboring atom positions to arrange double and triple bonds coplanarly.
-- **Every bond is exported**: dative (coordination) bonds read from MOL/SDF files, and zero-order or hydrogen bonds, are written as single cylinders, as MoleditPy's 3D view draws them. Colors match the 3D view, and aromatic circles are exported as rings. A 3D style of another plugin is written as ball and stick, with a message. Perspective pictures made with 2026.11.20 or earlier are smaller than in the 3D view.
-- **High-resolution ready**: Automatically outputs command-line rendering suggestions with antialiasing flags tailored to your screen resolution.
+- **Camera**: the position, view direction, up vector, field of view and perspective or orthographic projection are taken from the 3D view.
+- **Style**: the current style (ball and stick, CPK, stick or wireframe), radii, multiple-bond offsets, colors and background are written as spheres and cylinders.
+- **Lighting**: the scene has radiosity, a soft area light and two weaker lights that follow the camera, with glossy, reflective finishes.
+- **Every bond is exported**: dative (coordination) bonds read from MOL/SDF files, and zero-order or hydrogen bonds, are written as single cylinders, as MoleditPy's 3D view draws them. Aromatic circles are exported as rings. A 3D style of another plugin is written as ball and stick, with a message.
+
+Export with `File ▸ Export ▸ Export to POV-Ray Scene...` or the **Export 3D** button's menu. The message after export shows a render command for your view size.
 
 -----
 

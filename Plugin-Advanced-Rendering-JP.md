@@ -1,6 +1,6 @@
 # プラグイン: Advanced Rendering
 
-**Advanced Rendering** は、MoleditPy の 3D ビューア（PyVista）に物理ベースレンダリング（PBR: Physically Based Rendering）、スクリーンスペース環境遮蔽（SSAO）、Eye-Dome Lighting（EDL）、デプスピーリング、および詳細なスタジオ照明制御を導入する高度グラフィックスプラグインです。
+**Advanced Rendering** は、MoleditPy の 3D ビューに、物理ベースレンダリング（PBR）の質感、照明の調整、環境遮蔽や影などの描画効果を追加するプラグインです。
 
 | | |
 | :--- | :--- |
@@ -17,33 +17,37 @@
 
 -----
 
-## 1. ポストプロセスエフェクトと描画機能
+## 1. スタイルと設定画面
 
-現代的な VTK グラフィックスパイプラインを統合しています：
-- **物理ベースレンダリング (PBR)**: 原子球や結合シリンダーの表面に、リアルな金属光沢（Metallic）、粗さ（Roughness）、環境光反射を適用。
-- **スクリーンスペース環境遮蔽 (SSAO)**: 原子同士の接触部や分子内部の空隙にリアルなソフトシャドウ（接触影）を落とし、立体的な奥行き感を大幅に向上。
-- **Eye-Dome Lighting (EDL)**: 輪郭やエッジの幾何形状を強調するノンフォトリアリスティックシェーディング。
-- **デプスピーリング (Depth Peeling)**: 半透明オブジェクトの多重透過時に発生する描画順序のアーティファクトを解消。
-- **アンチエイリアシング**: MSAA および FXAA によるジャギーのない滑らかな描画。
+3D スタイルの選択欄に **Ball & Stick**、**CPK**、**Wireframe**、**Stick** の 4 つが、名前の後ろに **(Advanced Rendering)** を付けて追加されます。下記の効果はこれらのスタイルで働きます。例外はアンチエイリアスだけです。
+
+設定画面は `Settings ▸ Advanced Graphics Settings` で開きます。
 
 -----
 
-## 2. スタジオ照明と環境設定
+## 2. Scene タブ
 
-- **マルチライト構成**: キーライト、フィルライト、バックライトの強度と色温度を個別に制御可能。
-- **シャドウマッピング**: 平面や分子間における方向性シャドウの投影。
-- **フロアグリッド・反射**: プレゼンテーションや論文投稿図向けの床面反射効果。
-
------
-
-## 3. プリセットとパフォーマンス
-
-- Low, Medium, High, Ultra などの品質プリセットを用意しており、内蔵 GPU やノート PC 環境でも快適なフレームレートを維持できるように最適化されています。
-- ツールバーの 3D スタイル選択メニューからワンクリックで切り替え可能。
+- **Env Texture**: **Browse...** で、PBR の表面を照らす画像（PNG、JPEG、HDR）を読み込みます。**X** で外します。テクスチャがないと、PBR の表面は平らな灰色に見えます。
+- **Enable Shadows**（影）、**SSAO (Ambient Occlusion)**（環境遮蔽）、**Eye Dome Lighting**。
+- **Depth Peeling**: 重なった半透明の面の描画順を正します。影、SSAO、Eye Dome Lighting とは併用できず、一方をオンにすると他方はオフになります。
+- **Anti-Aliasing (MSAA)**。
+- **Lighting**: カメラに追従する主光源 1 つの **Intensity**（強さ）、**Azimuth**（方位角）、**Elevation**（仰角）。
 
 -----
 
-## 4. 関連ページ
+## 3. Atoms タブ
+
+**Enable Atom PBR** をオンにして、**Metallic**（金属度）と **Roughness**（粗さ）を設定します。Advanced Rendering のスタイルを使っている間、3D シーン全体に適用されます。
+
+-----
+
+## 4. プリセット
+
+**Save** で現在の設定に名前を付けて保存し、**Del** で削除します。**Default** は組み込みで、上書きできません。設定とプリセットは、プラグインと同じ場所の `advanced_graphics_settings.json` に保存されます。
+
+-----
+
+## 5. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: High Resolution Imager](./Plugin-High-Resolution-Imager-JP) — 高解像度スクリーンショット出力

@@ -1,6 +1,6 @@
 # Plugin: Vector Viewer
 
-**Vector Viewer** renders 3D directional vectors—such as molecular dipole moments, vibrational displacements, or custom electric field vectors—anchored directly onto molecular coordinates in MoleditPy's 3D viewport, with high-resolution image export.
+**Vector Viewer** draws a vector you enter, such as a dipole moment or an electric field, as an arrow on the molecule in the 3D view.
 
 | | |
 | :--- | :--- |
@@ -10,39 +10,34 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ Vector Viewer...` |
+| Menu location | `Plugin ▸ Vector Viewer` |
 | Extra dependencies | None (uses NumPy, PySide6, PyVista from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. 3D vector rendering and anchoring
+## 1. Entering a vector
 
-- **Components**: Paste three Cartesian components ($v_x, v_y, v_z$), separated by spaces or commas. Fortran exponents such as `1.5D-01` are accepted. **Reverse Vector** draws it pointing the other way.
-- **Anchor**: Center of mass (default), geometric centroid, center of nuclear charge, or the coordinate origin. Ghost and dummy atoms do not count.
-- **Position**: The arrow's middle (default), tail or head sits on the anchor. Reversing a centered arrow keeps its middle in place.
-- **Arrow styling**: Scale (arrow length per unit of the vector), shaft **Width** in Å (constant however long the arrow is), resolution, opacity and color.
+Paste three components ($v_x, v_y, v_z$), separated by spaces or commas, and click **Update View** or press Enter. Fortran exponents such as `1.5D-01` are accepted. **Reverse Vector** draws the arrow the other way.
+
+The arrow belongs to the current molecule. Loading another molecule removes it and empties the box.
 
 -----
 
-## 2. Common applications
+## 2. Placement and appearance
 
-- **Molecular dipole moments**: Display calculated dipole vectors ($\vec{\mu}$) with appropriate Debye scaling to visualize charge polarization.
-- **External electric fields**: Illustrate the direction and magnitude of applied electric or magnetic fields.
-- **Force vectors**: Visualize atomic gradient forces during non-equilibrium dynamics.
+- **Anchor**: Center of mass (default), geometric centroid, center of nuclear charge, or the coordinate origin. Ghost and dummy atoms do not count. The dipole of a charged molecule depends on the origin it was computed about, so choose the anchor that matches your program's origin.
+- **Position**: the arrow's middle (default), tail or head sits on the anchor.
+- **Scale**: arrow length per unit of the vector (0.1 to 10). The plugin does not convert units.
+- **Width**: shaft thickness in Å, the same however long the arrow is.
+- **Resolution**, **Opacity** (0.5 by default) and **Color** (green by default).
 
 -----
 
 ## 3. Exporting
 
-- Export vector-annotated 3D scenes directly to PNG graphics at custom pixel resolutions.
-
------
-
-## Usage notes
-
-Enter three finite vector components. By default the arrow is centered on the molecule's mass-weighted center of mass; it follows the active molecule and is cleared when another molecule is loaded. For a charged molecule the dipole depends on the origin it was computed about, so choose the anchor that matches your program's origin.
+**Export to PNG** saves the 3D view at its current size. **Transparent Background** is on by default.
 
 -----
 

@@ -1,6 +1,6 @@
 # Plugin: Rotation Giffer
 
-**Rotation Giffer** exports smooth, high-quality rotating animated GIFs of 3D molecular structures, using camera orbiting, antialiased super-sampling, adaptive color palettes, and optional transparent backgrounds.
+**Rotation Giffer** saves an animated GIF of the 3D view in which the camera turns around the molecule.
 
 | | |
 | :--- | :--- |
@@ -11,39 +11,33 @@
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `File ▸ Export ▸ Generate Rotation GIF...` |
-| Extra dependencies | `Pillow` (strongly recommended for transparent masking and color quantization) |
+| Extra dependencies | `Pillow` (required to write the GIF; normally installed with PyVista) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Camera orbital rendering and looping
+## 1. Making a GIF
 
-Like Auto Rotator, Rotation Giffer mathematically orbits the **camera** around the molecule rather than modifying molecular coordinates:
-- **Flawless looping**: 360-degree rotations loop continuously without jumping or stuttering.
-- **Consistent lighting**: Molecular surfaces remain uniformly lit throughout the full orbital path.
+Choose `File ▸ Export ▸ Generate Rotation GIF...` (also in the **Export 3D** button's menu), set the options and click **Generate GIF**. Only the camera moves; the molecule is not changed. The camera returns to where it was. The picture has the size of the 3D view. **Cancel** stops a run without writing a file.
 
 -----
 
-## 2. Granular animation parameters
+## 2. Options
 
-- **Rotation axes**: Orbit around absolute Global axes ($X, Y, Z$) or relative View axes (Roll, Pitch/Elevation, Yaw/Azimuth).
-- **Direction**: Toggle forward or reverse orbital direction.
-- **Total rotation angle**: Adjustable from $10^\circ$ to $3600^\circ$ (multiple full rotations).
-- **Frame count and framerate**: Customize total frame count (e.g. 36, 72, 120 frames) and playback FPS (frames per second) to balance file size against fluid motion. The FPS setting applies to every GIF. The speed goes up to 50 FPS and is rounded to the nearest one a GIF can store, in steps of 1/100 s. **Cancel** stops a run without writing a file.
-- **Resolution**: Independent width and height controls.
-
------
-
-## 3. Image quality and transparency
-
-- **Super Sample Anti-Aliasing (SSAA)**: Renders frames internally at higher resolution before downsampling, eliminating jagged edges on bonds and atom spheres. The smoothing of the main view is restored afterwards; with 2.0.1 or earlier, pictures of the main view saved after making a GIF may have jagged edges.
-- **Adaptive color quantization**: Employs optimized 256-color palette quantization to eliminate banding artifacts common in standard GIF encoders.
-- **Transparent backgrounds**: Generates masked GIFs with true transparency, allowing seamless embedding into slides, websites, or publications.
+| Option | Default | Notes |
+| :--- | :--- | :--- |
+| Rotation Axis | Z Axis (Global) | Global X, Y, Z, or view axes: Roll, Elevation (pitch), Azimuth (yaw) |
+| Inverse Rotation | off | Reverses the direction |
+| Total Rotation | 360° | 10 to 3600°. A multiple of 360° loops without a jump |
+| Total Frames | 36 | 5 to 360. More frames are smoother and make a larger file |
+| Speed | 5 FPS | 1 to 50 FPS, rounded to the nearest speed a GIF can store (steps of 1/100 s) |
+| Transparent Background | on | |
+| High Quality Colors & Anti-Aliasing | on | Smooths edges by rendering larger, and builds a better color palette |
 
 -----
 
-## 4. See also
+## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Auto Rotator](./Plugin-Auto-Rotator) — live continuous on-screen rotation

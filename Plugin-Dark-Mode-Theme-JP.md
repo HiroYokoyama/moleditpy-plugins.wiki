@@ -25,13 +25,16 @@
 
 -----
 
-## 2. 2026.10.30 より前の版からの更新
+## 2. 無効にしても暗い背景が残る場合
 
-以前の版は `~/.moleditpy/settings.json` に `background_color: "#2b2b2b"` と `icon_foreground: "#FFFFFF"` を保存していました。これらはユーザー自身の選択と区別できないため、更新や無効化では消えません。消すには **Settings ▸ Reset All Settings** を実行して再起動する（すべての設定が初期化されるので、色は設定し直してください）か、MoleditPy を閉じて `settings.json` をバックアップし、好みの `background_color` に戻して `icon_foreground` を削除してください。
+古いプラグインの中には、`~/.moleditpy/settings.json` に `background_color: "#2b2b2b"` と `icon_foreground: "#FFFFFF"` を保存したものがあります。これらはユーザー自身の選択と区別できないため、更新や無効化では消えません。消すには、次のどちらかを行います。
+
+- **Settings ▸ Reset All Settings** を実行して再起動します。すべての設定が初期化されるので、色は設定し直してください。
+- MoleditPy を閉じて `settings.json` をバックアップし、好みの `background_color` に戻して `icon_foreground` を削除します。
 
 -----
 
-## 3. See also
+## 3. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [Settings Saver](./Plugin-Settings-Saver-JP)

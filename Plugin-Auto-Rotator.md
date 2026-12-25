@@ -19,7 +19,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Camera orbital mechanics
 
-Unlike naive rotators that modify atomic coordinate matrices, Auto Rotator rotates the **camera viewpoint** around the molecule:
+Unlike naive rotators that modify atomic coordinate matrices, Auto Rotator rotates the **camera** around the point it looks at:
 - **Geometry preservation**: Atomic coordinates, bond vectors, and underlying molecular representations remain completely untouched.
 - **Lighting stability**: Fixed lighting angles ensure natural shading without shadow flicker or specular distortion during rotation.
 - **Hands-free inspection**: Ideal for conference presentations, recorded screencasts, or inspecting large coordination complexes from all angles.
@@ -39,9 +39,8 @@ Supports six distinct rotation axes:
 
 ## 3. Controls and responsiveness
 
-- **Speed control**: Adjustable rotation speed in degrees per second ($^\circ/\mathrm{s}$). Negative values reverse the rotation direction.
-- **Start / Stop toggle**: Start or pause rotation at any time. Closing the dialog stops the timer cleanly and restores normal interactive camera controls.
-- **Lightweight timer**: Driven by an efficient Qt timer that leaves the GUI and rendering thread smooth without consuming excessive CPU cycles.
+- **Speed**: -360 to 360 degrees per second (45 by default). Negative values reverse the direction.
+- **Start / Stop**: starts or stops the rotation at any time. The **Close** button stops it and closes the window.
 
 -----
 

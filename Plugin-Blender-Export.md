@@ -21,7 +21,9 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 - **Independent generation**: Operates purely by generating a `.py` script text file; MoleditPy never imports Blender modules.
 - **Ready to render**: Open Blender, load the script in the Scripting tab, and run it. It builds UV sphere meshes for atoms, cylinder meshes for bonds, assigns CPK-colored Principled BSDF materials, sets up camera framing, and creates three-point studio lights.
-- **Every bond is exported**: dative (coordination) bonds read from MOL/SDF files, and zero-order or hydrogen bonds, are written as single-bond cylinders, as MoleditPy's 3D view draws them. Only double and triple bonds get multiple cylinders. Colors match the 3D view, and aromatic circles are exported as rings. A 3D style of another plugin is written as ball and stick, with a message. Running the script deletes the objects of the open scene; set `CLEAR_SCENE = False` to keep them. Orthographic pictures made with 2026.11.20 or earlier can be cut off at the top and bottom.
+- **Every bond is exported**: dative (coordination) bonds read from MOL/SDF files, and zero-order or hydrogen bonds, are written as single-bond cylinders, as MoleditPy's 3D view draws them. Only double and triple bonds get multiple cylinders.
+- **Matches the 3D view**: colors are the same, and aromatic circles are exported as rings. A 3D style of another plugin is written as ball and stick, with a message.
+- **Scene is cleared**: running the script deletes the objects of the open Blender scene. Set `CLEAR_SCENE = False` in the script to keep them.
 - **Distinction from Blender Export Pro**: This bundled plugin creates clean, classical scientific ball-and-stick models, whereas the separate [Blender Export Pro](./Plugin-Blender-Export-Pro) plugin provides 36 artistic deformation styles (origami, glass, claymation, neon) and in-app live preview.
 
 -----

@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Export ▸ Copy 3D to PowerPoint`, `Export ▸ Export 3D Scene as glTF (.glb)...`, `Settings ▸ Paste 3D to PowerPoint...` |
+| Menu location | `File ▸ Export ▸ Copy 3D to PowerPoint`, `File ▸ Export ▸ Export 3D Scene as glTF (.glb)...`, `Settings ▸ Paste 3D to PowerPoint...` |
 | Extra dependencies | None beyond MoleditPy (NumPy, PyVista, PySide6) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -35,11 +35,11 @@ Text labels, 2D overlays, point sprites and volume renderings have no mesh and a
 ## 2. Usage
 
 1. Rotate the 3D view in MoleditPy to the direction you want.
-2. Choose `Export ▸ Copy 3D to PowerPoint`. The entry is also in the Export button's drop-down.
+2. Choose `File ▸ Export ▸ Copy 3D to PowerPoint`. The entry is also in the **Export 3D** button's menu.
 3. In PowerPoint, press Ctrl+V. Drag the model to rotate it on the slide.
 4. To make it spin, select the model, choose **Animations ▸ Turntable**, and set **Repeat** to *Until End of Slide*. The animation belongs to the slide, so the clipboard cannot carry it.
 
-`Export ▸ Export 3D Scene as glTF (.glb)...` saves the same model as a file. In PowerPoint, insert it with **Insert ▸ 3D Models ▸ This Device**. Other glTF viewers can open it too.
+`File ▸ Export ▸ Export 3D Scene as glTF (.glb)...` saves the same model as a file. In PowerPoint, insert it with **Insert ▸ 3D Models ▸ This Device**. Other glTF viewers can open it too.
 
 -----
 
@@ -76,7 +76,7 @@ Colors are converted from sRGB to the linear values glTF requires. Without this 
 ## 5. Platform notes
 
 - **The clipboard copy is Windows-only.** It uses the Windows names of the Office clipboard formats. Mac Office uses different pasteboard types, which this version does not support.
-- On macOS and Linux, use `Export ▸ Export 3D Scene as glTF (.glb)...` and insert the file in PowerPoint.
+- On macOS and Linux, use `File ▸ Export ▸ Export 3D Scene as glTF (.glb)...` and insert the file in PowerPoint.
 - A slide made on Windows plays unchanged in PowerPoint for Mac.
 
 -----

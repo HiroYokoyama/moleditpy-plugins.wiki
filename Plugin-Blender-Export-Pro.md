@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Extensions ▸ Blender Export Pro...` (and 3D style `Blender Export Pro (Preview)`) |
+| Menu location | `Extensions ▸ Blender Export Pro…`, `File ▸ Export ▸ Export to Blender Script (.py)…` / `Export to 3D Model (.glb / .usda)…`, and the 3D style `Blender Export Pro (Preview)` |
 | Extra dependencies | None (Blender does not even need to be installed on the machine running MoleditPy) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -36,21 +36,31 @@ Choose from 36 production presets spanning scientific, artistic, and whimsical a
 
 -----
 
-## 3. Configuration panels
+## 3. The dialog
 
-The dialog organizes fine-grained scene controls across dedicated tabs:
-- **Presets**: Browse, preview, and load presets, or save custom configurations as JSON. Loading a preset resets all look settings, so nothing of the one before stays.
-- **Atoms**: Radii scaling, subdivisions, vertex beveling, and organic shape deformations. Settings for single atoms, bonds and rings belong to the molecule they were made for, and are not used while its atoms have changed.
-- **Bonds**: Cylinder thickness, dual-tone coloring, tapering, and curved spline options. Multiple bonds are drawn with two or three lines in `.glb` and `.usda` files too; untick **Render double/triple bonds** for single cylinders.
-- **Deformation**: Random jiggle, lattice squash/stretch, hand-drawn wiggles, and mesh noise.
-- **Material**: Principled BSDF shaders, roughness, metallic, subsurface scattering (SSS), transmission/glass, emission, and toon outlines. `.glb` files carry the material too; the status bar names what a file format cannot hold.
-- **Scene & Export**: Camera focal length, multi-light studio setups, HDRI environment lighting, render engine selection (Eevee / Cycles), and output resolution.
+**Quick Start**, at the top:
+- Pick a **Style** preset and click **Apply**. A preset replaces the look settings. Labels, hidden hydrogens, settings of single atoms, bonds and rings, and the render and export settings are kept.
+- **Show in 3D View** turns on the preview; **Standard View** turns it off.
+- **Export Blender Script…** writes the `.py` script. **Export 3D Model (.glb / .usda)…** writes a glTF or USD model that needs no Blender.
+
+**Advanced Settings** opens these tabs:
+- **Atoms**: size, color, shape, and hiding of atoms, including single selected atoms.
+- **Bonds**: thickness, colors, shape and hidden bonds. Multiple bonds are drawn with two or three lines, also in `.glb` and `.usda` files; untick **Render double/triple bonds** for single cylinders.
+- **Rings**: ring plates and settings for single rings.
+- **Deformation**: noise, bend, twist, subdivision and smooth shading.
+- **Material**: material preset, colors, roughness and element colors. `.glb` files carry the material too; the status bar names what a file format cannot hold.
+- **Labels**: atom labels.
+- **Scene**: lighting, camera, turntable frames, background or HDRI, render engine, samples, resolution and image output.
+- **Export Options**: target Blender version, scene clearing, collection name and exporting only the selected atoms.
+- **Preset Files**: save and load your own presets as JSON, or reset everything.
+
+Settings of single atoms, bonds and rings belong to the molecule they were made for. They are not used while its atoms have changed.
 
 -----
 
 ## 4. Live in-app preview
 
-The plugin registers a custom 3D rendering style named **Blender Export Pro (Preview)** in MoleditPy's 3D viewer. You can inspect atom scaling, bond splitting, and ring plate geometry directly in PyVista before generating the Blender script. It also shows roughness, bend, twist, subdivision and the background; the ground plane, HDRI images and melted metaballs are not shown.
+The 3D style **Blender Export Pro (Preview)** shows the styled molecule before export, and follows setting changes. It does not show the ground plane, HDRI images, melted metaballs, or more than two subdivision levels.
 
 -----
 

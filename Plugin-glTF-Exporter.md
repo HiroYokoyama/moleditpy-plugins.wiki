@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Export ▸ Export 3D Scene as glTF...` |
+| Menu location | `File ▸ Export ▸ Export 3D Scene as glTF...` |
 | Extra dependencies | None beyond MoleditPy (NumPy, PyVista, PySide6) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -35,7 +35,7 @@ Text labels, 2D overlays, point sprites and volume renderings have no mesh and a
 ## 2. Usage
 
 1. Rotate and zoom the 3D view in MoleditPy.
-2. Choose `Export ▸ Export 3D Scene as glTF...`. The entry is also in the Export button's drop-down.
+2. Choose `File ▸ Export ▸ Export 3D Scene as glTF...`. The entry is also in the **Export 3D** button's menu.
 3. Pick the format in the file dialog's type list, and save.
 
 | Format | File |

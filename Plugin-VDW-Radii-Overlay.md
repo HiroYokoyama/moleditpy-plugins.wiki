@@ -1,6 +1,6 @@
 # Plugin: VDW Radii Overlay
 
-**VDW Radii Overlay** renders a unified, merged van der Waals surface envelope around molecular models as a selectable 3D rendering style in MoleditPy's PyVista viewer, enabling immediate inspection of molecular volume and steric crowding.
+**VDW Radii Overlay** adds a 3D style that draws one merged, translucent van der Waals surface over the model, to show molecular volume and crowding.
 
 | | |
 | :--- | :--- |
@@ -10,25 +10,30 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | Selectable via the **3D Rendering Style** dropdown |
+| Menu location | 3D style `vdw_overlay`; settings in `Plugin ▸ VDW Radii Overlay` |
 | Extra dependencies | None (uses PyVista, NumPy, PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Unified van der Waals surface envelope
+## 1. Using the style
 
-Unlike space-filling CPK displays that draw disconnected, intersecting spheres:
-- **Merged union mesh**: Evaluates a smooth union surface enclosing all atomic van der Waals spheres, producing a seamless molecular boundary.
-- **Translucent overlay**: Rendered as a semi-transparent outer skin over the ball-and-stick model, allowing simultaneously viewing internal bond topology and external steric volume.
+Select **vdw_overlay** in the 3D style selector. The base model is drawn, and over it one surface that encloses all van der Waals spheres. Each part of the surface has the color of the nearest atom, including colors set with [Atom Colorizer](./Plugin-Atom-Colorizer).
 
 -----
 
-## 2. Access and controls
+## 2. Settings
 
-- **3D style selector**: Available directly within the 3D rendering style dropdown on the main interface toolbar—no separate dialog needed.
-- **Steric clash inspection**: Instantly reveals solvent-accessible crevices, binding pocket occupancy, and inter-ligand steric crowding.
+`Plugin ▸ VDW Radii Overlay` opens the settings. Changes apply at once and are saved.
+
+| Setting | Default | Notes |
+| :--- | :--- | :--- |
+| Occupancy | 0.3 | Opacity of the surface (0 to 1) |
+| Resolution (Å) | 0.125 | Grid spacing, 0.05 to 0.50. Smaller is smoother and slower |
+| Base model | Default | **Default** is ball and stick; **Stick** shows the surface more clearly |
+
+**Reset to Defaults** restores these values.
 
 -----
 

@@ -33,7 +33,7 @@ Open it from `View ▸ Molecule Styler Panel`, or simply choose **Molecule Style
 | Style | Atoms | Bonds |
 | :--- | :--- | :--- |
 | CPK | van der Waals spheres | hidden inside the spheres |
-| Custom CPK | 10–300% of the VDW radius (Size %) | thin sticks where shrunken spheres leave a gap |
+| Custom CPK | 10–300% of the VDW radius (**Size %**; 100% matches CPK) | thin sticks where shrunken spheres leave a gap |
 | Ball & Stick | small spheres | cylinders (uniform grey between two Ball & Stick atoms) |
 | Stick | spheres as thick as the bond | thick cylinders in the atom colours |
 | Wireframe | none | thin lines in the atom colours |
@@ -54,12 +54,6 @@ Selecting a molecule or atom row marks its atoms in the 3D view with a yellow tr
 ## 4. Saving
 
 Styles are stored in the project file against each atom's unique id, so they stay on the same atoms when the molecule is re-embedded or the project is reopened. When a project with styles (or with this style active) is opened, MoleditPy switches to **Molecule Styler** automatically and the 3D Style selector shows it as selected. File ▸ New clears the styles.
-
------
-
-## Usage notes
-
-**Custom CPK** provides a per-molecule/per-atom **Size %** from 10–300% of the van der Waals radius; 100% matches CPK. Thin sticks connect gaps between smaller spheres. Click empty panel space to clear the selection.
 
 -----
 
