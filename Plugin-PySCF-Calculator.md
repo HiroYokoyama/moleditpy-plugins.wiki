@@ -124,4 +124,4 @@ With an open-shell reference (UHF/UKS, ROHF/ROKS) the TDDFT table says that the 
 
 -----
 
-*This page documents **PySCF Calculator v5.1.5**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **PySCF Calculator v5.1.6**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
