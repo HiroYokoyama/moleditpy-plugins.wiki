@@ -122,22 +122,22 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [XYZ Editor](./Plugin-XYZ-Editor) — [JP](./Plugin-XYZ-Editor-JP)
 - [xTB Optimizer](./Plugin-xTB-Optimizer) — [JP](./Plugin-xTB-Optimizer-JP)
 
-Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and WSL, and Python `>=3.9`, and is authored by HiroYokoyama; a plugin that needs a newer Python says so on its own entry.
+Unless noted otherwise, every plugin below supports Windows, macOS, Linux and WSL, and Python `>=3.9`, and is authored by HiroYokoyama. An entry says so when a plugin needs a newer Python, runs on fewer systems or has another author.
 
 -----
 
-## Summary table (112 plugins)
+## Summary table (119 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
-| [Copy XYZ](#copy-xyz) | File, Visualization | XYZ coordinate display and copy | author: borisiori |
+| [Copy XYZ](#copy-xyz) | File, Visualization | see its repository | shows and copies XYZ coordinates; author: borisiori |
 | [Paste XYZ](#paste-xyz) | File | `File ▸ Paste XYZ...` | |
-| [Paste from ChemDraw](#paste-from-chemdraw) | File | `Edit ▸ Paste from ChemDraw` | Ctrl+Shift+V |
+| [Paste from ChemDraw](#paste-from-chemdraw) | File | `Edit ▸ Paste from ChemDraw` | Ctrl+Shift+V; Windows only |
 | [OpenBabel Conversion Tool](#openbabel-conversion-tool) | File | fallback file importer + `Export ▸ Export via OpenBabel...` | |
 | [Cube File Viewer](#cube-file-viewer) | File | `.cube`/`.cub` file opener | |
 | [Cube File Viewer Advanced](#cube-file-viewer-advanced) | File | `.cube`/`.cub` file opener | PBR/SSAO rendering |
-| [Mapped Cube Viewer](#mapped-cube-viewer) | File, Analysis | Plugins menu (legacy) | maps one cube onto another's isosurface |
-| [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | Plugins menu (legacy) | up to 4 cubes at once |
+| [Mapped Cube Viewer](#mapped-cube-viewer) | File, Analysis | Plugin menu | maps one cube onto another's isosurface |
+| [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | Plugin menu | up to 4 cubes at once |
 | [Encrypted Project Pro](./Plugin-Encrypted-Project-Pro) | File | `.pmeecp` opener + `Export ▸ Encrypted Project Pro (.pmeecp)...` | passwords, key files, PEM keys, YubiKey PIV — **[full page](./Plugin-Encrypted-Project-Pro)** |
 | [Encrypted Project](#encrypted-project) | File | `.pmeenc` opener + `Export ▸ Export Encrypted (.pmeenc)...` | AES-128 |
 | [Blender Export](#blender-export) | File, Visualization | `Export ▸ Export to Blender Script...` | plain bpy script |
@@ -145,26 +145,26 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | GFN2/GFN1-xTB via tblite |
 | [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer) | Optimization | selectable Optimize 3D method + `Settings ▸ Open Babel Optimizer...` | MMFF94s/MMFF94/UFF/GAFF/Ghemical via Open Babel; Python `>=3.10`, GPL-2.0-or-later — **[full page](./Plugin-Open-Babel-Optimizer)** |
 | [All-Trans Optimizer](#all-trans-optimizer) | Optimization | `3D Edit ▸ All-Trans Optimizer` | |
-| [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugins menu (legacy) | Monte Carlo declash |
+| [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugin menu | Monte Carlo declash |
 | [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG sampling, threaded + stoppable |
 | [Step Optimizer](#step-optimizer) | Optimization | `3D Edit ▸ Step Optimizer...` | live per-step animation |
 | [PMEFF](./Plugin-PMEFF) | Optimization | selectable Optimize 3D method + `Analysis`/`Settings`/`3D Edit` | full periodic table FF — **[full page](./Plugin-PMEFF)** |
 | [Symmetry Analyzer](#symmetry-analyzer) | Analysis | `3D Edit ▸ Symmetrize...` | point group + symmetrization |
 | [Compound Info Report](#compound-info-report) | Analysis | `Analysis ▸ Compound Info Report...` | |
-| [MS Spectrum Simulation Neo](#ms-spectrum-simulation-neo) | Analysis | Analysis menu (`add_analysis_tool`) | |
-| [Elemental Analysis](#elemental-analysis) | Analysis | Analysis menu (`add_analysis_tool`) | theoretical values only |
-| [Molecule Comparator](#molecule-comparator) | Analysis, Visualization | Plugins menu (legacy) | multi-molecule RMSD/align |
-| [Atom Colorizer](#atom-colorizer) | Utility, Visualization | Plugins menu (legacy) | |
-| [Bond Colorizer](#bond-colorizer) | Utility, Visualization | Plugins menu (legacy) | |
+| [MS Spectrum Simulation Neo](#ms-spectrum-simulation-neo) | Analysis | Analysis menu | |
+| [Elemental Analysis](#elemental-analysis) | Analysis | Analysis menu | theoretical values only |
+| [Molecule Comparator](#molecule-comparator) | Analysis, Visualization | Plugin menu | multi-molecule RMSD/align |
+| [Atom Colorizer](#atom-colorizer) | Utility, Visualization | Plugin menu | |
+| [Bond Colorizer](#bond-colorizer) | Utility, Visualization | Plugin menu | |
 | [VDW Radii Overlay](#vdw-radii-overlay) | Visualization | 3D style selector | merged VDW surface |
-| [Vector Viewer](#vector-viewer) | Utility, Visualization | Plugins menu (legacy) | e.g. dipole moment |
+| [Vector Viewer](#vector-viewer) | Utility, Visualization | Plugin menu | e.g. dipole moment |
 | [Advanced Rendering](#advanced-rendering) | Visualization | `Settings ▸ Advanced Graphics Settings` + 3D styles | lighting/SSAO/EDL/PBR |
 | [High Resolution Imager](#high-resolution-imager) | Utility, Visualization | `Export ▸ High Resolution Screenshot...` | |
-| [Dark Mode Theme](./Plugin-Dark-Mode-Theme) | Visualization | none — applies automatically | `autorun()` — **[full page](./Plugin-Dark-Mode-Theme)** |
-| [MOPAC Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
-| [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | Plugins menu (legacy) | |
-| [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
-| [NWChem Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins menu (legacy) | |
+| [Dark Mode Theme](./Plugin-Dark-Mode-Theme) | Visualization | none — applies automatically | **[full page](./Plugin-Dark-Mode-Theme)** |
+| [MOPAC Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugin menu | |
+| [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | Plugin menu | |
+| [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugin menu | |
+| [NWChem Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugin menu | |
 | [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro) | DFT, Generator | `Export ▸ ORCA Input...` | **[full page](./Plugin-ORCA-Input-Generator-Pro)** |
 | [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) | Analysis, DFT, File | `.out` opener + `Extensions ▸ ORCA Result Analyzer` | **[full page](./Plugin-ORCA-Result-Analyzer)** |
 | [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) | File, Generator | `Export ▸ Gaussian Input...` | **[full page](./Plugin-Gaussian-Input-Generator-Pro)** |
@@ -179,23 +179,23 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Structural Updater](#structural-updater) | Utility | `Settings ▸ Structural Updater...` | |
 | [Dummy Atom Mode](#dummy-atom-mode) | Utility | 2D editor toolbar toggle | `*` placeholder atoms |
 | [Plugin Installer](#plugin-installer) | Utility | `Plugin ▸ Plugin Installer...` | |
-| [Python Console](#python-console) | Utility | Plugins menu (legacy) | `mw`/`mol` bound |
+| [Python Console](#python-console) | Utility | Plugin menu | `mw`/`mol` bound |
 | [XYZ Editor](#xyz-editor) | Utility, Visualization | `3D Edit ▸ XYZ Editor...` | |
 | [Bond Editor](#bond-editor) | Utility | `3D Edit ▸ Bond Editor...` | |
 | [Charge Editor](#charge-editor) | Utility | `3D Edit ▸ Charge Editor...` | |
-| [PubChem Name Resolver](#pubchem-name-resolver) | Utility | Plugins menu (legacy) | |
-| [PubChem Structure Identifier](#pubchem-structure-identifier) | Utility | Plugins menu (legacy) | |
-| [Chat with Molecule Neo (Gemini)](#chat-with-molecule-neo-family) | AI | Plugins menu (legacy) | |
-| [Chat with Molecule Neo (ChatGPT)](#chat-with-molecule-neo-family) | AI | Plugins menu (legacy) | |
-| [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | Plugins menu (legacy) | local OpenAI-compatible server |
+| [PubChem Name Resolver](#pubchem-name-resolver) | Utility | Plugin menu | |
+| [PubChem Structure Identifier](#pubchem-structure-identifier) | Utility | Plugin menu | |
+| [Chat with Molecule Neo (Gemini)](#chat-with-molecule-neo-family) | AI | Plugin menu | |
+| [Chat with Molecule Neo (ChatGPT)](#chat-with-molecule-neo-family) | AI | Plugin menu | |
+| [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | Plugin menu | local OpenAI-compatible server |
 | [MCP Server](#mcp-server) | AI | background service | Model Context Protocol |
 | [NICS Placer](#nics-placer) | Analysis, DFT | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
 | [HOMA Analyzer](./Plugin-HOMA-Analyzer) | Analysis, Visualization | `Analysis ▸ HOMA Analyzer` | HOMA per ring, 3D labels/spheres, CSV — **[full page](./Plugin-HOMA-Analyzer)** |
 | [Molibrary Browser](#molibrary-browser) | File | `Database ▸ Molibrary` | intranet chem database client |
-| [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins menu (legacy) | multi-frame XYZ player + GIF recording |
+| [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | `File ▸ Animated XYZ Giffer...` | multi-frame XYZ player + GIF recording |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | live camera spin |
-| [Pets in Editor](./Plugin-Pets-in-Editor) | Utility | `Plugins ▸ Pets in Editor` | Animated pet overlay transparent to mouse input |
+| [Pets in Editor](./Plugin-Pets-in-Editor) | Utility | `Plugin ▸ Pets in Editor` | Animated pet overlay transparent to mouse input |
 | [Molecule Styler](./Plugin-Molecule-Styler) | Visualization | `View ▸ Molecule Styler Panel` + 3D style selector | per-molecule / per-atom styles |
 | [Camera Position Setter](./Plugin-Camera-Position-Setter) | Visualization, Utility | `View ▸ Camera Position Setter...` | numeric camera control + viewpoint bookmarks — **[full page](./Plugin-Camera-Position-Setter)** |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | depth cues on the 2D canvas |
@@ -218,9 +218,9 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Job Server](./Plugin-Job-Server) | Utility | `Extensions ▸ Job Server...` | shared job queue for trusted users; private networks only — **[full page](./Plugin-Job-Server)** |
 | [Job Manager](./Plugin-Job-Manager) | Utility | `Extensions ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH cluster submission + `.pmejbs` opener — **[full page](./Plugin-Job-Manager)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | reads NICS out of an ORCA `.out` |
-| [Strain Homodesmotic Reaction Generator](./Plugin-Strain-Homodesmotic-Reaction-Generator) | DFT | Analysis menu (`add_analysis_tool`) | **[full page](./Plugin-Strain-Homodesmotic-Reaction-Generator)** |
-| [Group Template](#group-template) | Editing | Plugin Toolbar (**Groups**) + `Plugins ▸ Group Template...` | 310-substituent palette |
-| [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) | Import | `Plugins ▸ OPSIN Name to Structure...` | offline IUPAC name → structure; requires a JRE — **[full page](./Plugin-OPSIN-Name-to-Structure)** |
+| [Strain Homodesmotic Reaction Generator](./Plugin-Strain-Homodesmotic-Reaction-Generator) | DFT | Analysis menu | **[full page](./Plugin-Strain-Homodesmotic-Reaction-Generator)** |
+| [Group Template](#group-template) | Editing | Plugin Toolbar (**Groups**) + `Plugin ▸ Group Template...` | 310-substituent palette |
+| [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) | Import | `Plugin ▸ OPSIN Name to Structure...` | offline IUPAC name → structure; requires a JRE — **[full page](./Plugin-OPSIN-Name-to-Structure)** |
 | [ReShiki Importer](./Plugin-ReShiki-Importer) | Import | `.rsk` opener + `Edit ▸ Paste from ReShiki` | ReShiki is a separate app by Ameyanagi — **[full page](./Plugin-ReShiki-Importer)** |
 | [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | native PowerPoint 3D model; clipboard copy Windows-only — **[full page](./Plugin-Paste-3D-to-PowerPoint)** |
 | [glTF Exporter](./Plugin-glTF-Exporter) | File, Visualization | `Export ▸ Export 3D Scene as glTF...` | `.glb` or `.gltf` with the view's camera — **[full page](./Plugin-glTF-Exporter)** |
@@ -244,6 +244,11 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 | [Dalton Input Generator](./Plugin-Dalton-Input-Generator) | DFT, Generator | `File ▸ Export ▸ Dalton Input (.dal/.mol)...` | `.dal` + `.mol`: HF/DFT, MP2, CC, response properties, excitations, PCM — **[full page](./Plugin-Dalton-Input-Generator)** |
 | [CFOUR Input Generator](./Plugin-CFOUR-Input-Generator) | DFT, Generator | `File ▸ Export ▸ CFOUR Input (ZMAT)...` | `ZMAT`: HF to CCSDT and CC3, optimization and frequencies — **[full page](./Plugin-CFOUR-Input-Generator)** |
 | [Q-Chem Input Generator](./Plugin-Q-Chem-Input-Generator) | DFT, Generator | `File ▸ Export ▸ Q-Chem Input...` | HF/DFT, MP2/RI-MP2, CC, EOM-CCSD, ADC(2), dispersion, PCM/SMD, TDDFT — **[full page](./Plugin-Q-Chem-Input-Generator)** |
+| [VMD-Tachyon Export](#vmd-tachyon-export) | File, Visualization | see its repository | renders with a local VMD; Python `>=3.12`; author: borisiori |
+| [Clear Without Saving](#clear-without-saving) | Utility | File menu, below New | **discards unsaved changes without asking**; author: borisiori |
+| [ORCA Batch Runner](#orca-batch-runner) | Optimization | see its repository | sequential ORCA queue; Linux only; author: borisiori |
+| [Bilayer Builder (Packmol-GUI for MoleditPy)](#bilayer-builder-packmol-gui-for-moleditpy) | MD, Visualization | see its repository | lipid bilayers with Packmol; author: 13ray0914; MIT |
+| [Membrane Analysis](#membrane-analysis) | Analysis, Visualization | see its repository | planar lipid bilayers; Python `>=3.11`; author: 13ray0914 |
 
 -----
 
@@ -251,7 +256,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux, and W
 
 ### Copy XYZ
 
-Shows the current 3D structure as XYZ coordinates in a dialog and copies them to the clipboard. Authored by borisiori and installed through Plugin Manager from its [repository](https://github.com/borisiori/moleditpy-copy-xyz). Dependencies: RDKit and PySide6-Essentials.
+Shows the current 3D structure as XYZ coordinates in a dialog and copies them to the clipboard. Authored by borisiori and installed through Plugin Manager from its [repository](https://github.com/borisiori/moleditpy-copy-xyz). Python `>=3.10, <3.15`. Dependencies: RDKit and PySide6-Essentials.
 
 ### Paste XYZ
 
@@ -259,7 +264,7 @@ Pastes XYZ-format coordinates from the clipboard directly into a new 3D molecule
 
 ### Paste from ChemDraw
 
-Parses ChemDraw's clipboard data format (MDLCT/MDLSK) so structures copied from ChemDraw paste straight into MoleditPy. Developed against ChemDraw 25.5. Dependency: RDKit. Menu: `Edit ▸ Paste from ChemDraw` (Ctrl+Shift+V).
+Parses ChemDraw's clipboard data format (MDLCT/MDLSK) so structures copied from ChemDraw paste straight into MoleditPy. Developed against ChemDraw 25.5. Windows only. Dependency: RDKit. Menu: `Edit ▸ Paste from ChemDraw` (Ctrl+Shift+V).
 
 ### Cube File Viewer
 
@@ -271,11 +276,11 @@ The same cube-visualization role as the basic viewer, but rendered with the same
 
 ### Mapped Cube Viewer
 
-Maps a scalar property from one cube file (e.g. ESP) onto an isosurface generated from a second cube file (e.g. electron density) — the classic "ESP-mapped density surface" plot. Legacy `run(mw)` plugin, auto-registered in the **Plugins** menu. Dependencies: NumPy, PyVista, PySide6, RDKit.
+Maps a scalar property from one cube file (e.g. ESP) onto an isosurface generated from a second cube file (e.g. electron density) — the classic "ESP-mapped density surface" plot. **Plugin** menu. Dependencies: NumPy, PyVista, PySide6, RDKit.
 
 ### Orbital Comparator
 
-Loads and compares up to four `.cube` files side by side — each with its own colors, isovalue, opacity, and rendering style. Legacy `run(mw)` plugin (Plugins menu) that also conditionally registers a cube file opener. Dependencies: PySide6, NumPy, PyVista.
+Loads and compares up to four `.cube` files side by side — each with its own colors, isovalue, opacity, and rendering style. **Plugin** menu; it also opens cube files. Dependencies: PySide6, NumPy, PyVista.
 
 ### Encrypted Project
 
@@ -287,15 +292,19 @@ Saves encrypted projects as `.pmeecp` with authenticated encryption, using passw
 
 ### Blender Export
 
-Exports the current molecule as a plain Blender Python (`bpy`) script that recreates the 3D scene when run inside Blender — no Blender installation needed on the MoleditPy machine itself. `Export ▸ Export to Blender Script...`. Dependencies: RDKit, NumPy, PySide6. (Distinct from the separate, more elaborate **Blender Export Pro**, §"AI-adjacent standalone plugins" below.)
+Exports the current molecule as a plain Blender Python (`bpy`) script that recreates the 3D scene when run inside Blender — no Blender installation needed on the MoleditPy machine itself. `Export ▸ Export to Blender Script...`. Dependencies: RDKit, NumPy, PySide6. (Distinct from the separate, more elaborate [Blender Export Pro](#blender-export-pro).)
 
 ### POV-Ray Export
 
 Exports the current scene as a POV-Ray scene file for professional ray-traced rendering outside MoleditPy. `Export ▸ Export to POV-Ray Scene...`. Dependencies: RDKit, NumPy, PySide6.
 
+### VMD-Tachyon Export
+
+Renders the current molecule, and Gaussian cube data, with a VMD installation on your computer using the Tachyon renderer, and saves editable VMD scene projects. VMD is required. Python `>=3.12, <3.15`. Dependencies: PySide6, NumPy. By borisiori; see its [repository](https://github.com/borisiori/moleditpy-vmd-tachyon-export).
+
 ### Animated XYZ Giffer
 
-Plays multi-frame XYZ files (trajectories, IRC paths, optimization histories) frame by frame in the 3D viewer and records the animation to a GIF. The active successor to the retired Animated XYZ Player. Legacy `run(mw)` plugin (Plugins menu). Dependency: Pillow.
+Plays multi-frame XYZ files (trajectories, IRC paths, optimization histories) frame by frame in the 3D viewer and records the animation to a GIF. The successor to the retired Animated XYZ Player. `File ▸ Animated XYZ Giffer...`. Dependency: Pillow.
 
 -----
 
@@ -303,7 +312,7 @@ Plays multi-frame XYZ files (trajectories, IRC paths, optimization histories) fr
 
 ### xTB Optimizer
 
-Geometry optimization using semiempirical xTB methods (GFN2-xTB, GFN1-xTB) via the [tblite](https://github.com/tblite/tblite) package, run on a background thread. `3D Edit ▸ xTB Optimizer…`. Dependencies: `tblite`, `ase`. **Windows note:** install tblite from conda-forge (`mamba install -c conda-forge tblite-python ase`) — PyPI ships no Windows wheel, though the conda-forge channel does, so the plugin is not OS-restricted in the registry.
+Geometry optimization using semiempirical xTB methods (GFN2-xTB, GFN1-xTB) via the [tblite](https://github.com/tblite/tblite) package, run on a background thread. `3D Edit ▸ xTB Optimizer…`. Dependencies: `tblite`, `ase`. **Windows note:** install tblite from conda-forge (`mamba install -c conda-forge tblite-python ase`) — PyPI ships no Windows wheel.
 
 ### Open Babel Optimizer
 
@@ -315,7 +324,7 @@ A purely geometric tool that straightens alkyl chains into their all-trans confo
 
 ### Complex Molecule Untangler
 
-A Monte Carlo-based tool for resolving steric clashes in complex or roughly-drawn molecules — useful when a structure has been pasted or generated with atoms overlapping. Legacy `run(mw)` (Plugins menu). Dependency: RDKit.
+A Monte Carlo-based tool for resolving steric clashes in complex or roughly-drawn molecules — useful when a structure has been pasted or generated with atoms overlapping. **Plugin** menu. Dependency: RDKit.
 
 ### Conformational Search
 
@@ -343,15 +352,15 @@ Generates a compound information report (properties, adducts, structure) — use
 
 ### MS Spectrum Simulation Neo
 
-Simulates the isotope pattern of the molecular ion (or an adduct ion such as [M+H]+) of the current molecule, with Gaussian peak broadening and interactive zoom/pan. Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, NumPy, PySide6.
+Simulates the isotope pattern of the molecular ion (or an adduct ion such as [M+H]+) of the current molecule, with Gaussian peak broadening and interactive zoom/pan. **Analysis** menu. Dependencies: RDKit, NumPy, PySide6.
 
 ### Elemental Analysis
 
-Calculates the theoretical elemental composition (mass %) of the current molecule, with optional solvate, and formats the "Anal. Calcd for" line for publications; the results can be copied as text or as a table. Results are theoretical calculated values. Registered via `add_analysis_tool`, so it lives in the **Analysis** menu. Dependencies: RDKit, PySide6. See [Plugin: Elemental Analysis](./Plugin-Elemental-Analysis).
+Calculates the theoretical elemental composition (mass %) of the current molecule, with optional solvate, and formats the "Anal. Calcd for" line for publications; the results can be copied as text or as a table. Results are theoretical calculated values. **Analysis** menu. Dependencies: RDKit, PySide6. See [Plugin: Elemental Analysis](./Plugin-Elemental-Analysis).
 
 ### Molecule Comparator
 
-Compares multiple molecules in 3D, computes RMSD, and aligns them — also adds right-click "Export Coordinates as MOL/XYZ" actions. Legacy `run(mw)` (Plugins menu). Dependencies: RDKit, PySide6.
+Compares multiple molecules in 3D, computes RMSD, and aligns them — also adds right-click "Export Coordinates as MOL/XYZ" actions. **Plugin** menu. Dependencies: RDKit, PySide6.
 
 -----
 
@@ -359,11 +368,11 @@ Compares multiple molecules in 3D, computes RMSD, and aligns them — also adds 
 
 ### Atom Colorizer
 
-Select atoms in the 3D viewer and apply a color, persisted with the project. Legacy `run(mw)` (Plugins menu). Dependencies: NumPy, PyVista, PySide6.
+Select atoms in the 3D viewer and apply a color, persisted with the project. **Plugin** menu. Dependencies: NumPy, PyVista, PySide6.
 
 ### Bond Colorizer
 
-The bond equivalent of Atom Colorizer — select bonds by index or atom pair in the 3D viewer and color them. Legacy `run(mw)` (Plugins menu). Dependencies: NumPy, PyVista, PySide6.
+The bond equivalent of Atom Colorizer — select bonds by index or atom pair in the 3D viewer and color them. **Plugin** menu. Dependencies: NumPy, PyVista, PySide6.
 
 ### VDW Radii Overlay
 
@@ -371,7 +380,7 @@ Visualizes Van der Waals radii as a single merged surface overlay using PyVista.
 
 ### Vector Viewer
 
-Visualizes vectors attached to the molecule — e.g. the dipole moment — in 3D, with PNG export of the view. Legacy `run(mw)` (Plugins menu). Dependencies: NumPy, PySide6, PyVista.
+Visualizes vectors attached to the molecule — e.g. the dipole moment — in 3D, with PNG export of the view. **Plugin** menu. Dependencies: NumPy, PySide6, PyVista.
 
 ### Advanced Rendering
 
@@ -383,7 +392,7 @@ Captures a high-resolution screenshot of the 3D view at a custom resolution, ind
 
 ### Dark Mode Theme
 
-Automatically applies a dark-mode stylesheet to the whole application on load — an `autorun()` plugin with no menu entry at all; just install it and restart. Dependency: PySide6. **[Full page](./Plugin-Dark-Mode-Theme)**
+Automatically applies a dark-mode stylesheet to the whole application on load — there is no menu entry; just install it and restart. Dependency: PySide6. **[Full page](./Plugin-Dark-Mode-Theme)**
 
 -----
 
@@ -391,7 +400,7 @@ Automatically applies a dark-mode stylesheet to the whole application on load �
 
 ### Quantum-chemistry input generators
 
-Four plugins share the same design: a legacy `run(mw)` dialog (auto-registered in the **Plugins** menu, no `initialize()`), a common "no molecule loaded" warning guard, and a focus on writing plain input text for one specific QM package. Dependencies: RDKit, PySide6 for each.
+Four plugins write plain input text for one QM package each, from a dialog in the **Plugin** menu. Dependencies: RDKit, PySide6 for each.
 
 | Plugin | Target package |
 | :--- | :--- |
@@ -442,7 +451,7 @@ Edits the current molecule as a crystal in a docked panel: cell parameters with 
 
 ### Tblite Calculator
 
-GFN2-xTB, GFN1-xTB and IPEA1-xTB calculations through tblite: energy, forces, Mulliken charges, dipole and quadrupole, orbital energies with the HOMO-LUMO gap, Wiberg bond orders, vertical IP/EA, and ALPB/GBSA solvation. Since v0.2.0 it also optimises the geometry (LBFGS / BFGS / FIRE) and computes frequencies with ZPE and IR intensities, with a Vibrations tab that plays the modes; those two modes need `ase`. Since v0.3.0 the Orbitals tab plots the selected molecular orbital as isosurfaces in the 3D view and saves it as a cube file; since v0.4.0 Save results writes a text report, an orbital CSV and a Molden file. Single points never move the atoms. A dedicated optimiser is the [xTB Optimizer](#xtb-optimizer). Dependency: `tblite` (on Windows from conda-forge). `Extensions ▸ Tblite Calculator...`. **[Full page](./Plugin-Tblite-Calculator)**
+GFN2-xTB, GFN1-xTB and IPEA1-xTB calculations through tblite: energy, forces, Mulliken charges, dipole and quadrupole, orbital energies with the HOMO-LUMO gap, Wiberg bond orders, vertical IP/EA, and ALPB/GBSA solvation. It also optimises the geometry (LBFGS / BFGS / FIRE) and computes frequencies with ZPE and IR intensities, with a Vibrations tab that plays the modes; those two modes need `ase`. The Orbitals tab plots the selected molecular orbital as isosurfaces in the 3D view and saves it as a cube file; Save results writes a text report, an orbital CSV and a Molden file. Single points never move the atoms. A dedicated optimiser is the [xTB Optimizer](#xtb-optimizer). Dependency: `tblite` (on Windows from conda-forge). `Extensions ▸ Tblite Calculator...`. **[Full page](./Plugin-Tblite-Calculator)**
 
 ### AIMNet2 Calculator
 
@@ -460,7 +469,7 @@ Seven plugins write input for one program each, using only keywords checked agai
 | :--- | :--- | :--- | :--- |
 | [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator) | TURBOMOLE | `coord` and `control`: HF/DFT, RI, D3/D4, ricc2 and escf excited states, COSMO | `File ▸ Export ▸ TURBOMOLE Input...` |
 | [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator) | OpenMolcas | `.input`: SCF/DFT, CASSCF/RASSCF, CASPT2, RASSI, SLAPAF optimization loop, MCKINLEY frequencies | `File ▸ Export ▸ OpenMolcas Input (.input)...` |
-| [Molpro Input Generator](./Plugin-Molpro-Input-Generator) | Molpro | `.com`: HF/DFT, MP2, CCSD(T), F12, CASSCF/MRCI, density fitting, COSMO | `File ▸ Export ▸ Molpro Input...` |
+| [Molpro Input Generator](./Plugin-Molpro-Input-Generator) | Molpro | `.com`: HF/DFT, MP2, CCSD(T), F12, CASSCF/MRCI, density fitting, COSMO (Python `>=3.10`) | `File ▸ Export ▸ Molpro Input...` |
 | [ADF Input Generator](./Plugin-ADF-Input-Generator) | AMS/ADF | AMS driver input: Slater basis sets, XC and LibXC functionals, dispersion, ZORA, TDDFT | `File ▸ Export ▸ ADF Input (AMS)...` |
 | [Dalton Input Generator](./Plugin-Dalton-Input-Generator) | Dalton | `.dal` + `.mol`: HF/DFT, MP2, CC, response properties, excitations, PCM | `File ▸ Export ▸ Dalton Input (.dal/.mol)...` |
 | [CFOUR Input Generator](./Plugin-CFOUR-Input-Generator) | CFOUR | `ZMAT`: HF to CCSDT and CC3, optimization and frequencies | `File ▸ Export ▸ CFOUR Input (ZMAT)...` |
@@ -504,6 +513,14 @@ Plays GROMACS XTC and TRR and CHARMM / NAMD / OpenMM DCD trajectories with their
 
 Radial distribution functions, mean square displacement and diffusion, RMSD and RMSF, radius of gyration, density profiles and per-frame energies, exported as CSV and PNG. `Analysis ▸ Trajectory Analysis...`. Optional: `matplotlib`. **[Full page](./Plugin-Trajectory-Analysis)**
 
+### Bilayer Builder (Packmol-GUI for MoleditPy)
+
+Builds lipid bilayers with Packmol, embeds proteins and small molecules, and shows the packed structure in 3D. Dependencies: PySide6, NumPy, PyVista, pyvistaqt; optional: RDKit. By 13ray0914, MIT license; see its [repository](https://github.com/13ray0914/Bilayer-Builder-Packmol-GUI-for-MoleditPy-).
+
+### Membrane Analysis
+
+Analyzes the structure, density and lateral dynamics of planar lipid bilayers. Python `>=3.11, <3.15`. Dependencies: MDAnalysis `>=2.10,<3`, NumPy, SciPy, matplotlib `>=3.8`. By 13ray0914; see its [repository](https://github.com/13ray0914/moleditpy_membrane_analysis).
+
 -----
 
 ## Utility
@@ -511,6 +528,14 @@ Radial distribution functions, mean square displacement and diffusion, RMSD and 
 ### Crash Traceback Logger
 
 Appends Python tracebacks for native crashes to `~/.moleditpy/faulthandler.log`. Starts automatically when loaded, with no menu or extra dependencies. Logs remain local; it does not prevent crashes or recover unsaved work. **[Full page](./Plugin-Crash-Traceback-Logger)**.
+
+### Clear Without Saving
+
+Resets the 2D and 3D workspace in one step, from the File menu below New. **It skips the unsaved-changes dialog, so unsaved work is lost.** Python `>=3.10, <3.15`. No extra dependencies. By borisiori; see its [repository](https://github.com/borisiori/moleditpy-clear-without-saving).
+
+### ORCA Batch Runner
+
+Runs ORCA calculations as a sequential queue: load input files, follow the live output, monitor running and finished jobs, and sort or delete results. Inputs come from [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro). Linux only. Python `>=3.10, <3.15`. Dependency: PySide6. By borisiori; see its [repository](https://github.com/borisiori/moleditpy-orca-batch-runner).
 
 ### Metadata Saver
 
@@ -534,7 +559,7 @@ Checks for updates against the official registry, installs new plugins, and allo
 
 ### Python Console
 
-An interactive Python interpreter embedded in the application, with `mw` (MainWindow) and `mol` (current molecule) bound in its namespace for runtime scripting. Legacy `run(mw)` (Plugins menu). **Has no sandboxing** — it can execute arbitrary code you type. Dependencies: RDKit, PySide6.
+An interactive Python interpreter embedded in the application, with `mw` (MainWindow) and `mol` (current molecule) bound in its namespace for runtime scripting. **Plugin** menu. **Has no sandboxing** — it can execute arbitrary code you type. Dependencies: RDKit, PySide6.
 
 ### XYZ Editor
 
@@ -550,11 +575,11 @@ A table-based editor for per-atom formal charge and radical electron count. Clic
 
 ### PubChem Name Resolver
 
-Resolves chemical names and identifiers to structures via the PubChem PUG REST API. Legacy `run(mw)` (Plugins menu). Dependencies: `requests`, RDKit.
+Resolves chemical names and identifiers to structures via the PubChem PUG REST API. **Plugin** menu. Dependencies: `requests`, RDKit.
 
 ### PubChem Structure Identifier
 
-Resolves a chemical name and fetches its molecular properties (Name, Formula, Weight) from PubChem. Legacy `run(mw)` (Plugins menu). Dependencies: RDKit, PySide6.
+Resolves a chemical name and fetches its molecular properties (Name, Formula, Weight) from PubChem. **Plugin** menu. Dependencies: RDKit, PySide6.
 
 -----
 
@@ -562,7 +587,7 @@ Resolves a chemical name and fetches its molecular properties (Name, Formula, We
 
 ### Chat with Molecule Neo family
 
-Three variants of the same tool — chat with an LLM about the currently loaded molecule, with SMILES context automatically injected into the conversation. All three are legacy `run(mw)` plugins (Plugins menu) with no separate menu action, and share dependencies RDKit, PySide6, `markdown`, `matplotlib`.
+Three variants of the same tool — chat with an LLM about the currently loaded molecule, with SMILES context automatically injected into the conversation. All three open from the Plugin menu and share the dependencies RDKit, PySide6, `markdown`, `matplotlib`.
 
 | Variant | Backend | Extra dependency |
 | :--- | :--- | :--- |
@@ -574,11 +599,11 @@ Three variants of the same tool — chat with an LLM about the currently loaded 
 
 Exposes MoleditPy over the [Model Context Protocol](https://modelcontextprotocol.io/) so AI assistants (Claude Desktop and others) can drive the application directly — file/plugin discovery, molecule inspection and editing, XYZ and trajectory loading, geometry measurement, structure comparison, and reproducible 3D figures. Ships from its own repository ([`moleditpy-mcp_server`](https://github.com/HiroYokoyama/moleditpy-mcp_server)) as a background service. No Python dependencies beyond the host app itself.
 
+Every MCP POST requires Bearer token authentication. Copy the client configuration from **Status & Settings**. That dialog also manages read-only folders and shows their availability.
+
 -----
 
 ## NICS / aromaticity tools
-
-Every MCP POST requires Bearer token authentication. Copy client configuration from **Status & Settings**. That dialog also manages read-only folders and shows their availability.
 
 ### NICS Placer
 
@@ -614,7 +639,7 @@ Continuously spins the 3D viewer by orbiting the camera around a chosen axis —
 
 ### Pets in Editor
 
-Displays a mouse-transparent animated Qt pet across the application window. Use `Plugins ▸ Pets in Editor` for Toggle Pet Visibility, Import Pet and Settings. Import `pet.json` plus a PNG/WebP sprite sheet, or a ZIP, and configure size, speed and activity. Requires MoleditPy 5.x; no additional Python dependencies. **[Full page](./Plugin-Pets-in-Editor)**
+Displays a mouse-transparent animated Qt pet across the application window. Use `Plugin ▸ Pets in Editor` for Toggle Pet Visibility, Import Pet and Settings. Import `pet.json` plus a PNG/WebP sprite sheet, or a ZIP, and configure size, speed and activity. Requires MoleditPy 5.x; no additional Python dependencies. **[Full page](./Plugin-Pets-in-Editor)**
 
 ### Molecule Styler
 
@@ -640,11 +665,11 @@ Adds a dedicated 2D reaction-drawing toolset directly on the main canvas: reacti
 
 ### Group Template
 
-A searchable palette of 310 substituent abbreviations for the 2D editor — Me, Ph, Boc, Ts, TBS, Bpin, amino-acid side chains, nucleobases and more — placed through MoleditPy's own user-template mode, so you get the editor's live hover preview and its own undo. Unlike the built-in User Templates, which turn the clicked atom into the template's first atom, every entry here carries a `*` attachment point: click an existing atom and the group is **bonded** to it, keeping that atom's element, so clicking a nitrogen and picking `Ph` gives N–Ph. Click empty space instead and the group lands with its `*` still visible. Search folds case, hyphens and subscripts and takes several words, so `tert butyl` finds `tBu` and `cf3` finds `CF₃`; the abbreviation a query names outright comes first. Picking works from the keyboard (Enter arms the best match, arrows walk the grid), and a **Recently used** filter keeps the last 12 groups — kept between sessions only if you tick **Save history**, which is off by default. Thumbnails are drawn with the editor's own atom and bond items, so a tile looks like what lands on the canvas. Ships from its own repository ([`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)). **Groups** on the Plugin Toolbar, or `Plugins ▸ Group Template...`. Dependencies: PySide6, RDKit. Compatible back to MoleditPy 3.0.0.
+A searchable palette of 310 substituent abbreviations for the 2D editor — Me, Ph, Boc, Ts, TBS, Bpin, amino-acid side chains, nucleobases and more — placed through MoleditPy's own user-template mode, so you get the editor's live hover preview and its own undo. Unlike the built-in User Templates, which turn the clicked atom into the template's first atom, every entry here carries a `*` attachment point: click an existing atom and the group is **bonded** to it, keeping that atom's element, so clicking a nitrogen and picking `Ph` gives N–Ph. Click empty space instead and the group lands with its `*` still visible. Search folds case, hyphens and subscripts and takes several words, so `tert butyl` finds `tBu` and `cf3` finds `CF₃`; the abbreviation a query names outright comes first. Picking works from the keyboard (Enter arms the best match, arrows walk the grid), and a **Recently used** filter keeps the last 12 groups — kept between sessions only if you tick **Save history**, which is off by default. Thumbnails are drawn with the editor's own atom and bond items, so a tile looks like what lands on the canvas. Ships from its own repository ([`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)). **Groups** on the Plugin Toolbar, or `Plugin ▸ Group Template...`. Dependencies: PySide6, RDKit.
 
 ### OPSIN Name to Structure
 
-Turns systematic IUPAC names into structures on your own computer with [OPSIN](https://github.com/dan2097/opsin), and loads them into the 2D editor — no network call and no database lookup, so it handles names no database has ever indexed. Paste a whole list, one name per line, and the batch is parsed in a single JVM start off the GUI thread. Every name gets a row, successes and failures alike, and a failed row carries **the reason OPSIN itself gave** — `pyridin-2-yl` reports that the name is just a substituent, `acetic` reports `"acid" not found after ic` — which usually names the option to tick. Results sort by any column (the first column is the input line, so there is always a way back to the order you typed), copy as SMILES/InChI/InChIKey across every selected row, and export to CSV. **OPSIN is a Java program: a Java runtime is required and cannot be installed with pip** — the plugin ships no jar of its own (it comes from `py2opsin`), and without Java the window opens with Convert disabled and an explanation rather than failing mid-batch. Ships from its own repository ([`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)). `Plugins ▸ OPSIN Name to Structure...`. Dependency: `py2opsin`, plus a JRE. Compatible back to MoleditPy 3.0.0. **[full page](./Plugin-OPSIN-Name-to-Structure)**
+Turns systematic IUPAC names into structures on your own computer with [OPSIN](https://github.com/dan2097/opsin), and loads them into the 2D editor — no network call and no database lookup, so it handles names no database has ever indexed. Paste a whole list, one name per line, and the batch is parsed in a single JVM start off the GUI thread. Every name gets a row, successes and failures alike, and a failed row carries **the reason OPSIN itself gave** — `pyridin-2-yl` reports that the name is just a substituent, `acetic` reports `"acid" not found after ic` — which usually names the option to tick. Results sort by any column (the first column is the input line, so there is always a way back to the order you typed), copy as SMILES/InChI/InChIKey across every selected row, and export to CSV. **OPSIN is a Java program: a Java runtime is required and cannot be installed with pip** — the plugin ships no jar of its own (it comes from `py2opsin`), and without Java the window opens with Convert disabled and an explanation rather than failing mid-batch. Ships from its own repository ([`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)). `Plugin ▸ OPSIN Name to Structure...`. Dependency: `py2opsin`, plus a JRE. **[full page](./Plugin-OPSIN-Name-to-Structure)**
 
 ### ReShiki Importer
 
@@ -668,7 +693,7 @@ Copies whatever the 3D view shows — molecules, CIF Viewer crystals, cube-file 
 
 ### NMR Predictor (CASCADE)
 
-Predicts 1H and 13C NMR shifts with [CASCADE](https://nova.chem.colostate.edu/v2/cascade/), the Paton group's 3D graph neural network, run on its web server over an MMFF conformer ensemble, with a per-atom confidence. **The structure is sent as SMILES to `nova.chem.colostate.edu`**: every prediction shows the SMILES and the server first and sends nothing until **Send & Predict**, and an internet connection is required. The result window adds estimated multiplicities and J values (shared `coupling.py`, see below), Lorentzian line broadening (on by default), a multiplet view at a chosen spectrometer frequency, 3D atom highlighting and CSV export. Ships from its own repository ([`moleditpy_nmr_predictor_cascade`](https://github.com/HiroYokoyama/moleditpy_nmr_predictor_cascade)). `Analysis ▸ NMR Prediction (CASCADE)...`. Dependency: matplotlib. **[full page](./Plugin-NMR-Predictor-CASCADE)**
+Predicts 1H and 13C NMR shifts with [CASCADE](https://nova.chem.colostate.edu/v2/cascade/), the Paton group's 3D graph neural network, run on its web server over an MMFF conformer ensemble, with a per-atom confidence. **The structure is sent as SMILES to `nova.chem.colostate.edu`**: every prediction shows the SMILES and the server first and sends nothing until **Send & Predict**, and an internet connection is required. The result window adds estimated multiplicities and J values, Lorentzian line broadening (on by default), a multiplet view at a chosen spectrometer frequency, 3D atom highlighting and CSV export. Ships from its own repository ([`moleditpy_nmr_predictor_cascade`](https://github.com/HiroYokoyama/moleditpy_nmr_predictor_cascade)). `Analysis ▸ NMR Prediction (CASCADE)...`. Dependency: matplotlib. **[full page](./Plugin-NMR-Predictor-CASCADE)**
 
 ### NMR Predictor (nmrshiftdb2)
 
@@ -676,7 +701,7 @@ Estimates 1H and 13C chemical shifts locally from bundled nmrshiftdb2 experiment
 
 ### NMR 2D Predictor (nmrshiftdb2)
 
-Predicts HSQC, HMBC, COSY and NOESY correlation peaks from the 3D structure, or from a conformer ensemble, and places them at nmrshiftdb2 reference shifts. E/Z and tetrahedral configurations change the J values and NOEs. Selecting a peak marks both nuclei in 3D; CSV export covers all four experiments. The correlations have not been compared with measured 2D spectra. `Analysis ▸ 2D NMR Prediction (nmrshiftdb2)...`. Code: GPL-3.0-only; reference data: nmrshiftdb2 Database License. **[Full page](./Plugin-NMR-2D-Predictor-nmrshiftdb2)**
+Predicts HSQC, HMBC, COSY and NOESY correlation peaks from the 3D structure, or from a conformer ensemble, and places them at nmrshiftdb2 reference shifts. E/Z and tetrahedral configurations change the J values and NOEs. Selecting a peak marks both nuclei in 3D; CSV export covers all four experiments. The correlations have not been compared with measured 2D spectra. `Analysis ▸ 2D NMR Prediction (nmrshiftdb2)...`. Python `>=3.10`. Code: GPL-3.0-only; reference data: nmrshiftdb2 Database License. **[Full page](./Plugin-NMR-2D-Predictor-nmrshiftdb2)**
 
 ### Strain Homodesmotic Reaction Generator
 
@@ -700,7 +725,7 @@ Draws publication-quality reaction energy profiles in a window of its own, which
 
 ### Job Server
 
-An authenticated shared job queue and headless server that [Job Manager](./Plugin-Job-Manager) can submit to, with an administration plugin and a browser interface. Jobs keep running when MoleditPy closes or the daemon restarts. From 1.6.0 the server PC can also run and administer it from a terminal — `start`, `stop`, `drain`, `login`, `queue`, `jobs`, `users` and more, as `moleditpy -r job_server ...` or `moleditpy-job-server ...`; the command line signs in as a device of its own and never takes a password as an argument. Jobs execute arbitrary commands under the service account, so admit only trusted users, and **never expose it to the public internet**: use localhost, a private LAN over HTTPS, or a private Tailscale tailnet. `Extensions ▸ Job Server...`. Windows, Linux and WSL; Python `>=3.11`. Dependencies: `fastapi`, `uvicorn`, `cryptography`, `psutil`, `packaging`. See its [full page](./Plugin-Job-Server) and [repository](https://github.com/HiroYokoyama/moleditpy_job_server).
+An authenticated shared job queue and headless server that [Job Manager](./Plugin-Job-Manager) can submit to, with an administration plugin and a browser interface. Jobs keep running when MoleditPy closes or the daemon restarts. The server PC can also run and administer it from a terminal — `start`, `stop`, `drain`, `login`, `queue`, `jobs`, `users` and more, as `moleditpy -r job_server ...` or `moleditpy-job-server ...`; the command line signs in as a device of its own and never takes a password as an argument. Jobs execute arbitrary commands under the service account, so admit only trusted users, and **never expose it to the public internet**: use localhost, a private LAN over HTTPS, or a private Tailscale tailnet. `Extensions ▸ Job Server...`. Windows, Linux and WSL; Python `>=3.11`. Dependencies: `fastapi`, `uvicorn`, `cryptography`, `psutil`, `packaging`. See its [full page](./Plugin-Job-Server) and [repository](https://github.com/HiroYokoyama/moleditpy_job_server).
 
 -----
 

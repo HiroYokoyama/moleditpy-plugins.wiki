@@ -8,7 +8,9 @@ MoleditPy features an official registry of **plugins** spanning quantum chemistr
 
 This guide is organized into two parts:
 - **Part I: Typical Use Cases & Recommended Workflows** — End-to-end combinations of plugins for common computational and synthetic chemistry tasks.
-- **Part II: Complete Problem & Solution Matrix** — A comprehensive breakdown mapping every specific user goal to its corresponding plugin, based on actual plugin capabilities and UI features.
+- **Part II: Problem & Solution Matrix** — Common goals and the plugin for each.
+
+For every plugin, see [Official Plugins](./Official-Plugins).
 
 ---
 
@@ -19,8 +21,8 @@ This guide is organized into two parts:
 
 * **Recommended Toolchain**:
   1. **Structure Optimization (Pre-DFT)**:
-     - **Default Method (Preferred & Cross-Platform)**: Use MoleditPy's built-in **3D Optimization** (`Ctrl+L` / MMFF94 / UFF / Open Babel). It runs natively out-of-the-box across all platforms (Windows, macOS, Linux) without requiring any additional packages.
-     - **Universal Force Field Plugin**: Alternatively, use [**`pmeff_plugin`**](./Plugin-PMEFF) (universal force field covering all elements $Z=1..118$ with per-term energy decomposition and vibrational minimum verification) when dealing with metal complexes or elements beyond standard force fields, with no external binaries needed.
+     - **Default Method (Preferred & Cross-Platform)**: Use MoleditPy's built-in **3D Optimization** (`Ctrl+L`, MMFF94s / MMFF94 / UFF). It runs natively out-of-the-box across all platforms (Windows, macOS, Linux) without requiring any additional packages.
+     - **Universal Force Field Plugin**: Alternatively, use [**`pmeff_plugin`**](./Plugin-PMEFF) (universal force field covering all elements $Z=1..118$ with per-term energy decomposition and vibrational minimum verification) when dealing with metal complexes or elements beyond standard force fields, with no external binaries needed. PMEFF is approximate and meant for preparing initial structures before DFT; use quantum chemistry for physical wavenumbers and accurate IR/Raman spectra.
      - **Semiempirical xTB**: If running on Linux or macOS (or Windows via conda-forge), [**`xtb_optimizer`**](./Plugin-xTB-Optimizer) (GFN2-xTB / GFN1-xTB via `tblite`/`ase`) provides semiempirical quantum-level pre-relaxation. Note that on Windows, `tblite` lacks official PyPI binary wheels and must be installed from conda-forge (`tblite-python`).
   2. **Set Formal Charge & Spin Multiplicity**:
      - **Main App 2D Editor (Default)**: You can set or change formal charges (`+` / `-`) and radical states (`.`) directly on atoms in the main application's 2D canvas using keyboard shortcuts or click operations without needing any plugin.
@@ -61,7 +63,7 @@ This guide is organized into two parts:
 * **Recommended Toolchain**:
   1. **Steric Clash Resolution**: Run [**`complex_molecule_untangler`**](./Plugin-Complex-Molecule-Untangler) (uses a Monte Carlo clash-resolution algorithm) to push apart overlapping branches and unknot crowded rings.
   2. **Alkyl Chain Straightening**: Apply [**`all-trans_optimizer`**](./Plugin-All-Trans-Optimizer) to instantly convert aliphatic carbon and heteroatom chains (C, N, O, P, S, Si) into ideal anti-periplanar ($180^\circ$) all-trans zig-zag conformations.
-  3. **Conformer Exploration**: Run [**`conformational_search`**](./Plugin-Conformational-Search) to sample multiple low-energy rotamers using RDKit with energy filtering and clustering.
+  3. **Conformer Exploration**: Run [**`conformational_search`**](./Plugin-Conformational-Search) to sample multiple low-energy rotamers using RDKit and rank them by energy.
 
 ---
 
@@ -89,7 +91,7 @@ This guide is organized into two parts:
      - Google Gemini: [**`chat_with_molecule_neo`**](./Plugin-Chat-with-Molecule-Neo-Gemini) (automatically injects current SMILES and molecular descriptors into Google Gemini).
      - OpenAI ChatGPT: [**`chat_with_molecule_neo_chatgpt`**](./Plugin-Chat-with-Molecule-Neo-ChatGPT).
      - Offline / Private Local LLM (Ollama, LM Studio): [**`chat_with_molecule_neo_local`**](./Plugin-Chat-with-Molecule-Neo-Local).
-  2. **Desktop Agent Integration**: Activate [**`mcp_server`**](./Plugin-MCP-Server) to expose MoleditPy directly to Claude Desktop and AI coding assistants via the Model Context Protocol.
+  2. **Desktop Agent Integration**: Activate [**`mcp_server`**](./Plugin-MCP-Server) to expose MoleditPy directly to Claude Desktop and AI coding assistants via the Model Context Protocol. MCP clients use the Bearer token configuration from **Status & Settings**.
 
 ---
 
@@ -128,14 +130,12 @@ This guide is organized into two parts:
 
 ---
 
-**PMEFF accuracy:** It is an approximate force field for initial DFT structure preparation. Its checker reports unit-mass curvature modes. Assess stationarity using modes and residual force; use quantum chemistry for physical wavenumbers and accurate IR/Raman spectra. MCP clients must use the Bearer token configuration generated by **Status & Settings**.
-
-## Part II: Complete Problem & Solution Matrix
+## Part II: Problem & Solution Matrix
 
 ### 1. Import & Format Conversion
 | What I want to do | Suggested Plugin | Plugin ID | Key Features & Implementation | Requirements / Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Import varied chemistry formats (PDB, InChI, CML, Mol2, etc.) | [**OpenBabel Conversion Tool**](./Plugin-OpenBabel-Conversion-Tool) | `openbabel_conversion_tool` | Multi-molecule file reader and converter powered by OpenBabel. | `openbabel-wheel` |
+| Import varied chemistry formats (PDB, InChI, CML, Mol2, etc.) | [**OpenBabel Conversion Tool**](./Plugin-OpenBabel-Conversion-Tool) | `openbabel_conversion_tool` | Multi-molecule file reader and converter powered by OpenBabel. | `openbabel>=3.2.1,<3.3` |
 | Paste raw XYZ coordinates directly from clipboard | [**Paste XYZ**](./Plugin-Paste-XYZ) | `paste_xyz` | Clipboard XYZ parser dialog with automatic element and coordinate assignment. | Built-in |
 | Paste structures directly from ChemDraw clipboard | [**Paste from ChemDraw**](./Plugin-Paste-from-ChemDraw) | `paste_from_chemdraw` | Decodes ChemDraw binary clipboard data directly into editable MoleditPy molecules. | Tested on ChemDraw 25.5 |
 | Convert image/screenshot of a structure to editable molecule | [**DECIMER Image Importer**](./Plugin-DECIMER-Image-Importer) | `decimer_plugin` | Deep learning Optical Chemical Structure Recognition (OCSR) predicting SMILES from images. | `DECIMER`, `Pillow` |
@@ -151,7 +151,7 @@ This guide is organized into two parts:
 | What I want to do | Suggested Plugin | Plugin ID | Key Features & Implementation | Requirements / Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Convert common/trade names or CAS numbers to structures | [**PubChem Name Resolver**](./Plugin-PubChem-Name-Resolver) | `pubchem_name_ressolver` | Online query to PubChem PUG REST API; loads 2D/3D structure directly into editor. | Internet connection |
-| Lookup formula, exact mass, and IUPAC name from PubChem | [**PubChem Structure Identifier**](./Plugin-PubChem-Structure-Identifier) | `pubchem_structure_identifier` | Generates canonical SMILES and fetches verified physical properties and IUPAC names. | Internet connection |
+| Look up formula, molecular weight and IUPAC name from PubChem | [**PubChem Structure Identifier**](./Plugin-PubChem-Structure-Identifier) | `pubchem_structure_identifier` | Fetches the formula, molecular weight and IUPAC name of a compound. | Internet connection |
 | Convert IUPAC names to structures completely offline | [**OPSIN Name to Structure**](./Plugin-OPSIN-Name-to-Structure) | `opsin_name_to_structure` | Offline systematic IUPAC name-to-structure parser using OPSIN. | Java JRE, `py2opsin` |
 | Generate printable synthesis data sheet with mass adducts | [**Compound Info Report**](./Plugin-Compound-Info-Report) | `compound_info_report` | Generates summary report with exact mass, formula, and adducts ($[M+H]^+$, $[M+Na]^+$, etc.). | Built-in |
 
@@ -161,10 +161,10 @@ This guide is organized into two parts:
 | What I want to do | Suggested Plugin | Plugin ID | Key Features & Implementation | Requirements / Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Place common functional and protecting groups from a palette | [**Group Template**](./Plugin-Group-Template) | `group_template` | Searchable palette of 310+ standard substituent group abbreviations (Boc, Ts, TBS, etc.). | Built-in |
-| Draw complete 2D reaction schemes with arrows and reagents | [**Reaction Sketcher**](./Plugin-Reaction-Sketcher) | `reaction_sketcher` | Dedicated toolbar adding reaction arrows, plus signs, conditions, and reaction block exports. | Built-in |
-| Place dummy atoms (`*`) for R-groups or coordination points | [**Dummy Atom Mode**](./Plugin-Dummy-Atom-Mode) | `dummy_atom_mode` | Adds a dummy atom tool (`*`) to the 2D canvas palette for generic connection points. | Built-in |
+| Draw complete 2D reaction schemes with arrows and reagents | [**Reaction Sketcher**](./Plugin-Reaction-Sketcher) | `reaction_sketcher` | Dedicated toolbar adding reaction arrows, plus signs, text annotations, and PNG/SVG export. | Built-in |
+| Place dummy atoms (`*`) for R-groups or coordination points | [**Dummy Atom Mode**](./Plugin-Dummy-Atom-Mode) | `dummy_atom_mode` | Adds a dummy atom tool (`*`) as a toolbar toggle for generic connection points. | Built-in |
 | Propagate 2D modifications without losing existing 3D shape | [**Structural Updater**](./Plugin-Structural-Updater) | `structural_updater` | Applies 2D structural edits to 3D conformation without full stochastic re-embedding. | Built-in |
-| Render 3D stereochemical depth cues on the 2D sketcher | [**3D Molecule on 2D**](./Plugin-3D-Molecule-on-2D) | `3d_molecule_on_2d` | Projects 3D orientation, depth cues, and wedge/dash bonds back onto the 2D canvas. | Built-in |
+| Render 3D stereochemical depth cues on the 2D sketcher | [**3D Molecule on 2D**](./Plugin-3D-Molecule-on-2D) | `3d_molecule_on_2d` | Depth-fade coloring, rotation by dragging on the 2D canvas, and 3D-preserving `.mol` export. | Built-in |
 
 ---
 
@@ -176,7 +176,7 @@ This guide is organized into two parts:
 | GFN-xTB single points, optimization, frequencies and orbital plots inside MoleditPy | [**Tblite Calculator**](./Plugin-Tblite-Calculator) | `tblite_calculator` | GFN2/GFN1/IPEA1-xTB energies, charges, bond orders, vertical IP/EA, ALPB/GBSA solvation, optimization and IR frequencies, and molecular orbitals as 3D isosurfaces or cube files. | `tblite` (`ase` for optimization and frequencies) |
 | Run ab initio HF or DFT optimization inside MoleditPy | [**PySCF Calculator**](./Plugin-PySCF-Calculator) | `pyscf_calculator` | Full in-app QM calculation suite: energy, GeomeTRIC geometry optimization, frequencies, and MOs. | `pyscf`, `geometric` |
 | Resolve severe steric clashes and knotted ring systems | [**Complex Molecule Untangler**](./Plugin-Complex-Molecule-Untangler) | `complex_molecule_untangler` | Monte Carlo-based steric clash resolution algorithm that untangles crowded 3D structures. | Built-in |
-| Search low-energy conformers of flexible molecules | [**Conformational Search**](./Plugin-Conformational-Search) | `conformational_search` | Generates multiple conformers using RDKit, minimizes them, and clusters low-energy conformers. | Built-in |
+| Search low-energy conformers of flexible molecules | [**Conformational Search**](./Plugin-Conformational-Search) | `conformational_search` | Generates multiple conformers using RDKit, minimizes them, and ranks them by energy. | Built-in |
 | Snap alkyl/aliphatic chains to straight all-trans zig-zags | [**All-Trans Optimizer**](./Plugin-All-Trans-Optimizer) | `all-trans_optimizer` | Geometric tool setting non-cyclic chain dihedrals (C, N, O, P, S, Si) to anti-periplanar ($180^\circ$). | Built-in |
 | Watch force-field relaxation interactively step-by-step | [**Step Optimizer**](./Plugin-Step-Optimizer) | `step_optimizer` | Interactive force-field relaxation showing coordinate evolution step-by-step with 3D animation. | Built-in |
 
@@ -191,7 +191,7 @@ This guide is organized into two parts:
 | Replace a selected atom with a functional group in 3D | [**3D Functional Group Replacer**](./Plugin-3D-Functional-Group-Replacer) | `functional_group_replacer_3d` | Click an atom in the 3D viewport to substitute it with a functional group while preserving neighbor positions. | Built-in |
 | Detect rings and position NICS(0)/NICS(1) ghost probes | [**NICS Placer**](./Plugin-NICS-Placer) | `nics_placer` | Automatically finds aromatic ring centers and inserts Bq ghost atoms at $0\,\text{\AA}$ and $\pm 1.0\,\text{\AA}$ probe positions. | Built-in |
 | Compute the HOMA aromaticity index of each ring from its bond lengths | [**HOMA Analyzer**](./Plugin-HOMA-Analyzer) | `homa_analyzer` | HOMA with EN/GEO per ring, labeled at the ring centers in 3D with optional gradient spheres and legend; ring list and bond lengths to CSV; warns on force-field geometries. | `pyvista` |
-| Cleave crystal surface slabs with custom Miller indices $(hkl)$ | [**Slab Builder**](./Plugin-Slab-Builder) | `slab_builder` | Cuts surface slabs from CIFs along Miller indices $(hkl)$ with user-defined thickness, vacuum, and termination. | `pymatgen` |
+| Cleave crystal surface slabs with custom Miller indices $(hkl)$ | [**Slab Builder**](./Plugin-Slab-Builder) | `slab_builder` | Cuts surface slabs from CIFs along Miller indices $(hkl)$ with user-defined thickness, vacuum, and termination. | `numpy`, `rdkit` |
 
 ---
 
@@ -202,9 +202,9 @@ This guide is organized into two parts:
 | Generate Gaussian input decks (`.gjf` / `.com`) with presets | [**Gaussian Input Generator Pro**](./Plugin-Gaussian-Input-Generator-Pro) | `gaussian_input_generator_pro` | Route section builder, memory/processor controls, solvent models, and multi-job step support. | Built-in |
 | Generate clean PySCF Python execution scripts | [**PySCF Input Generator**](./Plugin-PySCF-Input-Generator) | `pyscf_input_generator` | Generates runnable PySCF scripts configured with methods, basis sets, and spin parameters. | Built-in |
 | Prepare input files for GAMESS (US) | [**GAMESS Input Generator Pro**](./Plugin-GAMESS-Input-Generator-Pro) | `gamess_input_generator_pro` | Group builder for method, basis, job and properties, with live preview, presets and input loading. | Built-in |
-| Prepare input files for MOPAC semi-empirical methods | [**MOPAC Input Generator**](./Plugin-MOPAC-Input-Generator) | `mopac_input_generator` | Generates MOPAC keyword headers (PM6, PM7, RM1) with coordinates and charge/mult flags. | Built-in |
-| Prepare input files for Psi4 | [**Psi4 Input Generator**](./Plugin-Psi4-Input-Generator) | `psi4_input_generator` | Generates Python-based or standard text input decks for Psi4 quantum chemistry calculations. | Built-in |
-| Prepare input files for NWChem | [**NWChem Input Generator**](./Plugin-NWChem-Input-Generator) | `nwchem_input_generator` | Generates structured NWChem input files with memory allocations, theory, and basis sets. | Built-in |
+| Prepare input files for MOPAC semi-empirical methods | [**MOPAC Input Generator**](./Plugin-MOPAC-Input-Generator) | `mopac_input_generator` | Generates MOPAC keyword headers (PM7, PM6, AM1) with coordinates and charge/mult flags. | Built-in |
+| Prepare input files for Psi4 | [**Psi4 Input Generator**](./Plugin-Psi4-Input-Generator) | `psi4_input_generator` | Generates Psi4 input files with memory, threads, molecule, basis set and task. | Built-in |
+| Prepare input files for NWChem | [**NWChem Input Generator**](./Plugin-NWChem-Input-Generator) | `nwchem_input_generator` | Generates structured NWChem input files with theory and basis set settings. | Built-in |
 | Generate VASP inputs (POSCAR, INCAR, KPOINTS) | [**VASP Input Generator**](./Plugin-VASP-Input-Generator) | `vasp_input_generator` | Generates periodic VASP input sets from molecules in vacuum boxes or CIF crystal structures. | `numpy`, `rdkit` |
 | Generate Quantum ESPRESSO pw.x input files | [**Quantum ESPRESSO Input Generator**](./Plugin-Quantum-ESPRESSO-Input-Generator) | `qe_input_generator` | Generates `pw.x` input files with vacuum padding, k-point sampling, and pseudopotential templates. | `numpy`, `rdkit` |
 | Generate CP2K Quickstep input files | [**CP2K Input Generator**](./Plugin-CP2K-Input-Generator) | `cp2k_input_generator` | Prepares CP2K Quickstep inputs with cell parameters, GTH/MOLOPT pseudopotentials, and OT solver. | `numpy`, `rdkit` |
@@ -271,7 +271,7 @@ This guide is organized into two parts:
 | :--- | :--- | :--- | :--- | :--- |
 | Install, update, and search plugins from official repository | [**Plugin Installer**](./Plugin-Plugin-Installer) | `plugin_installer` | Graphical plugin store connected to the official online registry for single-click installation and updates. | Built-in |
 | Save and load customized settings presets | [**Settings Saver**](./Plugin-Settings-Saver) | `settings_saver` | Export, import, and manage setting presets (atom colors, rendering styles, layout) across sessions. | Built-in |
-| Save timestamps, author, and audit metadata in project file | [**Metadata Saver**](./Plugin-Metadata-Saver) | `metadata_saver` | Hooks into project saves to store timestamp, username, OS, and file path for debugging and record-keeping. | Built-in |
+| Save timestamps, user name and file path in the project file | [**Metadata Saver**](./Plugin-Metadata-Saver) | `metadata_saver` | Hooks into project saves to store timestamp, username, OS, and file path for debugging and record-keeping. | Built-in |
 | Open interactive Python REPL to inspect and script MoleditPy | [**Python Console**](./Plugin-Python-Console) | `console` | In-app Python interpreter with live runtime access to `mw` (MainWindow) and `mol` (current molecule). | Built-in |
 
 ---
@@ -293,6 +293,6 @@ This guide is organized into two parts:
 
 ## Installing and Managing Plugins
 
-- **Using Plugin Manager**: Go to **Plugins** $\rightarrow$ **Plugin Manager** in MoleditPy to enable/disable plugins, view details, or search installed plugins with the search bar.
+- **Using Plugin Manager**: Go to **Plugin** $\rightarrow$ **Plugin Manager...** in MoleditPy to enable/disable plugins, view details, or search installed plugins with the search bar.
 - **Using Plugin Installer**: Use [**Plugin Installer**](./Plugin-Plugin-Installer) (`plugin_installer`) to browse the official repository and install any missing plugin with a single click.
 - For complete details, see [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) in the main application wiki.

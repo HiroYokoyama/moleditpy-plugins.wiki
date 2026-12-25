@@ -5,9 +5,9 @@
 | 対象 | 正本 | バージョン |
 | --- | --- | --- |
 | API チェッカーとレジストリ用ランナー | [moleditpy-plugins/api-checker](https://github.com/HiroYokoyama/moleditpy-plugins/tree/main/api-checker) | エンジン 1.1.3 |
-| Zenodo・通常プラグインの release・periodic materialize | [moleditpy-common-tools](https://github.com/HiroYokoyama/moleditpy-common-tools) | ツール一式 1.0.0 |
+| Zenodo・通常プラグインの release・periodic materialize | [moleditpy-common-tools](https://github.com/HiroYokoyama/moleditpy-common-tools) | ツール一式 1.0.1 |
 
-API チェッカーの正本は既存のプラグインレポに残します。Ruff の lint・format を通してから各レポへコピーします。レジストリ用 `check_api.py` は同じエンジンを呼び、解析ロジックを重複保持しません。1.1.3 は Python 3.9 対応を維持しながら、各レポの importlib ローダーで dataclass の初期化が失敗する問題を修正しています。
+API チェッカーの正本は既存のプラグインレポに残します。Ruff の lint・format を通してから各レポへコピーします。レジストリ用 `check_api.py` は同じエンジンを呼び、解析ロジックを重複保持しません。エンジンは Python 3.9 に対応します。
 
 ## 検証済みの版を固定してコピー
 
@@ -42,9 +42,5 @@ python tools/sync_consumers.py --workspace /path/to/DEV_MAIN --repo moleditpy_or
 メインアプリのリリースは独立させ、`python_molecular_editor/.github/workflows/release.yml` を共通化しません。Zenodo ヘルパーの共有とは別です。Rust・サーバー固有のビルドや独立した PyPI ジョブも各レポに残します。wheel の配布は PyPI 公開品を対象とし、ネイティブビルド途中の内部成果物とは区別します。
 
 コレクションの ZIP は GitHub Releases で生成します。他プラグインの作業完了を理由に、コレクションの「最終タグ」を自動作成しません。コレクションの公開は明示された依頼に従います。
-
-## ワークスペースの文書
-
-ルートの `CLAUDE.md` にも同じ方針を記載します。この文書だけを `moleditpy_workspace-files` に反映する依頼では、`CLAUDE.md` だけをコピー・コミットします。調査キャッシュ、ローカル設定、認証情報、ジョブ一覧、計算データは公開対象に含めません。
 
 関連：[English](./Shared-Maintenance-Tools)、[Official Plugins](./Official-Plugins-JP)、[共通ツール README](https://github.com/HiroYokoyama/moleditpy-common-tools/blob/main/README.md)。

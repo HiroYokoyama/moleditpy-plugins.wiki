@@ -121,22 +121,22 @@
 - [XYZ Editor (日本語)](./Plugin-XYZ-Editor-JP) — [EN](./Plugin-XYZ-Editor)
 - [xTB Optimizer (日本語)](./Plugin-xTB-Optimizer-JP) — [EN](./Plugin-xTB-Optimizer)
 
-特に断りのない限り、以下のすべてのプラグインは Windows、macOS、Linux、WSL および Python `>=3.9` に対応しており、作者は HiroYokoyama です。より新しい Python を必要とするプラグインは、各項目にそう書いてあります。
+特に断りのない限り、以下のすべてのプラグインは Windows、macOS、Linux、WSL および Python `>=3.9` に対応しており、作者は HiroYokoyama です。より新しい Python が必要な場合、対応 OS が限られる場合、作者が異なる場合は、各項目に書いてあります。
 
 -----
 
-## 一覧表（112件）
+## 一覧表（119件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
-| [Copy XYZ](#copy-xyz) | File, Visualization | XYZ 座標の表示・コピー | 作者: borisiori |
+| [Copy XYZ](#copy-xyz) | File, Visualization | 配布リポジトリを参照 | XYZ 座標の表示・コピー。作者: borisiori |
 | [Paste XYZ](#paste-xyz) | File | `File ▸ Paste XYZ...` | |
-| [Paste from ChemDraw](#paste-from-chemdraw) | File | `Edit ▸ Paste from ChemDraw` | Ctrl+Shift+V |
+| [Paste from ChemDraw](#paste-from-chemdraw) | File | `Edit ▸ Paste from ChemDraw` | Ctrl+Shift+V、Windows のみ |
 | [OpenBabel Conversion Tool](#openbabel-conversion-tool) | File | フォールバックのファイルインポーター + `Export ▸ Export via OpenBabel...` | |
 | [Cube File Viewer](#cube-file-viewer) | File | `.cube`/`.cub` ファイルオープナー | |
 | [Cube File Viewer Advanced](#cube-file-viewer-advanced) | File | `.cube`/`.cub` ファイルオープナー | PBR/SSAO レンダリング |
-| [Mapped Cube Viewer](#mapped-cube-viewer) | File, Analysis | Plugins メニュー（レガシー） | 1つの cube をもう1つの等値面にマッピング |
-| [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | Plugins メニュー（レガシー） | cube を最大4つまで同時表示 |
+| [Mapped Cube Viewer](#mapped-cube-viewer) | File, Analysis | Plugin メニュー | 1つの cube をもう1つの等値面にマッピング |
+| [Orbital Comparator](#orbital-comparator) | Analysis, Visualization | Plugin メニュー | cube を最大4つまで同時表示 |
 | [Encrypted Project Pro](./Plugin-Encrypted-Project-Pro-JP) | File | `.pmeecp` オープナー + `Export ▸ Encrypted Project Pro (.pmeecp)...` | パスワード、鍵ファイル、PEM 鍵、YubiKey PIV — **[詳細ページ](./Plugin-Encrypted-Project-Pro-JP)** |
 | [Encrypted Project](#encrypted-project) | File | `.pmeenc` オープナー + `Export ▸ Export Encrypted (.pmeenc)...` | AES-128 |
 | [Blender Export](#blender-export) | File, Visualization | `Export ▸ Export to Blender Script...` | 素の bpy スクリプト |
@@ -144,26 +144,26 @@
 | [xTB Optimizer](#xtb-optimizer) | Optimization | `3D Edit ▸ xTB Optimizer…` | tblite 経由の GFN2/GFN1-xTB |
 | [Open Babel Optimizer](./Plugin-Open-Babel-Optimizer-JP) | Optimization | Optimize 3D の手法として選択 + `Settings ▸ Open Babel Optimizer...` | Open Babel の MMFF94s/MMFF94/UFF/GAFF/Ghemical。Python `>=3.10`、GPL-2.0-or-later — **[専用ページ](./Plugin-Open-Babel-Optimizer-JP)** |
 | [All-Trans Optimizer](#all-trans-optimizer) | Optimization | `3D Edit ▸ All-Trans Optimizer` | |
-| [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugins メニュー（レガシー） | モンテカルロ法による立体障害解消 |
+| [Complex Molecule Untangler](#complex-molecule-untangler) | Optimization | Plugin メニュー | モンテカルロ法による立体障害解消 |
 | [Conformational Search](#conformational-search) | Optimization | `3D Edit ▸ Conformational Search...` | ETKDG サンプリング、別スレッドで中断可能 |
 | [Step Optimizer](#step-optimizer) | Optimization | `3D Edit ▸ Step Optimizer...` | 1ステップごとのライブアニメーション |
 | [PMEFF](./Plugin-PMEFF-JP) | Optimization | Optimize 3D の選択可能な手法 + `Analysis`/`Settings`/`3D Edit` | 全周期表対応のフォースフィールド — **[詳細ページ](./Plugin-PMEFF-JP)** |
 | [Symmetry Analyzer](#symmetry-analyzer) | Analysis | `3D Edit ▸ Symmetrize...` | 点群 + 対称化 |
 | [Compound Info Report](#compound-info-report) | Analysis | `Analysis ▸ Compound Info Report...` | |
-| [MS Spectrum Simulation Neo](#ms-spectrum-simulation-neo) | Analysis | Analysis メニュー（`add_analysis_tool`） | |
-| [Elemental Analysis](#elemental-analysis) | Analysis | Analysis メニュー（`add_analysis_tool`） | 理論値のみ |
-| [Molecule Comparator](#molecule-comparator) | Analysis, Visualization | Plugins メニュー（レガシー） | 複数分子の RMSD/アラインメント |
-| [Atom Colorizer](#atom-colorizer) | Utility, Visualization | Plugins メニュー（レガシー） | |
-| [Bond Colorizer](#bond-colorizer) | Utility, Visualization | Plugins メニュー（レガシー） | |
+| [MS Spectrum Simulation Neo](#ms-spectrum-simulation-neo) | Analysis | Analysis メニュー | |
+| [Elemental Analysis](#elemental-analysis) | Analysis | Analysis メニュー | 理論値のみ |
+| [Molecule Comparator](#molecule-comparator) | Analysis, Visualization | Plugin メニュー | 複数分子の RMSD/アラインメント |
+| [Atom Colorizer](#atom-colorizer) | Utility, Visualization | Plugin メニュー | |
+| [Bond Colorizer](#bond-colorizer) | Utility, Visualization | Plugin メニュー | |
 | [VDW Radii Overlay](#vdw-radii-overlay) | Visualization | 3D スタイルセレクター | 結合された VDW サーフェス |
-| [Vector Viewer](#vector-viewer) | Utility, Visualization | Plugins メニュー（レガシー） | 例：双極子モーメント |
+| [Vector Viewer](#vector-viewer) | Utility, Visualization | Plugin メニュー | 例：双極子モーメント |
 | [Advanced Rendering](#advanced-rendering) | Visualization | `Settings ▸ Advanced Graphics Settings` + 3D スタイル | ライティング/SSAO/EDL/PBR |
 | [High Resolution Imager](#high-resolution-imager) | Utility, Visualization | `Export ▸ High Resolution Screenshot...` | |
-| [Dark Mode Theme](./Plugin-Dark-Mode-Theme-JP) | Visualization | なし — 自動適用 | `autorun()` — **[詳細ページ](./Plugin-Dark-Mode-Theme-JP)** |
-| [MOPAC Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
-| [PySCF Input Generator](#quantum-chemistry-input-generators) | DFT, Generator, Utility | Plugins メニュー（レガシー） | |
-| [Psi4 Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
-| [NWChem Input Generator](#quantum-chemistry-input-generators) | DFT, Generator | Plugins メニュー（レガシー） | |
+| [Dark Mode Theme](./Plugin-Dark-Mode-Theme-JP) | Visualization | なし — 自動適用 | **[詳細ページ](./Plugin-Dark-Mode-Theme-JP)** |
+| [MOPAC Input Generator](#量子化学入力ジェネレーター群) | DFT, Generator | Plugin メニュー | |
+| [PySCF Input Generator](#量子化学入力ジェネレーター群) | DFT, Generator, Utility | Plugin メニュー | |
+| [Psi4 Input Generator](#量子化学入力ジェネレーター群) | DFT, Generator | Plugin メニュー | |
+| [NWChem Input Generator](#量子化学入力ジェネレーター群) | DFT, Generator | Plugin メニュー | |
 | [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) | DFT, Generator | `Export ▸ ORCA Input...` | **[詳細ページ](./Plugin-ORCA-Input-Generator-Pro-JP)** |
 | [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) | Analysis, DFT, File | `.out` オープナー + `Extensions ▸ ORCA Result Analyzer` | **[詳細ページ](./Plugin-ORCA-Result-Analyzer-JP)** |
 | [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP) | File, Generator | `Export ▸ Gaussian Input...` | **[詳細ページ](./Plugin-Gaussian-Input-Generator-Pro-JP)** |
@@ -178,23 +178,23 @@
 | [Structural Updater](#structural-updater) | Utility | `Settings ▸ Structural Updater...` | |
 | [Dummy Atom Mode](#dummy-atom-mode) | Utility | 2D エディタのツールバートグル | `*` プレースホルダー原子 |
 | [Plugin Installer](#plugin-installer) | Utility | `Plugin ▸ Plugin Installer...` | |
-| [Python Console](#python-console) | Utility | Plugins メニュー（レガシー） | `mw`/`mol` がバインド済み |
+| [Python Console](#python-console) | Utility | Plugin メニュー | `mw`/`mol` がバインド済み |
 | [XYZ Editor](#xyz-editor) | Utility, Visualization | `3D Edit ▸ XYZ Editor...` | |
 | [Bond Editor](#bond-editor) | Utility | `3D Edit ▸ Bond Editor...` | |
 | [Charge Editor](#charge-editor) | Utility | `3D Edit ▸ Charge Editor...` | |
-| [PubChem Name Resolver](#pubchem-name-resolver) | Utility | Plugins メニュー（レガシー） | |
-| [PubChem Structure Identifier](#pubchem-structure-identifier) | Utility | Plugins メニュー（レガシー） | |
-| [Chat with Molecule Neo (Gemini)](#chat-with-molecule-neo-family) | AI | Plugins メニュー（レガシー） | |
-| [Chat with Molecule Neo (ChatGPT)](#chat-with-molecule-neo-family) | AI | Plugins メニュー（レガシー） | |
-| [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-family) | AI | Plugins メニュー（レガシー） | ローカルの OpenAI 互換サーバー |
+| [PubChem Name Resolver](#pubchem-name-resolver) | Utility | Plugin メニュー | |
+| [PubChem Structure Identifier](#pubchem-structure-identifier) | Utility | Plugin メニュー | |
+| [Chat with Molecule Neo (Gemini)](#chat-with-molecule-neo-ファミリー) | AI | Plugin メニュー | |
+| [Chat with Molecule Neo (ChatGPT)](#chat-with-molecule-neo-ファミリー) | AI | Plugin メニュー | |
+| [Chat with Molecule Neo (Local)](#chat-with-molecule-neo-ファミリー) | AI | Plugin メニュー | ローカルの OpenAI 互換サーバー |
 | [MCP Server](#mcp-server) | AI | バックグラウンドサービス | Model Context Protocol |
 | [NICS Placer](#nics-placer) | Analysis, DFT | `3D Edit ▸ NICS Placer...` / `NICS Grid (2D, 3D)...` | |
 | [HOMA Analyzer](./Plugin-HOMA-Analyzer-JP) | Analysis, Visualization | `Analysis ▸ HOMA Analyzer` | 環ごとの HOMA、3D のラベル・球、CSV — **[専用ページ](./Plugin-HOMA-Analyzer-JP)** |
 | [Molibrary Browser](#molibrary-browser) | File | `Database ▸ Molibrary` | 社内ネットワーク化学データベースクライアント |
-| [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | Plugins メニュー（レガシー） | マルチフレーム XYZ の再生と GIF 録画 |
+| [Animated XYZ Giffer](#animated-xyz-giffer) | File, Visualization | `File ▸ Animated XYZ Giffer...` | マルチフレーム XYZ の再生と GIF 録画 |
 | [Rotation Giffer](#rotation-giffer) | File | `Export ▸ Generate Rotation GIF...` | |
 | [Auto Rotator](#auto-rotator) | Visualization | `View ▸ Auto Rotator...` | カメラのライブ回転 |
-| [Pets in Editor](./Plugin-Pets-in-Editor-JP) | Utility | `Plugins ▸ Pets in Editor` | マウス操作を妨げないアニメーションペット |
+| [Pets in Editor](./Plugin-Pets-in-Editor-JP) | Utility | `Plugin ▸ Pets in Editor` | マウス操作を妨げないアニメーションペット |
 | [Molecule Styler](./Plugin-Molecule-Styler-JP) | Visualization | `View ▸ Molecule Styler Panel` + 3D スタイルセレクタ | 分子ごと・原子ごとのスタイル |
 | [Camera Position Setter](./Plugin-Camera-Position-Setter-JP) | Visualization, Utility | `View ▸ Camera Position Setter...` | カメラの数値制御＋視点ブックマーク — **[詳細ページ](./Plugin-Camera-Position-Setter-JP)** |
 | [3D Molecule on 2D](#3d-molecule-on-2d) | File, Visualization | `Settings ▸ 3D Molecule on 2D...` | 2D キャンバス上の奥行き表現 |
@@ -217,9 +217,9 @@
 | [Job Server](./Plugin-Job-Server-JP) | Utility | `Extensions ▸ Job Server...` | 信頼できるユーザー向けの共有ジョブキュー。プライベートネットワーク専用 — **[詳細ページ](./Plugin-Job-Server-JP)** |
 | [Job Manager](./Plugin-Job-Manager-JP) | Utility | `Extensions ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH でのクラスタ投入 + `.pmejbs` オープナー — **[詳細ページ](./Plugin-Job-Manager-JP)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | ORCA の `.out` から NICS を読み取り |
-| [Strain Homodesmotic Reaction Generator](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP) | DFT | Analysis メニュー（`add_analysis_tool`） | **[詳細ページ](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP)** |
-| [Group Template](#group-template) | Editing | プラグインツールバー（**Groups**）＋ `Plugins ▸ Group Template...` | 310種の置換基パレット |
-| [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP) | Import | `Plugins ▸ OPSIN Name to Structure...` | オフラインの IUPAC 名 → 構造変換。JRE が必要 — **[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)** |
+| [Strain Homodesmotic Reaction Generator](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP) | DFT | Analysis メニュー | **[詳細ページ](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP)** |
+| [Group Template](#group-template) | Editing | プラグインツールバー（**Groups**）＋ `Plugin ▸ Group Template...` | 310種の置換基パレット |
+| [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP) | Import | `Plugin ▸ OPSIN Name to Structure...` | オフラインの IUPAC 名 → 構造変換。JRE が必要 — **[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)** |
 | [ReShiki Importer](./Plugin-ReShiki-Importer-JP) | Import | `.rsk` オープナー + `Edit ▸ Paste from ReShiki` | ReShiki は Ameyanagi 氏による別アプリ — **[専用ページ](./Plugin-ReShiki-Importer-JP)** |
 | [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint-JP) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | PowerPoint の 3D モデルとして貼り付け。クリップボードへのコピーは Windows のみ — **[専用ページ](./Plugin-Paste-3D-to-PowerPoint-JP)** |
 | [glTF Exporter](./Plugin-glTF-Exporter-JP) | File, Visualization | `Export ▸ Export 3D Scene as glTF...` | 画面のカメラ付きで `.glb` または `.gltf` — **[専用ページ](./Plugin-glTF-Exporter-JP)** |
@@ -243,6 +243,11 @@
 | [Dalton Input Generator](./Plugin-Dalton-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ Dalton Input (.dal/.mol)...` | `.dal` ＋ `.mol`：HF/DFT、MP2、CC、応答物性、励起、PCM — **[詳細ページ](./Plugin-Dalton-Input-Generator-JP)** |
 | [CFOUR Input Generator](./Plugin-CFOUR-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ CFOUR Input (ZMAT)...` | `ZMAT`：HF〜CCSDT と CC3、最適化と振動数 — **[詳細ページ](./Plugin-CFOUR-Input-Generator-JP)** |
 | [Q-Chem Input Generator](./Plugin-Q-Chem-Input-Generator-JP) | DFT, Generator | `File ▸ Export ▸ Q-Chem Input...` | HF/DFT、MP2/RI-MP2、CC、EOM-CCSD、ADC(2)、分散補正、PCM/SMD、TDDFT — **[詳細ページ](./Plugin-Q-Chem-Input-Generator-JP)** |
+| [VMD-Tachyon Export](#vmd-tachyon-export) | File, Visualization | 配布リポジトリを参照 | ローカルの VMD で描画。Python `>=3.12`。作者: borisiori |
+| [Clear Without Saving](#clear-without-saving) | Utility | File メニューの New の下 | **未保存の変更を確認なしで破棄**。作者: borisiori |
+| [ORCA Batch Runner](#orca-batch-runner) | Optimization | 配布リポジトリを参照 | ORCA の順次実行キュー。Linux のみ。作者: borisiori |
+| [Bilayer Builder (Packmol-GUI for MoleditPy)](#bilayer-builder-packmol-gui-for-moleditpy) | MD, Visualization | 配布リポジトリを参照 | Packmol で脂質二重膜を作成。作者: 13ray0914、MIT |
+| [Membrane Analysis](#membrane-analysis) | Analysis, Visualization | 配布リポジトリを参照 | 平面脂質二重膜の解析。Python `>=3.11`。作者: 13ray0914 |
 
 -----
 
@@ -250,7 +255,7 @@
 
 ### Copy XYZ
 
-現在の 3D 構造を XYZ 座標のダイアログに表示し、クリップボードへコピーします。作者は borisiori。[配布リポジトリ](https://github.com/borisiori/moleditpy-copy-xyz)から Plugin Manager でインストールします。依存関係は RDKit と PySide6-Essentials です。
+現在の 3D 構造を XYZ 座標のダイアログに表示し、クリップボードへコピーします。作者は borisiori。[配布リポジトリ](https://github.com/borisiori/moleditpy-copy-xyz)から Plugin Manager でインストールします。Python `>=3.10, <3.15`。依存関係は RDKit と PySide6-Essentials です。
 
 ### Paste XYZ
 
@@ -258,7 +263,7 @@
 
 ### Paste from ChemDraw
 
-ChemDraw のクリップボードデータ形式（MDLCT/MDLSK）を解析し、ChemDraw からコピーした構造をそのまま MoleditPy にペーストできるようにします。ChemDraw 25.5 で開発・検証済み。依存関係：RDKit。メニュー：`Edit ▸ Paste from ChemDraw`（Ctrl+Shift+V）。
+ChemDraw のクリップボードデータ形式（MDLCT/MDLSK）を解析し、ChemDraw からコピーした構造をそのまま MoleditPy にペーストできるようにします。ChemDraw 25.5 で開発・検証済み。Windows のみ。依存関係：RDKit。メニュー：`Edit ▸ Paste from ChemDraw`（Ctrl+Shift+V）。
 
 ### Cube File Viewer
 
@@ -270,11 +275,11 @@ Gaussian Cube ファイル（軌道、密度、その他の体積データ）を
 
 ### Mapped Cube Viewer
 
-あるスカラー特性（例：ESP）を、別の cube ファイル（例：電子密度）から生成した等値面上にマッピングします — いわゆる「ESP マッピング密度サーフェス」プロットの定番手法です。レガシーの `run(mw)` プラグインとして **Plugins** メニューに自動登録されます。依存関係：NumPy、PyVista、PySide6、RDKit。
+あるスカラー特性（例：ESP）を、別の cube ファイル（例：電子密度）から生成した等値面上にマッピングします — いわゆる「ESP マッピング密度サーフェス」プロットの定番手法です。**Plugin** メニューから使います。依存関係：NumPy、PyVista、PySide6、RDKit。
 
 ### Orbital Comparator
 
-最大4つの `.cube` ファイルを並べて読み込み・比較します — それぞれに独自の色、等値、不透明度、レンダリングスタイルを設定可能です。レガシーの `run(mw)` プラグイン（Plugins メニュー）で、条件付きで cube ファイルオープナーも登録します。依存関係：PySide6、NumPy、PyVista。
+最大4つの `.cube` ファイルを並べて読み込み・比較します — それぞれに独自の色、等値、不透明度、レンダリングスタイルを設定可能です。**Plugin** メニューから使います。cube ファイルを開くこともできます。依存関係：PySide6、NumPy、PyVista。
 
 ### Encrypted Project
 
@@ -286,15 +291,19 @@ Gaussian Cube ファイル（軌道、密度、その他の体積データ）を
 
 ### Blender Export
 
-現在の分子を、素の Blender Python（`bpy`）スクリプトとしてエクスポートします。Blender 内で実行すると3Dシーンを再現できます — MoleditPy 側のマシンに Blender をインストールする必要はありません。`Export ▸ Export to Blender Script...`。依存関係：RDKit、NumPy、PySide6。（より高機能な別プラグイン **Blender Export Pro** とは別物です。下記「AI 関連のスタンドアロンプラグイン」の節を参照。）
+現在の分子を、素の Blender Python（`bpy`）スクリプトとしてエクスポートします。Blender 内で実行すると3Dシーンを再現できます — MoleditPy 側のマシンに Blender をインストールする必要はありません。`Export ▸ Export to Blender Script...`。依存関係：RDKit、NumPy、PySide6。（より高機能な [Blender Export Pro](#blender-export-pro) とは別のプラグインです。）
 
 ### POV-Ray Export
 
 現在のシーンを、MoleditPy 外部でのプロフェッショナルなレイトレーシングレンダリング用に POV-Ray シーンファイルとしてエクスポートします。`Export ▸ Export to POV-Ray Scene...`。依存関係：RDKit、NumPy、PySide6。
 
+### VMD-Tachyon Export
+
+現在の分子と Gaussian cube データを、お使いのコンピュータの VMD と Tachyon レンダラーで描画し、編集できる VMD シーンプロジェクトも保存します。VMD が必要です。Python `>=3.12, <3.15`。依存関係：PySide6、NumPy。作者は borisiori です。詳しくは[リポジトリ](https://github.com/borisiori/moleditpy-vmd-tachyon-export)を参照してください。
+
 ### Animated XYZ Giffer
 
-マルチフレームの XYZ ファイル（軌跡、IRC 経路、構造最適化の履歴など）を 3D ビューアーでフレームごとに再生し、そのアニメーションを GIF に録画します。引退した Animated XYZ Player の後継プラグインです。レガシーの `run(mw)` プラグイン（Plugins メニュー）。依存関係：Pillow。
+マルチフレームの XYZ ファイル（軌跡、IRC 経路、構造最適化の履歴など）を 3D ビューアーでフレームごとに再生し、そのアニメーションを GIF に録画します。引退した Animated XYZ Player の後継プラグインです。`File ▸ Animated XYZ Giffer...`。依存関係：Pillow。
 
 -----
 
@@ -302,7 +311,7 @@ Gaussian Cube ファイル（軌道、密度、その他の体積データ）を
 
 ### xTB Optimizer
 
-[tblite](https://github.com/tblite/tblite) パッケージ経由の半経験的 xTB 手法（GFN2-xTB、GFN1-xTB）による構造最適化を、バックグラウンドスレッドで実行します。`3D Edit ▸ xTB Optimizer…`。依存関係：`tblite`、`ase`。**Windows での注意：** tblite は conda-forge からインストールしてください（`mamba install -c conda-forge tblite-python ase`）— PyPI には Windows 用ホイールがありませんが conda-forge チャンネルにはあるため、レジストリ上ではこのプラグインは OS 制限なしとして扱われています。
+[tblite](https://github.com/tblite/tblite) パッケージ経由の半経験的 xTB 手法（GFN2-xTB、GFN1-xTB）による構造最適化を、バックグラウンドスレッドで実行します。`3D Edit ▸ xTB Optimizer…`。依存関係：`tblite`、`ase`。**Windows での注意：** tblite は conda-forge からインストールしてください（`mamba install -c conda-forge tblite-python ase`）— PyPI には Windows 用ホイールがありません。
 
 ### Open Babel Optimizer
 
@@ -314,7 +323,7 @@ Gaussian Cube ファイル（軌道、密度、その他の体積データ）を
 
 ### Complex Molecule Untangler
 
-複雑な、あるいはおおまかに描かれた分子の立体的な衝突を解消する、モンテカルロ法ベースのツールです — ペーストまたは生成された構造で原子が重なってしまっている場合に有用です。レガシーの `run(mw)`（Plugins メニュー）。依存関係：RDKit。
+複雑な、あるいはおおまかに描かれた分子の立体的な衝突を解消する、モンテカルロ法ベースのツールです — ペーストまたは生成された構造で原子が重なってしまっている場合に有用です。**Plugin** メニュー。依存関係：RDKit。
 
 ### Conformational Search
 
@@ -342,15 +351,15 @@ RDKit の ETKDG ベースのコンフォメーションサンプリングとエ�
 
 ### MS Spectrum Simulation Neo
 
-現在の分子の分子イオン（または [M+H]+ などのアダクトイオン）の同位体パターンをシミュレートし、ガウス関数によるピークのブロードニングと、インタラクティブなズーム/パンに対応します（開裂・フラグメンテーションはシミュレーションしません）。`add_analysis_tool` 経由で登録されるため、**Analysis** メニューに置かれます。依存関係：RDKit、NumPy、PySide6。
+現在の分子の分子イオン（または [M+H]+ などのアダクトイオン）の同位体パターンをシミュレートし、ガウス関数によるピークのブロードニングと、インタラクティブなズーム/パンに対応します（開裂・フラグメンテーションはシミュレーションしません）。**Analysis** メニュー。依存関係：RDKit、NumPy、PySide6。
 
 ### Elemental Analysis
 
-現在の分子の理論元素組成（質量 %）を計算し（溶媒和物にも対応）、論文用の「Anal. Calcd for」の一文を作成します。結果はテキストまたは表としてコピーできます。計算値のみを扱い、実測値との比較は行いません。`add_analysis_tool` 経由で登録されるため、**Analysis** メニューに置かれます。依存関係：RDKit、PySide6。詳しくは [プラグイン: Elemental Analysis](./Plugin-Elemental-Analysis-JP) を参照してください。
+現在の分子の理論元素組成（質量 %）を計算し（溶媒和物にも対応）、論文用の「Anal. Calcd for」の一文を作成します。結果はテキストまたは表としてコピーできます。計算値のみを扱い、実測値との比較は行いません。**Analysis** メニュー。依存関係：RDKit、PySide6。詳しくは [プラグイン: Elemental Analysis](./Plugin-Elemental-Analysis-JP) を参照してください。
 
 ### Molecule Comparator
 
-複数の分子を3Dで比較し、RMSD を計算してアラインメントします — 右クリックの「Export Coordinates as MOL/XYZ」アクションも追加します。レガシーの `run(mw)`（Plugins メニュー）。依存関係：RDKit、PySide6。
+複数の分子を3Dで比較し、RMSD を計算してアラインメントします — 右クリックの「Export Coordinates as MOL/XYZ」アクションも追加します。**Plugin** メニュー。依存関係：RDKit、PySide6。
 
 -----
 
@@ -358,11 +367,11 @@ RDKit の ETKDG ベースのコンフォメーションサンプリングとエ�
 
 ### Atom Colorizer
 
-3Dビューアで原子を選択し、色を適用します。設定はプロジェクトとともに保存されます。レガシーの `run(mw)`（Plugins メニュー）。依存関係：NumPy、PyVista、PySide6。
+3Dビューアで原子を選択し、色を適用します。設定はプロジェクトとともに保存されます。**Plugin** メニュー。依存関係：NumPy、PyVista、PySide6。
 
 ### Bond Colorizer
 
-Atom Colorizer の結合版です — 3Dビューアでインデックスや原子ペアによって結合を選択し、色付けします。レガシーの `run(mw)`（Plugins メニュー）。依存関係：NumPy、PyVista、PySide6。
+Atom Colorizer の結合版です — 3Dビューアでインデックスや原子ペアによって結合を選択し、色付けします。**Plugin** メニュー。依存関係：NumPy、PyVista、PySide6。
 
 ### VDW Radii Overlay
 
@@ -370,7 +379,7 @@ Atom Colorizer の結合版です — 3Dビューアでインデックスや原�
 
 ### Vector Viewer
 
-分子に付随するベクトル（例：双極子モーメント）を3Dで可視化し、その表示を PNG としてエクスポートできます。レガシーの `run(mw)`（Plugins メニュー）。依存関係：NumPy、PySide6、PyVista。
+分子に付随するベクトル（例：双極子モーメント）を3Dで可視化し、その表示を PNG としてエクスポートできます。**Plugin** メニュー。依存関係：NumPy、PySide6、PyVista。
 
 ### Advanced Rendering
 
@@ -382,7 +391,7 @@ Atom Colorizer の結合版です — 3Dビューアでインデックスや原�
 
 ### Dark Mode Theme
 
-読み込み時にアプリケーション全体にダークモードのスタイルシートを自動適用します — メニュー項目のない `autorun()` プラグインで、インストールして再起動するだけです。依存関係：PySide6。**[詳細ページ](./Plugin-Dark-Mode-Theme-JP)**
+読み込み時にアプリケーション全体にダークモードのスタイルシートを自動適用します — メニュー項目はありません。インストールして再起動するだけです。依存関係：PySide6。**[詳細ページ](./Plugin-Dark-Mode-Theme-JP)**
 
 -----
 
@@ -390,7 +399,7 @@ Atom Colorizer の結合版です — 3Dビューアでインデックスや原�
 
 ### 量子化学入力ジェネレーター群
 
-4つのプラグインが同じ設計を共有しています：レガシーの `run(mw)` ダイアログ（**Plugins** メニューに自動登録、`initialize()` なし）、「分子が読み込まれていません」という共通の警告ガード、そして特定の量子化学パッケージ向けのプレーンな入力テキスト作成に特化している点です。それぞれ依存関係は RDKit、PySide6。
+4つのプラグインは、それぞれ 1 つの量子化学パッケージ向けの入力テキストを、**Plugin** メニューから開くダイアログで作成します。それぞれ依存関係は RDKit、PySide6。
 
 | プラグイン | 対象パッケージ |
 | :--- | :--- |
@@ -441,7 +450,7 @@ ORCA、Psi4、PySCF、Molpro、xtb、Turbomole などが書く Molden ファイ�
 
 ### Tblite Calculator
 
-tblite による GFN2-xTB、GFN1-xTB、IPEA1-xTB の計算です。エネルギー、力、Mulliken 電荷、双極子・四極子、HOMO-LUMO ギャップ付きの軌道エネルギー、Wiberg 結合次数、垂直 IP/EA、ALPB/GBSA 溶媒和を出します。v0.2.0 からは構造最適化（LBFGS / BFGS / FIRE）と、ZPE・IR 強度付きの振動数計算もでき、Vibrations タブでモードを動かせます（この 2 つのモードには `ase` が必要）。v0.3.0 からは Orbitals タブで、選んだ分子軌道を 3D 表示に等値面として描き、cube ファイルとして保存できます。v0.4.0 からは Save results で、テキストのレポート、軌道の CSV、Molden ファイルを書き出せます。一点計算は原子を動かしません。専用の最適化プラグインは [xTB Optimizer](#xtb-optimizer) です。依存関係：`tblite`（Windows では conda-forge から）。メニュー：`Extensions ▸ Tblite Calculator...`。**[詳細ページ](./Plugin-Tblite-Calculator-JP)**
+tblite による GFN2-xTB、GFN1-xTB、IPEA1-xTB の計算です。エネルギー、力、Mulliken 電荷、双極子・四極子、HOMO-LUMO ギャップ付きの軌道エネルギー、Wiberg 結合次数、垂直 IP/EA、ALPB/GBSA 溶媒和を出します。構造最適化（LBFGS / BFGS / FIRE）と、ZPE・IR 強度付きの振動数計算もでき、Vibrations タブでモードを動かせます（この 2 つのモードには `ase` が必要）。Orbitals タブで、選んだ分子軌道を 3D 表示に等値面として描き、cube ファイルとして保存できます。Save results で、テキストのレポート、軌道の CSV、Molden ファイルを書き出せます。一点計算は原子を動かしません。専用の最適化プラグインは [xTB Optimizer](#xtb-optimizer) です。依存関係：`tblite`（Windows では conda-forge から）。メニュー：`Extensions ▸ Tblite Calculator...`。**[詳細ページ](./Plugin-Tblite-Calculator-JP)**
 
 ### AIMNet2 Calculator
 
@@ -459,7 +468,7 @@ tblite による GFN2-xTB、GFN1-xTB、IPEA1-xTB の計算です。エネルギ�
 | :--- | :--- | :--- | :--- |
 | [TURBOMOLE Input Generator](./Plugin-TURBOMOLE-Input-Generator-JP) | TURBOMOLE | `coord` と `control`：HF/DFT、RI、D3/D4、ricc2 と escf の励起状態、COSMO | `File ▸ Export ▸ TURBOMOLE Input...` |
 | [OpenMolcas Input Generator](./Plugin-OpenMolcas-Input-Generator-JP) | OpenMolcas | `.input`：SCF/DFT、CASSCF/RASSCF、CASPT2、RASSI、SLAPAF の最適化ループ、MCKINLEY の振動数 | `File ▸ Export ▸ OpenMolcas Input (.input)...` |
-| [Molpro Input Generator](./Plugin-Molpro-Input-Generator-JP) | Molpro | `.com`：HF/DFT、MP2、CCSD(T)、F12、CASSCF/MRCI、密度フィッティング、COSMO | `File ▸ Export ▸ Molpro Input...` |
+| [Molpro Input Generator](./Plugin-Molpro-Input-Generator-JP) | Molpro | `.com`：HF/DFT、MP2、CCSD(T)、F12、CASSCF/MRCI、密度フィッティング、COSMO（Python `>=3.10`） | `File ▸ Export ▸ Molpro Input...` |
 | [ADF Input Generator](./Plugin-ADF-Input-Generator-JP) | AMS/ADF | AMS ドライバー形式：Slater 型基底、XC と LibXC 汎関数、分散補正、ZORA、TDDFT | `File ▸ Export ▸ ADF Input (AMS)...` |
 | [Dalton Input Generator](./Plugin-Dalton-Input-Generator-JP) | Dalton | `.dal` ＋ `.mol`：HF/DFT、MP2、CC、応答物性、励起、PCM | `File ▸ Export ▸ Dalton Input (.dal/.mol)...` |
 | [CFOUR Input Generator](./Plugin-CFOUR-Input-Generator-JP) | CFOUR | `ZMAT`：HF〜CCSDT と CC3、最適化と振動数 | `File ▸ Export ▸ CFOUR Input (ZMAT)...` |
@@ -503,6 +512,14 @@ GROMACS の XTC と TRR、CHARMM / NAMD / OpenMM の DCD 軌跡を、GRO また�
 
 動径分布関数、平均二乗変位と拡散係数、RMSD と RMSF、回転半径、密度プロファイル、フレームごとのエネルギーを求め、CSV と PNG に書き出します。`Analysis ▸ Trajectory Analysis...`。任意：`matplotlib`。**[詳細ページ](./Plugin-Trajectory-Analysis-JP)**
 
+### Bilayer Builder (Packmol-GUI for MoleditPy)
+
+Packmol で脂質二重膜を作り、タンパク質や小分子を埋め込み、充填した構造を 3D で確認します。依存関係：PySide6、NumPy、PyVista、pyvistaqt。任意：RDKit。作者は 13ray0914、ライセンスは MIT です。詳しくは[リポジトリ](https://github.com/13ray0914/Bilayer-Builder-Packmol-GUI-for-MoleditPy-)を参照してください。
+
+### Membrane Analysis
+
+平面脂質二重膜の構造、密度、面内の運動を解析します。Python `>=3.11, <3.15`。依存関係：MDAnalysis `>=2.10,<3`、NumPy、SciPy、matplotlib `>=3.8`。作者は 13ray0914 です。詳しくは[リポジトリ](https://github.com/13ray0914/moleditpy_membrane_analysis)を参照してください。
+
 -----
 
 ## Utility
@@ -510,6 +527,14 @@ GROMACS の XTC と TRR、CHARMM / NAMD / OpenMM の DCD 軌跡を、GRO また�
 ### Crash Traceback Logger
 
 ネイティブコードでのクラッシュ時に Python のトレースバックを `~/.moleditpy/faulthandler.log` へ追記します。プラグイン読み込み時に自動実行され、メニューや追加依存関係はありません。ログは自動送信されません。クラッシュの防止や未保存データの復元は行いません。**[専用ページ](./Plugin-Crash-Traceback-Logger-JP)**。
+
+### Clear Without Saving
+
+File メニューの New の下から、2D と 3D の作業領域を一度で初期化します。**未保存の確認ダイアログを出さないため、保存していない作業は失われます。** Python `>=3.10, <3.15`。追加の依存関係はありません。作者は borisiori です。詳しくは[リポジトリ](https://github.com/borisiori/moleditpy-clear-without-saving)を参照してください。
+
+### ORCA Batch Runner
+
+ORCA の計算を順番待ちのキューとして実行します。入力ファイルの読み込み、出力のリアルタイム表示、実行中と完了したジョブの確認、結果の並べ替えと削除ができます。入力の作成は [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP) で行います。Linux のみ。Python `>=3.10, <3.15`。依存関係：PySide6。作者は borisiori です。詳しくは[リポジトリ](https://github.com/borisiori/moleditpy-orca-batch-runner)を参照してください。
 
 ### Metadata Saver
 
@@ -533,7 +558,7 @@ GROMACS の XTC と TRR、CHARMM / NAMD / OpenMM の DCD 軌跡を、GRO また�
 
 ### Python Console
 
-アプリケーションに組み込まれたインタラクティブな Python インタープリタで、実行時のスクリプティング用に名前空間に `mw`（MainWindow）と `mol`（現在の分子）がバインドされています。レガシーの `run(mw)`（Plugins メニュー）。**サンドボックス化されていません** — 入力した任意のコードを実行できます。依存関係：RDKit、PySide6。
+アプリケーションに組み込まれたインタラクティブな Python インタープリタで、実行時のスクリプティング用に名前空間に `mw`（MainWindow）と `mol`（現在の分子）がバインドされています。**Plugin** メニュー。**サンドボックス化されていません** — 入力した任意のコードを実行できます。依存関係：RDKit、PySide6。
 
 ### XYZ Editor
 
@@ -549,11 +574,11 @@ GROMACS の XTC と TRR、CHARMM / NAMD / OpenMM の DCD 軌跡を、GRO また�
 
 ### PubChem Name Resolver
 
-PubChem PUG REST API 経由で、化学物質名や識別子を構造に解決します。レガシーの `run(mw)`（Plugins メニュー）。依存関係：`requests`、RDKit。
+PubChem PUG REST API 経由で、化学物質名や識別子を構造に解決します。**Plugin** メニュー。依存関係：`requests`、RDKit。
 
 ### PubChem Structure Identifier
 
-化学物質名を解決し、PubChem から分子特性（名称、分子式、分子量）を取得します。レガシーの `run(mw)`（Plugins メニュー）。依存関係：RDKit、PySide6。
+化学物質名を解決し、PubChem から分子特性（名称、分子式、分子量）を取得します。**Plugin** メニュー。依存関係：RDKit、PySide6。
 
 -----
 
@@ -561,7 +586,7 @@ PubChem PUG REST API 経由で、化学物質名や識別子を構造に解決�
 
 ### Chat with Molecule Neo ファミリー
 
-同一ツールの3つのバリエーションです — 現在読み込まれている分子について LLM とチャットでき、SMILES のコンテキストが会話に自動的に注入されます。3つとも独自のメニューアクションを持たないレガシーの `run(mw)` プラグイン（Plugins メニュー）で、依存関係として RDKit、PySide6、`markdown`、`matplotlib` を共有しています。
+同一ツールの3つのバリエーションです — 現在読み込まれている分子について LLM とチャットでき、SMILES のコンテキストが会話に自動的に注入されます。3つとも Plugin メニューから開き、依存関係は RDKit、PySide6、`markdown`、`matplotlib` で共通です。
 
 | バリアント | バックエンド | 追加の依存関係 |
 | :--- | :--- | :--- |
@@ -573,11 +598,11 @@ PubChem PUG REST API 経由で、化学物質名や識別子を構造に解決�
 
 MoleditPy を [Model Context Protocol](https://modelcontextprotocol.io/) 経由で公開し、AI アシスタント（Claude Desktop など）がアプリケーションを直接操作できるようにします — ファイル/プラグインの検出、分子の検査と編集、XYZ・軌跡の読み込み、構造の測定と比較、再現可能な 3D 図の作成など。ダイアログベースのプラグインではなく、独自のリポジトリ（[`moleditpy-mcp_server`](https://github.com/HiroYokoyama/moleditpy-mcp_server)）から配布されるバックグラウンドサービスです。ホストアプリ自体を超える Python の依存関係はありません。
 
+すべての MCP POST は Bearer トークン認証が必要です。**Status & Settings** からクライアント設定をコピーしてください。読み取り専用フォルダーの追加・削除と現在の利用可否も同画面で確認できます。
+
 -----
 
 ## NICS / 芳香族性ツール
-
-すべての MCP POST は Bearer トークン認証が必要です。**Status & Settings** からクライアント設定をコピーしてください。読み取り専用フォルダーの追加・削除と現在の利用可否も同画面で確認できます。
 
 ### NICS Placer
 
@@ -601,7 +626,7 @@ NICS 検討の「読み側」を担うプラグインです：NICS Placer など
 
 ### Molibrary Browser
 
-MoleditPy をローカルの **Molibrary** サーバー — スタンドアロンの社内ネットワーク化学構造・プロトコルデータベース — に接続し、構造の検索とインポートを行います。`moleditpy_*` という名前のリポジトリではなく、[`chem_db_web`](https://github.com/HiroYokoyama/chem_db_web) リポジトリから配布されています。依存関係：RDKit、PySide6。 **[専用ページ](./Plugin-Molibrary-Browser-JP)**
+MoleditPy をローカルの **Molibrary** サーバー — スタンドアロンの社内ネットワーク化学構造・プロトコルデータベース — に接続し、構造の検索とインポートを行います。[`chem_db_web`](https://github.com/HiroYokoyama/chem_db_web) リポジトリから配布されています。依存関係：RDKit、PySide6。 **[専用ページ](./Plugin-Molibrary-Browser-JP)**
 
 ### Rotation Giffer
 
@@ -613,7 +638,7 @@ MoleditPy をローカルの **Molibrary** サーバー — スタンドアロ�
 
 ### Pets in Editor
 
-アプリ全体にマウス操作を妨げない Qt ペットオーバーレイを表示します。`Plugins ▸ Pets in Editor` の Toggle Pet Visibility、Import Pet、Settings から操作します。`pet.json` と PNG/WebP スプライト、または ZIP を取り込み、サイズ・速度・活動レベルを設定できます。MoleditPy 5.x 向けで、追加の Python 依存関係はありません。**[詳細ページ](./Plugin-Pets-in-Editor-JP)**
+アプリ全体にマウス操作を妨げない Qt ペットオーバーレイを表示します。`Plugin ▸ Pets in Editor` の Toggle Pet Visibility、Import Pet、Settings から操作します。`pet.json` と PNG/WebP スプライト、または ZIP を取り込み、サイズ・速度・活動レベルを設定できます。MoleditPy 5.x 向けで、追加の Python 依存関係はありません。**[詳細ページ](./Plugin-Pets-in-Editor-JP)**
 
 ### Molecule Styler
 
@@ -639,11 +664,11 @@ Custom CPK の **Size %** は 10〜300% に設定できます。3D の空白を�
 
 ### Group Template
 
-2Dエディタ向けに、310種の置換基略号（Me、Ph、Boc、Ts、TBS、Bpin、アミノ酸側鎖、核酸塩基など）を検索可能なパレットとして提供します。配置は MoleditPy 自身のユーザーテンプレートモードを通して行われるため、ホバープレビューも Undo もエディタ本来のものがそのまま働きます。組み込みの User Templates が「クリックした原子をテンプレートの先頭原子で置き換える」のに対し、本プラグインの各エントリは `*` の結合点を持ち、既存の原子をクリックするとその原子の元素を保ったまま**結合**されます（窒素をクリックして `Ph` を選べば N–Ph になります）。空白をクリックした場合は `*` を残したまま配置されます。検索は大文字小文字・ハイフン・下付き文字を無視し、複数語も扱えるので `tert butyl` で `tBu`、`cf3` で `CF₃` が見つかり、クエリと完全一致する略号が先頭に来ます。キーボード操作にも対応し（Enter で最有力候補を選択、矢印キーでグリッドを移動）、**Recently used** フィルタが直近12件を保持します。この履歴をセッションをまたいで保存するのは **Save history** にチェックを入れたときだけで、既定ではオフです。サムネイルはエディタ自身の原子/結合アイテムで描画されるため、タイルの見た目がそのまま配置結果になります。独自リポジトリ（[`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)）から配布されます。プラグインツールバーの **Groups** ボタン、または `Plugins ▸ Group Template...`。依存関係：PySide6、RDKit。MoleditPy 3.0.0 まで対応。
+2Dエディタ向けに、310種の置換基略号（Me、Ph、Boc、Ts、TBS、Bpin、アミノ酸側鎖、核酸塩基など）を検索可能なパレットとして提供します。配置は MoleditPy 自身のユーザーテンプレートモードを通して行われるため、ホバープレビューも Undo もエディタ本来のものがそのまま働きます。組み込みの User Templates が「クリックした原子をテンプレートの先頭原子で置き換える」のに対し、本プラグインの各エントリは `*` の結合点を持ち、既存の原子をクリックするとその原子の元素を保ったまま**結合**されます（窒素をクリックして `Ph` を選べば N–Ph になります）。空白をクリックした場合は `*` を残したまま配置されます。検索は大文字小文字・ハイフン・下付き文字を無視し、複数語も扱えるので `tert butyl` で `tBu`、`cf3` で `CF₃` が見つかり、クエリと完全一致する略号が先頭に来ます。キーボード操作にも対応し（Enter で最有力候補を選択、矢印キーでグリッドを移動）、**Recently used** フィルタが直近12件を保持します。この履歴をセッションをまたいで保存するのは **Save history** にチェックを入れたときだけで、既定ではオフです。サムネイルはエディタ自身の原子/結合アイテムで描画されるため、タイルの見た目がそのまま配置結果になります。独自リポジトリ（[`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)）から配布されます。プラグインツールバーの **Groups** ボタン、または `Plugin ▸ Group Template...`。依存関係：PySide6、RDKit。
 
 ### OPSIN Name to Structure
 
-[OPSIN](https://github.com/dan2097/opsin) を用いて、IUPAC 系統名をお使いのコンピュータ上で構造に変換し、2Dエディタに読み込みます。ネットワーク通信もデータベース検索も行わないため、どのデータベースにも収録されていない名前でも扱えます。1行に1つずつ名前をペーストすれば、バッチ全体が JVM の1回の起動で、GUI スレッドの外で解析されます。成功・失敗を問わずすべての名前が1行として表示され、失敗した行には **OPSIN 自身が示した理由**が入ります（`pyridin-2-yl` なら「置換基のみの名前である」、`acetic` なら `"acid" not found after ic`）。多くの場合、有効にすべきオプションがそのまま分かります。結果は任意の列で並び替えでき（先頭列は入力行番号なので、いつでも入力順に戻せます）、選択したすべての行の SMILES / InChI / InChIKey をコピーでき、CSV にエクスポートできます。**OPSIN は Java プログラムであり、Java ランタイムが必須で、pip ではインストールできません** — プラグイン自体は jar を同梱せず（`py2opsin` から取得します）、Java が無い場合はバッチ途中で失敗する代わりに、Convert を無効化して説明を表示します。独自リポジトリ（[`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)）から配布されます。`Plugins ▸ OPSIN Name to Structure...`。依存関係：`py2opsin` と JRE。MoleditPy 3.0.0 まで対応。**[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)**
+[OPSIN](https://github.com/dan2097/opsin) を用いて、IUPAC 系統名をお使いのコンピュータ上で構造に変換し、2Dエディタに読み込みます。ネットワーク通信もデータベース検索も行わないため、どのデータベースにも収録されていない名前でも扱えます。1行に1つずつ名前をペーストすれば、バッチ全体が JVM の1回の起動で、GUI スレッドの外で解析されます。成功・失敗を問わずすべての名前が1行として表示され、失敗した行には **OPSIN 自身が示した理由**が入ります（`pyridin-2-yl` なら「置換基のみの名前である」、`acetic` なら `"acid" not found after ic`）。多くの場合、有効にすべきオプションがそのまま分かります。結果は任意の列で並び替えでき（先頭列は入力行番号なので、いつでも入力順に戻せます）、選択したすべての行の SMILES / InChI / InChIKey をコピーでき、CSV にエクスポートできます。**OPSIN は Java プログラムであり、Java ランタイムが必須で、pip ではインストールできません** — プラグイン自体は jar を同梱せず（`py2opsin` から取得します）、Java が無い場合はバッチ途中で失敗する代わりに、Convert を無効化して説明を表示します。独自リポジトリ（[`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)）から配布されます。`Plugin ▸ OPSIN Name to Structure...`。依存関係：`py2opsin` と JRE。**[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)**
 
 ### ReShiki Importer
 
@@ -667,7 +692,7 @@ Custom CPK の **Size %** は 10〜300% に設定できます。3D の空白を�
 
 ### NMR Predictor (CASCADE)
 
-Paton グループの 3D グラフニューラルネットワーク [CASCADE](https://nova.chem.colostate.edu/v2/cascade/) を同グループの Web サーバー上で MMFF 配座集団に対して実行し、1H と 13C の NMR シフトを原子ごとの信頼度付きで予測します。**構造は SMILES として `nova.chem.colostate.edu` に送信されます**。予測のたびに SMILES とサーバーを先に表示し、**Send & Predict** を押すまでは何も送りません。インターネット接続が必要です。結果ウィンドウには、推定した多重度と J 値（共有モジュール `coupling.py`、下記参照）、Lorentz 線形のブロードニング（既定で有効）、指定した分光計周波数での多重線表示、3D 原子ハイライト、CSV 書き出しがあります。独自のリポジトリ（[`moleditpy_nmr_predictor_cascade`](https://github.com/HiroYokoyama/moleditpy_nmr_predictor_cascade)）から配布されます。`Analysis ▸ NMR Prediction (CASCADE)...`。依存関係：matplotlib。**[詳細ページ](./Plugin-NMR-Predictor-CASCADE-JP)**
+Paton グループの 3D グラフニューラルネットワーク [CASCADE](https://nova.chem.colostate.edu/v2/cascade/) を同グループの Web サーバー上で MMFF 配座集団に対して実行し、1H と 13C の NMR シフトを原子ごとの信頼度付きで予測します。**構造は SMILES として `nova.chem.colostate.edu` に送信されます**。予測のたびに SMILES とサーバーを先に表示し、**Send & Predict** を押すまでは何も送りません。インターネット接続が必要です。結果ウィンドウには、推定した多重度と J 値、Lorentz 線形のブロードニング（既定で有効）、指定した分光計周波数での多重線表示、3D 原子ハイライト、CSV 書き出しがあります。独自のリポジトリ（[`moleditpy_nmr_predictor_cascade`](https://github.com/HiroYokoyama/moleditpy_nmr_predictor_cascade)）から配布されます。`Analysis ▸ NMR Prediction (CASCADE)...`。依存関係：matplotlib。**[詳細ページ](./Plugin-NMR-Predictor-CASCADE-JP)**
 
 ### NMR Predictor (nmrshiftdb2)
 
@@ -675,7 +700,7 @@ Paton グループの 3D グラフニューラルネットワーク [CASCADE](ht
 
 ### NMR 2D Predictor (nmrshiftdb2)
 
-HSQC・HMBC・COSY・NOESY の相関ピークを 3D 構造または配座アンサンブルから予測し、nmrshiftdb2 の参照シフトの位置に表示します。E/Z と四面体立体配置に応じて J 値と NOE が変わります。ピークを選ぶと 3D 画面で両方の原子を強調し、4 種類すべてを CSV に書き出せます。相関は実測の 2D スペクトルと照合していません。`Analysis ▸ 2D NMR Prediction (nmrshiftdb2)...`。コードは GPL-3.0-only、参照データは nmrshiftdb2 Database License。**[専用ページ](./Plugin-NMR-2D-Predictor-nmrshiftdb2-JP)**
+HSQC・HMBC・COSY・NOESY の相関ピークを 3D 構造または配座アンサンブルから予測し、nmrshiftdb2 の参照シフトの位置に表示します。E/Z と四面体立体配置に応じて J 値と NOE が変わります。ピークを選ぶと 3D 画面で両方の原子を強調し、4 種類すべてを CSV に書き出せます。相関は実測の 2D スペクトルと照合していません。`Analysis ▸ 2D NMR Prediction (nmrshiftdb2)...`。Python `>=3.10`。コードは GPL-3.0-only、参照データは nmrshiftdb2 Database License。**[専用ページ](./Plugin-NMR-2D-Predictor-nmrshiftdb2-JP)**
 
 ### Strain Homodesmotic Reaction Generator
 
@@ -699,7 +724,7 @@ Markdown のノートをプロジェクトファイルの中に保存します�
 
 ### Job Server
 
-[Job Manager](./Plugin-Job-Manager-JP) から投入できる、認証付きの共有ジョブキューとヘッドレスサーバーです。管理用プラグインとブラウザー画面があります。MoleditPy を閉じてもデーモンを再起動しても、ジョブは実行を続けます。1.6.0 以降は、サーバー PC のターミナルから起動・停止と管理もできます（`start`、`stop`、`drain`、`login`、`queue`、`jobs`、`users` など。`moleditpy -r job_server ...` または `moleditpy-job-server ...`）。コマンドラインは独立した端末としてサインインし、パスワードを引数で受け取ることはありません。ジョブはサービスアカウントの権限で任意のコマンドを実行するので、信頼できるユーザーだけを許可し、**インターネットには絶対に公開しないでください**。localhost、HTTPS のプライベート LAN、プライベートな Tailscale tailnet で使います。`Extensions ▸ Job Server...`。Windows、Linux、WSL、Python `>=3.11`。依存関係：`fastapi`、`uvicorn`、`cryptography`、`psutil`、`packaging`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_job_server)を参照してください。**[詳細ページ](./Plugin-Job-Server-JP)**
+[Job Manager](./Plugin-Job-Manager-JP) から投入できる、認証付きの共有ジョブキューとヘッドレスサーバーです。管理用プラグインとブラウザー画面があります。MoleditPy を閉じてもデーモンを再起動しても、ジョブは実行を続けます。サーバー PC のターミナルから起動・停止と管理もできます（`start`、`stop`、`drain`、`login`、`queue`、`jobs`、`users` など。`moleditpy -r job_server ...` または `moleditpy-job-server ...`）。コマンドラインは独立した端末としてサインインし、パスワードを引数で受け取ることはありません。ジョブはサービスアカウントの権限で任意のコマンドを実行するので、信頼できるユーザーだけを許可し、**インターネットには絶対に公開しないでください**。localhost、HTTPS のプライベート LAN、プライベートな Tailscale tailnet で使います。`Extensions ▸ Job Server...`。Windows、Linux、WSL、Python `>=3.11`。依存関係：`fastapi`、`uvicorn`、`cryptography`、`psutil`、`packaging`。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_job_server)を参照してください。**[詳細ページ](./Plugin-Job-Server-JP)**
 
 -----
 

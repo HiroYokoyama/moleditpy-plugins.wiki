@@ -5,9 +5,9 @@ This page is for plugin maintainers. Installed plugins do not gain a new runtime
 | Tool | Canonical repository | Version |
 | --- | --- | --- |
 | API checker engine and registry runner | [moleditpy-plugins/api-checker](https://github.com/HiroYokoyama/moleditpy-plugins/tree/main/api-checker) | Engine 1.1.3 |
-| Zenodo, ordinary plugin release and periodic materialization helpers | [moleditpy-common-tools](https://github.com/HiroYokoyama/moleditpy-common-tools) | Bundle 1.0.0 |
+| Zenodo, ordinary plugin release and periodic materialization helpers | [moleditpy-common-tools](https://github.com/HiroYokoyama/moleditpy-common-tools) | Bundle 1.0.1 |
 
-The API checker remains in the plugin collection. Its engine is Ruff checked and formatted before copying. The registry-aware `check_api.py` runner imports that engine rather than carrying another implementation. Version 1.1.3 fixes importlib/dataclass startup for consumer test runners while retaining Python 3.9 support.
+The API checker remains in the plugin collection. Its engine is Ruff checked and formatted before copying. The registry-aware `check_api.py` runner imports that engine rather than carrying another implementation. The engine supports Python 3.9.
 
 ## Pinned copies and configuration
 
@@ -42,9 +42,5 @@ The template repository uses the same tools. Its `examples/single_file/` directo
 Main-application release orchestration is independent: do not replace `python_molecular_editor/.github/workflows/release.yml`. Sharing its Zenodo helper does not change application builds or PyPI publication. Keep specialized Rust/server builds and independent PyPI jobs local. Distribute wheels for PyPI products; a native build may use an intermediate wheel internally.
 
 Collection ZIP assets remain generated in GitHub Releases. Do not create a collection "final tag" automatically after unrelated plugin maintenance; collection publication must be explicitly requested.
-
-## Workspace documentation
-
-The workspace `CLAUDE.md` records these conventions. When only that guide is requested for `moleditpy_workspace-files`, copy and commit only `CLAUDE.md`. Investigation caches, local settings, credentials, job lists and calculation data are not maintenance artifacts to publish.
 
 See also: [Japanese](./Shared-Maintenance-Tools-JP), [Official Plugins](./Official-Plugins), [canonical tool README](https://github.com/HiroYokoyama/moleditpy-common-tools/blob/main/README.md).

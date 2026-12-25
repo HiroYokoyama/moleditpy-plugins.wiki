@@ -8,7 +8,9 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 
 本ガイドは次の2部構成です：
 - **第1部：代表的なユースケースとおすすめワークフロー** — 目的ごとのプラグイン組み合わせ実践例
-- **第2部：公式プラグイン対応 課題・解決策一覧表** — 各プラグインの実際の実装・UI機能に基づいた完全インデックス
+- **第2部：課題・解決策一覧表** — よくある目的と、それに使うプラグイン
+
+すべてのプラグインは[公式プラグイン一覧](./Official-Plugins-JP)を参照してください。
 
 ---
 
@@ -19,8 +21,8 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 
 * **推奨ツールチェーン**:
   1. **構造最適化（DFT前の前処理）**:
-     - **標準機能（推奨・全プラットフォーム対応）**: まずは MoleditPy 本体の **3D 最適化**（`Ctrl+L` / MMFF94, UFF, Open Babel 等）を実行するのが最も手軽かつ推奨されます。Windows, macOS, Linux すべての環境で追加パッケージなしで即座に動作します。
-     - **独自ユニバーサル力場プラグイン**: 典型的な力場が対応していない金属錯体や重元素を含む場合は、外部バイナリ不要で全周期表（$Z=1..118$）をカバーし、項別エネルギー分解を備えた [**`pmeff_plugin`**](./Plugin-PMEFF-JP) が便利です。
+     - **標準機能（推奨・全プラットフォーム対応）**: まずは MoleditPy 本体の **3D 最適化**（`Ctrl+L`、MMFF94s / MMFF94 / UFF）を実行するのが最も手軽かつ推奨されます。Windows, macOS, Linux すべての環境で追加パッケージなしで即座に動作します。
+     - **独自ユニバーサル力場プラグイン**: 典型的な力場が対応していない金属錯体や重元素を含む場合は、外部バイナリ不要で全周期表（$Z=1..118$）をカバーし、項別エネルギー分解を備えた [**`pmeff_plugin`**](./Plugin-PMEFF-JP) が便利です。PMEFF は DFT 前の初期構造づくり向けの近似力場です。物理的な波数や正確な IR/Raman スペクトルには量子化学計算を使ってください。
      - **半経験的量子化学計算 (xTB)**: Linux や macOS（または Windows で conda-forge 利用時）であれば、[**`xtb_optimizer`**](./Plugin-xTB-Optimizer-JP)（tblite/ASE による GFN2-xTB / GFN1-xTB）を用いることで半経験的量子化学レベルの高精度な初期緩和が可能です。（※Windows では tblite の公式 PyPI ホイールが提供されていないため、conda-forge 経由での導入が必要となります）。
   2. **形式電荷とスピン多重度の設定**:
      - **本体 2D エディタ（標準）**: プラグインを使用しなくても、MoleditPy 本体の 2D キャンバス上でショートカットキー（`+` / `-` で形式電荷増減、`.` でラジカル切替）やクリック操作により各原子の電荷やラジカル状態を直接設定できます。
@@ -61,7 +63,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 * **推奨ツールチェーン**:
   1. **立体衝突の解消**: [**`complex_molecule_untangler`**](./Plugin-Complex-Molecule-Untangler-JP)（モンテカルロ衝突解消）を実行し、重なり合った環や側鎖を自動でほどく。
   2. **アルキル鎖の直線化**: [**`all-trans_optimizer`**](./Plugin-All-Trans-Optimizer-JP) を適用し、折れ曲がった脂肪族鎖（C, N, O, P, S, Si 等のヘテロ原子鎖を含む）を一発で理想的な all-trans（アンチペリプラナー, $180^\circ$）ジグザグ配座に整形。
-  3. **配座探索**: [**`conformational_search`**](./Plugin-Conformational-Search-JP) で低エネルギー配座群を自動サンプリング・クラスタリング。
+  3. **配座探索**: [**`conformational_search`**](./Plugin-Conformational-Search-JP) で低エネルギー配座群を自動サンプリングし、エネルギー順に並べます。
 
 ---
 
@@ -89,7 +91,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
      - Google Gemini: [**`chat_with_molecule_neo`**](./Plugin-Chat-with-Molecule-Neo-Gemini-JP)（描画中分子の SMILES・物性を自動注入）。
      - OpenAI ChatGPT: [**`chat_with_molecule_neo_chatgpt`**](./Plugin-Chat-with-Molecule-Neo-ChatGPT-JP)。
      - 完全ローカル・オフライン LLM (Ollama, LM Studio 等): [**`chat_with_molecule_neo_local`**](./Plugin-Chat-with-Molecule-Neo-Local-JP)。
-  2. **デスクトップ AI 連携**: [**`mcp_server`**](./Plugin-MCP-Server-JP) を起動し、Claude Desktop などのエージェントツールから Model Context Protocol 経由で MoleditPy の構造を読み書き。
+  2. **デスクトップ AI 連携**: [**`mcp_server`**](./Plugin-MCP-Server-JP) を起動し、Claude Desktop などのエージェントツールから Model Context Protocol 経由で MoleditPy の構造を読み書き。MCP クライアントには **Status & Settings** で作る Bearer トークンの設定を使います。
 
 ---
 
@@ -128,14 +130,12 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 
 ---
 
-**PMEFF の精度について:** DFT 前の初期構造準備用の近似力場です。虚振動チェックは単位質量の曲率モードを示します。モードと残留力を合わせて停留点を判断し、物理的な波数や正確な IR/Raman スペクトルには量子化学計算を使用してください。MCP 接続には **Status & Settings** が生成する Bearer トークン付き設定を使用します。
-
-## 第2部：公式プラグイン対応 課題・解決策一覧表
+## 第2部：課題・解決策一覧表
 
 ### 1. インポート・ファイル形式変換
 | やりたいこと | おすすめプラグイン | プラグイン ID | 主な機能と実装 | 必要な依存・備考 |
 | :--- | :--- | :--- | :--- | :--- |
-| 多様な化学ファイル (PDB, InChI, CML 等) をインポートしたい | [**OpenBabel Conversion Tool**](./Plugin-OpenBabel-Conversion-Tool-JP) | `openbabel_conversion_tool` | OpenBabel を用いた複数分子ファイル対応の変換・読み込みダイアログ。 | `openbabel-wheel` |
+| 多様な化学ファイル (PDB, InChI, CML 等) をインポートしたい | [**OpenBabel Conversion Tool**](./Plugin-OpenBabel-Conversion-Tool-JP) | `openbabel_conversion_tool` | OpenBabel を用いた複数分子ファイル対応の変換・読み込みダイアログ。 | `openbabel>=3.2.1,<3.3` |
 | クリップボードの XYZ 座標テキストをファイル保存なしで即貼り付けたい | [**Paste XYZ**](./Plugin-Paste-XYZ-JP) | `paste_xyz` | クリップボードの XYZ 形式テキストを解析し、3D ビューへ直接読み込むダイアログ。 | 標準機能 |
 | ChemDraw で描いた構造をクリップボードから直接貼り付けたい | [**Paste from ChemDraw**](./Plugin-Paste-from-ChemDraw-JP) | `paste_from_chemdraw` | ChemDraw のクリップボードデータを直接デコードして MoleditPy 分子として読み込み。 | ChemDraw 25.5 検証済 |
 | 文献やスライドの画像・スクリーンショットから構造を復元したい | [**DECIMER Image Importer**](./Plugin-DECIMER-Image-Importer-JP) | `decimer_plugin` | ディープラーニング OCSR により画像 (PNG/JPG) から SMILES を自動予測して読み込み。 | `DECIMER`, `Pillow` |
@@ -151,7 +151,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | やりたいこと | おすすめプラグイン | プラグイン ID | 主な機能と実装 | 必要な依存・備考 |
 | :--- | :--- | :--- | :--- | :--- |
 | 慣用名（カフェインなど）や CAS 番号から構造を検索・呼び出したい | [**PubChem Name Resolver**](./Plugin-PubChem-Name-Resolver-JP) | `pubchem_name_ressolver` | PubChem PUG REST API を検索し、2D/3D 構造をエディタへロード。 | インターネット接続 |
-| 描いた分子の正確な分子量・化学式・IUPAC 名を PubChem で調べたい | [**PubChem Structure Identifier**](./Plugin-PubChem-Structure-Identifier-JP) | `pubchem_structure_identifier` | 正準 SMILES を生成して PubChem を照会し、正確な物性や IUPAC 名を取得。 | インターネット接続 |
+| 描いた分子の化学式・分子量・IUPAC 名を PubChem で調べたい | [**PubChem Structure Identifier**](./Plugin-PubChem-Structure-Identifier-JP) | `pubchem_structure_identifier` | PubChem を照会し、化学式・分子量・IUPAC 名を取得。 | インターネット接続 |
 | 完全オフライン環境で系統的 IUPAC 名から構造へ変換したい | [**OPSIN Name to Structure**](./Plugin-OPSIN-Name-to-Structure-JP) | `opsin_name_to_structure` | OPSIN を用いた完全オフラインの IUPAC 名構造変換。 | Java JRE, `py2opsin` |
 | 精密質量・付加イオン種 ($[M+H]^+$, $[M+Na]^+$ 等) の合成レポートを作りたい | [**Compound Info Report**](./Plugin-Compound-Info-Report-JP) | `compound_info_report` | 分子式、正確な質量、各種 MS 付加イオンの計算と印刷・PDF 出力。 | 標準機能 |
 
@@ -161,10 +161,10 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | やりたいこと | おすすめプラグイン | プラグイン ID | 主な機能と実装 | 必要な依存・備考 |
 | :--- | :--- | :--- | :--- | :--- |
 | よく使う保護基や置換基（Boc, Ts, TBS, Ph 等）を一発配置したい | [**Group Template**](./Plugin-Group-Template-JP) | `group_template` | 310種以上の保護基・置換基略号を一覧から選択してクリック配置するパレット。 | 標準機能 |
-| 矢印や試薬条件を含む 2D 化学反応スキームを描きたい | [**Reaction Sketcher**](./Plugin-Reaction-Sketcher-JP) | `reaction_sketcher` | 反応矢印、プラス記号、条件テキストツールを備えた反応式描画ツールバー。 | 標準機能 |
-| R基や配位結合位置の目印としてダミー原子 (`*`) を配置したい | [**Dummy Atom Mode**](./Plugin-Dummy-Atom-Mode-JP) | `dummy_atom_mode` | 2D キャンバスパレットにダミー原子 (`*`) 配置モードを追加。 | 標準機能 |
+| 矢印や試薬条件の注釈を含む 2D 化学反応スキームを描きたい | [**Reaction Sketcher**](./Plugin-Reaction-Sketcher-JP) | `reaction_sketcher` | 反応矢印、プラス記号、テキスト注釈、PNG/SVG 出力を備えた反応式描画ツールバー。 | 標準機能 |
+| R基や配位結合位置の目印としてダミー原子 (`*`) を配置したい | [**Dummy Atom Mode**](./Plugin-Dummy-Atom-Mode-JP) | `dummy_atom_mode` | ツールバーのトグルでダミー原子 (`*`) 配置モードを追加。 | 標準機能 |
 | 3D 座標を壊さずに 2D 上での一部構造変更だけを反映させたい | [**Structural Updater**](./Plugin-Structural-Updater-JP) | `structural_updater` | 既存の 3D コンホメーションを維持したまま 2D の結合・原子変更を部分反映。 | 標準機能 |
-| 2D スケッチ上に立体的な遠近感やウェッジ・ダッシュ陰影を反映したい | [**3D Molecule on 2D**](./Plugin-3D-Molecule-on-2D-JP) | `3d_molecule_on_2d` | 3D モデルの姿勢・奥行き感を 2D スケッチへ投影し、遠近感を持った Mol を出力。 | 標準機能 |
+| 2D スケッチ上に立体的な奥行き感を表示したい | [**3D Molecule on 2D**](./Plugin-3D-Molecule-on-2D-JP) | `3d_molecule_on_2d` | 奥行きに応じた色の濃淡、2D 上のドラッグによる回転、3D 座標を保った `.mol` 出力。 | 標準機能 |
 
 ---
 
@@ -176,7 +176,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | GFN-xTB の一点計算・構造最適化・振動数・分子軌道の表示をアプリ内で行いたい | [**Tblite Calculator**](./Plugin-Tblite-Calculator-JP) | `tblite_calculator` | GFN2/GFN1/IPEA1-xTB のエネルギー、電荷、結合次数、垂直 IP/EA、ALPB/GBSA 溶媒和、構造最適化と IR 振動数、分子軌道の 3D 等値面表示と cube 保存。 | `tblite`（構造最適化と振動数には `ase`） |
 | 非経験的 Hartree-Fock や DFT でアプリ内直接構造最適化を行いたい | [**PySCF Calculator**](./Plugin-PySCF-Calculator-JP) | `pyscf_calculator` | アプリ内 QM 計算（単一エネルギー、GeomeTRIC 構造最適化、振動解析、軌道可視化）。 | `pyscf`, `geometric` |
 | 複雑に重なり合ったり絡まった立体構造の立体衝突を解消したい | [**Complex Molecule Untangler**](./Plugin-Complex-Molecule-Untangler-JP) | `complex_molecule_untangler` | モンテカルロ衝突解消法により、重なり合った環や側鎖を自動で引き離す。 | 標準機能 |
-| 柔軟な分子の低エネルギー配座群を自動探索したい | [**Conformational Search**](./Plugin-Conformational-Search-JP) | `conformational_search` | RDKit による配座生成、エネルギー最小化、低エネルギー配座のフィルタリング。 | 標準機能 |
+| 柔軟な分子の低エネルギー配座群を自動探索したい | [**Conformational Search**](./Plugin-Conformational-Search-JP) | `conformational_search` | RDKit による配座生成、エネルギー最小化を行い、エネルギー順に並べます。 | 標準機能 |
 | 折れ曲がったアルキル鎖を一発で真っ直ぐなジグザグ配座に揃えたい | [**All-Trans Optimizer**](./Plugin-All-Trans-Optimizer-JP) | `all-trans_optimizer` | 非環式鎖の二面角（ヘテロ原子含む）を自動検出し、すべて $180^\circ$ に一括整形。 | 標準機能 |
 | 力場による構造緩和アニメーションをリアルタイムに段階確認したい | [**Step Optimizer**](./Plugin-Step-Optimizer-JP) | `step_optimizer` | 力場最適化の過程を 3D アニメーションでステップごとに視覚的に追跡。 | 標準機能 |
 
@@ -191,7 +191,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | 3D 空間で特定の原子を選択した官能基へ置換したい（周囲の座標は維持） | [**3D Functional Group Replacer**](./Plugin-3D-Functional-Group-Replacer-JP) | `functional_group_replacer_3d` | 3D ビュー内の原子をクリックして置換基を選択し、周囲の配座を維持したまま置換。 | 標準機能 |
 | 芳香環中心を自動検出し、NICS(0)/NICS(1) のゴーストプローブを打ちたい | [**NICS Placer**](./Plugin-NICS-Placer-JP) | `nics_placer` | 環中心と上下 $1.0\,\text{\AA}$ の位置を自動検出し、Bq ゴースト原子を自動配置。 | 標準機能 |
 | 環の結合長から、環ごとの芳香族性の指標 HOMA を求めたい | [**HOMA Analyzer**](./Plugin-HOMA-Analyzer-JP) | `homa_analyzer` | 環ごとの HOMA と EN/GEO。3D の環中心にラベルと、グラデーションの球・凡例を表示。環の一覧と結合長を CSV に。力場の構造には警告。 | `pyvista` |
-| 結晶面を指定してスラブモデルを切り出し、真空層を設けたい | [**Slab Builder**](./Plugin-Slab-Builder-JP) | `slab_builder` | CIF からミラー指数 $(hkl)$ でスラブを切り出し、層数や真空厚みを指定して作成。 | `pymatgen` |
+| 結晶面を指定してスラブモデルを切り出し、真空層を設けたい | [**Slab Builder**](./Plugin-Slab-Builder-JP) | `slab_builder` | CIF からミラー指数 $(hkl)$ でスラブを切り出し、層数や真空厚みを指定して作成。 | `numpy`, `rdkit` |
 
 ---
 
@@ -202,9 +202,9 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | Gaussian 用入力 (`.gjf` / `.com`) を各種プリセットから作成したい | [**Gaussian Input Generator Pro**](./Plugin-Gaussian-Input-Generator-Pro-JP) | `gaussian_input_generator_pro` | ルートセクション構文チェック、メモリ・プロセッサ指定、マルチステップ計算対応。 | 標準機能 |
 | PySCF 実行用 Python スクリプトを生成したい | [**PySCF Input Generator**](./Plugin-PySCF-Input-Generator-JP) | `pyscf_input_generator` | 計算条件や基底関数を設定した実行可能な PySCF Python スクリプトを生成。 | 標準機能 |
 | GAMESS (US) 用の入力デッキを作成したい | [**GAMESS Input Generator Pro**](./Plugin-GAMESS-Input-Generator-Pro-JP) | `gamess_input_generator_pro` | メソッド、基底、ジョブ、物性のグループビルダー、ライブプレビュー、プリセット、入力の読み込み。 | 標準機能 |
-| MOPAC 半経験的計算用入力を作成したい | [**MOPAC Input Generator**](./Plugin-MOPAC-Input-Generator-JP) | `mopac_input_generator` | PM6, PM7, RM1 などのキーワードと座標・電荷指定を含む入力を生成。 | 標準機能 |
-| Psi4 用の入力スクリプトを作成したい | [**Psi4 Input Generator**](./Plugin-Psi4-Input-Generator-JP) | `psi4_input_generator` | Psi4 用の Python 形式またはテキスト形式の入力スクリプトを生成。 | 標準機能 |
-| NWChem 用の入力ファイルを作成したい | [**NWChem Input Generator**](./Plugin-NWChem-Input-Generator-JP) | `nwchem_input_generator` | メモリ、理論、基底関数指定を含む NWChem 入力ファイルを生成。 | 標準機能 |
+| MOPAC 半経験的計算用入力を作成したい | [**MOPAC Input Generator**](./Plugin-MOPAC-Input-Generator-JP) | `mopac_input_generator` | PM7、PM6、AM1 などのキーワードと座標・電荷指定を含む入力を生成。 | 標準機能 |
+| Psi4 用の入力スクリプトを作成したい | [**Psi4 Input Generator**](./Plugin-Psi4-Input-Generator-JP) | `psi4_input_generator` | メモリ、スレッド数、分子、基底関数、タスクを含む Psi4 入力ファイルを生成。 | 標準機能 |
+| NWChem 用の入力ファイルを作成したい | [**NWChem Input Generator**](./Plugin-NWChem-Input-Generator-JP) | `nwchem_input_generator` | 理論と基底関数の指定を含む NWChem 入力ファイルを生成。 | 標準機能 |
 | VASP 入力一式 (POSCAR, INCAR, KPOINTS) を作成したい | [**VASP Input Generator**](./Plugin-VASP-Input-Generator-JP) | `vasp_input_generator` | 真空セル中の分子または CIF 結晶から VASP 入力一式を生成（PAW POTCAR ガイド付）。 | `numpy`, `rdkit` |
 | Quantum ESPRESSO pw.x 用入力ファイルを作成したい | [**Quantum ESPRESSO Input Generator**](./Plugin-Quantum-ESPRESSO-Input-Generator-JP) | `qe_input_generator` | 自動真空ボックス、k点メッシュ、擬ポテンシャル定義を含む `pw.x` 入力を生成。 | `numpy`, `rdkit` |
 | CP2K Quickstep 用入力ファイルを作成したい | [**CP2K Input Generator**](./Plugin-CP2K-Input-Generator-JP) | `cp2k_input_generator` | セルパラメータ、GTH/MOLOPT 擬ポテンシャル、OT 解法を含む CP2K 入力を生成。 | `numpy`, `rdkit` |
@@ -271,7 +271,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | :--- | :--- | :--- | :--- | :--- |
 | 公式レジストリからプラグインを検索・ワンクリック追加・更新したい | [**Plugin Installer**](./Plugin-Plugin-Installer-JP) | `plugin_installer` | 公式レジストリに接続し、プラグインの検索・新規導入・一括更新を行うストア画面。 | 標準機能 |
 | 配色や表示設定のプリセットを保存・切り替えたい | [**Settings Saver**](./Plugin-Settings-Saver-JP) | `settings_saver` | 表示設定や配色プロファイルの保存・インポート・エクスポート管理。 | 標準機能 |
-| プロジェクトファイル (`.pmeprj`) に作成日時や変更履歴メタデータを記録したい | [**Metadata Saver**](./Plugin-Metadata-Saver-JP) | `metadata_saver` | 保存フックによりタイムスタンプ、ユーザー名、OS、ファイルパスをプロジェクト内に保存。 | 標準機能 |
+| プロジェクトファイル (`.pmeprj`) に保存日時やユーザー名などのメタデータを記録したい | [**Metadata Saver**](./Plugin-Metadata-Saver-JP) | `metadata_saver` | 保存フックによりタイムスタンプ、ユーザー名、OS、ファイルパスをプロジェクト内に保存。 | 標準機能 |
 | アプリ実行中の Python REPL を起動して内部変数 (`mw`, `mol`) を操作したい | [**Python Console**](./Plugin-Python-Console-JP) | `console` | アプリケーションの MainWindow (`mw`) や分子オブジェクト (`mol`) に直接アクセス可能な Python REPL。 | 標準機能 |
 
 ---
@@ -293,6 +293,6 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 
 ## プラグインのインストールと管理
 
-- **プラグインマネージャー**: MoleditPy のメニュー **プラグイン** $\rightarrow$ **プラグインマネージャー** から、インストール済みのプラグインの有効/無効化や検索バーによる絞り込みが可能です。
+- **プラグインマネージャー**: MoleditPy の **Plugin** $\rightarrow$ **Plugin Manager...** から、インストール済みのプラグインの有効/無効化や検索バーによる絞り込みが可能です。
 - **プラグインインストーラー**: 未インストールのプラグインは、[**Plugin Installer**](./Plugin-Plugin-Installer-JP) (`plugin_installer`) を利用してワンクリックで公式レジストリから導入できます。
 - 詳細な管理方法については本体 Wiki の [プラグインの使い方](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) をご覧ください。
