@@ -1,18 +1,5 @@
 # Plugin: Gaussian Result Analyzer
 
-> [!WARNING]
-> **Upgrade to v2.0.0 if you used v1.x or earlier.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — including wrong `f`/`g` MO cube signs and Cartesian normalization/ordering errors, silent dropping of small imaginary frequencies, and misparsed open-shell NBO / multi-step frequency geometries. Please upgrade to **v2.0.0** and regenerate any MO cubes, figures, or exports made with older versions. Full automated regression tests against real Gaussian 16 outputs are now in place.
->
-> **Upgrade to v2.3.0 if you used v2.2.0 or earlier** for any of these, which showed wrong results without an error: orbital cubes after a calculation was rerun under the same file name (the old orbital was shown); energies of MP2, CCSD, double-hybrid and TD-DFT optimizations, scans and IRCs (the SCF energy was shown); gradient arrows for more than 50 atoms with `Geom=AllCheck` or in a running optimization; semiempirical energies printed with an exponent; scans followed by another job in the same file; and "Optimization converged: Yes" for an unfinished last optimization. Reopen such files in v2.3.0 and redo the affected pictures and exports.
->
-> **Upgrade to v2.4.0 if you used v2.3.0 or earlier** for any of these, which showed wrong results without an error: ONIOM jobs (energies, dipole, orbitals and charges of a single layer were shown); vibrations of jobs with frozen atoms (displacements drawn on the wrong atoms); step energies of MP3, MP4, QCISD(T) and BD(T) jobs; checkpoint files of optimizations, scans and EOM-CCSD jobs; open-shell NBO 7 tables; and scans over two coordinates. Reopen such files in v2.4.0 and redo the affected pictures and exports.
->
-> **Upgrade to v2.5.2 if you used v2.5.1 or earlier** for any of these, which showed wrong results without an error: step energies of excited-state optimizations with `TDA` or `CIS` (the ground state's were shown); a forward and a reverse IRC in one file; natural orbitals saved in a checkpoint (occupations were shown as energies); orbital energies printed as asterisks; density and potential of CASSCF jobs that follow a Hartree-Fock job; rigid scans with `SCF=XQC`; running optimizations; and orbital cubes of a `.log` and a `.out` with the same name in one folder.
->
-> **Upgrade to v2.5.3 if you used v2.5.2 or earlier** with a checkpoint that holds natural transition orbitals (`Pop=(NTO,SaveNTO)`): their weights were shown as orbital energies, and they replaced the molecular orbitals of the output beside it, so numbers such as `8 -> 9` in the TD-DFT window pointed to other orbitals.
->
-> **Upgrade to v2.4.1 if you used v2.4.0 or earlier** for any of these, which showed wrong results without an error: files with several jobs (values of one job could stand beside those of another, such as a neutral molecule's orbitals with its cation's charge); scans over three or more coordinates (points of different geometry lay on top of each other); and running MP2, coupled-cluster, double-hybrid or TD-DFT optimizations and rigid scans (the last point could have the SCF energy). Reopen such files in v2.4.1 and redo the affected pictures and exports.
-
 **Gaussian Result Analyzer** reads Gaussian output (`.log`, `.out`) and formatted checkpoints (`.fchk`, `.fch`) and presents them as analysis windows: orbitals, vibrational modes, spectra, charges and optimisation paths. It works beside the MoleditPy window: pick an orbital, a normal mode or a scan point, and MoleditPy's 3D view follows. The parsers and the orbital engine are checked against real Gaussian 16 output.
 
 Gaussian is a registered trademark of Gaussian, Inc. This plugin is an independent project, not affiliated with or endorsed by Gaussian, Inc.; you need your own licensed copy of Gaussian to produce the files it reads.
@@ -119,4 +106,4 @@ Every feature — including spherical and Cartesian `s`–`i` orbitals (checked 
 
 -----
 
-*This page documents **Gaussian Result Analyzer v2.5.6**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v2.5.7**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -1,30 +1,5 @@
 # Plugin: Quantum ESPRESSO Result Analyzer
 
-> [!WARNING]
-> **Upgrade to v1.2.2 if you used v1.2.1 or earlier.** Version 1.2.1 and earlier had silent bugs ("Wrong results"):
-> - **Band gap** of runs with degenerate spin channels (non-magnetic or antiferromagnetic, `nspin = 2`) was called "spin-flip"; with two Fermi energies and inverted spin edges the run was called a metal.
-> - **POSCAR export of partly fixed atoms** (`if_pos`) in a cell whose vectors are not along x, y and z fixed other directions than the run did, because VASP applies the flags along the lattice vectors. Export such files again.
-> - **PDOS and fat bands by atom**: with species names that end in a digit, atom 11 of `Fe` and atom 1 of `Fe1` were added up.
-> - **bands.x of spin down with two Fermi energies** was shifted by the higher one, and commented-out settings (`! prefix = 'old'`) in the inputs were read as if they were set.
-> - **Phonon frequencies all under 100 cm⁻¹** without the `matdyn.x` input beside them opened as a band structure in eV.
-> - **Outputs cut inside the last k point** lost the upper bands, and some finished runs were shown as "Running".
->
-> **Upgrade to v1.2.1 if you used v1.2.0 or earlier.** Version 1.2.0 and earlier had silent bugs ("Wrong results") on fixed-magnetization spin-polarized runs:
-> - **DOS electron count with inverted spin-channel edges** (`tot_magnetization` fixed, `occupations='fixed'` where one spin's LUMO lies below the other's HOMO): fell back to `homo + 5σ` for both spins and counted unoccupied states in the lower-LUMO channel.
-> - **`dos.x` plot with two Fermi energies:** with "Zero at E_F" checked, spin up and spin down used different x-axis shifts while the total Integrated DOS used the higher Fermi energy, misaligning the lower-E_F spin curve against the Integrated DOS.
->
-> **Upgrade to v1.1.2 if you used v1.1.1 or earlier.** Version 1.1.1 and earlier had silent bugs ("Wrong results"):
-> - FIRE and damped-cell-dynamics runs were not reported converged.
-> - Runs stopped by `max_seconds` or the exit file were reported "Terminated normally".
-> - Spin-polarized gaps between spin channels were called "direct".
-> - Path jumps were dropped in the fat-band, `bands.x` and phonon windows.
-> - Overflowed `*****` fields dropped or shifted post-processing rows.
-> - Restarted MD and relax runs were read as SCF runs.
-> - `dynmat.x` modes were matched to the wrong frequencies.
-> - `dos.x` with two Fermi energies shifted both spins.
->
-> **Upgrade to v0.4.2 if you used v0.4.1 or earlier.** Earlier versions had silent bugs ("Wrong results") including treating non-magnetic spin-orbit (`lspinorb = .true.`) runs as 2 electrons per band, reporting negative band gaps on overlapping bands, merging different-$l$ SOC PDOS curves by $j$ under Element/Atom grouping, failing on SOC `projwfc.x` fat-bands, dropping `fleig` mass-weighting on quoted `/` paths or default filenames, and fixed-atom (`if_pos`) force / `vc-relax` k-point bugs (<= 0.3.2).
-
 **Quantum ESPRESSO Result Analyzer** reads Quantum ESPRESSO `pw.x` output (`.out`, `.log`, `.pwo`) and presents it in modeless analysis windows beside MoleditPy's 3D view: structure and unit cell, supercell display, SCF trace, band structure and band gap, DOS, forces, optimization/MD trajectories, and post-processing outputs (`projwfc.x`, `dos.x`, `bands.x`, `matdyn.x`, `ph.x`/`dynmat.x`, `epsilon.x`). The parsers and displays are checked against real Quantum ESPRESSO 7.0 and 7.4.1 outputs.
 
 | | |
@@ -73,4 +48,4 @@ There is no molecular orbital window: `pw.x` uses a plane-wave basis and does no
 
 -----
 
-*This page documents **Quantum ESPRESSO Result Analyzer v1.3.1**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Quantum ESPRESSO Result Analyzer v1.3.2**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

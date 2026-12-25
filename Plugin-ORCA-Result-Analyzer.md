@@ -1,19 +1,7 @@
 # Plugin: ORCA Result Analyzer
 
 > [!WARNING]
-> **Upgrade to v6.0.0+ if you used v5.x or earlier.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — most notably wrong `f(±3)` / `g(±3, ±4)` spherical harmonic signs in MO cube generation (shifting MO values by ~2–3% even on ordinary organic molecules with polarized basis sets and severely distorting virtual orbitals), plus silent dropping of small imaginary frequencies and mixed multi-job values. Please upgrade to **v6.0.1** and regenerate any MO cubes, figures, or exports made with older versions. Full automated regression tests against real ORCA 5, 6, and 7 outputs are now in place.
->
-> **Upgrade to v6.2.1 if you used v6.2.0 or earlier** for any of these, which showed wrong values without an error: (1) UV-Vis spectra of jobs that print ORCA's "COMBINED ELECTRIC DIPOLE + MAGNETIC DIPOLE + ELECTRIC QUADRUPOLE" tables (weak oscillator strengths rounded to 0.00000, or velocity-gauge values shown as length); (2) "Converged: Yes" for optimizations that ran out of cycles or were unfinished, or whose last SCF failed; (3) MO energies and occupations shown as 0 for core orbitals at or below -1000 Eh in heavy atoms; (4) NBO population, Lewis, configuration and NAO tables taken from the first NBO run when a job runs NBO more than once. Reopen such outputs in v6.2.1 and redo the affected exports.
->
-> **Upgrade to v6.3.0 if you used v6.2.1 or earlier** for any of these, which showed wrong results without an error: orbital cubes in outputs with several jobs, or after a calculation was rerun under the same file name (the other job's or the old orbital was shown); `NEB-TS` jobs (the product structure was shown with the transition state's energy, frequencies and orbitals, and the path summary had its columns shifted); energies followed by a note such as "(SCF not fully converged!)"; and TD-DFT with `DoNTO true` or a broken-symmetry reference. Reopen such files in v6.3.0 and redo the affected pictures and exports.
->
-> **Upgrade to v6.4.0 if you used v6.3.0 or earlier** for any of these, which showed wrong results without an error: open-shell NBO tables (one spin set was shown as the whole molecule, and the singly occupied orbital of a radical was missing); spin-flip TD-DFT (multiplicity, energies and intensities of the states); the multiplicity and convergence of CASSCF jobs; and relaxed scans over two coordinates (points of different geometry lay on top of each other). Reopen such files in v6.4.0 and redo the affected pictures and exports.
->
-> **Upgrade to v6.4.1 if you used v6.4.0 or earlier** for either of these, which showed wrong results without an error: strengths that the output has no table for, such as the velocity gauge and CD spectrum of EOM-CCSD in ORCA 6 (shown as 0, now "N/A"); and relaxed scans over three or more coordinates (points of different geometry lay on top of each other).
->
-> **Upgrade to v6.5.1 if you used v6.5.0** for the EDA-NOCV of open-shell fragments: the alpha and beta channels were listed as one set, with the sum of the beta channels only.
->
-> **Upgrade to v6.5.3 if you used v6.5.2 or earlier**: orbitals of an unfinished optimization were drawn at the last geometry, the density of states was zero above the last printed virtual orbital, and spin-orbit spectra were wrong for jobs that also print the multipole tables.
+> **Upgrade to v6.0.0 or later if you used v5.x or earlier.** MO cubes with `f` or `g` functions had wrong signs for `f(±3)` and `g(±3, ±4)`, which shifts orbital values by about 2–3% even for ordinary organic molecules and distorts virtual orbitals. Regenerate MO cubes and figures made with those versions.
 
 **ORCA Result Analyzer** is a comprehensive analyzer for ORCA output files (`.out`): a single hub window with one button per analysis category — SCF convergence, molecular orbitals, geometry optimization/scan trajectories, forces, atomic charges, dipole moment, vibrational frequencies, thermochemistry, TD-DFT, NMR, bond analysis, and post-HF energies — each opening its own modeless window so you can compare several at once.
 
@@ -181,4 +169,4 @@ See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/bl
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.5.5**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.5.6**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -1,30 +1,5 @@
 # Plugin: VASP Result Analyzer
 
-> [!WARNING]
-> **Upgrade to v0.4.2 if you used v0.4.1 or earlier.** Version 0.4.1 and earlier had silent bugs ("Wrong results"):
-> - **Runs with a machine-learned force field (ML_LMLFF):** the steps made by the force field were left out, so training runs lost most of their steps and had a wrong time axis.
-> - **MD with the Langevin thermostat or a moving cell:** the temperature was too high (325 instead of 283 K in an 8-atom cell).
-> - **Fixed moment (NUPDOWN):** the Fermi energy of one spin was used for both, in the gap, bands and DOS.
-> - **Projected DOS with KPOINTS_OPT:** the DOS of the band path was shown instead of the SCF mesh's.
-> - **Energy (σ→0):** the dispersion energy (IVDW) was missing, and PV was added under a target pressure (PSTRESS), where the enthalpy was labelled free energy.
-> - **Fat bands of a non-SCF band run** were zeroed at that run's own E-fermi.
-> - **Band gap with degenerate spin channels** could be called "spin-flip".
-> - **Volumetric data:** after a file that could not be read, the previous grid was drawn and exported under its name.
->
-> **Upgrade to v0.2.2 or later if you used v0.2.1 or earlier.** Earlier versions had silent bugs ("Wrong results"):
-> - **Finite-difference phonon runs (IBRION 5/6):** the energy, structure, bands and DOS came from the last displaced copy. Up to 0.2.0.
-> - **Non-self-consistent band runs:** bands were zeroed at that run's own E-fermi.
-> - **DFPT runs:** the ionic ε(ω) was shown as the electronic dielectric function against eV.
-> - **ALGO=CHI blocks:** the screened Coulomb potential, which is ε⁻¹ − 1, was drawn as ε.
-> - **Cell relaxations:** read as converged on the forces alone.
-> - **Force convergence:** tested on the largest Cartesian component, not the norm of each atom's force. Up to 0.2.0.
-> - **Selective dynamics on non-orthogonal cells:** partly fixed atoms counted as free.
-> - **MD:** temperatures with fixed atoms, and a time axis one POTIM late.
-> - **SCF traces:** missed the last electronic steps.
-> - **ISPIN = 2 band gaps between spin channels:** called "direct".
->
-> Recheck results from those runs.
-
 **VASP Result Analyzer** reads VASP's `vasprun.xml` and presents it in modeless analysis windows beside MoleditPy's 3D view. It covers:
 - structure and unit cell, and a supercell display;
 - the SCF trace;
@@ -121,4 +96,4 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-*This page documents **VASP Result Analyzer v0.4.4**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **VASP Result Analyzer v0.4.5**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

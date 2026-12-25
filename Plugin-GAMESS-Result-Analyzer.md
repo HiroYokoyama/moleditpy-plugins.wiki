@@ -1,16 +1,5 @@
 # Plugin: GAMESS Result Analyzer
 
-> [!WARNING]
-> **Upgrade to v2.0.0 if you used v1.x or earlier.** Earlier versions had silent bugs ("Wrong results") that looked plausible on screen and could not be caught by eye — including Cartesian `f`/`g` orbital normalization and ordering errors, silent dropping of small imaginary frequencies, and unconverged optimization / DRC / IRC geometry and orbital mismatches. Please upgrade to **v2.0.0** and regenerate any MO cubes, figures, or exports made with older versions. Full automated regression tests against real GAMESS 2024 R2 outputs (and PySCF cross-checks) are now in place.
->
-> **Upgrade to v2.3.0 if you used v2.2.0 or earlier** for any of these, which showed wrong results without an error: orbital cubes after a calculation was rerun under the same file name (the old orbital was shown); enthalpy and Gibbs energy of MP2 hessians, or of optimizations that went on after their last hessian; open-shell NBO charges, and NBO tables of jobs that run NBO more than once; CASSCF orbital energies shown as 0.000 eV; and the charge and multiplicity of FMO jobs. Reopen such files in v2.3.0 and redo the affected pictures and exports.
->
-> **Upgrade to v2.4.0 if you used v2.3.0 or earlier** for any of these, which showed wrong results without an error: the saddle point of MP2 IRCs; `RUNTYP=SURFACE` jobs; energies, enthalpies and Gibbs energies of MP2 searches with a numerical hessian, of numerical-gradient optimizations and of coupled-cluster hessians; open-shell NBO tables; charges, bond orders and dipole of CIS jobs (the excited state's were shown); and energies of an SCF that did not converge (shown as 0). Reopen such files in v2.4.0 and redo the affected pictures and exports.
->
-> **Upgrade to v2.5.2 if you used v2.5.1 or earlier** for any of these, which showed wrong results without an error: the dipole moment of PCM and SMD jobs (that of the molecule and the cavity charges together was shown); the energy of Morokuma analyses and `RUNTYP=FFIELD` jobs; energy, structure and orbitals of `RUNTYP=GRADIENT` jobs with `NUMGRD=.TRUE.`; and orbital cubes of a `.log` and a `.out` with the same name in one folder. From v2.5.2 orbitals are numbered from 1, as GAMESS prints them: MO 8 of the output was "7" before.
->
-> **Upgrade to v2.4.1 if you used v2.4.0 or earlier** for any of these, which showed wrong results without an error: enthalpy and Gibbs energy of excited-state hessians (TD-DFT, MRSF, spin-flip, CIS), which were added to the reference SCF energy; charges, bond orders and dipole of TD-DFT, spin-flip and MRSF jobs (the excited state's were shown unmarked); and the energy, multiplicity and spin of `RUNTYP=MEX` jobs (the second state's were shown). Reopen such files in v2.4.1 and redo the affected exports.
-
 **GAMESS Result Analyzer** reads GAMESS (US) output (`.log`, `.out`) and presents it as analysis windows: orbitals, vibrational modes, spectra, charges and optimisation paths. It works beside the MoleditPy window: pick an orbital, a normal mode or an optimisation step, and MoleditPy's 3D view follows. The parsers and the orbital engine are checked against real output from GAMESS 2024 R2.
 
 This plugin is an independent project, not affiliated with or endorsed by the Gordon Group at Iowa State University; you need your own copy of GAMESS to produce the files it reads.
@@ -109,4 +98,4 @@ Every feature is covered by a real GAMESS job in the repository's tests; the orb
 
 -----
 
-*This page documents **GAMESS Result Analyzer v2.5.4**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Result Analyzer v2.5.5**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
