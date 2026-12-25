@@ -2,9 +2,6 @@
 
 **AIMNet2 Calculator** runs machine-learning potential calculations with [AIMNet2](https://github.com/isayevlab/aimnetcentral) through its ASE calculator: near-DFT (ωB97M-D3 / B97-3c) energies and forces for organic molecules, fast enough to run on a laptop CPU.
 
-> [!WARNING]
-> **Upgrade to v0.2.1 if you used v0.2.0 or earlier.** Bond, ionization and attachment energies that combine a closed-shell run of the default model with an open-shell run (switched to AIMNet2-NSE automatically) mix two different models: compute the closed-shell species with AIMNet2-NSE too. AIMNet2-rxn accepted elements it was not trained on; it is limited to H, C, N and O now. Files and projects saved while a vibration was playing could hold displaced coordinates: check them. Repeat frequencies of linear molecules that list 3N-6 modes.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_aimnet2_calculator`](https://github.com/HiroYokoyama/moleditpy_aimnet2_calculator) |

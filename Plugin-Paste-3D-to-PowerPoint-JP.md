@@ -2,9 +2,6 @@
 
 **Paste 3D to PowerPoint** は、MoleditPy の 3D 表示を **PowerPoint の 3D モデル**としてクリップボードにコピーするプラグインです。PowerPoint で Ctrl+V を押すと、スライド上で回転できる 3D モデルとして貼り付けられます。PowerPoint の「ターンテーブル」アニメーションを付ければ、スライドショー中に回転させることもできます。オフラインで動き、発表時にアドインは不要で、PowerPoint を外部から操作することもありません。
 
-> [!WARNING]
-> **v1.0.1 以前をお使いの方は v1.0.2 へ更新してください。** 以前のバージョンでは、カラーマップの付いた面（ESP マップ、NICS の平面やプローブ球など）が、メッセージなしで単色で貼り付け・書き出しされていました。該当するスライドとファイルは作り直してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_paste_3d_to_powerpoint`](https://github.com/HiroYokoyama/moleditpy_paste_3d_to_powerpoint) |

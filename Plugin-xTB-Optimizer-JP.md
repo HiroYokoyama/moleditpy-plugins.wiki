@@ -2,9 +2,6 @@
 
 **xTB Optimizer** は、Stefan Grimme らによって開発された拡張タイトバインディング（xTB: extended Tight-Binding）法（GFN2-xTB, GFN1-xTB）を用い、Python の `tblite` ライブラリおよび ASE を通じて量子化学的な構造最適化をバックグラウンドスレッドで高速に実行するプラグインです。
 
-> [!WARNING]
-> **v2026.10.19 以前をお使いの方は v2026.12.24 へ更新してください。** 収束せずにステップ数の上限に達した場合も「Optimization complete」と表示していました。上限まで進んだ構造は、もう一度最適化してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/XTB_Optimizer`) |

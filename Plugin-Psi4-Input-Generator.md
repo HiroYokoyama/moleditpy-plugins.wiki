@@ -2,9 +2,6 @@
 
 **Psi4 Input Generator** generates structured input decks (`.in`) for the open-source quantum chemistry package [Psi4](https://psicode.org/) directly from 3D molecular structures in MoleditPy.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.11.14 or earlier.** The reference saved in a preset, for example ROHF, was replaced by UHF when the dialog opened or a setting changed. Check the `reference` line of such inputs.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Psi4_Input_Generator`) |

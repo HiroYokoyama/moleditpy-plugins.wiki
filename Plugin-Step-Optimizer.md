@@ -2,9 +2,6 @@
 
 **Step Optimizer** is an interactive, step-by-step force-field optimization tool that animates each individual minimization step directly inside MoleditPy's 3D viewport, allowing visual monitoring of molecular relaxation pathways and early intervention.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.10.19 or earlier.** Forces between separate molecules were left out, so fragments could move through each other. Optimize complexes and dimers again. The default force field now follows the main window.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Step_Optimizer`) |

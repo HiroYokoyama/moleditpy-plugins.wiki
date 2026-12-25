@@ -5,9 +5,6 @@
 > [!NOTE]
 > This plugin gives **calculated (theoretical) values only**. It does not take measured ("found") values or compare them against the calculated ones.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.12.17 or earlier.** With two or more dummy atoms (`*`) in a 3D structure, part of the formula was multiplied. Dummy atoms are now left out. With **Sync** off, the PDF could show the current drawing beside a formula typed by hand.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Elemental_Analysis`) |

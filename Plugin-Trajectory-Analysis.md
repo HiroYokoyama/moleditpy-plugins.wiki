@@ -2,11 +2,6 @@
 
 **Trajectory Analysis** analyses molecular dynamics trajectories and conformer ensembles: radial distribution functions, mean square displacement and diffusion, RMSD and RMSF, radius of gyration, density profiles and per-frame energies. Results are plotted with matplotlib when it is installed (otherwise with a built-in plot) and can be exported as CSV and PNG.
 
-> [!WARNING]
-> **Upgrade to v0.1.8 if you used v0.1.7 or earlier.** Earlier versions could give wrong RMSD, RMSF and radius of gyration for NPT runs in which a molecule crosses the cell boundary, and wrong RMSD when the stride skipped the reference frame. Mass-weighted values from GRO files with two-letter elements (Cl, Na, ...) used the wrong masses. Redo such analyses.
->
-> **Upgrade to v0.1.7 if you used v0.1.6 or earlier.** Diffusion coefficients of earlier versions could be wrong without a warning: 1000 times too small for CP2K files without a typed time per frame (fs read as ps), and too small, down to about zero for a single solute, because the default drift removal subtracted the motion of the selection itself. Analyse such trajectories again.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_trajectory_analysis`](https://github.com/HiroYokoyama/moleditpy_trajectory_analysis) |

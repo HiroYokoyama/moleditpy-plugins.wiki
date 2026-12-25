@@ -4,11 +4,6 @@
 
 This plugin is an independent project, not affiliated with or endorsed by the Gordon Group at Iowa State University. It writes text files; you need your own copy of GAMESS to run them.
 
-> [!WARNING]
-> **Upgrade to v1.0.3 if you used v1.0.2 or earlier.** In earlier versions, changing only the basis set in the group builder kept `NGAUSS=6 NDFUNC=1` of the set before: `STO` was written as STO-6G, `N21` as 6-21G, and correlation-consistent or PCseg sets carried an extra `NDFUNC=1`. **Apply** also removed options of a loaded input that nobody had touched. Check inputs made this way.
->
-> **Upgrade to v1.0.2 if you used v1.0.1 or earlier.** A molecule changed while the window was open could be saved or submitted with its old coordinates, atoms and charge. Check inputs made that way and write them again.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_gamess_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_gamess_input_generator_pro) |

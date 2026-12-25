@@ -2,11 +2,6 @@
 
 **Force Field Builder** assigns molecular-mechanics force-field parameters to the current structure and writes them out for MD: GROMACS `.top`/`.itp`, OpenMM ForceField XML, LAMMPS data, and the neutral `moleditpy-mdff` JSON read by the MoleditPy MD input generators. The default path needs nothing beyond MoleditPy: the bundled **OpenFF Sage 2.3.0** is applied by a built-in SMIRNOFF engine, and proteins get the bundled **Amber ff14SB** residue by residue.
 
-> [!WARNING]
-> **Upgrade to v0.2.9 if you used v0.2.8 or earlier.** Earlier versions could write wrong parameters without stopping: charges imported for one molecule went to the wrong atoms of a copy with another atom order; ions such as Ca2+, Zn2+ and Fe3+ and some metal bonds were saved with zero parameters; NPA charges of an open-shell Gaussian job were read from the beta-spin table; and after **File ▸ New** the next molecule could get the parameters of the project before. Assign and save such systems again.
->
-> **Upgrade to v0.2.8 if you used v0.2.7 or earlier.** In earlier versions, charges imported for a whole system with several molecules went to the wrong atoms, without an error, when the atoms were then reordered molecule by molecule. Make such parameters again. Charges imported for one molecule are not affected.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_force_field_builder`](https://github.com/HiroYokoyama/moleditpy_force_field_builder) |

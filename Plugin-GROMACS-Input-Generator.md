@@ -2,11 +2,6 @@
 
 **GROMACS Input Generator** writes a ready-to-run GROMACS input set from the molecule or MD system open in MoleditPy: coordinates with the periodic box, the topology from a `moleditpy-mdff` force-field file, `.mdp` files for minimisation, equilibration and production, an index file and run scripts. Every file is previewed live while you change the options.
 
-> [!WARNING]
-> **Upgrade to v0.2.4 if you used v0.2.3 or earlier.** In earlier versions a force-field file that could not be read or did not fit the molecule was only mentioned, and the input was written with the built-in water or with parameters on the wrong atoms. "Restrain solute heavy atoms" also held organic solvent molecules, and isotopes such as deuterium got the natural mass. Write such inputs again and repeat the runs.
->
-> **Upgrade to v0.2.3 if you used v0.2.2 or earlier.** Atoms moved in the 3D view while the dialog was open could be saved with the coordinates of the last preview. Write such files again. A crystal of which only the asymmetric unit could be read, vacancies, partial occupancies and deuterium are now reported too.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_gromacs_input_generator`](https://github.com/HiroYokoyama/moleditpy_gromacs_input_generator) |

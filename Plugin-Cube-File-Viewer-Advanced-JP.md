@@ -2,9 +2,6 @@
 
 **Cube File Viewer Advanced** は、Gaussian Cube ファイル（`.cube`, `.cub`）の等値面描画に、物理ベースレンダリング（PBR: Physically Based Rendering）、スクリーンスペース環境遮蔽（SSAO）、透過深度ピーリング（Depth Peeling）などの高度なポストプロセスエフェクトを適用する高品質ボリュームビューアです。
 
-> [!WARNING]
-> **v2026.11.21 以前をお使いの方は v2026.12.24 へ更新してください。** 軌道が複数入ったファイルでは、何も知らせずに常に最初の軌道を表示していました。該当する図を確認してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Cube_File_Viewer_Advanced`) |

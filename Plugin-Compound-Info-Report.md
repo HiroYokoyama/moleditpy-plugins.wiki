@@ -2,9 +2,6 @@
 
 **Compound Info Report** generates comprehensive compound characterization sheets containing 2D structure diagrams, IUPAC identifiers, physicochemical descriptors, and mass spectrometry adduct tables, exportable as styled HTML, PDF, or text reports.
 
-> [!WARNING]
-> **Upgrade to v2026.12.23 if you used v2026.10.24 or earlier.** After a 2D edit without a new 3D conversion, earlier versions showed the new picture with the formula, masses, adducts, LogP and CAS number of the old compound. Compare the formula with the picture in such reports.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Compound_Info_Report`) |

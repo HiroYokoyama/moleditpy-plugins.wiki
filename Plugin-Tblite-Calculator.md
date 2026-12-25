@@ -2,9 +2,6 @@
 
 **Tblite Calculator** runs GFN-xTB calculations through the [tblite](https://github.com/tblite/tblite) library: single points, geometry optimisation, vibrational frequencies and molecular orbital plots. Single points are the default and never move the atoms; the optimisation and frequency modes (from v0.2.0) need ASE. A dedicated optimiser with the same engine is also available as the [xTB Optimizer](./Plugin-xTB-Optimizer).
 
-> [!WARNING]
-> **Upgrade to v0.5.3 if you used v0.5.2 or earlier.** Files and projects saved while a vibration was playing, or right after loading another run, could hold displaced or mixed structures: check them and save again. Repeat frequencies of linear molecules that list 3N-6 modes. IP/EA reports named the method of the dialog instead of IPEA1-xTB, which was the one used.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_tblite_calculator`](https://github.com/HiroYokoyama/moleditpy_tblite_calculator) |

@@ -2,9 +2,6 @@
 
 **glTF Exporter** saves the MoleditPy 3D view as a **glTF 2.0** model, the open 3D format that Blender, PowerPoint, Windows 3D Viewer, web viewers and most 3D software read. The file keeps the colors, gloss and transparency of the view, and it carries the current camera.
 
-> [!WARNING]
-> **Upgrade to v1.0.2 if you used v1.0.1 or earlier.** Earlier versions exported color-mapped surfaces (mapped ESP surfaces, NICS planes and probe spheres) in one flat color, without a message. Export such scenes again.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_gltf_exporter`](https://github.com/HiroYokoyama/moleditpy_gltf_exporter) |

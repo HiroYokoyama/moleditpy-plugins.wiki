@@ -2,9 +2,6 @@
 
 **HOMA Analyzer** computes the **HOMA** (Harmonic Oscillator Model of Aromaticity) index of every ring in the MoleditPy 3D structure. It labels each ring center in the 3D view, optionally with a sphere colored by HOMA, lists the rings in a panel on the right, and exports the ring list and every ring bond length as CSV. It warns when the structure was last optimized with a force field, whose bond lengths do not suit HOMA.
 
-> [!WARNING]
-> **Upgrade to v0.1.7 if you used v0.1.6 or earlier.** With the labels off, the table and both CSV files kept the old values after atoms were moved: export them again if you edited the structure that way. The "Aromatic" column could say "no" for structures optimized with MMFF (azulene, 2-pyridone).
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_homa_analyzer`](https://github.com/HiroYokoyama/moleditpy_homa_analyzer) |

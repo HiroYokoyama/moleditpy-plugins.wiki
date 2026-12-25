@@ -2,9 +2,6 @@
 
 **Atom Index Mapper** renumbers the molecule loaded in MoleditPy into the atom order of another structure file, for NEB or IRC calculations whose two endpoints must share one atom order. Reactant and product optimised separately almost never do: atom 7 in one file is atom 12 in the other. The plugin works out which atom is which through the bonds the two structures share, so every bond the reaction leaves alone is kept, superimposes the result onto the reference, and animates the path between the two in the 3D view.
 
-> [!WARNING]
-> **Upgrade to v0.3.1 if you used v0.3.0 or earlier.** The badge "Order matched" compared only the elements, so two files with the same elements but different atoms at equal numbers looked matched. Build a path again if you made it from such files without pressing **Match Indices**. A renumbering also left the saved constraints on the old atom numbers: check them in the Constrained Optimization dialog.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_atom_index_mapper`](https://github.com/HiroYokoyama/moleditpy_atom_index_mapper) |

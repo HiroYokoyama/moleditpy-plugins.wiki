@@ -2,9 +2,6 @@
 
 **Psi4 Input Generator** は、MoleditPy の 3D 分子構造からオープンソース量子化学パッケージ [Psi4](https://psicode.org/) の入力ファイル（`.in`）を作成するプラグインです。主要な計算タスク、密度汎関数、高精度電子相関手法、基底関数設定の直感的な構成を支援します。
 
-> [!WARNING]
-> **v2026.11.14 以前をお使いの方は v2026.12.24 へ更新してください。** プリセットに保存した参照状態（ROHF など）が、ダイアログを開いたときや設定を変えたときに UHF へ戻っていました。該当する入力の `reference` の行を確認してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Psi4_Input_Generator`) |

@@ -2,11 +2,6 @@
 
 **CFOUR Input Generator** は、MoleditPy で開いている分子から [CFOUR](https://www.cfour.de/) の入力（`ZMAT`）を書き出し、入力全体をプレビューします。[Job Manager](./Plugin-Job-Manager-JP) があれば **Submit to Cluster...** で保存したファイルを渡せます。
 
-> [!WARNING]
-> **v0.1.3 以前をお使いの方は v0.2.0 へ更新してください。** 以前のバージョンは、XYZ Editor のゴースト原子（`H:`、`H-Bq`、`Bq`）を、警告なしに核と電子を持つ実在の原子として書き出していました。その方法で行ったカウンターポイズ計算と NICS 計算はやり直してください。
->
-> **v0.1.2 以前をお使いの方は v0.1.3 へ更新してください。** 以前のバージョンでは、分子を編集する間に開いたままのウィンドウは古い構造を保存し、「No molecule is loaded」と表示されたウィンドウは水分子を保存できました。該当する入力の原子を確認してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_cfour_input_generator`](https://github.com/HiroYokoyama/moleditpy_cfour_input_generator) |

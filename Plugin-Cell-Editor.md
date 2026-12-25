@@ -2,11 +2,6 @@
 
 **Cell Editor** edits the current molecule as a crystal: unit-cell parameters, space-group symmetry, symmetry operations and elements, and direct dragging of atoms in MoleditPy's own 3D view. It is a MoleditPy port of CelleditPy. The generated full cell becomes the host's current molecule, with the cell recorded in the `moleditpy_cell` property, so the other cell-aware plugins (the periodic input generators, the Large System Viewer, the MD tools) pick it up.
 
-> [!WARNING]
-> **Upgrade to v0.5.7 if you used v0.5.6 or earlier.** Earlier versions could change a structure without a message: POSCAR files with a negative scale and Cartesian positions or with three scale factors, extended XYZ files with another column order, and CIF labels such as `HO1` or `CD1` without a type symbol were read wrongly; **Set Vacuum** tore a layer that crosses the cell boundary; left-handed cells and supercell matrices with a negative determinant gave the mirror image; and editing atoms or bonds removed charges, isotopes and aromatic bonds. Load such files again and redo what was exported.
->
-> **Upgrade to v0.5.6 if you used v0.5.5 or earlier.** Earlier versions could show and export wrong crystals without an error: CIF files in a non-standard setting such as `P 21/n` were expanded with the operations of the standard one, atoms on special positions written with rounded coordinates (0.3333, 0.6667) were tripled, and opening the panel again put the editor's old structure over a molecule changed in MoleditPy. Load such files again and redo what was exported from them.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_cell_editor`](https://github.com/HiroYokoyama/moleditpy_cell_editor) |

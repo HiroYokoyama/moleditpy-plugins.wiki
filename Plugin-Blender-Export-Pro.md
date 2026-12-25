@@ -2,11 +2,6 @@
 
 **Blender Export Pro** generates stylized, artistically deformed 3D scenes for [Blender](https://www.blender.org/) by writing standalone Blender Python (`bpy`) scripts, supported by 36 bundled presets and a real-time live preview style within MoleditPy.
 
-> [!WARNING]
-> **Upgrade to v2.0.3 if you used v2.0.2 or earlier.** Export these again: `.glb` and `.usda` models with a metallic, glass or glowing material (the material was missing) and scripts, whose colors were too pale; scripts of selected atoms with index labels (the numbers were wrong); and exports made after atoms were deleted while sizes, colors or hiding were set for single atoms, bonds or rings. Distances and angles measured in the styled preview after an optimization used the old coordinates. Pictures look different from before: colors are stronger, and the light grows with the size of the molecule.
->
-> **Upgrade to v2.0.2 if you used v2.0.1 or earlier.** Earlier versions wrote double, triple and aromatic bonds as single ones in `.glb` and `.usda` files, dropped or spread per-atom colors in the Blender script, and could overwrite a project's stored style with the values of the previous one when the panel had been open. Export such models and scripts again; an overwritten style has to be set and saved again.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_blender-export-pro`](https://github.com/HiroYokoyama/moleditpy_blender-export-pro) |

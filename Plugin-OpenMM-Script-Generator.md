@@ -2,11 +2,6 @@
 
 **OpenMM Script Generator** writes a self-contained OpenMM run script, a PDB with the periodic box, and an OpenMM ForceField XML for your own molecules, with a live preview of every file before you save. OpenMM is never a dependency of the plugin; it is needed only to run the script.
 
-> [!WARNING]
-> **Upgrade to v0.2.5 if you used v0.2.4 or earlier.** Earlier versions could write wrong systems without a message: molecules cut at the box faces were written cut, although OpenMM does not join them again, and a moleditpy-mdff file made for an isomer was accepted, so bonds and charges came from the wrong molecule. Write such files again and repeat the runs.
->
-> **Upgrade to v0.2.3 if you used v0.2.2 or earlier.** Atoms moved in the 3D view while the dialog was open could be saved with the coordinates of the last preview. Write such files again. A crystal of which only the asymmetric unit could be read, vacancies, partial occupancies and deuterium are now reported too.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_openmm_script_generator`](https://github.com/HiroYokoyama/moleditpy_openmm_script_generator) |

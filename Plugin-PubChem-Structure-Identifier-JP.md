@@ -2,9 +2,6 @@
 
 **PubChem Structure Identifier** は、MoleditPyで現在開いている分子から標準InChIKeyをローカル計算し、[PubChem REST API](https://pubchem.ncbi.nlm.nih.gov/) を照会して慣用名、IUPAC組織名、分子式、精密分子量などの基本物性を取得・同定するプラグインです。
 
-> [!WARNING]
-> **v2026.10.19 以前をお使いの方は v2026.12.24 へ更新してください。** 2D で編集した後に 3D 変換をやり直していないと、編集前の化合物を同定していました。今は、どの構造を使ったかを結果に表示します。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) に同梱 (`plugins/PubChem_Structure_Identifier`) |

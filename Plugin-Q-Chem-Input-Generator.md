@@ -2,13 +2,6 @@
 
 **Q-Chem Input Generator** writes [Q-Chem](https://www.q-chem.com/) input files from the molecule open in MoleditPy, with a live preview of the complete input.
 
-> [!WARNING]
-> **Upgrade to v0.1.4 if you used v0.1.3 or earlier.** Earlier versions wrote the ghost atoms of the XYZ Editor (`H:`, `H-Bq`, `Bq`) as real atoms with nucleus and electrons, without a warning. Redo counterpoise and NICS calculations made that way.
->
-> **Upgrade to v0.1.3 if you used v0.1.2 or earlier.** In earlier versions, TDDFT in PCM had no optical dielectric constant, EOM-CC and ADC inputs of open-shell molecules asked for `EE_SINGLETS`, and correlated energies were calculated with a frozen core without saying so. Redo TDDFT in PCM and open-shell EOM-CC or ADC, and check energies that were meant to be all-electron.
->
-> **Upgrade to v0.1.2 if you used v0.1.1 or earlier.** Earlier versions wrote wrong inputs without an error: after the first use in a session the window kept writing the first molecule, and iodine, Pd, Pt, Au and other heavy elements got a def2 or LANL2DZ basis without its effective core potential (ECP). Check the atom list of every input made after the first one in a session, and redo def2 inputs with Rb to Rn and LANL2DZ inputs with Na or heavier elements that have no `ECP` line.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_qchem_input_generator`](https://github.com/HiroYokoyama/moleditpy_qchem_input_generator) |

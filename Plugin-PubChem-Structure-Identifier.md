@@ -2,9 +2,6 @@
 
 **PubChem Structure Identifier** identifies the currently open molecule by computing its standard InChIKey and querying the [PubChem REST API](https://pubchem.ncbi.nlm.nih.gov/) to retrieve common names, IUPAC names, molecular formulas, and molecular weights.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.10.19 or earlier.** After a 2D edit without a new 3D conversion, the old compound was identified. The result window now shows which structure was used.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/PubChem_Structure_Identifier`) |

@@ -2,11 +2,6 @@
 
 **MD System Builder** builds periodic systems for molecular dynamics: prepare a protein from a PDB file, set the cell, pack molecules into it, solvate with water and ions, and edit the cell. It is the first of the plugins that take a drawn molecule or a PDB file to ready-to-run GROMACS, LAMMPS or OpenMM input inside MoleditPy, and it needs nothing beyond MoleditPy itself.
 
-> [!WARNING]
-> **Upgrade to v0.3.8 if you used v0.3.7 or earlier.** Earlier versions could build wrong systems without a message: Supercell, Set cell, Solvate and Pack tore molecules that **Wrap atoms** had cut at the cell boundary, Prepare Protein put charged chain ends next to a modified residue such as MSE, ions from a PDB file counted as neutral when counter-ions were added, and a solute larger than its box was accepted. Build such systems again.
->
-> **Upgrade to v0.3.7 if you used v0.3.6 or earlier.** **Solvate** with a molecule other than water gave clearly less than the requested density in earlier versions, without a warning (58 % for methanol in a 30 Å box). Rebuild such boxes, unless they went through NPT until the density was steady.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_md_system_builder`](https://github.com/HiroYokoyama/moleditpy_md_system_builder) |

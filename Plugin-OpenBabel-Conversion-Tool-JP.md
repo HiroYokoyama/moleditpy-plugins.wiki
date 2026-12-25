@@ -2,9 +2,6 @@
 
 **OpenBabel Conversion Tool** は、[OpenBabel](http://openbabel.org/) (`pybel`) を利用して MoleditPy の対応ファイルフォーマットを大幅に拡張し、100種類以上の化学ファイル形式のドラッグ＆ドロップ読み込みおよび相互エクスポートを可能にするプラグインです。
 
-> [!WARNING]
-> **v2026.11.03 以前をお使いの方は v2026.12.24 へ更新してください。** SMILES、InChI、水素のない 2D 図面を、平面のまま、または全原子が 1 点に重なったまま、水素なしで 3D 構造として読み込んでいました。このようなファイルから作った入力は、原子の数を確認してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_openbabel_converter`](https://github.com/HiroYokoyama/moleditpy_openbabel_converter) |

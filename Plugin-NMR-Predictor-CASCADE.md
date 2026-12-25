@@ -4,11 +4,6 @@
 
 > **This plugin sends the structure to an external server.** The molecule is sent as a SMILES string to the CASCADE web server (`nova.chem.colostate.edu`). Every prediction shows the exact SMILES and the server, and nothing is sent until you press **Send & Predict**. Do not use it for structures that must stay confidential. An internet connection is required.
 
-> [!WARNING]
-> **Upgrade to v2.0.6 if you used v2.0.5 or earlier.** In molecules whose two halves differ only in E/Z or R/S, such as (2E,5Z)-2,5-heptadiene, the shifts of the two halves could change places. Ring protons with ortho and meta partners (o-xylene, phthalates, naphthalene, furan) were shown as one averaged triplet instead of a dd, and the =CH2 of symmetric alkenes such as isobutene as a doublet instead of a singlet. Predict such compounds again.
->
-> **Upgrade to v2.0.5 if you used v2.0.4 or earlier.** With averaging on (the default), earlier versions gave the two methyls of (CH3)2C=CHR one common shift, although they are not equivalent (17.3 and 25.7 ppm in 2-methyl-2-butene became about 21.5 ppm). Dimethylamides were affected too. Repeat such predictions.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_nmr_predictor_cascade`](https://github.com/HiroYokoyama/moleditpy_nmr_predictor_cascade) (screenshots in its README) |

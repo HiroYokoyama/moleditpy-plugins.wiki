@@ -2,11 +2,6 @@
 
 **Paste from ChemDraw** enables direct copying and pasting of chemical structures from PerkinElmer ChemDraw directly into MoleditPy via the system clipboard using native ChemDraw clipboard formats (`MDLCT` / `MDLSK`).
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.12.23 or earlier.** Radicals were lost, and some charges could be skipped. Check pasted radicals and molecules with several charges.
->
-> **Upgrade to v2026.12.23 if you used v2026.10.19 or earlier.** In earlier versions two or more charges could land on the wrong atoms when the clipboard text had no line breaks (nitrobenzene became N(+1) O(+1)). Check the charges of pasted nitro compounds, zwitterions and salts.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Paste_from_ChemDraw`) |

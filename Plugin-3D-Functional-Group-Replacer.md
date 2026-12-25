@@ -2,9 +2,6 @@
 
 **3D Functional Group Replacer** is an interactive 3D molecular editing plugin that allows substituting any selected atom (such as a hydrogen or terminal group) with common functional groups in 3D space with automatic bond alignment and constrained force-field relaxation.
 
-> [!WARNING]
-> **Upgrade to v2.1.3 if you used v2.1.2 or earlier.** In structures whose bonds come from distances (metal complexes from XYZ, "Skip chemistry"), a replacement also added hydrogens to other atoms: a phenyl ligand became a cyclohexyl. Check the number of atoms of metal complexes edited with an earlier version.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_3d_functional_group_replacer`](https://github.com/HiroYokoyama/moleditpy_3d_functional_group_replacer) |

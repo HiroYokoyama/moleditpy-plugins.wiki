@@ -5,9 +5,6 @@
 > [!NOTE]
 > **ReShiki は別の作者による独立したアプリケーションです。** 開発者は Ameyanagi 氏で（[reshiki.com](https://reshiki.com/)、ソースは [Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki)）、ライセンスは MIT OR Apache-2.0 です。本プラグインは ReShiki の一部ではなく、ReShiki のファイル形式とクリップボード形式を読み取るだけで、ReShiki のコードは一切含みません。インポーターの不具合は ReShiki ではなく、本プラグインのリポジトリへ報告してください。
 
-> [!WARNING]
-> **v0.5.1 以前をお使いの方は v0.5.2 へ更新してください。** 以前のバージョンでは、Haworth 投影式や Fischer 投影式で描いた糖の立体中心が、メッセージなしで失われ、3D 変換で任意のジアステレオマーができていました。読み込み直し、3D 構造と計算をやり直してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_reshiki_importer`](https://github.com/HiroYokoyama/moleditpy_reshiki_importer) |

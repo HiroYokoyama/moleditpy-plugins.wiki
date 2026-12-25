@@ -2,9 +2,6 @@
 
 **Complex Molecule Untangler** uses a stochastic Monte Carlo algorithm to resolve severe steric clashes, atomic overlaps, and collapsed coordinate topologies in highly congested or poorly initialized 3D molecular structures.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.10.19 or earlier.** Amide and ester bonds were rotated too, so cis and trans could be swapped. Check them in untangled structures. If the molecule was changed during a run, the result replaced the new one.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Complex_Molecule_Untangler`) |

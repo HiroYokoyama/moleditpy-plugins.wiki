@@ -1,24 +1,5 @@
 # Plugin: PySCF Calculator
 
-> [!WARNING]
-> **Upgrade to v5.1.5 if you used v5.1.4 or earlier.** Save your project before you update. Version 5.1.4 and earlier had silent bugs ("Wrong results"):
-> - **Free energy of symmetric molecules**: the rotational symmetry number was too low for rounded or slightly imperfect geometries (3 instead of 12 for CH₄), and G was off by 0.7 to 1.9 kcal/mol in the cases tested. The log and the thermochemistry table show the number used.
-> - **Enable Symmetry**: a geometry that was not stationary could be called "consistent with a minimum".
-> - **Relaxed scans**: the final energy of a point could belong to another SCF solution than its geometry.
-> - **Frequency and scan viewers**: Run could use the geometry from before an edit, saving a project during an animation stored the displaced structure, and the scan viewer could replace a molecule opened since.
-> - **A convergence tolerance that is not a number** (`10^-10`) was replaced by the default without a message.
-> - **Reloading plugins** emptied the project's PySCF settings and result history.
->
-> **Upgrade to v5.1.4 if you used v5.1.3 or earlier.** Version 5.1.3 and earlier had silent calculation bugs ("Wrong results"):
-> - **Linear molecules that were not exactly straight** were analysed as non-linear: one bending vibration was missing, and ZPE, entropy, H and G were wrong (N₂O: G by 1.6 kcal/mol). Redo frequency results of linear molecules that list 3N−6 modes instead of 3N−5.
-> - **Linear molecules with Enable Symmetry and the numerical Hessian** got bending vibrations near zero or imaginary. Solvated frequencies need the numerical Hessian, so they are affected too.
-> - **Solvated TDDFT** used water's optical dielectric constant for every solvent; excitation energies were off by up to about 40 meV in toluene.
-> - **After an optimization, the final SCF** could end on another electronic state than the one optimized (seen for singlet O₂ with UHF, not for closed-shell molecules).
->
-> **Upgrade to v5.1.0 if you used v5.0.3 or earlier.** Earlier versions had silent calculation bugs ("Wrong results"): `def2`, `ma-def2`, and `LANL2` basis sets ran without their effective core potentials (giving meaningless energies and geometries on heavy atoms from Rb onward), and unconverged geometry optimizations were reported as converged. Versions up to 5.0.4 also had several display issues in the results window (fixed in 5.1.0). Jobs with heavy atoms using those basis sets, or optimizations that hit the step limit, should be recomputed with **v5.1.0**.
->
-> **Upgrade to v5.1.2 if you used v5.1.1 or earlier** and either of the following applies. With an isotope label (D, ¹³C, ...) and an ECP basis (`def2-*` from Rb, `ma-def2-*`, `lanl2dz`), every unlabeled atom that carries an ECP got the mass of another element in frequencies and thermochemistry (lanl2dz Cl got nitrogen's mass, def2 I manganese's); frequency jobs that combined both should be redone. And running a job while the frequency viewer showed a mode, or played its animation, submitted the displaced geometry; **Run** now closes the viewer first and puts the editor's structure back.
-
 **PySCF Calculator** runs real quantum-chemistry calculations directly inside MoleditPy, using [PySCF](https://pyscf.org/) as the backend: single-point energies, geometry optimization, transition-state search, frequency analysis, TD-DFT, and rigid/relaxed potential-energy surface scans — plus an interactive 3D viewer for the resulting molecular orbitals, density, and electrostatic potential.
 
 | | |

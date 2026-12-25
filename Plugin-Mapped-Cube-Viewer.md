@@ -2,9 +2,6 @@
 
 **Mapped Cube Viewer** maps scalar property data from one Gaussian Cube file (such as Electrostatic Potential, ESP) onto the 3D geometric isosurface generated from a second Cube file (such as Total Electron Density), producing classic ESP-mapped molecular surface plots.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.10.31 or earlier.** Two cubes of different molecules or positions were accepted without a message, and a file with several orbitals always showed the first one. Check such pictures.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Mapped_Cube_Viewer`) |

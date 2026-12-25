@@ -2,13 +2,6 @@
 
 **OpenMolcas Input Generator** writes one [OpenMolcas](https://gitlab.com/Molcas/OpenMolcas) `.input` file from the molecule in the editor, with a live preview before you save. Settings are remembered with the project.
 
-> [!WARNING]
-> **Upgrade to v0.1.5 if you used v0.1.4 or earlier.** Earlier versions wrote the ghost atoms of the XYZ Editor (`H:`, `H-Bq`, `Bq`) as real atoms with nucleus and electrons, without a warning. Redo counterpoise and NICS calculations made that way.
->
-> **Upgrade to v0.1.4 if you used v0.1.3 or earlier.** In earlier versions, MP2 with 0 frozen orbitals still had a frozen core; a window left open while the molecule was edited saved the old structure; and on the command line an XYZ file whose atom count did not match was read wrongly. HF and RASSCF frequencies in a PCM solvent are wrong in OpenMolcas itself (seen with 23.10) and are refused now. Check or redo such results.
->
-> **Upgrade to v0.1.3 if you used v0.1.2 or earlier.** OpenMolcas could not read the inputs of earlier versions, because the comment line after the atom count was missing. If you added that line by hand, check the charge and multiplicity of ions and open shells (they came from the last settings, not from the molecule), all open-shell MP2 results, and optimizations or frequencies with more than one CI root (they followed the highest root).
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_openmolcas_input_generator`](https://github.com/HiroYokoyama/moleditpy_openmolcas_input_generator) |

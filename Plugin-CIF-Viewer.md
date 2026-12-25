@@ -2,11 +2,6 @@
 
 **CIF Viewer** is a visualization-only crystal-structure viewer for `.cif` files: unit-cell and supercell rendering, thermal-ellipsoid display, and disorder-aware bonding, built on [pymatgen](https://pymatgen.org/) for parsing (falling back to a built-in parser if pymatgen is unavailable).
 
-> [!WARNING]
-> **Upgrade to v2.1.6 if you used v2.1.5 or earlier.** Redo the following: Bragg-peak CSV files of hexagonal cells (the l index was wrong); packing exports, powder patterns and periodic inputs from CIFs that write special positions with three digits (0.333), where atoms were doubled; exports and patterns of a single disorder part that shares atoms with another one; **Whole Molecule** exports of disordered structures (all occupancies were 1); and anything from CIFs without type symbols that have labels such as `HO1`, `CD1` or `CA1`, with `.` or `?` as coordinates, or with unreadable symmetry rows.
->
-> **Upgrade to v2.1.5 if you used v2.1.4 or earlier.** Earlier versions could be wrong without an error: **Whole Molecule** (the default view) gave half a molecule for molecules on an inversion centre in groups such as `P 21/c` or `P 21/n`, and could misplace symmetry copies in groups with two origin choices; and the export of the Packing view wrote only the majority element of a mixed site (Fe0.6Ni0.4 became Fe 0.6). Take over or export such structures again.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_cif_viewer`](https://github.com/HiroYokoyama/moleditpy_cif_viewer) |

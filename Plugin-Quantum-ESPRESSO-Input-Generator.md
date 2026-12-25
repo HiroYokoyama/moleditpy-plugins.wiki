@@ -2,23 +2,6 @@
 
 **Quantum ESPRESSO Input Generator** generates input files for the **pw.x** program of the [Quantum ESPRESSO](https://www.quantum-espresso.org/) suite from molecules or crystal structures, featuring live input file preview, automatic pseudopotential filename resolution, and comprehensive calculation controls.
 
-> [!WARNING]
-> **Upgrade to v0.17.7 if you used v0.17.6 or earlier.** Redo `vc-relax` and `vc-md` of slabs and 2D materials made without a typed `cell_dofree` (the vacuum could shrink), and noncollinear band workflows with 18 or more electrons and no typed `nbnd` (too few bands). Check inputs of ions and radicals written without **Read the charge from the molecule**, UPF names chosen from a folder with several files per element, and thresholds that were not plain numbers (the default was used silently).
->
-> **Upgrade to v0.17.6 if you ran a phonon workflow of an insulator or a molecule with smearing.** ph.x then treats the system as a metal: Born charges, IR intensities (written as 0) and the LO-TO splitting are missing, and earlier versions did not say so. Repeat such runs with `occupations = fixed`.
->
-> **Upgrade to v0.17.5 if you used v0.17.4 or earlier.** Earlier versions could write wrong inputs without an error:
-> - **A molecule changed while the dialog was open** (atoms moved in the 3D view) was written with its old geometry.
-> - **Automatic charge**: a supercell got the charge of one copy, or none once it was shown in 3D.
-> - **CIF files**: magnetic ones were read as the asymmetric unit only, labels such as `HO1` or `CD1` without a type symbol were read as holmium or cadmium, and rows that could not be read were skipped.
-> - **A crystal shown in the 3D view** became a cluster in a vacuum box when the generator was opened again.
-> - **Reduce to the primitive cell** removed real distortions of up to 0.1 Å.
-> - **`assume_isolated = 'esm'`** had no effect, because pw.x runs without ESM unless `esm_bc` is set. `esm_bc = 'bc1'` is written now.
-> 
-> Generate such inputs again.
->
-> Versions before 0.17.4 read ICSD CIF files wrongly without any error. ICSD writes 0 as `.`, and those sites were dropped, so every atom at the origin or on a coordinate plane disappeared (KMnF3 came out as a lone K). A site labelled `Wat` was read as tungsten instead of oxygen. If you built an input from an ICSD CIF with an older version, load the CIF again in 0.17.4 or later and regenerate the input. Also before 0.17.4, `md` and `vc-md` inputs for a symmetric crystal stopped at the second step in pw.x (`checkallsym`); they now write `nosym = .true.`.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_quantum_espresso_input_generator`](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_input_generator) |

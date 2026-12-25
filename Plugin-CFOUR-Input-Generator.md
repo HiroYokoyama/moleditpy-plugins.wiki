@@ -2,11 +2,6 @@
 
 **CFOUR Input Generator** writes [CFOUR](https://www.cfour.de/) input (`ZMAT`) from the molecule open in MoleditPy, with a live preview of the complete input. **Submit to Cluster...** hands the saved file to [Job Manager](./Plugin-Job-Manager) when it is installed.
 
-> [!WARNING]
-> **Upgrade to v0.2.0 if you used v0.1.3 or earlier.** Earlier versions wrote the ghost atoms of the XYZ Editor (`H:`, `H-Bq`, `Bq`) as real atoms with nucleus and electrons, without a warning. Redo counterpoise and NICS calculations made that way.
->
-> **Upgrade to v0.1.3 if you used v0.1.2 or earlier.** In earlier versions, a window left open while the molecule was edited saved the old structure, and one that showed "No molecule is loaded" could save a water molecule. Check the atoms of such inputs.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_cfour_input_generator`](https://github.com/HiroYokoyama/moleditpy_cfour_input_generator) |

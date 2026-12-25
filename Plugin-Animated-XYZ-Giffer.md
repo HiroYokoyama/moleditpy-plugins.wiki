@@ -2,9 +2,6 @@
 
 **Animated XYZ Giffer** provides multi-frame trajectory playback and animated GIF export for multi-structure XYZ files (such as molecular dynamics simulations, IRC paths, or conformational relaxation trajectories).
 
-> [!WARNING]
-> **Upgrade to v2026.12.23 if you used v2026.10.31 or earlier.** Earlier versions drew atoms with labels such as `CL`, `FE`, `C1` or `6` as carbon without a message, and could give ions wrong bonds and formal charges. The wrong molecule was also put in the main window. Make GIFs and structures from such files again.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Animated_XYZ_Giffer`) |

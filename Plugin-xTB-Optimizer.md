@@ -2,9 +2,6 @@
 
 **xTB Optimizer** performs quantum semi-empirical geometry optimizations using Grimme's extended tight-binding (xTB) methods (GFN2-xTB and GFN1-xTB) via the Python `tblite` library and ASE, executed asynchronously on a background thread.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.10.19 or earlier.** A run that reached the step limit without converging was announced as "Optimization complete". Optimize again any structure whose run used all the steps.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/XTB_Optimizer`) |

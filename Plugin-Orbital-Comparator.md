@@ -2,9 +2,6 @@
 
 **Orbital Comparator** loads and compares up to four Gaussian Cube (`.cube`, `.cub`) files concurrently in MoleditPy's 3D viewport, providing independent color, isovalue, opacity, and visibility controls for multi-orbital or multi-state comparisons.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.11.05 or earlier.** A file with several orbitals always showed the first one. After **Cancel** at the unsaved-changes question, or **File > New**, orbitals could be drawn over another molecule. Check such pictures.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Orbital_Comparator`) |

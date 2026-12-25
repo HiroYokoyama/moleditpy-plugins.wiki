@@ -2,9 +2,6 @@
 
 **Mapped Cube Viewer** は、第1の Gaussian Cube ファイル（電子密度など）から生成した 3D 等値面上に、第2の Cube ファイル（静電ポテンシャルなど）のスカラー値を補間マッピングし、計算化学で広く用いられる「ESP マップ電子密度曲面（MEP サーフェス）」を生成・可視化するプラグインです。
 
-> [!WARNING]
-> **v2026.10.31 以前をお使いの方は v2026.12.24 へ更新してください。** 分子や位置が異なる 2 つの cube をメッセージなしで受け付けていました。軌道が複数入ったファイルでは、常に最初の軌道を表示していました。該当する図を確認してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Mapped_Cube_Viewer`) |

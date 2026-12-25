@@ -2,9 +2,6 @@
 
 **Large System Viewer** handles large systems inside MoleditPy's own 3D view: proteins drawn as ribbons, solvated MD boxes of hundreds of thousands of atoms, and multi-frame PDB / GRO / XYZ / SDF trajectories with playback.
 
-> [!WARNING]
-> **Upgrade to v1.2.1 if you used v1.2.0 or earlier.** Earlier versions read some files wrongly without a message: in PDB trajectories with `CRYST1` before `MODEL` (GROMACS `trjconv`) each frame had the box of the next one, every alternate location was loaded as an extra atom, and Si, Fe, Cu, Pt, Al, Au and Ag in GRO files became S, F, C, P or no element. Load such files again. A project saved from a PDB file with alternate locations does not reconnect to its trajectory, because the number of atoms changed.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_large_system_viewer`](https://github.com/HiroYokoyama/moleditpy_large_system_viewer) |

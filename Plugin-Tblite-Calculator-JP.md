@@ -2,9 +2,6 @@
 
 **Tblite Calculator** は、[tblite](https://github.com/tblite/tblite) ライブラリで GFN-xTB の計算（一点計算、構造最適化、振動数、分子軌道の表示）を行います。既定の一点計算は原子を動かしません。構造最適化と振動数のモード（v0.2.0 から）には ASE が必要です。同じエンジンによる専用の最適化プラグインとして [xTB Optimizer](./Plugin-xTB-Optimizer-JP) もあります。
 
-> [!WARNING]
-> **v0.5.2 以前をお使いの方は v0.5.3 へ更新してください。** 振動の再生中や、別の結果を読み込んだ直後に保存したファイルやプロジェクトは、ずれた構造や混ざった構造を含むことがあります。確認して保存し直してください。直線分子で 3N-6 個のモードが出ている振動数は、計算し直してください。IP/EA のレポートには、実際に使った IPEA1-xTB ではなく、画面で選んでいた手法の名前が書かれていました。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_tblite_calculator`](https://github.com/HiroYokoyama/moleditpy_tblite_calculator) |

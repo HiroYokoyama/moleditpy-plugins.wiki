@@ -2,20 +2,6 @@
 
 **VASP Input Generator** writes `POSCAR`, `INCAR`, and `KPOINTS` files for Vienna Ab initio Simulation Package (VASP) calculations directly from a molecular structure or crystal geometry, complete with live previews and sanity checks.
 
-> [!WARNING]
-> **Upgrade to v0.14.2 if you used v0.14.1 or earlier.** Earlier versions could write wrong inputs without an error:
-> - **A molecule changed while the dialog was open** (atoms moved in the 3D view) was written with its old geometry.
-> - **Automatic charge**: a supercell got the charge of one copy, or none once it was shown in 3D.
-> - **CIF files**: magnetic ones were read as the asymmetric unit only, labels such as `HO1` or `CD1` without a type symbol were read as holmium or cadmium, and rows that could not be read were skipped.
-> - **A crystal shown in the 3D view** became a cluster in a vacuum box when the generator was opened again.
-> - **Reduce to the primitive cell** removed real distortions of up to 0.1 Å.
-> - **Workflows**: a step that did not converge fed the next one, and a workflow that was run again used the previous structure.
-> - **HSE06 with D3** had no damping parameters (VASP 5.4.4 then silently takes those of PBE), and the starting direction of dimer runs was not divided by the mass.
-> 
-> Generate such inputs again.
->
-> Versions before 0.14.1 read ICSD CIF files wrongly without any error. ICSD writes 0 as `.`, and those sites were dropped, so every atom at the origin or on a coordinate plane disappeared (KMnF3 came out as a lone K). A site labelled `Wat` was read as tungsten instead of oxygen. If you built an input from an ICSD CIF with an older version, load the CIF again in 0.14.1 or later and regenerate the input.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_vasp_input_generator`](https://github.com/HiroYokoyama/moleditpy_vasp_input_generator) |

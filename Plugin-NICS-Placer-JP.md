@@ -2,9 +2,6 @@
 
 **NICS Placer** は、3次元分子構造内の環構造を自動検出し、核独立化学シフト（NICS: Nucleus-Independent Chemical Shift）のゴースト原子プローブ（`Bq`）を最適位置に配置するプラグインです。標準的な NICS(0) / NICS(1)± の配置だけでなく、空間的な磁気遮蔽マップを作成するための 2D・3D プローブグリッド配置にも対応しています。
 
-> [!WARNING]
-> **v3.0.0 以前をお使いの方は v3.0.1 へ更新してください。** **Centre on molecular centre of mass**（既定）のとき、シクロファンやお椀型など平らでない分子では、環平面の 2D グリッドが環を通らず、「環の 1 Å 上」が 1 Å になっていませんでした。このようなグリッドは配置し直してください。平らな分子、ラボ座標の平面、3D ボックス、単独のプローブには影響しません。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_nics_placer`](https://github.com/HiroYokoyama/moleditpy_nics_placer) |

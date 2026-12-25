@@ -2,9 +2,6 @@
 
 **Cube File Viewer** visualizes 3D volumetric scalar datasets from Gaussian Cube files (`.cube`, `.cub`), rendering positive and negative isosurfaces for molecular orbitals, electron densities, electrostatic potentials, and spin densities directly in MoleditPy's 3D viewer.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.10.31 or earlier.** A file with several orbitals always showed the first one, without saying so. Check such pictures.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Cube_File_Viewer`) |

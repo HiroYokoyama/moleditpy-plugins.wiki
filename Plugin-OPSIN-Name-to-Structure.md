@@ -2,9 +2,6 @@
 
 **OPSIN Name to Structure** turns systematic IUPAC names into structures on your own computer and loads them into the 2D editor. Parsing is done by [OPSIN](https://github.com/dan2097/opsin), so there is no network call and no database lookup: it understands any name the nomenclature rules allow, including ones no database has ever indexed.
 
-> [!WARNING]
-> **Upgrade to v2.0.4 if you used v2.0.3 or earlier.** When OPSIN itself doubted a name (ambiguous, or with stereo it had to ignore), the Status column still said only `OK`. Convert short or incomplete names again and read the Status.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure) |

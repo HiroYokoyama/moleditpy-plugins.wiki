@@ -2,9 +2,6 @@
 
 **PySCF Input Generator** writes standalone, executable Python scripts for the [PySCF](https://pyscf.org/) (Python-based Simulations of Chemistry Framework) package from molecular geometries in MoleditPy, configuring Hartree-Fock, DFT, and post-HF electron correlation methods.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.11.14 or earlier.** The functional `lda` ran exchange only, without correlation: rerun those jobs. `6-31g*`, `6-31+g*` and `6-31++g**` now use the six Cartesian d functions they are defined with, which changes the energies; do not mix old and new ones. CCSD(T) energies were printed even when CCSD had not converged.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/PySCF_Input_Generator`) |

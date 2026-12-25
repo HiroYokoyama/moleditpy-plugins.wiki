@@ -2,11 +2,6 @@
 
 **Molpro Input Generator** は、エディタで開いている分子から [Molpro](https://www.molpro.net/) の入力ファイル（`.com`）を書き出します。Pro ではないほかの入力ジェネレーター（Psi4、NWChem、MOPAC）と同じ作りで、設定のグループ分け、分子から取る電荷と多重度、編集できるプレビュー、プリセット、**Save Input File...** があり、[Job Manager](./Plugin-Job-Manager-JP) があれば **Submit to Cluster...** も使えます。
 
-> [!WARNING]
-> **v0.1.3 以前をお使いの方は v0.1.4 へ更新してください。** 以前のバージョンは、XYZ Editor のゴースト原子（`H:`、`H-Bq`、`Bq`）を、警告なしに核と電子を持つ実在の原子として書き出していました。その方法で行ったカウンターポイズ計算と NICS 計算はやり直してください。
->
-> **v0.1.2 以前をお使いの方は v0.1.3 へ更新してください。** 以前のバージョンでは、`symmetry,nosym`（既定ではオン）を外して作った対称な分子の CASSCF・MRCI・EOM-CCSD の入力が、すべての軌道と状態を最初の既約表現に入れていました。該当する計算はやり直してください。また、分子を編集する間に開いたままのウィンドウは古い構造を保存していました。該当する入力を確認してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_molpro_input_generator`](https://github.com/HiroYokoyama/moleditpy_molpro_input_generator) |

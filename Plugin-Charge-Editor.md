@@ -2,9 +2,6 @@
 
 **Charge Editor** provides a dedicated table and 3D picker to assign per-atom formal charges and radical electron counts, automatically calculating net molecular charge and spin multiplicity for DFT and quantum chemical calculations.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.10.19 or earlier.** The edited charge did not reach the XYZ export, whose title kept the old `chrg` value. Export such files again.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Charge_Editor`) |

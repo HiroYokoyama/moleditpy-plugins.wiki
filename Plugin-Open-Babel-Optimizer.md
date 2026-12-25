@@ -2,9 +2,6 @@
 
 Optimize an existing 3D structure with MMFF94s, MMFF94, UFF, GAFF or Ghemical. The plugin preserves the atom list and connectivity; it does not perform the editor's ordinary conversion or Direct mode. GAFF and Ghemical refuse molecules with bonds or atoms they have no parameters for (1.0.2).
 
-> [!WARNING]
-> **Upgrade to v1.0.2 if you used v1.0.1 or earlier.** In earlier versions GAFF and Ghemical pulled bonds they have no parameters for to about 1.1 Å and reported success (Si-C in SiMe4 became 1.18 Å instead of 1.87 Å; imidazole, caffeine, thiophene and nitro compounds were affected too). Optimize such structures again with UFF or MMFF94.
-
 | | |
 | :--- | :--- |
 | Repository | [moleditpy_openbabel_optimizer](https://github.com/HiroYokoyama/moleditpy_openbabel_optimizer) |

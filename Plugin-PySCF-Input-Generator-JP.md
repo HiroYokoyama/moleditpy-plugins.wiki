@@ -2,9 +2,6 @@
 
 **PySCF Input Generator** は、MoleditPy の分子構造から量子化学計算フレームワーク [PySCF](https://pyscf.org/) 向けの自己完結型 Python 実行スクリプト（`.py`）を出力するプラグインです。Hartree-Fock、DFT、高精度電子相関手法（MP2, CCSD, CCSD(T)）の設定に対応しています。
 
-> [!WARNING]
-> **v2026.11.14 以前をお使いの方は v2026.12.24 へ更新してください。** 汎関数 `lda` は交換項だけで、相関項なしで計算していました。計算し直してください。`6-31g*`、`6-31+g*`、`6-31++g**` は、定義どおり 6 個のデカルト型 d 関数を使うようになり、エネルギーが変わります。以前の値と混ぜて比べないでください。CCSD が収束していなくても CCSD(T) エネルギーが表示されていました。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/PySCF_Input_Generator`) |

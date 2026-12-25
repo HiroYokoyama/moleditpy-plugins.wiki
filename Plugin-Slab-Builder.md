@@ -2,18 +2,6 @@
 
 **Slab Builder** cuts oriented surface slabs from 3D bulk crystal structures along arbitrary $(hkl)$ Miller indices and exports them as standard P1 CIF files, ready for periodic DFT calculations in VASP, Quantum ESPRESSO, or CP2K.
 
-> [!WARNING]
-> **Upgrade to v0.10.6 if you used v0.10.4 or earlier.** Earlier versions could cut wrong slabs without an error:
-> - **An atomic plane split between both faces**, with coordinates rounded in the file (1/3 written as 0.33333) or relaxed structures.
-> - **A bulk with missing atoms** (only the asymmetric unit read) was cut without a warning.
-> - **(hkil) in a cell that is not hexagonal** cut a different plane.
-> - **Save CIF and Copy CIF** wrote the previous crystal when the file had changed.
-> - **Reduce the bulk to its primitive cell** removed real distortions of up to 0.1 Å.
-> 
-> Check such slabs and cut them again. v0.10.5 lost the warning about missing atoms on the way to an input generator.
->
-> Versions before 0.10.4 read ICSD CIF files wrongly without any error. ICSD writes 0 as `.`, and those sites were dropped, so every atom at the origin or on a coordinate plane disappeared (KMnF3 came out as a lone K). A site labelled `Wat` was read as tungsten instead of oxygen. If you built an input from an ICSD CIF with an older version, load the CIF again in 0.10.4 or later and regenerate the input.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_slab_builder`](https://github.com/HiroYokoyama/moleditpy_slab_builder) |

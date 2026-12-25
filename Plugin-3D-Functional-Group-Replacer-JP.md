@@ -2,9 +2,6 @@
 
 **3D Functional Group Replacer** は、3Dビュー上で選択した任意の原子（水素原子や末端基など）を、結合配向の自動整列および親分子を固定した力場構造緩和（MMFF94 / UFF）を行いながら官能基へと置換できる対話型の3D分子編集プラグインです。
 
-> [!WARNING]
-> **v2.1.2 以前をお使いの方は v2.1.3 へ更新してください。** 結合を距離から決めた構造（XYZ から読んだ金属錯体、「Skip chemistry」）では、置換のときに他の原子にも水素が付き、フェニル配位子がシクロヘキシルになっていました。以前のバージョンで編集した金属錯体は、原子の数を確認してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_3d_functional_group_replacer`](https://github.com/HiroYokoyama/moleditpy_3d_functional_group_replacer) |

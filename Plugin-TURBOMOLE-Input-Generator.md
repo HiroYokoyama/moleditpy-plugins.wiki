@@ -2,11 +2,6 @@
 
 **TURBOMOLE Input Generator** writes the `coord` and `control` files that make up a [TURBOMOLE](https://www.turbomole.org/) job directory for the molecule in the editor, with a preview of both before you save.
 
-> [!WARNING]
-> **Upgrade to v0.1.4 if you used v0.1.3 or earlier.** In earlier versions, the commands shown for RI-MP2 and CC2 frequencies gave Hartree-Fock frequencies, open-shell TDDFT was written with the closed-shell keywords, and the ghost atoms of the XYZ Editor were written as real atoms. Redo such jobs.
->
-> **Upgrade to v0.1.3 if you used v0.1.2 or earlier.** Earlier versions gave wrong results without an error: jobs with a ricc2 model (RI-MP2, CC2, ADC(2), CCS, CIS, CIS(D)) used B3LYP orbitals by default, and the command shown for RI-MP2 and CC2 optimizations (plain `jobex`) optimized at the SCF level. Redo ricc2 jobs written with a DFT method, and optimizations run with plain `jobex`.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_turbomole_input_generator`](https://github.com/HiroYokoyama/moleditpy_turbomole_input_generator) |

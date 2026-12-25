@@ -2,11 +2,6 @@
 
 **TURBOMOLE Input Generator** は、エディタの分子から [TURBOMOLE](https://www.turbomole.org/) のジョブディレクトリを構成する `coord` と `control` を書き出します。保存前に両方をプレビューできます。
 
-> [!WARNING]
-> **v0.1.3 以前をお使いの方は v0.1.4 へ更新してください。** 以前のバージョンでは、RI-MP2 と CC2 の振動数で表示されるコマンドが Hartree-Fock の振動数を計算し、開殻の TDDFT は閉殻用のキーワードで書かれ、XYZ Editor のゴースト原子は実際の原子として書き出されていました。該当するジョブはやり直してください。
->
-> **v0.1.2 以前をお使いの方は v0.1.3 へ更新してください。** 以前のバージョンでは、エラーなしで誤った結果になっていました。ricc2 のモデル（RI-MP2、CC2、ADC(2)、CCS、CIS、CIS(D)）を使うジョブが既定で B3LYP の軌道を使うこと、RI-MP2 と CC2 の構造最適化で表示されるコマンド（オプションなしの `jobex`）が SCF レベルで最適化することです。DFT の手法のまま書いた ricc2 のジョブと、オプションなしの `jobex` で行った最適化はやり直してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_turbomole_input_generator`](https://github.com/HiroYokoyama/moleditpy_turbomole_input_generator) |

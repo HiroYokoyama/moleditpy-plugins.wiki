@@ -2,9 +2,6 @@
 
 **Large System Viewer** は、大きな系を MoleditPy 自身の 3D 表示で扱います。リボン表示のタンパク質、数十万原子の溶媒和した MD の箱、再生できる複数フレームの PDB / GRO / XYZ / SDF 軌跡です。
 
-> [!WARNING]
-> **v1.2.0 以前をお使いの方は v1.2.1 へ更新してください。** 以前のバージョンでは、一部のファイルをメッセージなしで誤って読んでいました。`MODEL` の前に `CRYST1` がある PDB の軌跡（GROMACS の `trjconv`）では各フレームに次のフレームの箱が付き、代替位置の原子はすべて余分な原子として読み込まれ、GRO ファイルの Si、Fe、Cu、Pt、Al、Au、Ag は S、F、C、P になるか、元素なしになっていました。該当するファイルは読み込み直してください。代替位置を含む PDB から保存したプロジェクトは、原子数が変わったため軌跡につながりません。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_large_system_viewer`](https://github.com/HiroYokoyama/moleditpy_large_system_viewer) |

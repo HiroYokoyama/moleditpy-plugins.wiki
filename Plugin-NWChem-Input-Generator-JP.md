@@ -2,9 +2,6 @@
 
 **NWChem Input Generator** は、MoleditPy の 3D 分子構造から高機能計算化学ソフトウェア [NWChem](https://nwchemgit.github.io/) の入力ファイル（`.nw`）を生成するプラグインです。DFT、HF/SCF、高精度電子相関計算、重元素擬ポテンシャルの注意喚起を提供します。
 
-> [!WARNING]
-> **v2026.11.14 以前をお使いの方は v2026.12.24 へ更新してください。** Rb 以降の元素を含む def2 のジョブには有効内殻ポテンシャルがなく、結果は誤りです。入力を作り直して計算し直してください。`6-311G**` は Psi4 や Gaussian と同じ球面調和型になりました。以前のエネルギーと混ぜて比べないでください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/NWChem_Input_Generator`) |

@@ -2,9 +2,6 @@
 
 **NWChem Input Generator** generates input files (`.nw`) for the high-performance computational chemistry software [NWChem](https://nwchemgit.github.io/) from 3D molecular structures in MoleditPy, supporting DFT, ab initio SCF, correlated methods, and heavy atom pseudopotential checks.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.11.14 or earlier.** def2 jobs with Rb or heavier elements had no effective core potential, so their results are wrong: write the input again and rerun it. `6-311G**` is now spherical, as in Psi4 and Gaussian; do not mix its old and new energies.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/NWChem_Input_Generator`) |

@@ -2,9 +2,6 @@
 
 **MD Trajectory Viewer** plays molecular dynamics trajectories in MoleditPy: GROMACS **XTC** and **TRR**, and CHARMM / NAMD / OpenMM **DCD**, shown with their **GRO** or **PDB** structure file in the [Large System Viewer](./Plugin-Large-System-Viewer). The readers are pure Python and numpy; neither GROMACS nor MDAnalysis is needed.
 
-> [!WARNING]
-> **Upgrade to v0.1.6 if you used v0.1.5 or earlier.** A trajectory could be shown with the elements and bonds of another system: the open structure was used whenever its number of atoms matched, even from another folder. Open such trajectories again.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_md_trajectory_viewer`](https://github.com/HiroYokoyama/moleditpy_md_trajectory_viewer) |

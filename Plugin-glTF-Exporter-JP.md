@@ -2,9 +2,6 @@
 
 **glTF Exporter** は、MoleditPy の 3D 表示を **glTF 2.0** モデルとして保存します。glTF は Blender、PowerPoint、Windows の 3D ビューアー、Web ビューアーなど多くの 3D ソフトが読めるオープンな形式です。画面の色・光沢・透明度を保ち、現在のカメラも書き込みます。
 
-> [!WARNING]
-> **v1.0.1 以前をお使いの方は v1.0.2 へ更新してください。** 以前のバージョンでは、カラーマップの付いた面（ESP マップ、NICS の平面やプローブ球など）が、メッセージなしで単色で書き出されていました。該当するシーンは書き出し直してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_gltf_exporter`](https://github.com/HiroYokoyama/moleditpy_gltf_exporter) |

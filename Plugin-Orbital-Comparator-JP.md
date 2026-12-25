@@ -2,9 +2,6 @@
 
 **Orbital Comparator** は、最大4つの Gaussian Cube ファイル（`.cube`, `.cub`）を同時に読み込み、独立した等値面閾値（アイソバリュー）、カラー、不透明度、表示／非表示を設定して MoleditPy の 3D ビューア内で重ね合わせ比較できるプラグインです。
 
-> [!WARNING]
-> **v2026.11.05 以前をお使いの方は v2026.12.24 へ更新してください。** 軌道が複数入ったファイルでは、常に最初の軌道を表示していました。未保存の確認で **Cancel** を押した後や **File > New** の後に、別の分子の上に軌道が描かれることもありました。該当する図を確認してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Orbital_Comparator`) |

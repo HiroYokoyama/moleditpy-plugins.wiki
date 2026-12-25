@@ -2,9 +2,6 @@
 
 **All-Trans Optimizer** は、アルキル鎖、脂肪族リンカー、直鎖ポリメチレン鎖を、力場によるエネルギー最小化計算を介さずに、幾何学的な全トランス（all-trans / ジグザグ平面配座）構造へと一瞬で直線化するプラグインです。
 
-> [!WARNING]
-> **v2026.10.19 以前をお使いの方は v2026.12.24 へ更新してください。** 枝分かれのある分子では、側鎖が主鎖に重なり、原子が重なることがありました。該当する構造を確認してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/All-Trans_Optimizer`) |

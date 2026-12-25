@@ -2,11 +2,6 @@
 
 **ADF Input Generator** writes AMS input files for the [ADF](https://www.scm.com/product/adf/) engine from the molecule open in MoleditPy, with a live preview of the complete input. It uses the AMS driver format required since AMS2020: a `Task` line, a `System` block with the atoms and total charge, and an `Engine ADF` block with the basis set and XC functional.
 
-> [!WARNING]
-> **Upgrade to v0.1.3 if you used v0.1.2 or earlier.** Earlier versions wrote the ghost atoms of the XYZ Editor as real atoms. Redo counterpoise calculations made that way. For HF and hybrid results with a frozen core, check whether all-electron basis sets were intended.
->
-> **Upgrade to v0.1.2 if you used v0.1.1 or earlier.** Earlier versions wrote every ion and radical as a neutral, closed-shell molecule unless charge and multiplicity were set by hand, and kept a frozen core with TPSS, TPSSh and SSB-D optimizations, for which the ADF manual does not allow one. Redo such inputs.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_adf_input_generator`](https://github.com/HiroYokoyama/moleditpy_adf_input_generator) |

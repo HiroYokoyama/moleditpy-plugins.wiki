@@ -5,9 +5,6 @@
 > [!NOTE]
 > **ReShiki is a separate application by another author.** It is developed by Ameyanagi ([reshiki.com](https://reshiki.com/), source at [Ameyanagi/ReShiki](https://github.com/Ameyanagi/ReShiki)) and licensed MIT OR Apache-2.0. This plugin is not part of ReShiki: it only reads ReShiki's file and clipboard formats and contains none of its code. Please report problems with the importer to the plugin's repository, not to ReShiki.
 
-> [!WARNING]
-> **Upgrade to v0.5.2 if you used v0.5.1 or earlier.** In earlier versions sugars drawn as Haworth or Fischer projections arrived without any stereocentre and without a message, so the 3D conversion built an arbitrary diastereomer. Import them again and redo their 3D structures and calculations.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_reshiki_importer`](https://github.com/HiroYokoyama/moleditpy_reshiki_importer) |

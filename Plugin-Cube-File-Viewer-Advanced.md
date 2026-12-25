@@ -2,9 +2,6 @@
 
 **Cube File Viewer Advanced** enhances volumetric Gaussian Cube file visualization with advanced post-processing effects, including Physically Based Rendering (PBR), Screen Space Ambient Occlusion (SSAO), depth peeling for transparent isosurfaces, and tone mapping.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.11.21 or earlier.** A file with several orbitals always showed the first one, without saying so. Check such pictures.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Cube_File_Viewer_Advanced`) |

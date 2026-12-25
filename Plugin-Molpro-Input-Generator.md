@@ -2,11 +2,6 @@
 
 **Molpro Input Generator** writes [Molpro](https://www.molpro.net/) input files (`.com`) for the molecule open in the editor. It follows the other non-Pro input generators (Psi4, NWChem, MOPAC): grouped settings, charge and multiplicity taken from the molecule, an editable preview, presets, **Save Input File...**, and **Submit to Cluster...** when [Job Manager](./Plugin-Job-Manager) is installed.
 
-> [!WARNING]
-> **Upgrade to v0.1.4 if you used v0.1.3 or earlier.** Earlier versions wrote the ghost atoms of the XYZ Editor (`H:`, `H-Bq`, `Bq`) as real atoms with nucleus and electrons, without a warning. Redo counterpoise and NICS calculations made that way.
->
-> **Upgrade to v0.1.3 if you used v0.1.2 or earlier.** In earlier versions, CASSCF, MRCI and EOM-CCSD inputs of symmetric molecules made with `symmetry,nosym` switched off (it is on by default) put all orbitals and states in the first irrep. Redo such runs. A window left open while the molecule was edited saved the old structure: check such inputs.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_molpro_input_generator`](https://github.com/HiroYokoyama/moleditpy_molpro_input_generator) |

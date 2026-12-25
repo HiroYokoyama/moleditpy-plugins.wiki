@@ -2,11 +2,6 @@
 
 **ADF Input Generator** は、MoleditPy で開いている分子から [ADF](https://www.scm.com/product/adf/) エンジン用の AMS 入力ファイルを書き出し、入力全体をプレビューします。AMS2020 から必要な AMS ドライバー形式を使い、`Task` 行、原子と全電荷の `System` ブロック、基底関数と XC 汎関数の `Engine ADF` ブロックを書きます。
 
-> [!WARNING]
-> **v0.1.2 以前をお使いの方は v0.1.3 へ更新してください。** 以前のバージョンでは、XYZ Editor のゴースト原子が実際の原子として書き出されていました。その入力による counterpoise 計算はやり直してください。凍結内殻を使った HF と混成汎関数の結果は、全電子基底のつもりではなかったか確認してください。
->
-> **v0.1.1 以前をお使いの方は v0.1.2 へ更新してください。** 以前のバージョンでは、電荷と多重度を手で設定しない限り、イオンやラジカルも中性の閉殻分子として書き出されていました。また、ADF のマニュアルが凍結内殻を認めていない TPSS、TPSSh、SSB-D の構造最適化で、凍結内殻が残っていました。該当する入力は作り直してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_adf_input_generator`](https://github.com/HiroYokoyama/moleditpy_adf_input_generator) |

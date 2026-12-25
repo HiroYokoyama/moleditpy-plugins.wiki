@@ -2,11 +2,6 @@
 
 **Reaction Energy Diagram** draws publication-quality reaction energy profiles in a window of its own. Collect the energies of the compounds as you open their calculations one after another, write each level as a sum of compounds, and export the figure as SVG, PDF, EPS, PNG or TIFF. Opening another file or **File ▸ New** in MoleditPy never clears the diagram, so values can be gathered across many output files.
 
-> [!WARNING]
-> **Upgrade to v0.3.4 if you used v0.3.3 or earlier.** Earlier versions could put wrong energies into a diagram without a message: output files with the same name in different folders became one compound with the energy of the last one, failed or unconverged calculations were read like good ones, and a barrier was measured from an earlier level when the level before the transition state had no energy. Check the values of such diagrams.
->
-> **Upgrade to v0.3.3 if you used v0.3.2 or earlier.** Earlier versions read the last SCF energy from every Gaussian and GAMESS file. For MP2, coupled-cluster, double-hybrid, ONIOM, G4 and CBS-QB3 jobs that is not the energy of the method, and barriers could be off by many kcal/mol. Stored diagrams keep their numbers: read such files again.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_energy_diagram`](https://github.com/HiroYokoyama/moleditpy_energy_diagram) |

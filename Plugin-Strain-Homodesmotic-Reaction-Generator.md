@@ -2,11 +2,6 @@
 
 **Strain Homodesmotic Reaction Generator** detects the local bonding environments of a strained or highly constrained molecule and proposes small reference molecules for a draft homodesmotic or isodesmic reaction, balanced by mixed-integer linear programming. The equation is a draft for computing strain energies with quantum-chemical energies; the report says what is balanced and what still needs review.
 
-> [!WARNING]
-> **Upgrade to v0.12.2 if you used v0.12.1 or earlier.** The formula in exported TXT and CSV files, SE = sum(E_products) − sum(E_reactants), gives the stabilization energy, not the strain energy: strain energies calculated with it have the wrong sign (the size is right). **Load Species** also added the reference beside the open molecule without asking: check that input files made this way hold only the reference.
->
-> **Upgrade to v0.12.1 if you used v0.12.0 or earlier.** Earlier versions called some reactions of conjugated molecules (cyclooctatetraene, 1,3-dienes, styrene, phenylacetylene) "Homodesmotic" although conjugation is lost in them, so their energy is not strain alone. Check the class of such reactions before you publish it. Equations and energies are unchanged.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_strain_homodesmotic_reaction_generator`](https://github.com/HiroYokoyama/moleditpy_strain_homodesmotic_reaction_generator) |

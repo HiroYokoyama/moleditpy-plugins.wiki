@@ -2,9 +2,6 @@
 
 **NICS Placer** detects rings in 3D molecular structures and calculates optimal positions for Nucleus-Independent Chemical Shift (NICS) ghost atom probes (`Bq`), supporting standard NICS(0)/NICS(1) placements as well as 2D and 3D probe grids for spatial magnetic shielding studies.
 
-> [!WARNING]
-> **Upgrade to v3.0.1 if you used v3.0.0 or earlier.** With **Centre on molecular centre of mass** (the default), a 2D ring-plane grid of a cyclophane, a bowl or another non-flat molecule did not go through the ring, so "1 Å above the ring" was not 1 Å. Place such grids again. Flat molecules, lab planes, 3D boxes and single probes are not affected.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_nics_placer`](https://github.com/HiroYokoyama/moleditpy_nics_placer) |

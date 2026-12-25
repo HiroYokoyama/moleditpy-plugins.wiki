@@ -2,9 +2,6 @@
 
 **OPSIN Name to Structure** は、IUPAC 系統名をお使いのコンピュータ上で構造に変換し、2Dエディタに読み込むプラグインです。解析は [OPSIN](https://github.com/dan2097/opsin) が行うため、ネットワーク通信もデータベース検索も発生しません。命名規則が許す名前であれば、どのデータベースにも収録されていない化合物名でも解釈できます。
 
-> [!WARNING]
-> **v2.0.3 以前をお使いの方は v2.0.4 へ更新してください。** OPSIN 自身が疑わしいとした名前（あいまいな名前、立体を無視した名前）でも、Status 列は `OK` だけでした。省略した名前や不完全な名前は、変換し直して Status を確認してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure) |

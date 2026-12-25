@@ -2,9 +2,6 @@
 
 **Cube File Viewer** は、Gaussian Cube 形式（`.cube`, `.cub`）の 3D スカラー空間グリッドデータを読み込み、分子軌道、電子密度、静電ポテンシャル、スピン密度などの等値面（アイソサーフェス）を MoleditPy の 3D ビューア内に直接レンダリングするプラグインです。
 
-> [!WARNING]
-> **v2026.10.31 以前をお使いの方は v2026.12.24 へ更新してください。** 軌道が複数入ったファイルでは、何も知らせずに常に最初の軌道を表示していました。該当する図を確認してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Cube_File_Viewer`) |

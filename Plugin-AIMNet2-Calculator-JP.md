@@ -2,9 +2,6 @@
 
 **AIMNet2 Calculator** は、[AIMNet2](https://github.com/isayevlab/aimnetcentral) を ASE 計算機経由で使う、機械学習ポテンシャルの計算プラグインです。有機分子について、DFT に近い精度（ωB97M-D3 / B97-3c）のエネルギーと力を、ノート PC の CPU でも動く速さで出します。
 
-> [!WARNING]
-> **v0.2.0 以前をお使いの方は v0.2.1 へ更新してください。** 既定のモデルによる閉殻の計算と、開殻の計算（自動で AIMNet2-NSE に切り替わります）を組み合わせた結合エネルギー・イオン化エネルギー・電子親和力は、別々のモデルの値を混ぜています。閉殻の分子も AIMNet2-NSE で計算してください。AIMNet2-rxn は学習していない元素も受け付けていましたが、今は H・C・N・O だけです。振動の再生中に保存したファイルやプロジェクトは、ずれた座標を含むことがあるので確認してください。直線分子で 3N-6 個のモードが出ている振動数は、計算し直してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_aimnet2_calculator`](https://github.com/HiroYokoyama/moleditpy_aimnet2_calculator) |

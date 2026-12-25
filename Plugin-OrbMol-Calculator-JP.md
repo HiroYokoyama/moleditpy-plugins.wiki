@@ -2,9 +2,6 @@
 
 **OrbMol Calculator** は、[OrbMol](https://github.com/orbital-materials/orb-models) を ASE 計算機経由で使う、機械学習ポテンシャルの計算プラグインです。金属錯体、イオン、開殻種を含む、ほぼすべての元素の分子について、DFT に近い精度（ωB97M-V/def2-TZVPD）のエネルギーと力を出します。
 
-> [!WARNING]
-> **v0.2.1 以前をお使いの方は v0.2.2 へ更新してください。** 同じセッションで前に使った精度へ戻すと、最後に読み込んだモデルの精度で計算されていました。振動の再生中に保存したファイルやプロジェクトは、ずれた座標を含むことがあるので確認してください。直線分子で 3N-6 個のモードが出ている振動数は、計算し直してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_orbmol_calculator`](https://github.com/HiroYokoyama/moleditpy_orbmol_calculator) |

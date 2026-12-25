@@ -2,9 +2,6 @@
 
 **All-Trans Optimizer** is a geometric conformation utility that straightens alkyl chains, aliphatic linkers, and unbranched polymethylene segments into their extended all-trans (zigzag) planar conformations without requiring force-field energy minimization.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.10.19 or earlier.** In branched molecules the side chains could be folded onto the main chain, with overlapping atoms. Check such structures.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/All-Trans_Optimizer`) |

@@ -2,11 +2,6 @@
 
 **Structural Updater** automatically detects when you modify the 2D molecular drawing and intelligently applies those changes to the existing 3D conformation without performing a full, destructive re-embedding.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.12.23 or earlier.** When stereochemistry and something else were changed in one **Apply 2D Changes to 3D**, the 3D structure could be the wrong isomer, and a new bond between existing atoms was not closed. Constraints kept their old atom numbers after atoms were deleted. Check such structures and optimizations.
->
-> **Upgrade to v2026.12.23 if you used v2026.10.27 or earlier.** In earlier versions, after an atom was deleted, the second **Apply 2D Changes to 3D** put atoms at their neighbours' positions. Convert such structures to 3D again.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Structural_Updater`) |

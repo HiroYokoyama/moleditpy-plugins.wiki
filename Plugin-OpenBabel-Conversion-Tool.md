@@ -2,9 +2,6 @@
 
 **OpenBabel Conversion Tool** extends MoleditPy with universal file format support powered by [OpenBabel](http://openbabel.org/) (`pybel`), enabling drag-and-drop loading and exporting across over 100 chemical formats.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.11.03 or earlier.** SMILES, InChI and 2D drawings without hydrogens were loaded as if they were 3D structures, flat or with all atoms at one point, and without the hydrogens. Compare the number of atoms in inputs made from such files.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_openbabel_converter`](https://github.com/HiroYokoyama/moleditpy_openbabel_converter) |

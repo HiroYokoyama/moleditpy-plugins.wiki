@@ -2,11 +2,6 @@
 
 **ORCA Input Generator Pro** is the full-featured successor to the bundled "ORCA Input Generator" plugins — a single dialog that builds a complete ORCA `.inp` file (route line, resources, coordinates, blocks, constraints/scans, and even a second `$new_job`) with a live preview, and can round-trip an existing `.inp` back into the dialog for editing.
 
-> [!WARNING]
-> **Upgrade to v4.4.4 if you used v4.4.3 or earlier.** Check these inputs and rerun the affected jobs: relativistic (ZORA, DKH, X2C) jobs with RIJCOSX had the fitting basis `Def2/J`, which is not made for them; FOD analyses with another functional than TPSS ran at the temperature for TPSS; choosing UKS in the Search tab wrote `BrokenSym 1,1`; and typing a method name could switch off TD-DFT or ALPB. A hand-written `%tddft` or constraints block could be read back differently.
->
-> **Upgrade to v4.4.3 if you used v4.4.2 or earlier.** Earlier versions could write an input that differs from what was set, without a message: a setting on the first line of a block was deleted (`%cpcm smd true` with more lines below was no longer an SMD job), a molecule changed while the dialog was open was saved with its old atoms and charge, a negative ONIOM total charge came back as 0 after reopening, and a solvent missing from the Keyword Builder's list got `CPCM(Water)` beside it. Check such inputs.
-
 | | |
 | :--- | :--- |
 | Repository | [`moleditpy_orca_input_generator_pro`](https://github.com/HiroYokoyama/moleditpy_orca_input_generator_pro) |

@@ -2,9 +2,6 @@
 
 **MD Trajectory Viewer** は、分子動力学の軌跡を MoleditPy で再生します。GROMACS の **XTC** と **TRR**、CHARMM / NAMD / OpenMM の **DCD** を、構造ファイル（**GRO** または **PDB**）と組み合わせて [Large System Viewer](./Plugin-Large-System-Viewer-JP) で表示します。読み込みは Python と numpy だけで行い、GROMACS も MDAnalysis も要りません。
 
-> [!WARNING]
-> **v0.1.5 以前をお使いの方は v0.1.6 へ更新してください。** 開いている構造の原子数が合えば、別のフォルダの構造でも使っていたため、軌跡が別の系の元素と結合で表示されることがありました。該当する軌跡は開き直してください。
-
 | | |
 | :--- | :--- |
 | リポジトリ | [`moleditpy_md_trajectory_viewer`](https://github.com/HiroYokoyama/moleditpy_md_trajectory_viewer) |

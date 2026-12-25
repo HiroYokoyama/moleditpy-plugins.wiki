@@ -5,9 +5,6 @@
 > [!NOTE]
 > This plugin predicts the intact **molecular ion peak** ($[M]^{+\bullet}$) and adduct isotopic clusters only ($[M+\mathrm{H}]^+$, $[M+\mathrm{Na}]^+$, etc.). It does **not** simulate mass spectrometry fragmentation, cleavage pathways, or neutral losses.
 
-> [!WARNING]
-> **Upgrade to v2026.12.24 if you used v2026.12.13 or earlier.** For a molecule drawn with a charge, the number of added ions was wrong: benzoate at z = +1 is now $[M+2\mathrm{H}]^+$ at m/z 123.04. Calculate adducts of charged drawings again.
-
 | | |
 | :--- | :--- |
 | Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/MS_Spectrum_Simulation_Neo`) |
