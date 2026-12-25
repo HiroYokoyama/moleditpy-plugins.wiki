@@ -10,7 +10,7 @@
 | 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | `Plugins ▸ MCP Server ▸ Start Server` / `▸ Stop Server` / `▸ Status & Settings...` |
+| メニュー位置 | `Plugin ▸ MCP Server ▸ Start Server` / `▸ Stop Server` / `▸ Status & Settings...` |
 | 追加依存関係 | なし（Python 標準ライブラリによる軽量 HTTP JSON-RPC サーバー） |
 
 全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
@@ -47,7 +47,7 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 - XYZ の読み込みが MoleditPy の電荷ダイアログで止まることはありません。イオンには `charge` を、距離に基づく結合だけでよい場合は `skip_chemistry=true` を渡します。どちらも無く電荷 0 で結合を決められない構造は、距離に基づく結合で読み込まれ、その旨が結果に示されます。読み込むたびにカメラを新しい構造に合わせ直します（フレームを順に送るときは `keep_camera=true` で維持）。
 - RDKit が結合次数を決められない遷移金属・ランタノイド・アクチノイドを含む XYZ は、距離に基づく結合で読み込まれます。MoleditPy 5.3.1 のこの確認ダイアログには自動で答えます。結果には該当する元素名と、指定した `charge` が適用されなかったことが示されます。
 - XYZ の読み込みは現在の文書を置き換えます。未保存の変更（`edit_bonds` などの MCP からの編集も含む）があると、`show_xyz_in_viewer` と `load_xyz_file` は MoleditPy の「Unsaved Changes」ダイアログで止まらずにエラーを返し、何も読み込みません。先に保存するか、変更を破棄してよければ `discard_unsaved=true` を渡します。MCP の呼び出し中にほかのダイアログが開いた場合も、時間切れではなく、そのダイアログ名を含むエラーで返ります。
-- `apply_reaction_smarts`, `hydrogens`（`action`: `add` または `remove`）, `set_atom_charge`, `delete_atoms`: 現在の分子を直接編集。いずれも再サニタイズを行い、不正な構造になる場合は変更を拒否します。
+- `apply_reaction_smarts`, `hydrogens`（`action`: `add` または `remove`）, `set_atom_charge`, `delete_atoms`: 現在の分子を直接編集。いずれも再サニタイズを行い、不正な構造になる場合は変更を拒否します。反応のアンカー原子が一致部位に含まれない場合も拒否するので、別の部位が変更されることはありません。
 - `edit_bonds`: 原子番号の組で結合を追加・削除。Bond Editor プラグインと同じ方法で、3D 座標は保たれ、Undo 1 回分として記録されます。距離に基づく結合で拾われない長い接触や部分結合に便利です。通常の原子価を超える編集も拒否せずに保持し、その旨を返します。
 - `trigger_3d_conversion`: 3D 座標を生成（ETKDG による埋め込み＋力場最適化）。変換が終わるまで待って結果（失敗時はその理由）を返します。`wait: false` ですぐに戻ります。
 - `optimize_geometry`: 既存の 3D 配座を MMFF94 / UFF で再最適化。
@@ -67,7 +67,7 @@ Model Context Protocol (MCP) は、AI モデルをローカルの開発環境や
 - `write_text_file`, `read_text_file`, `list_directory`, `delete_file`: 通常のファイル操作。
 - `set_file_io_config`: すべてのファイルツールが制限されるベースフォルダと拡張子の許可リスト。現在の設定は `get_app_info` で確認できます。ベースフォルダが未設定の間、ファイルツールは無効です。AI からの変更は、MoleditPy のダイアログで **Yes** を押したときだけ適用されます。
 - `request_read_folder`: 別のフォルダへの**読み取り専用**アクセスを要求。MoleditPy が Yes/No ダイアログ（既定は No）を表示します。読み取り専用フォルダは `Status & Settings...` でも追加・クリアできます。その中では読み取り系ツールが絶対パスを受け付け、書き込みと削除はベースフォルダ内に限られます。
-- `find_files`, `grep_files`: ベースフォルダ、インストール済みの MoleditPy ソース、またはユーザーのプラグインフォルダを、ファイル名または内容で検索。
+- `find_files`, `grep_files`: ベースフォルダ、インストール済みの MoleditPy ソース、またはユーザーのプラグインフォルダを、ファイル名または内容で検索。シンボリックリンクはたどりません。
 
 ### プラグイン開発と検索
 - `get_plugin_dev_manual`, `get_app_source`: プラグイン開発マニュアルとインストール済みの MoleditPy ソースを参照（`get_app_source` に `.` などのディレクトリを渡すと一覧を返します）。
@@ -87,13 +87,11 @@ AI の編集でエディターがおかしな状態になったとき（内部�
 - 分子を編集するツールは MoleditPy 本体の Undo スタックに登録されるため、AI による変更は **Ctrl+Z** で元に戻せます。`push_undo_checkpoint` で任意の時点（例: `run_python` の後）を記録することもできます。
 - ファイルツールは設定したベースフォルダ（読み取りは承認した読み取り専用フォルダも）の外には出ず、AI がアプリ上のあなたの Yes なしにファイルアクセスを広げることはできず、`overwrite=true` がない限り既存ファイルを上書きせず、`delete_file` には `confirm=true` が必要です。
 
-原子インデックスと形式電荷は整数で指定してください。小数・真偽値・非有限値は、分子を変更する前に拒否されます。反応のアンカーは実在する原子を指定し、XYZ構造比較の座標には有限値を使用してください。
-
-反応アンカーは反応パターンに一致する部位に含まれる必要があり、一致しなければ別の部位を勝手に変更しません。`confirm` や `overwrite` には JSON の `true` / `false` のみ指定できます。XYZ 書き出しでは原子順・精度・コメント・有限座標を検証し、画像は一時ファイルから安全に保存します。ファイル検索とソースツリー表示はシンボリックリンクと Windows の再解析ポイントをたどりません。
-
 -----
 
 ## 3. 各種 AI クライアントの設定
+
+MoleditPy のメニューから `Plugin ▸ MCP Server ▸ Start Server` を選ぶか、`Plugin ▸ MCP Server ▸ Status & Settings...` で起動時の自動開始を設定できます。この画面には Claude Code・Cursor・Windsurf・Zed・VS Code・Codex CLI・Antigravity 向けの設定例も表示され、そのままコピーできます。
 
 まず **Status & Settings ▸ Client configuration** で設定をコピーしてください。以下の `YOUR_TOKEN` は、自分のサーバーのトークンに置き換えます。クライアント設定にはこの認証ヘッダーを含めます。
 
@@ -118,8 +116,6 @@ claude mcp add --transport http -s user moleditpy http://127.0.0.1:7891/mcp --he
   }
 }
 ```
-
-MoleditPy のメニューから `Plugins ▸ MCP Server ▸ Start Server` を選ぶか、`Plugins ▸ MCP Server ▸ Status & Settings...` で起動時の自動開始を設定できます。この画面には Claude Code・Cursor・Windsurf・Zed・VS Code・Codex CLI・Antigravity 向けの設定例も表示され、そのままコピーできます。
 
 設定したポートを別の MoleditPy インスタンスがすでに提供している場合、手動でも起動時でもサーバーの開始はスキップされ、Status 画面には別インスタンスで稼働中であることが表示されます。
 

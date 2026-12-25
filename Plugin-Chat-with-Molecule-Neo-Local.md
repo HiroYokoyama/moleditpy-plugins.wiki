@@ -1,6 +1,6 @@
 # Plugin: Chat with Molecule Neo (Local)
 
-**Chat with Molecule Neo (Local)** connects MoleditPy to locally-hosted, OpenAI-compatible large language models (such as Ollama, LM Studio, vLLM, or text-generation-webui) for privacy-preserving, on-premise chemical AI assistance without transmitting proprietary molecular structures to external cloud APIs.
+**Chat with Molecule Neo (Local)** connects MoleditPy to an OpenAI-compatible server such as Ollama or LM Studio, so molecular structures need not go to a cloud API. It knows the current molecule and selection, and can edit the structure, calculate descriptors and write calculation inputs through tools that you approve.
 
 | | |
 | :--- | :--- |
@@ -11,48 +11,61 @@
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Plugin ▸ Chat with Molecule Neo (Local)` |
-| Extra dependencies | `matplotlib` (optional, for LaTeX equation rendering). Requires a local LLM server running locally or over LAN. |
+| Extra dependencies | `openai`, `markdown`; `matplotlib` (optional, for LaTeX equations). Needs an LLM server on this machine or the network. |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-> [!NOTE]
-> Molecular structures and chat history remain entirely on your local machine or local network. However, note that if compound name resolution is enabled, standard InChIKeys are queried against the public PubChem database to identify common names.
+## 1. Setup
 
------
-
-## 1. Key Features
-
-- **Local Server Compatibility**:
-  - Connects to any endpoint exposing an OpenAI-compatible `/v1/chat/completions` API (e.g. `http://localhost:11434/v1` for Ollama, `http://localhost:1234/v1` for LM Studio).
-  - Configurable model identifiers, context length, temperature, and streaming toggles.
-- **Local Chemistry Function Calling**:
-  - Injects atom-mapped SMILES context and user atom selections.
-  - Parses JSON tool proposals to run local structural edits (`apply_transformation`), highlight motifs, compute RDKit descriptors, and draft input decks.
-- **Data Privacy & Air-Gapped Chemistry**:
-  - Ideal for pharmaceutical discovery, confidential corporate IP, or air-gapped laboratory workstations where cloud LLMs are forbidden.
-- **LaTeX Math Rendering**:
-  - Offline rendering of chemical equations and formulas via Matplotlib.
-
------
-
-## 2. Typical Workflow
-
-1. Start your local LLM server (e.g., run `ollama run llama3` or load a model in LM Studio).
+1. Start your LLM server (for example Ollama, or LM Studio with a model loaded).
 2. Open `Plugin ▸ Chat with Molecule Neo (Local)`.
-3. Configure the Base URL (e.g., `http://localhost:11434/v1`) and Model Name in the settings panel.
-4. Interact with the local LLM to inspect, mutate, or optimize your molecular models completely offline.
+3. Enter the **API Base URL** (for example `http://localhost:11434/v1` for Ollama, `http://localhost:1234/v1` for LM Studio). **API Key** is optional for a local server.
+4. Click **Fetch model** and choose a model.
+5. Click **Save & Reload**.
+
+Settings, including the API key as plain text, are stored in `chat_with_molecule_neo_local.json` next to the plugin file.
+
+### Privacy
+
+A notice above the chat shows where messages go: this machine (localhost or a loopback address), the local network, or an external server.
+
+**Enable PubChem InChIKey resolve** sends the InChIKey of the current molecule to PubChem to find its name. To keep it off, leave the box unchecked and click **Save & Reload** once; until settings have been saved, the InChIKey is still sent. The `load_molecule_by_name` tool sends the name to PubChem in either case.
+
+Answers can be wrong; check them.
 
 -----
 
-## Usage notes
+## 2. Chatting
 
-The destination label identifies localhost and loopback addresses as local, and other custom endpoints as external. Responses support HTTP(S) links.
+The current molecule is sent with your message as SMILES with atom numbers. Selected atoms are included, so requests such as *"brominate here"* apply to the right site.
+
+Press **Enter** to send and **Shift+Enter** for a new line. When the model proposes a tool, choose **Accept** or **Reject** (**Step-by-Step** is offered for a chain of tools). Nothing is changed before you accept.
+
+Molecule names written as links load that structure into the editor. HTTP and HTTPS links open in the browser. LaTeX equations are drawn with `matplotlib`.
+
+**Export Chat History** saves the conversation as Markdown, text or JSON.
 
 -----
 
-## 3. See also
+## 3. Tools
+
+| Tool | What it does |
+| :--- | :--- |
+| `apply_transformation` | Changes the structure with a Reaction SMARTS |
+| `highlight_substructure` | Highlights atoms that match a SMARTS pattern |
+| `set_electronic_state` | Sets charges and multiplicity |
+| `calculate_descriptors` | Calculates properties such as MW, LogP, TPSA, H-bond donors and acceptors, rotatable bonds and ring counts |
+| `load_molecule` / `load_molecule_by_name` | Loads a structure from SMILES, or looks up a name in PubChem |
+| `convert_to_3d` | Converts the structure to 3D |
+| `clear_canvas` | Clears the editor |
+| `orca_input_generator` / `gaussian_input_generator` | Saves an ORCA or Gaussian input with the current coordinates |
+| `save_file` | Saves other text files |
+
+-----
+
+## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Chat with Molecule Neo (Gemini)](./Plugin-Chat-with-Molecule-Neo-Gemini) — Google Gemini cloud assistant

@@ -1,6 +1,6 @@
 # Plugin: Chat with Molecule Neo (ChatGPT)
 
-**Chat with Molecule Neo (ChatGPT)** embeds OpenAI ChatGPT (GPT-4o, GPT-4o-mini, o1) directly into MoleditPy. It automatically injects molecular graph topology and selection context into prompts and executes chemistry tools via structured function calling to transform structures, compute descriptors, and draft calculation inputs.
+**Chat with Molecule Neo (ChatGPT)** is a chat assistant for OpenAI ChatGPT inside MoleditPy. It knows the current molecule and selection, and can edit the structure, calculate descriptors and write calculation inputs through tools that you approve.
 
 | | |
 | :--- | :--- |
@@ -11,46 +11,52 @@
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Plugin ▸ Chat with Molecule Neo (ChatGPT)` |
-| Extra dependencies | `matplotlib` (optional, for LaTeX equation rendering) |
+| Extra dependencies | `openai`, `markdown`; `matplotlib` (optional, for LaTeX equations) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Key Features
-
-- **OpenAI API Integration**:
-  - Supports GPT-4o, GPT-4o-mini, GPT-4-turbo, and reasoning models via your personal OpenAI API key.
-- **Automated Molecular Context**:
-  - Injects atom-mapped SMILES, heavy-atom indices, and PubChem compound names into the prompt context.
-  - Senses user-selected atoms to perform site-specific edits without ambiguous text descriptions.
-- **Chemistry Tool Execution**:
-  - Applies Reaction SMARTS transformations (`apply_transformation`).
-  - Highlights specific atoms or functional groups matching SMARTS (`highlight_substructure`).
-  - Calculates Lipinski and physicochemical descriptors (`calculate_descriptors`).
-  - Generates parallel-ready ORCA and Gaussian input scripts.
-  - Queries PubChem by name and loads structures automatically.
-- **Rich LaTeX Rendering**:
-  - Renders math, thermodynamics equations, and reaction kinetics cleanly using Matplotlib typography.
-
------
-
-## 2. Typical Workflow
+## 1. Setup
 
 1. Open `Plugin ▸ Chat with Molecule Neo (ChatGPT)`.
-2. Enter your OpenAI API key in settings.
-3. Draw or load a scaffold, then chat naturally with ChatGPT about reaction pathways, synthetic modifications, or spectroscopic expectations.
-4. Review tool proposals and watch your 3D molecular model update in real time.
+2. Enter an OpenAI API key in **API Key** at the top of the window (**Get API Key** opens the page).
+3. Choose a model (default `gpt-4o`; **Fetch Models** lists the `gpt` models your key can use, and you can also type a name).
+4. Click **Save & Reload**.
+
+The key is stored as plain text in `chat_with_molecule_neo_chatGPT.json` next to the plugin file. Messages and molecule data go to OpenAI, so do not include confidential information. The InChIKey of the current molecule is also sent to PubChem to find its name. Answers can be wrong; check them.
 
 -----
 
-## Usage notes
+## 2. Chatting
 
-Chat responses support HTTP and HTTPS links.
+The current molecule is sent with your message as SMILES with atom numbers. Selected atoms are included, so requests such as *"brominate here"* apply to the right site.
+
+Press **Enter** to send and **Shift+Enter** for a new line. When ChatGPT proposes a tool, choose **Accept** or **Reject** (**Step-by-Step** is offered for a chain of tools). Nothing is changed before you accept.
+
+Molecule names written as links load that structure into the editor. HTTP and HTTPS links open in the browser. LaTeX equations are drawn with `matplotlib`.
+
+**Export Chat History** saves the conversation as Markdown, text or JSON.
 
 -----
 
-## 3. See also
+## 3. Tools
+
+| Tool | What it does |
+| :--- | :--- |
+| `apply_transformation` | Changes the structure with a Reaction SMARTS |
+| `highlight_substructure` | Highlights atoms that match a SMARTS pattern |
+| `set_electronic_state` | Sets charges and multiplicity |
+| `calculate_descriptors` | Calculates properties such as MW, LogP, TPSA, H-bond donors and acceptors, rotatable bonds and ring counts |
+| `load_molecule` / `load_molecule_by_name` | Loads a structure from SMILES, or looks up a name in PubChem |
+| `convert_to_3d` | Converts the structure to 3D |
+| `clear_canvas` | Clears the editor |
+| `orca_input_generator` / `gaussian_input_generator` | Saves an ORCA or Gaussian input with the current coordinates |
+| `save_file` | Saves other text files |
+
+-----
+
+## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Chat with Molecule Neo (Gemini)](./Plugin-Chat-with-Molecule-Neo-Gemini) — Google Gemini variant

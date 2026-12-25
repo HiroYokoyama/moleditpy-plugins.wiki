@@ -21,22 +21,50 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. What it does
 
-- **Queue**: CPU and memory budgets, priorities, dependencies, pause and force run. A job that only waits (a script watching for a file) can ask for 0 cores and 0 memory and takes no share of the budget. A waiting job can be held by its owner or an administrator; a held job does not start, even when forced.
-- **Durable jobs**: jobs run in detached supervisors tracked by a SQLite ledger, so closing MoleditPy or restarting the daemon does not stop a calculation.
-- **Accounts**: users and administrators, device keys, password changes and resets, enable, disable and delete, with an activity log.
-- **Job folders**: open a job's folder in File Explorer on the server PC, or browse and download it from the Web UI or Job Manager.
-- **Job notes and numbers**: each job gets a server-wide number (the sortable **No.** column) and can carry a free-text note, entered at submission from the Web UI or Job Manager and changed later by its owner or an administrator. Everyone signed in can read notes. Administrators can change a waiting or running job's reserved cores and memory.
-- **Job records**: the server writes `.moleditpy_server_job.json` into each job folder from its database (who submitted it, the account and machine it ran on, its note and note history, every activity row) and keeps it up to date as the job changes. Job Manager reads it back when a list is rebuilt or restored. **Queue ▸ Write job records to job folders...** writes missing ones.
-- **Start times**: the dashboard and the Web UI job lists show when each job started beside when it was submitted, sortable like the other columns; a job that has not started shows a dash. The Web UI opens the shared queue by default.
-- **NVIDIA GPUs**: a job can ask for GPUs and the administrator sets how many the server may hand out. A job that starts is pinned to free devices through `CUDA_VISIBLE_DEVICES`; a waiting job holds until enough are free, and a forced job shares busy ones. `nvidia-smi` is found even when it is not on `PATH` (System32, NVSMI, WSL). On a server with GPUs the dashboard and web page add GPU cards: a dial with the mean use of every GPU and a graph with one line per GPU. Requesting GPUs from [Job Manager](./Plugin-Job-Manager) needs 3.21.0 or later.
-- **Quota and uploads**: the user input storage quota counts only jobs still uploading, waiting or running, so a user who reached it once can submit again as jobs finish. Uploads left unfinished for 24 hours are cancelled and their staging folders removed. A file that a running job is still writing can be downloaded. Behind Tailscale Serve every sign-in arrives from the loopback address, so sign-ins there are rate-limited per account and per device, with a shared limit of 200 a minute. A running job whose folder, scratch files included, passes **Storage per user/job** (1 GiB unless changed) is stopped as FAILED. The reason and the last line of `job.log` give the size, the limit and the setting to raise, and the limit is shown before submission. Larger ORCA or Gaussian jobs reach the default easily. The web page has a dark mode.
-- **Commands**: `{memory}` and `{walltime}` give `8GB` and `24:00:00`, as in Job Manager. An input named `job.gjf` or `job.com` is refused, because its output would be the server's own `job.log`. On Windows, text on stderr does not end a job.
-- **Several input files**: `{1}`, `{2}`, ... in a command are the input files in the order they were listed, and `{all}` is every file, each its own argument. A number with no file behind it is refused when the job is submitted. The Web UI's submit form takes files and whole folders by drag and drop, the file and folder pickers or paste; rows are numbered as the command sees them and can be reordered, renamed or removed, and uploads show overall progress and can be stopped and continued.
-- **Load history**: the dashboard's load lines keep three months in memory, nothing on disk. The last hour is kept at the 10-second sampling; older load is averaged more coarsely with age (2 minutes up to a day, 10 minutes up to a week, an hour up to 30 days, 3 hours up to 90 days), with the busiest queue count of each average kept. The span buttons run from 5 min to 24 h, and a list on the right offers 7 days, 30 days and 3 months; until one is chosen the span widens on its own, from 5 minutes up to 24 hours, as the window stays open.
-- **Editable dependencies and background color**: waiting (`PENDING`) jobs can change or clear their `after_job` predecessor and `chain_any` flag after submission from the dashboard (**Change dependency (after job)...** in the context and **Queue** menus), the Web UI job detail page, or `POST /api/v1/jobs/{job_id}/dependency` (with self/cycle rejection and owner/admin checks). An optional server background color (`theme_color`, `#RRGGBB`) can also be configured from the dashboard (**View ▸ Background color...** or **Settings ▸ This PC**) or `init --theme-color`, with automatic WCAG contrast derivation and live reload to the Web UI.
-- **Local by default**: no listener starts until you ask, and it binds `127.0.0.1`. LAN and Tailscale access are explicit opt-ins.
+### Queue and resources
+
+- The queue has CPU and memory budgets, priorities, dependencies, pause and force run.
+- A job that only waits (such as a script watching for a file) can ask for 0 cores and 0 memory and takes no share of the budget.
+- A waiting job can be held by its owner or an administrator. A held job does not start, even when forced.
+- Administrators can change the reserved cores and memory of a waiting or running job.
+- **NVIDIA GPUs**: the administrator sets how many GPUs the server may hand out, and a job asks for a number. A started job is pinned to free devices through `CUDA_VISIBLE_DEVICES`; a waiting job holds until enough are free, and a forced job shares busy ones. `nvidia-smi` is found even when it is not on `PATH` (System32, NVSMI, WSL). Requesting GPUs from [Job Manager](./Plugin-Job-Manager) needs 3.21.0 or later.
 
 CPU, memory and GPU budgets are advisory: they decide when jobs start, not what a job may use, and all jobs share the service OS account.
+
+### Jobs
+
+- Jobs run in detached supervisors tracked by a SQLite ledger, so closing MoleditPy or restarting the daemon does not stop a calculation.
+- Each job has a server-wide number (the sortable **No.** column) and can carry a free-text note. Enter the note when submitting from the Web UI or Job Manager; its owner or an administrator can change it later. Everyone signed in can read notes.
+- The job lists show when each job was submitted and started. A job that has not started shows a dash. The Web UI opens the shared queue by default.
+- A waiting (`PENDING`) job can change or clear its predecessor (`after_job`, `chain_any`): **Change dependency (after job)...** in the dashboard's context and **Queue** menus, the Web UI job page, or `POST /api/v1/jobs/{job_id}/dependency`. Only the owner or an administrator can do this.
+- The server keeps a record, `.moleditpy_server_job.json`, in each job folder (submitter, account and machine, notes and activity). Job Manager reads it when a list is rebuilt or restored. **Queue ▸ Write job records to job folders...** writes missing ones.
+- A job's folder opens in File Explorer on the server PC, or can be browsed and downloaded from the Web UI or Job Manager. A file that a running job is still writing can be downloaded.
+
+### Commands and input files
+
+- `{memory}` and `{walltime}` give `8GB` and `24:00:00`, as in Job Manager.
+- `{1}`, `{2}`, ... are the input files in the order listed, and `{all}` is every file, each its own argument. A number with no file behind it is refused at submission.
+- An input named `job.gjf` or `job.com` is refused, because its output would be the server's own `job.log`.
+- On Windows, text on stderr does not end a job.
+- The Web UI's submit form takes files and folders by drag and drop, the pickers or paste. Rows are numbered as the command sees them and can be reordered, renamed or removed. Uploads show progress and can be stopped and continued.
+
+### Storage limits
+
+- A running job whose folder, scratch files included, passes **Storage per user/job** (1 GiB unless changed) is stopped as FAILED. The reason and the last line of `job.log` give the size, the limit and the setting to raise, and the limit is shown before submission. Larger ORCA or Gaussian jobs reach the default easily.
+- The user input quota counts only jobs still uploading, waiting or running, so it frees up as jobs finish.
+- Uploads left unfinished for 24 hours are cancelled and removed.
+
+### Accounts and access
+
+- Users and administrators, device keys, password changes and resets, enable, disable and delete, with an activity log.
+- No listener starts until you ask, and it binds `127.0.0.1`. LAN and Tailscale access are explicit opt-ins.
+- Behind Tailscale Serve, sign-ins are rate-limited per account and per device, with a shared limit of 200 a minute.
+
+### Monitoring and appearance
+
+- The dashboard and web page show CPU and memory use. With GPUs they add a dial with the mean use of all GPUs and a graph with one line per GPU.
+- The dashboard keeps three months of load history in memory; older data is averaged more coarsely. Choose 5 min to 24 h with the buttons, or 7 days, 30 days or 3 months from the list. Until you choose, the span widens from 5 minutes to 24 hours as the window stays open.
+- The web page has a dark mode. A server background color (`#RRGGBB`) can be set with **View ▸ Background color...**, **Settings ▸ This PC** or `init --theme-color`; text colors are adjusted for contrast, and the Web UI follows.
 
 -----
 

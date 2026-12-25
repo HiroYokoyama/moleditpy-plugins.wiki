@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ MCP Server ▸ Start Server` / `▸ Stop Server` / `▸ Status & Settings...` |
+| Menu location | `Plugin ▸ MCP Server ▸ Start Server` / `▸ Stop Server` / `▸ Status & Settings...` |
 | Extra dependencies | None (standard-library HTTP JSON-RPC server) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -47,7 +47,7 @@ AI assistants connecting to the server gain access to 53 structured tools. The 1
 - XYZ loading never stops on MoleditPy's charge dialog: pass `charge` for an ion, or `skip_chemistry=true` for distance-based bonds only. Without either, a structure whose bonds cannot be assigned at charge 0 loads with distance-based bonds and the result says so. The camera is re-fitted to each new structure unless `keep_camera=true` (for stepping through frames).
 - An XYZ with transition metals, lanthanides or actinides, whose bond orders RDKit cannot assign, loads with distance-based bonds; MoleditPy 5.3.1's confirmation for this is answered for you. The result names those elements and says that a given `charge` was not applied to them.
 - Loading XYZ replaces the current document. If it has unsaved changes (MCP edits such as `edit_bonds` count), `show_xyz_in_viewer` and `load_xyz_file` return an error and load nothing, instead of stopping on MoleditPy's "Unsaved Changes" dialog. Save first, or pass `discard_unsaved=true` to discard the changes and load. Any other dialog that opens during an MCP call is reported as an error naming it, rather than a time-out.
-- `apply_reaction_smarts`, `hydrogens` (`action`: `add` or `remove`), `set_atom_charge`, `delete_atoms`: Edit the current molecule directly; each re-sanitizes and rejects a result that is not a valid structure.
+- `apply_reaction_smarts`, `hydrogens` (`action`: `add` or `remove`), `set_atom_charge`, `delete_atoms`: Edit the current molecule directly; each re-sanitizes and rejects a result that is not a valid structure. A reaction anchor atom that is not part of a match is rejected, so another site is never changed instead.
 - `edit_bonds`: Add or remove bonds by atom index pairs, the way the Bond Editor plugin does: the 3D coordinates are kept and one undo step is recorded. Useful for long or partial contacts that distance-based bonding leaves out; an edit above normal valence is kept and reported rather than refused.
 - `trigger_3d_conversion`: Generate 3D coordinates (ETKDG embedding + force-field optimization). Waits until the conversion has finished (or reports why it failed); pass `wait: false` to return immediately.
 - `optimize_geometry`: Refine the **existing** 3D conformer with MMFF94 or UFF.
@@ -67,7 +67,7 @@ AI assistants connecting to the server gain access to 53 structured tools. The 1
 - `write_text_file`, `read_text_file`, `list_directory`, `delete_file`: Plain file access.
 - `set_file_io_config`: The base folder and extension allowlist every file tool is confined to; `get_app_info` shows the current setting. With no base folder set, the file tools are disabled. A change requested by an AI is applied only after you press **Yes** in a MoleditPy dialog.
 - `request_read_folder`: Ask for **read-only** access to another folder; MoleditPy shows a Yes/No dialog (default No). Read-only folders can also be added or cleared in `Status & Settings...`. Inside them the reading tools accept absolute paths; writing and deleting stay in the base folder.
-- `find_files`, `grep_files`: Search by file name or by content in that base folder, the installed MoleditPy source, or the user's plugin folder.
+- `find_files`, `grep_files`: Search by file name or by content in that base folder, the installed MoleditPy source, or the user's plugin folder. Symbolic links are skipped.
 
 ### Plugin authoring and discovery
 - `get_plugin_dev_manual`, `get_app_source`: Read the plugin development manual and the installed MoleditPy source (`get_app_source` with a directory path, such as `.`, lists it).
@@ -87,13 +87,11 @@ Snapshots are written to `mcp_recovery/` next to the plugins folder (`last_snaps
 - The molecule-editing tools push an entry to MoleditPy's native Undo stack, so the user can revert an AI edit with **Ctrl+Z**; `push_undo_checkpoint` records one on demand (for example after `run_python`).
 - File tools never leave the configured base folder (reads: or a read-only folder you approved), an AI cannot widen file access without your Yes in the app, refuse to overwrite without `overwrite=true`, and `delete_file` requires `confirm=true`.
 
-Atom indices and formal charges must be integers. Fractional values, booleans and non-finite numbers are rejected before editing the molecule. Reaction anchors must name an existing atom; XYZ structure comparisons require finite coordinates.
-
-Reaction anchors must also belong to a reaction match; an unmatched anchor cannot silently select another site. JSON flags such as `confirm` and `overwrite` accept only `true` or `false`. XYZ exports validate ordering, precision, comments and finite coordinates; image saves use atomic/exclusive writes. File searches and source trees skip symbolic links and Windows reparse points.
-
 -----
 
 ## 3. Connecting AI clients
+
+Start the server from `Plugin ▸ MCP Server ▸ Start Server`, or enable auto-start on launch via `Plugin ▸ MCP Server ▸ Status & Settings...`, which also shows ready-to-copy snippets for Claude Code, Cursor, Windsurf, Zed, VS Code, Codex CLI and Antigravity.
 
 Copy configuration from **Status & Settings ▸ Client configuration** first. Replace `YOUR_TOKEN` below with your own server token. Include the authentication header in your client configuration.
 
@@ -118,8 +116,6 @@ For other clients, add the following to the MCP configuration file (e.g. `claude
   }
 }
 ```
-
-Start the server from `Plugins ▸ MCP Server ▸ Start Server`, or enable auto-start on launch via `Plugins ▸ MCP Server ▸ Status & Settings...`, which also shows ready-to-copy snippets for Claude Code, Cursor, Windsurf, Zed, VS Code, Codex CLI and Antigravity.
 
 If another MoleditPy instance is already serving the configured port, starting the server (manually or on launch) is skipped and the Status dialog shows that it is running in another instance.
 

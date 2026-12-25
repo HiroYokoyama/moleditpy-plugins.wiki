@@ -1,6 +1,6 @@
 # Plugin: Chat with Molecule Neo (ChatGPT) (日本語)
 
-**Chat with Molecule Neo (ChatGPT)** は、OpenAI の ChatGPT（GPT-4o, GPT-4o-mini 等）を MoleditPy に統合した対話型ケミカルAIアシスタントです。分子のトポロジーグラフや選択原子を自動認識し、関数呼び出し（Function Calling）によって構造変換や物性計算、計算化学インプット作成を直接実行します。
+**Chat with Molecule Neo (ChatGPT)** は、MoleditPy 内で OpenAI の ChatGPT と対話できるアシスタントです。現在の分子と選択状態を認識し、承認したツールを使って構造の編集、記述子の計算、計算入力の作成を行います。
 
 | | |
 | :--- | :--- |
@@ -11,50 +11,56 @@
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー配置 | `Plugin ▸ Chat with Molecule Neo (ChatGPT)` |
-| 追加依存パッケージ | `matplotlib` (数式・LaTeX表示用、任意) |
+| 追加依存パッケージ | `openai`、`markdown`。`matplotlib`（任意。LaTeX 数式の表示用） |
 
 プラグイン全体のカタログは [Official Plugins (日本語)](./Official-Plugins-JP) を参照してください。
 
 -----
 
-## 1. 主な機能
-
-- **OpenAI API とのシームレスな統合**:
-  - ご自身の OpenAI API キーを使用して、GPT-4o、GPT-4o-mini、GPT-4-turbo 等の高性能モデルを利用可能。
-- **分子構造と選択状態の自動反映**:
-  - 原子インデックス付きSMILESとPubChem化合物名を自動付加してプロンプトを構築。
-  - 画面上でハイライト選択されている原子の位置情報を認識し、特定部位に対する置換・官能基変換を的確に指示可能。
-- **化学ツールの自律実行**:
-  - Reaction SMARTS による化学変換（`apply_transformation`）。
-  - 部分構造のハイライト（`highlight_substructure`）。
-  - 分子記述子・物性計算（`calculate_descriptors`）。
-  - ORCA および Gaussian のインプット生成（並列コア数・メモリ指定対応）。
-  - PubChem からの化合物名検索・直接ロード。
-- **LaTeX数式のレンダリング**:
-  - チャット欄内のTeX形式の数式や反応エネルギー式を Matplotlib を介して美麗に画像レンダリング。
-
------
-
-## 2. 基本的な操作手順
+## 1. 準備
 
 1. `Plugin ▸ Chat with Molecule Neo (ChatGPT)` を開きます。
-2. 設定タブで OpenAI API キーを入力・保存します。
-3. 編集中の分子について、合成ルートの提案や誘導体の設計、量子化学計算の設定などをチャットで質問します。
-4. ChatGPT が提案したツール実行を承認・適用することで、ワークスペース上の分子モデルが直接書き換わります。
+2. ウィンドウ上部の **API Key** に OpenAI の API キーを入力します（**Get API Key** で取得ページが開きます）。
+3. モデルを選びます（既定は `gpt-4o` です。**Fetch Models** でキーで使える `gpt` 系モデルを一覧できます。モデル名を直接入力することもできます）。
+4. **Save & Reload** をクリックします。
+
+キーはプラグインファイルと同じ場所の `chat_with_molecule_neo_chatGPT.json` に平文で保存されます。メッセージと分子の情報は OpenAI に送られるため、機密情報は含めないでください。分子名を調べるために、現在の分子の InChIKey は PubChem にも送られます。回答は誤ることがあるので確認してください。
 
 -----
 
-## 利用上の注意
+## 2. チャット
 
-チャット応答中の HTTP・HTTPS リンクを開けます。
+現在の分子は、原子番号付きの SMILES としてメッセージに添えて送られます。選択中の原子も含まれるため、「ここを臭素化して」のような指示が正しい部位に適用されます。
+
+**Enter** で送信し、**Shift+Enter** で改行します。ChatGPT がツールの実行を提案したら、**Accept** か **Reject** を選びます（複数のツールが続く場合は **Step-by-Step** も選べます）。承認するまで何も変更されません。
+
+リンクになっている分子名をクリックすると、その構造がエディタに読み込まれます。HTTP・HTTPS のリンクはブラウザで開きます。LaTeX の数式は `matplotlib` で表示します。
+
+**Export Chat History** で会話を Markdown、テキスト、JSON のいずれかに保存できます。
 
 -----
 
-## 3. 関連項目
+## 3. ツール
+
+| ツール | 内容 |
+| :--- | :--- |
+| `apply_transformation` | Reaction SMARTS で構造を変換します |
+| `highlight_substructure` | SMARTS に一致する原子をハイライトします |
+| `set_electronic_state` | 電荷と多重度を設定します |
+| `calculate_descriptors` | 分子量、LogP、TPSA、水素結合ドナー・アクセプター数、回転可能結合数、環数などを計算します |
+| `load_molecule` / `load_molecule_by_name` | SMILES から、または名前を PubChem で検索して構造を読み込みます |
+| `convert_to_3d` | 構造を 3D に変換します |
+| `clear_canvas` | エディタを消去します |
+| `orca_input_generator` / `gaussian_input_generator` | 現在の座標で ORCA または Gaussian の入力ファイルを保存します |
+| `save_file` | その他のテキストファイルを保存します |
+
+-----
+
+## 4. 関連項目
 
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: Chat with Molecule Neo (Gemini) (日本語)](./Plugin-Chat-with-Molecule-Neo-Gemini-JP) — Google Gemini 版
-- [Plugin: Chat with Molecule Neo (Local) (日本語)](./Plugin-Chat-with-Molecule-Neo-Local-JP) — ローカルLLM 版
+- [Plugin: Chat with Molecule Neo (Local) (日本語)](./Plugin-Chat-with-Molecule-Neo-Local-JP) — ローカル LLM 版
 - [Plugin: MCP Server (日本語)](./Plugin-MCP-Server-JP) — 外部 Model Context Protocol 連携
 
 -----

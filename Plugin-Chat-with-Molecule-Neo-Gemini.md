@@ -1,6 +1,6 @@
 # Plugin: Chat with Molecule Neo (Gemini)
 
-**Chat with Molecule Neo (Gemini)** embeds Google Gemini directly into MoleditPy as an interactive chemical assistant. It automatically injects the current molecular graph (with atom-mapped indices and SMILES) and leverages LLM function calling to apply chemical reactions, highlight substructures, calculate descriptors, and generate quantum chemical inputs.
+**Chat with Molecule Neo (Gemini)** is a chat assistant for Google Gemini inside MoleditPy. It knows the current molecule and selection, and can edit the structure, calculate descriptors and write calculation inputs through tools that you approve.
 
 | | |
 | :--- | :--- |
@@ -11,47 +11,52 @@
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `Plugin ▸ Chat with Molecule Neo (Gemini)` |
-| Extra dependencies | `matplotlib` (optional, for LaTeX equation rendering) |
+| Extra dependencies | `google-genai`, `markdown`; `matplotlib` (optional, for LaTeX equations) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Key Features
-
-- **Automatic Molecular Context Injection**:
-  - Automatically translates the current 2D/3D structure into an atom-mapped SMILES string (e.g. `[C:1]...`) and queries PubChem to attach the IUPAC and common name.
-  - Automatically injects currently selected atoms into the context prompt (e.g. `[User Selection: [5, 6]]`) so commands like *"brominate here"* or *"methylate this atom"* target precisely the right site.
-- **Interactive Tool Calling**:
-  - **`apply_transformation`**: Executes chemical reactions using Reaction SMARTS against mapped atom indices.
-  - **`highlight_substructure`**: Visually highlights pharmacophores or specific atoms matching SMARTS queries.
-  - **`calculate_descriptors`**: Calculates MW, LogP, TPSA, HBD, HBA, rotatable bonds, and ring counts.
-  - **`orca_input_generator`** & **`gaussian_input_generator`**: Writes calculation input files tailored to the current molecular coordinates.
-  - **`load_molecule_by_name`**: Queries PubChem to resolve and load requested molecules directly into the workspace.
-- **LaTeX Math and Chemical Equation Rendering**:
-  - Uses Matplotlib's mathematical typography engine to render LaTeX thermodynamic and kinetic equations cleanly in the chat panel.
-- **Model Flexibility**:
-  - Supports Gemini 1.5 Pro, Gemini 1.5 Flash, and Gemini 2.0 models using your own Google AI Studio API key.
-
------
-
-## 2. Typical Workflow
+## 1. Setup
 
 1. Open `Plugin ▸ Chat with Molecule Neo (Gemini)`.
-2. Enter your Google Gemini API key in the settings tab (saved locally).
-3. Select an atom in MoleditPy (e.g. the para-position of a phenyl ring).
-4. Ask in the chat: *"Brominate the selected position and calculate the resulting LogP."*
-5. Gemini calls `apply_transformation` to update the structure in MoleditPy and returns the calculated descriptors.
+2. Enter a Google AI Studio API key in **API Key** at the top of the window (**Get API Key** opens the page).
+3. Choose a model (default `gemini-flash-latest`; **Fetch Models** lists the models your key can use).
+4. Click **Save & Reload**.
+
+The key is stored as plain text in `chat_with_molecule_neo.json` next to the plugin file. Messages and molecule data go to Google, so do not include confidential information. The InChIKey of the current molecule is also sent to PubChem to find its name. Answers can be wrong; check them.
 
 -----
 
-## Usage notes
+## 2. Chatting
 
-Chat responses support HTTP and HTTPS links.
+The current molecule is sent with your message as SMILES with atom numbers. Selected atoms are included, so requests such as *"brominate here"* apply to the right site.
+
+Press **Enter** to send and **Shift+Enter** for a new line. When Gemini proposes a tool, choose **Accept** or **Reject** (**Step-by-Step** is offered for a chain of tools). Nothing is changed before you accept.
+
+Molecule names written as links load that structure into the editor. HTTP and HTTPS links open in the browser. LaTeX equations are drawn with `matplotlib`.
+
+**Export Chat History** saves the conversation as Markdown, text or JSON.
 
 -----
 
-## 3. See also
+## 3. Tools
+
+| Tool | What it does |
+| :--- | :--- |
+| `apply_transformation` | Changes the structure with a Reaction SMARTS |
+| `highlight_substructure` | Highlights atoms that match a SMARTS pattern |
+| `set_electronic_state` | Sets charges and multiplicity |
+| `calculate_descriptors` | Calculates properties such as MW, LogP, TPSA, H-bond donors and acceptors, rotatable bonds and ring counts |
+| `load_molecule` / `load_molecule_by_name` | Loads a structure from SMILES, or looks up a name in PubChem |
+| `convert_to_3d` | Converts the structure to 3D |
+| `clear_canvas` | Clears the editor |
+| `orca_input_generator` / `gaussian_input_generator` | Saves an ORCA or Gaussian input with the current coordinates |
+| `save_file` | Saves other text files |
+
+-----
+
+## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Chat with Molecule Neo (ChatGPT)](./Plugin-Chat-with-Molecule-Neo-ChatGPT) — OpenAI ChatGPT variant

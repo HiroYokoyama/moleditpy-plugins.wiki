@@ -1,6 +1,6 @@
 # Plugin: Plugin Installer
 
-**Plugin Installer** manages plugins for MoleditPy. It checks the online registry for plugin updates, allows one-click installations, provides dependency verification, and monitors host application releases.
+**Plugin Installer** manages plugins for MoleditPy. It installs, updates and deletes plugins from the online registry, shows missing dependencies and tells you about new MoleditPy releases.
 
 | | |
 | :--- | :--- |
@@ -55,38 +55,33 @@ curl -fL "https://hiroyokoyama.github.io/moleditpy-plugins/plugins/Plugin_Instal
 
 -----
 
-## 1. Key Features
-
-- **Online registry synchronization**:
-  - Fetches the official `REGISTRY/plugins.json` asynchronously in a background thread without blocking the user interface.
-  - Compares currently installed plugin versions against the remote registry to highlight available updates.
-- **Dependency verification & one-click commands**:
-  - Automatically parses required dependencies and optional dependencies for every plugin.
-  - Detects missing packages using Python's `importlib.metadata`.
-  - Provides a **Copy install command** button generating safe `pip install ...` commands for missing dependencies.
-- **Compatibility protection**:
-  - Evaluates application version specifiers (e.g. `>=5.0.0, <6.0.0`) and operating system constraints (Windows, macOS, Linux, WSL).
-  - Flags incompatible plugins before installation to prevent broken states.
-- **License information**:
-  - Plugin details and the web Plugin Explorer display the registry license identifier. Missing information appears as **Not specified**; dependencies can have separate terms.
-- **Automatic update checks**:
-  - Configurable startup check that alerts the user when new plugin versions or MoleditPy core updates are published on PyPI.
-- **Batch updates**:
-  - One-click update for all out-of-date plugins with progress indicators.
-- **Retired plugins**:
-  - An installed plugin whose registry entry has been retired (hidden) is shown as **Stale**, or **Stale (Disabled)** when disabled. Its tooltips and details name the plugin that replaces it, when the registry records one.
-  - Stale plugins are left out of update recommendations and **Update All**; you can still reinstall or delete them by hand. Nothing is migrated automatically.
-
------
-
-## 2. Typical Workflow
+## 1. Using the installer
 
 1. Open `Plugin ▸ Plugin Installer...`.
-2. Browse the table of available plugins categorized by status: *Up to date*, *Update available*, *Not installed*, or *Stale* (retired).
-3. Click any row to view full metadata: author, description, tags, version, license, and required dependencies.
-4. Click **Install** or **Update** on any plugin.
-5. If missing dependencies are detected, click **Copy install command** to install them in your terminal.
-6. Newly installed plugins are automatically discovered and loaded when closing the installer dialog.
+2. The table lists plugins in alphabetical order with their installed and latest versions and a status. Use **Search** to filter by name or author.
+3. Click **Install**, **Update** or **Reinstall** in the row. Double-click a row for details: author, description, version, license, supported MoleditPy, Python and OS, and dependencies.
+4. Close the installer. New and updated plugins are then loaded.
+
+The statuses are *Not Installed*, *Up to date*, *Update Available*, *Newer* (your copy is newer than the registry), *Incompatible*, *Disabled*, *Stale* and *Not in Registry*. Disabled plugins are listed too.
+
+**Update All** updates every out-of-date plugin, and **Refresh** reads the registry again. The top of the window shows your MoleditPy version and the latest one on PyPI. When a newer one exists, **Copy upgrade command** appears.
+
+**Check for updates at startup** turns the startup check on or off. The installer asks once whether to enable it, and tells you only when something can be updated.
+
+### Dependencies
+
+The details window shows which required and optional packages are installed. **Copy install command** and **Copy optional install command** copy a `pip install` command for the missing ones. Installing a new plugin with missing required packages asks for confirmation. Optional packages never block an install. Dependencies can have license terms different from the plugin's.
+
+### Compatibility and safety
+
+- If a plugin does not support your MoleditPy, Python or OS, the installer warns you and asks before continuing.
+- Downloads are checked against the registry's SHA256 checksum. A mismatch stops the install. If the registry has no checksum, you are asked first.
+- Updating a folder plugin keeps its `settings.json`. A failed update restores the previous installation and settings.
+- Downloads are limited to 100 MiB, and extracted archives to 256 MiB and 10,000 entries.
+
+### Retired plugins
+
+An installed plugin that has been retired from the registry is shown as **Stale**, or **Stale (Disabled)**. Its tooltip and details name the replacement if the registry records one. Stale plugins are left out of **Update All**. You can still reinstall or delete them yourself (**Delete Plugin** in the details window). Nothing is migrated automatically.
 
 -----
 
@@ -119,13 +114,7 @@ moleditpy -r plugin_installer install pyscf_calculator
 
 -----
 
-## Usage notes
-
-The installed list includes disabled plugins. The project-page button opens an HTTP(S) project link. A failed folder-plugin update restores the installation and settings. Downloads support up to 100 MiB; extracted archives support up to 256 MiB and 10,000 entries.
-
------
-
-## 3. See also
+## 2. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Python Console](./Plugin-Python-Console) — embedded interactive scripting
