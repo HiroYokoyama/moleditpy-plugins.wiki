@@ -1,4 +1,4 @@
-# Plugin: MD Trajectory Viewer（日本語）
+# プラグイン: MD Trajectory Viewer
 
 **MD Trajectory Viewer** は、分子動力学の軌跡を MoleditPy で再生します。GROMACS の **XTC** と **TRR**、CHARMM / NAMD / OpenMM の **DCD** を、構造ファイル（**GRO** または **PDB**）と組み合わせて [Large System Viewer](./Plugin-Large-System-Viewer-JP) で表示します。読み込みは Python と numpy だけで行い、GROMACS も MDAnalysis も要りません。
 
@@ -13,7 +13,7 @@
 | メニュー位置 | `MD ▸ Open Trajectory...`。`.xtc`、`.trr`、`.dcd` のオープナー（`File ▸ Import`、ドラッグ＆ドロップ、コマンドライン） |
 | 追加の依存関係 | なし。[Large System Viewer](./Plugin-Large-System-Viewer-JP) **0.6.0 以降**が必要 |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
 ![The 1 ns acetate-in-water run of the MD System Builder tutorial (3,302 atoms, md.gro + md.xtc) at 500 ps](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_md_trajectory_viewer/main/docs/images/tutorial_xtc.png)
 
@@ -21,6 +21,7 @@
 
 ## 1. 主な機能
 
+- **Large System Viewer 0.6.0 以降が必要**：ない場合、ファイルを開く代わりにその旨を表示します。
 - **軌跡を直接開く**: `File ▸ Import ▸ Import .dcd/.trr/.xtc (MD Trajectory Viewer)...`、ドラッグ＆ドロップ、または `moleditpy md.xtc`。原子数が同じ構造ファイルを同じフォルダから自動で見つけます。
 - **`MD ▸ Open Trajectory...`**: 構造ファイルと軌跡を自分で選びます。ダイアログは両方の原子数を表示し、一致したときだけ **Open** を押せます。
 - **Large System Viewer の機能をそのまま使える**: 数十万原子向けの Fast スタイル、再生、Save GIF、リボン表示、周期境界の箱（箱をまたぐ分子はつなげて表示）、ツールバーへのフレームの時刻とステップの表示（`t= 500.000 ps step 250000`）。
@@ -42,6 +43,10 @@
 | `.dcd` | CHARMM、NAMD、OpenMM、X-PLOR、MDAnalysis | 単精度。どちらのバイト順も、固定原子、4 次元ファイルも可 | 書かれていればフレームごと | ヘッダー（ISTART、NSAVC、DELTA）から |
 
 構造ファイル（`.gro`、または `.pdb` / `.ent` の最初のモデル）から元素、名前、残基、結合を取り、軌跡からは座標だけを取ります。原子数が合う最初のものを次の順で選びます。Large System Viewer で開いている構造、軌跡と同じ名前のファイル（`run.xtc` → `run.gro`）、GROMACS でよく使う名前（`md`、`confout`、`prod`、`npt`、`nvt`、`em`、`conf` など）、最後にフォルダ内のほかの構造ファイルです。開いている構造が別のフォルダのもので、軌跡と同じ名前の構造ファイルがあるときは、そのファイルを使います。
+
+構造ファイルの原子は軌跡の原子とちょうど一致している必要があります。一部の原子だけの軌跡（`compressed-x-grps`）には、`gmx trjconv -n index.ndx` でその部分の構造を書き出してください。
+
+非対応：GROMACS 2023 以降の大規模系向けの XTC 形式（マジックナンバー 2023）、AMBER NetCDF、LAMMPS dump、TNG。TRR の速度と力は表示しません。
 
 -----
 
@@ -66,16 +71,7 @@
 
 -----
 
-## 利用上の注意
-
-- Large System Viewer 0.6.0 以降のインストールが必要です。ない場合、ファイルを開く代わりにその旨を表示します。
-- 構造ファイルの原子は軌跡の原子とちょうど一致している必要があります。一部の原子だけの軌跡（`compressed-x-grps`）には、`gmx trjconv -n index.ndx` でその部分の構造を書き出してください。
-- GROMACS 2023 以降の大規模系向けの XTC 形式（マジックナンバー 2023）には対応していないと表示します。
-- TRR の速度と力は表示しません。AMBER NetCDF、LAMMPS dump、TNG は読めません。
-
------
-
-## 5. See also
+## 5. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [Large System Viewer](./Plugin-Large-System-Viewer-JP)、[Trajectory Analysis](./Plugin-Trajectory-Analysis-JP)、[MD System Builder](./Plugin-MD-System-Builder-JP)

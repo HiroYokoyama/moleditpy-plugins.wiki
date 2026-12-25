@@ -1,4 +1,4 @@
-# Plugin: Cell Editor（日本語）
+# プラグイン: Cell Editor
 
 **Cell Editor** は、現在の分子を結晶として編集します。単位胞パラメーター、空間群の対称性、対称操作と対称要素、MoleditPy 自身の 3D ビューでの原子のドラッグを扱います。CelleditPy を MoleditPy に移植したものです。生成した単位胞全体がホストの現在の分子になり、単位胞は `moleditpy_cell` プロパティに記録されるので、単位胞を扱うほかのプラグイン（周期系の入力ジェネレーター、Large System Viewer、MD ツール）がそのまま使えます。
 
@@ -13,7 +13,7 @@
 | メニュー位置 | `3D Edit ▸ Cell Editor...`（メインウィンドウ右側のパネルを開閉） |
 | 追加の依存関係 | `spglib`（なくても使えますが P 1 のみ） |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
 -----
 
@@ -46,7 +46,7 @@
 
 -----
 
-## 3. See also
+## 3. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [CIF Viewer](./Plugin-CIF-Viewer-JP)、[Slab Builder](./Plugin-Slab-Builder-JP)、[Large System Viewer](./Plugin-Large-System-Viewer-JP)

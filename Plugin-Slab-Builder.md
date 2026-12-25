@@ -21,7 +21,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 The plugin accepts bulk crystal inputs from two sources:
 
-1. **CIF File**: Load a `.cif` crystal structure file from disk with full space-group symmetry expansion into a primitive or conventional bulk cell.
+1. **CIF File**: Load a `.cif` crystal structure file from disk with space-group symmetry expansion. **Reduce the bulk to its primitive cell** drops the repeats of a centred lattice before cutting; Miller indices then refer to the primitive cell, not the conventional one.
 2. **CIF Viewer Panel**: Read the crystal currently open in the **CIF Viewer** plugin panel directly.
 
 -----
@@ -35,23 +35,17 @@ The plugin accepts bulk crystal inputs from two sources:
 
 ## 3. Slab thickness, termination, and vacuum
 
-- **Layer count**: Set the number of surface repeat layers to control the physical thickness of the slab.
+- **Layers** (default 6): the number of repeats of the surface cell, not of atomic planes. One repeat can hold several planes; the summary shows their number.
 - **Constant-thickness termination shift**: Slide the cut window continuously through the bulk unit cell along the surface normal to expose different atomic surface terminations. The cut window maintains a strictly constant thickness, guaranteeing that the total atom count remains invariant while scanning terminations.
-- **Symmetric vacuum padding**: Add vacuum spacing along the surface normal. The vacuum is split symmetrically across the top and bottom faces, centering the slab in the periodic unit cell.
+- **Symmetric vacuum padding**: Add vacuum spacing along the surface normal (default 15 Å). The vacuum is split symmetrically across the top and bottom faces, centering the slab in the periodic unit cell.
 - **Orthogonal normal alignment**: By default, reorients $\mathbf{c}$ strictly perpendicular to the surface plane ($\alpha = \beta = 90^\circ$), ensuring an orthogonal vacuum gap for efficient DFT calculations. Straightening $\mathbf{c}$ slides the upper layers sideways, so their atoms are folded back inside the $\mathbf{a}$/$\mathbf{b}$ faces.
 
 -----
 
 ## 4. Supercells and export
 
-- **In-plane supercells**: Multiply the slab cell by integer factors ($n_a \times n_b \times n_c$) to create larger surface unit cells for adsorbate adsorption, defect studies, or surface reconstructions.
+- **In-plane supercells**: Multiply the slab cell by integer factors ($n_a \times n_b \times n_c$) to create larger surface unit cells for adsorption, defect studies or surface reconstructions, up to 100,000 atoms. Repeats along $c$ copy the slab together with its vacuum.
 - **P1 CIF output**: Save the generated slab to a CIF file or copy it to the clipboard. The generated P1 CIF geometry round-trips exactly into MoleditPy's DFT input generators (**VASP**, **Quantum ESPRESSO**, **CP2K**).
-
------
-
-## Usage notes
-
-Supercell repeats are applied after slab construction. Use integer Miller indices, a positive layer count and finite vacuum/termination-shift values. Termination previews reflect the current settings. Supercells support up to 100,000 atoms (the shared periodic limit, checked once). A supercell preview is never used as the source of the next build, so changing the repeats does not multiply an already expanded cell.
 
 -----
 

@@ -21,7 +21,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 The plugin supports four structure inputs:
 
-1. **Current Molecule**: The molecule open in MoleditPy, wrapped in an orthorhombic simulation box with configurable vacuum padding. Ghost and dummy atoms (`Bq`, `H:` NICS probes, `*`) are left out and counted in a warning: the plane-wave codes have no ghost atoms, and writing them would add real atoms. Charge and multiplicity read from the molecule apply only to this source; a crystal from a CIF is written neutral and closed-shell. Setting `PERIODIC NONE` or `XY` also writes a matching `&POISSON` section with `PSOLVER MT`, so the electrostatics follow the cell. When the molecule carries a recorded cell (`moleditpy_cell`, written by the Cell Editor, the MD System Builder or a result analyzer) that is periodic in all three directions, that cell is used as it stands instead of a vacuum box; the molecule is never stretched, and the summary says the cell came from the molecule. A slab record is not used, as the cell is written fully periodic.
+1. **Current Molecule**: The molecule open in MoleditPy, wrapped in an orthorhombic simulation box with configurable vacuum padding. Ghost and dummy atoms (`Bq`, `H:` NICS probes, `*`) are left out and counted in a warning: the plane-wave codes have no ghost atoms, and writing them would add real atoms. Charge and multiplicity read from the molecule apply only to this source; a crystal from a CIF is written neutral and closed-shell. When the molecule carries a recorded cell (`moleditpy_cell`, written by the Cell Editor, the MD System Builder or a result analyzer) that is periodic in all three directions, that cell is used as it stands instead of a vacuum box; the molecule is never stretched, and the summary says the cell came from the molecule. A slab record is not used, as the cell is written fully periodic.
 2. **CIF File**: Load crystal structures from disk with automatic space-group symmetry expansion.
 3. **CIF Viewer Panel**: Directly import geometry from the active **CIF Viewer** plugin panel without reloading files.
 4. **Manual cell (typed in)**: Place the open molecule in a lattice whose lengths and angles you type in. Cartesian positions are kept and folded into the cell, so only the periodic images move.
@@ -56,7 +56,7 @@ The `&MOTION` section is omitted automatically for single-point calculations.
 
 ### Exchange-correlation functionals
 
-- **Supported XC functionals**: PBE, BLYP, BP86, PADE (LDA), PBE0, B3LYP. For the hybrids the truncated-Coulomb `CUTOFF_RADIUS` is capped at half the shortest face-to-face width of the cell (not half the shortest cell vector, which is too long for a skewed cell).
+- **Supported XC functionals**: PBE, BLYP, BP (BP86), PADE (LDA), PBE0, B3LYP. For the hybrids the truncated-Coulomb `CUTOFF_RADIUS` is capped at half the shortest face-to-face width of the cell (not half the shortest cell vector, which is too long for a skewed cell).
 - **Dispersion corrections**: Grimme DFT-D2, DFT-D3 zero damping, and DFT-D3(BJ) configured via `&PAIR_POTENTIAL`.
 - **Spin and charge**: Total system charge and spin multiplicity with automatic Unrestricted Kohn-Sham (UKS) activation for open-shell systems.
 
@@ -67,11 +67,11 @@ The `&MOTION` section is omitted automatically for single-point calculations.
 The plugin provides tailored SCF approaches depending on the electronic characteristics of the system:
 
 1. **Orbital Transformation (`&OT`)**:
-   - Highly efficient, guaranteed-convergence minimization using preconditioned conjugate gradients.
+   - Efficient direct minimization of the energy (`MINIMIZER DIIS`, `FULL_SINGLE_INVERSE` preconditioner).
    - Combined with `&OUTER_SCF` for difficult cases.
    - Ideal for large insulating systems, semiconductor surfaces, and closed-shell molecules.
 2. **Traditional Diagonalization**:
-   - Diagonalization with Fermi-Dirac smearing (`&SMEAR`), extra molecular orbitals (`ADDED_MOS`), and Broyden or DIIS mixing.
+   - Diagonalization with Fermi-Dirac smearing (`&SMEAR`), extra molecular orbitals (`ADDED_MOS`, which must not be zero), and Broyden mixing.
    - Essential for metals and zero-bandgap systems where OT cannot be applied due to fractional occupations.
 
 -----
@@ -81,18 +81,19 @@ The plugin provides tailored SCF approaches depending on the electronic characte
 - **Gamma-only calculations**: For large periodic cells or isolated clusters, the `&KPOINTS` section is omitted, executing efficient $\Gamma$-point Quickstep algorithms.
 - **Monkhorst-Pack k-mesh**: Full k-point sampling (`&KPOINTS` section) for small metallic or semiconducting unit cells.
 - **Reciprocal spacing target**: Automatically computes mesh subdivisions from target reciprocal space spacing ($\mathrm{\AA}^{-1}$). The spacing is given **without** the $2\pi$ factor, $n_i = \lceil |\mathbf{b}_i| / \Delta k \rceil$; VASP's `KSPACING` and pymatgen include $2\pi$, so their 0.2 corresponds to about 0.032 here.
+- **Reduced periodicity**: A `PERIODIC` setting other than `XYZ` adds a `&POISSON` section, with `PSOLVER MT` for `NONE` or `XY` and `ANALYTIC` for the others. The dialog warns when that solver or the cell does not suit the choice.
 
 -----
 
-## Usage notes
+## 6. Saving and submitting
 
-For reduced periodicity, the Poisson solver is `MT` for `NONE` or `XY`, and `ANALYTIC` for other reduced-periodicity choices. Smearing requires nonzero `ADDED_MOS`. Export checks electrostatic boundaries and SCF/state compatibility.
+**Save Input...** writes the `.inp` file and **Copy** puts the preview on the clipboard.
 
-With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It saves the input file (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
+With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** also appears. It saves the input file (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
 
 -----
 
-## 6. See also
+## 7. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: VASP Input Generator](./Plugin-VASP-Input-Generator) — VASP input generator

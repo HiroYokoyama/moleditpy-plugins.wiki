@@ -1,4 +1,4 @@
-# Plugin: Trajectory Analysis（日本語）
+# プラグイン: Trajectory Analysis
 
 **Trajectory Analysis** は、分子動力学の軌跡と配座の集合を解析します。動径分布関数、平均二乗変位と拡散係数、RMSD と RMSF、回転半径、密度プロファイル、フレームごとのエネルギーです。matplotlib があればそれで（なければ内蔵のプロットで）描画し、CSV と PNG に書き出せます。
 
@@ -13,7 +13,7 @@
 | メニュー位置 | `Analysis ▸ Trajectory Analysis...` |
 | 追加の依存関係 | なし。任意で `matplotlib` |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を、MD 計算の流れ全体については [MD System Builder](./Plugin-MD-System-Builder-JP) を参照してください。
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を、MD 計算の流れ全体については [MD System Builder](./Plugin-MD-System-Builder-JP) を参照してください。
 
 ![RDF of the water example](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_trajectory_analysis/main/docs/images/rdf.png)
 
@@ -69,7 +69,7 @@ GROMACS の結果は、先にバイナリの軌跡を変換してください（
 
 -----
 
-## 5. See also
+## 5. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [MD System Builder](./Plugin-MD-System-Builder-JP)、[Large System Viewer](./Plugin-Large-System-Viewer-JP)

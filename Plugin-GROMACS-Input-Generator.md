@@ -49,7 +49,7 @@ With position restraints on, a restraint file is written for each restrained mol
 
 Any right-handed cell is rotated into the GROMACS setting (a along x, b in the xy plane) together with the coordinates and reduced to the GROMACS limits. A cut-off longer than half the smallest box width is reported before `grompp` sees it.
 
-MoleditPy drops the `moleditpy_cell` property on undo and on project save. The plugin keeps the last cell it saw, stores it in the project and puts it back after loading when the atom count matches. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at.
+MoleditPy older than 5.4.0 drops the `moleditpy_cell` property on undo and on project save, so the plugin keeps the last cell it saw in the project and puts it back after loading when the atom count matches. A malformed cell record is ignored.
 
 ![Box and coordinates](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gromacs_input_generator/main/docs/images/dialog_box_gro.png)
 

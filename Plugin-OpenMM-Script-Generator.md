@@ -50,7 +50,7 @@ Before it creates the system, the script names any residue no force field covers
 
 ## 3. Box and simulation settings
 
-- **Box**: the molecule's `moleditpy_cell` or the CIF Viewer cell, rotated into OpenMM's reduced orientation (triclinic included); a padded box; explicit lengths; or no box. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at.
+- **Box**: the molecule's `moleditpy_cell` or the CIF Viewer cell, rotated into OpenMM's reduced orientation (triclinic included); a padded box; explicit lengths; or no box. A malformed cell record is ignored.
 - **Simulation**: PME, LJ-PME, Ewald or cut-off electrostatics, dispersion correction, constraints, rigid water, hydrogen mass repartitioning, Langevin middle or Verlet integrator, temperature, friction, time step, Monte Carlo barostat, minimisation and number of steps.
 - **Output**: DCD, extended XYZ (with `Lattice=`), PDB trajectory, state-data CSV, checkpoints, and the platform (CUDA, OpenCL, CPU, Reference) with its precision.
 - **Presets**: vacuum quick test, solvated NVT, solvated NPT, and NPT with HMR at 4 fs; your own presets can be saved.

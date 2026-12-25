@@ -1,4 +1,4 @@
-# Plugin: Quantum ESPRESSO Result Analyzer（日本語）
+# プラグイン: Quantum ESPRESSO Result Analyzer
 
 **Quantum ESPRESSO Result Analyzer** は、Quantum ESPRESSO の `pw.x` 出力（`.out`、`.log`、`.pwo`）を読み込み、MoleditPy の 3D ビューの横にモードレスの解析ウィンドウで表示します。構造と単位胞、スーパーセル表示、SCF 推移、バンド構造とバンドギャップ、DOS、力、最適化/MD 軌跡、およびポストプロセス出力（`projwfc.x`、`dos.x`、`bands.x`、`matdyn.x`、`ph.x`/`dynmat.x`、`epsilon.x`）に対応し、実際の Quantum ESPRESSO 7.0・7.4.1 出力で検証しています。
 
@@ -13,7 +13,7 @@
 | メニュー位置 | `.out` / `.log` / `.pwo` のオープナー + `Extensions ▸ Quantum ESPRESSO Result Analyzer` |
 | 追加の依存関係 | RDKit, PySide6-Essentials, matplotlib, Pillow |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
 ![MoleditPy with the analyzer open on a silicon vc-relax run, shown as a 3 x 3 x 3 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/main.png)
 
@@ -27,7 +27,7 @@
 - **バンド・バンドギャップ・DOS**：k 経路に沿った固有値（隣接する `.in` の `K_POINTS` の `!` コメントや立方晶 `ibrav` 既定値から高対称点ラベルを自動付与）、VBM/CBM マーカー付きの直接・間接バンドギャップ（スピン分極系ではスピン間ギャップも表示）、`bands` 計算の VBM・CBM の有効質量（端の両側のバンドの曲率から）、スピン分解対応の幅広げ DOS。
 - **力**：原子ごとの力（Ry/Bohr、`if_pos` で固定された成分を除外）と、エネルギー・力・圧力の収束しきい値グラフ（`etot_conv_thr`、`forc_conv_thr`、`press_conv_thr`）。
 - **最適化 / MD**：`relax`、`vc-relax`、`md`、`vc-md` のステップごとのエネルギー推移・3D 再生・GIF 出力。`vc-relax` の **Cell** タブ（格子定数・角度・体積）および MD 用の **MD** タブ（温度、運動・ポテンシャル・保存エネルギー、1 ps あたりのドリフト）と **RDF / MSD** タブ（任意の元素対の g(r) と配位数、元素ごとの平均二乗変位と拡散係数）。
-- **ポストプロセス**：同じフォルダにある `projwfc.x`（PDOS、ファットバンド、Löwdin 電荷）、`dos.x`（DOS と積分 DOS）、`bands.x`（バンド対称性表現）、`matdyn.x`（フォノン分散、フォノン DOS、全 QE `ibrav` ブラベー格子対応の位相 `exp(iq·R)` 付きスーパーセル振動アニメーション）、`ph.x`/`dynmat.x`（Γ 点の IR/Raman モード）、`epsilon.x`（誘電関数・EELS。そこから計算した屈折率・吸収係数・反射率も、エネルギーまたは波長に対して表示）、`fpol` 付きの `ph.x`（虚数振動数での分極率を出力どおりに表示、1.3.0）、`pp.x` の cube / XSF（面平均、積分、スラブの真空準位と仕事関数、電荷密度差、cube 出力）、`neb.x`（反応座標に沿った各像のエネルギーを直線で結んで表示、最も高い像からの障壁、各像の 3D 表示）の出力を自動検出して表示します。
+- **ポストプロセス**：同じフォルダにある `projwfc.x`（PDOS、ファットバンド、Löwdin 電荷）、`dos.x`（DOS と積分 DOS）、`bands.x`（バンド対称性表現）、`matdyn.x`（フォノン分散、フォノン DOS、全 QE `ibrav` ブラベー格子対応の位相 `exp(iq·R)` 付きスーパーセル振動アニメーション）、`ph.x`/`dynmat.x`（Γ 点の IR/Raman モード）、`epsilon.x`（誘電関数・EELS。そこから計算した屈折率・吸収係数・反射率も、エネルギーまたは波長に対して表示）、`fpol` 付きの `ph.x`（虚数振動数での分極率を出力どおりに表示）、`pp.x` の cube / XSF（面平均、積分、スラブの真空準位と仕事関数、電荷密度差、cube 出力）、`neb.x`（反応座標に沿った各像のエネルギーを直線で結んで表示、最も高い像からの障壁、各像の 3D 表示）の出力を自動検出して表示します。`pw.x` は平面波基底で軌道係数を出力しないため、分子軌道（MO）ウィンドウはありません。軌道や電荷密度は `pp.x` で `.cube` ファイルにしてください。このウィンドウで解析でき、Cube File Viewer で描画できます。
 - **エクスポート**：表・グラフの CSV、グラフ PNG、GIF アニメーション、および **File ▸ Export Structure** / **Save Frame** からの CIF（P1）・POSCAR（`if_pos` を Selective dynamics として格子ベクトル方向で保持。表せない場合は出力時に知らせます）出力。
 - **コマンドライン（ヘッドレス）**：`moleditpy -r quantum_espresso_result_analyzer parse FILE [--json] [-s SECTION]` および `xyz FILE [--all] [-o PATH]` により、GUI を開かずにサマリー・JSON 出力や XYZ 軌跡の抽出ができます。
 
@@ -35,13 +35,7 @@
 
 -----
 
-## 2. 利用上の注意
-
-分子軌道（MO）ウィンドウはありません。`pw.x` は平面波基底を用いるため軌道係数を出力しないため、軌道や電荷密度を可視化する場合は `pp.x` で `.cube` ファイルを生成してください。ポストプロセスのウィンドウで解析でき、Cube File Viewer で描画できます。
-
------
-
-## 3. See also
+## 2. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator-JP)、[Cell Editor](./Plugin-Cell-Editor-JP)、[Large System Viewer](./Plugin-Large-System-Viewer-JP)

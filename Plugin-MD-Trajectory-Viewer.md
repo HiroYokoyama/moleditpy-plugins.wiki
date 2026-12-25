@@ -21,6 +21,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Key features
 
+- **Requires the Large System Viewer** 0.6.0 or later. Without it the plugin says so instead of opening the file.
 - **Open a trajectory directly**: `File ▸ Import ▸ Import .dcd/.trr/.xtc (MD Trajectory Viewer)...`, drag and drop, or `moleditpy md.xtc`. The structure file with the same atom count is found beside it automatically.
 - **`MD ▸ Open Trajectory...`**: choose the structure and the trajectory yourself; the dialog shows both atom counts and enables **Open** only when they agree.
 - **Everything the Large System Viewer offers**: the Fast style for hundreds of thousands of atoms, playback, Save GIF, ribbons, the periodic box with molecules kept whole across it, and each frame's time and step in the toolbar (`t= 500.000 ps step 250000`).
@@ -43,6 +44,10 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 The structure file (`.gro`, or the first model of a `.pdb` / `.ent`) supplies elements, names, residues and bonds; only the coordinates come from the trajectory. It is chosen in this order, taking the first with the right atom count: the structure already open in the Large System Viewer, a file with the trajectory's name (`run.xtc` → `run.gro`), the usual GROMACS names (`md`, `confout`, `prod`, `npt`, `nvt`, `em`, `conf`, ...), then any other structure file in the folder. When the open structure is from another folder and the trajectory has a structure file of its own name, that file is used.
 
+The structure must have exactly the trajectory's atoms. For a trajectory of a subset (`compressed-x-grps`), write a structure of that subset with `gmx trjconv -n index.ndx`.
+
+Not supported: XTC files in the large-system layout of GROMACS 2023 and later (magic number 2023), and AMBER NetCDF, LAMMPS dump and TNG files. Velocities and forces in TRR files are not shown.
+
 -----
 
 ## 3. Typical workflow
@@ -63,15 +68,6 @@ The readers are registered in the Large System Viewer's Trajectory API, which ne
 - Another plugin can add a format (AMBER NetCDF, LAMMPS dump, ...) by putting its own reader into the same table.
 
 The full specification is [`docs/TRAJECTORY_API.md`](https://github.com/HiroYokoyama/moleditpy_large_system_viewer/blob/main/docs/TRAJECTORY_API.md); the plugin's README has worked examples.
-
------
-
-## Usage notes
-
-- The Large System Viewer 0.6.0 or later must be installed; without it the plugin says so instead of opening the file.
-- The structure must have exactly the trajectory's atoms. For a trajectory of a subset (`compressed-x-grps`), write a structure of that subset with `gmx trjconv -n index.ndx`.
-- XTC files in the large-system layout of GROMACS 2023 and later (magic number 2023) are reported as unsupported.
-- Velocities and forces in TRR files are not shown. AMBER NetCDF, LAMMPS dump and TNG files are not read.
 
 -----
 

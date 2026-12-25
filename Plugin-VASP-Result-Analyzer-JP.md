@@ -1,4 +1,4 @@
-# Plugin: VASP Result Analyzer（日本語）
+# プラグイン: VASP Result Analyzer
 
 **VASP Result Analyzer** は、VASP の `vasprun.xml` を読み込み、MoleditPy の 3D ビューの横にモードレスの解析ウィンドウで表示します。対応する内容：
 - 構造と単位胞、スーパーセル表示
@@ -21,7 +21,7 @@
 | メニュー位置 | `vasprun.xml` のオープナー（同じフォルダの `OUTCAR`、`OSZICAR` などのドロップでも開きます）+ `Extensions ▸ VASP Result Analyzer` |
 | 追加の依存関係 | RDKit, PySide6-Essentials, matplotlib, Pillow |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
 ![MoleditPy with the analyzer open on a silicon vc-relax run, shown as a 3 x 3 x 3 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/main.png)
 
@@ -30,9 +30,11 @@
 ## 1. 解析機能
 
 - **ファイルを開く**：次のいずれかの方法で開きます。
-  - `vasprun.xml` を **File ▸ Open** で開く。
+  - 解析ウィンドウの **File ▸ Select File**（`Ctrl+O`）で `vasprun.xml` を開く。
   - MoleditPy または解析ウィンドウにドロップする（同じフォルダの `OUTCAR`、`OSZICAR`、`CONTCAR` などでも可）。
   - `Extensions ▸ VASP Result Analyzer` から開く。
+
+  開くのは `vasprun.xml` です。OUTCAR・OSZICAR などのほかの出力ファイルは、それを補うためだけに読み込みます。これらのファイルをドロップすると、同じフォルダの `vasprun.xml` を開きます。POTCAR は VASP のライセンスデータで、このプラグインは必要とせず、読み込みもしません。
 
   ほかの `.xml` ファイルは、それを扱うプラグインに渡します。大きなファイルは、キャンセル可能な進捗ダイアログを表示しつつ、バックグラウンドのスレッドで読み込みます。
 - **構造・単位胞・スーパーセル**：最終構造とセルのボックスを 3D ビューに表示し、ほかの周期系プラグイン向けに `moleditpy_cell` として分子に記録します。スーパーセルは a × b × c に繰り返して表示できます。
@@ -60,7 +62,7 @@
   - VBM/CBM マーカー付きで直接・間接ギャップを表示します。ISPIN = 2 ではスピン間ギャップ、GW 計算では準粒子ギャップを表示します。
   - 経路に沿ったバンドの曲率から、VBM・CBM の有効質量を端の両側について表示します。経路が粗すぎる値は括弧付きです。
   - DOS はスピン分解で表示します。
-- **ポストプロセス**（ファイルにデータがあれば有効）：
+- **ポストプロセス**（ファイルにデータがあれば有効）。VASP は平面波基底なので、分子軌道（MO）ウィンドウはありません。
   - **射影 DOS**（LORBIT）：原子・元素・軌道ごと、スピンごと。
   - **ファットバンド**（LORBIT）：軌道の重みをマーカーの大きさで表示し、OUTCAR の軌道電荷も表示します。
   - **Γ 点モード**（IBRION 5–8）：
@@ -75,7 +77,8 @@
     - 任意のセルベクトル方向の面平均と、電子数としての積分
     - LOCPOT では、スラブの真空準位と仕事関数（真空にプラトーがない場合や SCF 未収束の場合は警告）
     - 電荷密度差（全体 − 部分）と、Bader 解析用の AECCAR0 + AECCAR2
-    - Gaussian cube 形式・VASP 形式でのエクスポート
+    - Gaussian cube 形式（Cube File Viewer で開けます）・VASP 形式でのエクスポート
+    - ファイルは VASP が書いたままの形で読みます。gzip などで圧縮したものは先に展開してください。
   - **弾性定数**（IBRION 6、ISIF 3）：OUTCAR の全体・イオン固定・イオン緩和寄与のテンソル（GPa、Voigt 順）、Voigt / Reuss / Hill の体積弾性率と剛性率、ヤング率、ポアソン比、異方性指数、Born の安定性。
   - **NEB**：計算フォルダ（像のフォルダ 00、01、…）を開くと、反応座標に沿った各像のエネルギー、接線方向の力、最も高い像からの順・逆方向の障壁を表示し、各像を 3D ビューに表示できます。
 - **エクスポート**：表・グラフの CSV、グラフ PNG、GIF アニメーション、および **File ▸ Export Structure** からの構造出力。
@@ -83,16 +86,7 @@
 
 -----
 
-## 2. 利用上の注意
-
-- 開くのは `vasprun.xml` です。OUTCAR・OSZICAR などのほかの出力ファイルは、`vasprun.xml` を補うためだけに読み込みます。これらのファイルをドロップすると、同じフォルダの `vasprun.xml` を開きます。
-- 分子軌道（MO）ウィンドウはありません（VASP は平面波基底です）。CHGCAR・PARCHG などの体積データは、体積データのウィンドウから `.cube` に出力して Cube File Viewer で開けます。
-- 体積データのファイルは VASP が書いたままの形で読みます。gzip で圧縮したものは先に展開してください。
-- POTCAR は VASP のライセンスデータです。このプラグインは POTCAR を必要とせず、読み込みもしません。
-
------
-
-## 3. See also
+## 2. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [VASP Input Generator](./Plugin-VASP-Input-Generator-JP)、[Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP)、[Cell Editor](./Plugin-Cell-Editor-JP)、[Large System Viewer](./Plugin-Large-System-Viewer-JP)

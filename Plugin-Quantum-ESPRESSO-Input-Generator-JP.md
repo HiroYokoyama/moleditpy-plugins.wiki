@@ -28,7 +28,7 @@
 
 スーパーセルは100,000原子までです。
 
-**Slab Builder** プラグインで作成したスラブ構造もシームレスに読み込めるため、表面科学や不均一触媒反応の計算準備に直結します。
+表面の計算では、**Slab Builder** プラグインで作成したスラブを CIF に保存し、**CIF ファイル**として読み込みます。
 
 -----
 
@@ -46,7 +46,19 @@
 
 `&IONS` や `&CELL` ネームリストは、選択した計算タイプに必要な場合のみ自動的に出力されます。
 
-**Workflow** タブで複数ステップの計算を 1 つのジョブとして連結でき、すべての入力ファイルと `run_<prefix>.sh`（`JOB DONE` で終わらない最初のステップで停止）を一括生成できます。任意の事前 `relax`/`vc-relax`（最終のセルと原子位置を後続入力へ自動反映）、Γ 点・分散フォノン（`ph.x`、`q2r.x`、`matdyn.x`、`dynmat.x`）、Setyawan–Curtarolo の高対称 k 経路に沿うバンド構造（`pw.x` bands + `bands.x`）、高密度メッシュの DOS / PDOS（`pw.x` nscf + `dos.x` + `projwfc.x`）に対応し、**Submit to Cluster...** でスクリプト・入力・UPF ファイルをまとめて Job Manager へ渡せます。`vdw_corr = 'grimme-d3'` のフォノンでは、`ph.x` の前に `d3hess.x` を実行し、すべての pw.x 入力に `dftd3_threebody = .false.` を書きます。Quantum ESPRESSO 7.2 以降が必要です。**Dielectric function** ステップは、メッシュの全 k 点を使う nscf 計算（`nosym`、`noinv`）の後に `epsilon.x` を実行します。エネルギー範囲とブロードニングを指定できます。絶縁体や分子では `occupations = fixed` を使い、Quantum ESPRESSO 7.5 以前ではノルム保存型の擬ポテンシャルを使ってください。
+-----
+
+## 3. ワークフロー
+
+**Workflow** タブでは、複数の計算を 1 つのジョブにまとめられます。すべての入力ファイルと、`JOB DONE` で終わらない最初のステップで停止する `run_<prefix>.sh` を書き出します。次のステップがあります。
+
+- 任意の事前 `relax`/`vc-relax`。最終のセルと原子位置は後続の入力に反映されます。
+- Γ 点または分散関係のフォノン（`ph.x`、`q2r.x`、`matdyn.x`、`dynmat.x`）。
+- Setyawan–Curtarolo の高対称 k 経路に沿うバンド構造（`pw.x` bands + `bands.x`）。
+- 細かいメッシュでの DOS と PDOS（`pw.x` nscf + `dos.x` + `projwfc.x`）。
+- **Dielectric function**: メッシュの全 k 点を使う nscf 計算（`nosym`、`noinv`）の後に `epsilon.x` を実行します。エネルギー範囲とブロードニングを指定できます。絶縁体や分子では `occupations = fixed` を使い、Quantum ESPRESSO 7.5 以前ではノルム保存型の擬ポテンシャルを使ってください。
+
+絶縁体や分子のフォノン計算で Born 有効電荷、IR 強度、LO-TO 分裂を得るには固定占有数が必要です。そうでない場合はタブに警告が出ます。`vdw_corr = 'grimme-d3'` では、`ph.x` の前に `d3hess.x` を実行し、すべての pw.x 入力に `dftd3_threebody = .false.` を書きます。Quantum ESPRESSO 7.2 以降が必要です。
 
 ほかに次のステップがあります。
 
@@ -56,22 +68,22 @@
 
 -----
 
-## 3. 物理設定とネームリスト
+## 4. 物理設定とネームリスト
 
 ### &SYSTEM の設定
 
-- **平面波カットオフ**: 波動関数の運動エネルギーカットオフ（`ecutwfc`）および電荷密度カットオフ（`ecutrho`。通常 Ultrasoft/PAW 向けに `8 × ecutwfc`、Norm-conserving 向けに `4 × ecutwfc` を推奨）の設定
-- **占有数とスメアリング**: 絶縁体・孤立分子用の固定占有数、または金属用の各種スメアリング（`smearing = 'gaussian'`, `'marzari-vanderbilt'`, `'methfessel-paxton'`, `'fermi-dirac'`）と `degauss` 値絶縁体や分子のフォノン計算で Born 有効電荷・IR 強度・LO-TO 分裂を得るには固定占有数が必要で、そうでない場合は Workflow タブが警告します。`assume_isolated = 'makov-payne'` は `ibrav = 1` で書き、立方晶のセルが必要です。
-- **スピンと磁気モーメント**: スピン分極計算（`nspin = 2`）および元素ごとの初期磁化（`starting_magnetization`）
-- **DFT 汎関数の上書き**: 擬ポテンシャル内の記述に依存せず `input_dft` を明示指定可能
-- **ファンデルワールス補正 (`vdw_corr`)**: Grimme-D2 (`'grimme-d2'`), Grimme-D3 zero damping (`'dft-d3'`), Grimme-D3(BJ) (`'dft-d3bj'`), XDM (`'xdm'`), Tkatchenko-Scheffler (`'ts'`)
+- **平面波カットオフ**: 波動関数のカットオフ（`ecutwfc`）を設定します。**ecutrho = 8 x ecutwfc**（初期値はオン）で電荷密度カットオフを自動で決め、オフにすると `ecutrho` を入力できます。Ultrasoft/PAW には 8 倍が適し、ノルム保存型は 4 倍で足ります。
+- **占有数とスメアリング**: `smearing`（初期値）、`fixed`、`tetrahedra`、`tetrahedra_opt` から選びます。スメアリングは `mv`（Marzari-Vanderbilt、初期値）、`gaussian`、`mp`（Methfessel-Paxton）、`fd`（Fermi-Dirac）で、`degauss` を指定します。四面体法には自動の一様 k 点メッシュが必要です。`assume_isolated = 'makov-payne'` は `ibrav = 1` で書き、立方晶のセルが必要です。
+- **スピンと磁気モーメント**: スピン分極計算（`nspin = 2`）に対応します。初期磁化（`starting_magnetization`）の値はすべての元素に書き出されます。
+- **DFT 汎関数の上書き**: `input_dft` で擬ポテンシャルの汎関数を上書きできます（PBE, PBEsol, revPBE, BLYP, PW91, SCAN。SCAN には libxc を組み込んだ pw.x が必要です）。
+- **ファンデルワールス補正 (`vdw_corr`)**: `grimme-d2`、`grimme-d3`、`xdm`、`ts-vdw`
 
 ### &ELECTRONS の設定
 
 - **収束条件**: 電子収束閾値 `conv_thr`
-- **電荷密度ミキシング**: ミキシング比率 `mixing_beta` およびモード（`mixing_mode = 'plain'`, `'TF'`, `'local-TF'`）
+- **電荷密度ミキシング**: ミキシング比率 `mixing_beta`。`mixing_mode` などのほかのキーワードは Advanced タブで指定します。
 - **最大反復回数**: `electron_maxstep`
-- **対角化手法**: Davidson 法または共役勾配法
+- **対角化手法**: `david`（初期値）、`cg`、`paro`、`rmm-davidson`、`rmm-paro`
 
 ### その他のキーワードとカード（Advanced タブ）
 
@@ -82,7 +94,7 @@
 
 -----
 
-## 4. 擬ポテンシャルと ATOMIC_SPECIES
+## 5. 擬ポテンシャルと ATOMIC_SPECIES
 
 擬ポテンシャル（UPF ファイル）の指定を強力にサポートします：
 - **ローカルフォルダのスキャン**: 手持ちの擬ポテンシャルフォルダ（SSSP や PseudoDojo など）を指定すると、構造中の元素に合致する UPF ファイル名を自動検出します。パターンに合うファイル、次に選んだ汎関数用のファイルを優先します。1 元素に複数のファイルがあるときは一覧から選べます。
@@ -91,7 +103,7 @@
 
 -----
 
-## 5. K_POINTS の設定
+## 6. K_POINTS の設定
 
 - **自動 Monkhorst-Pack メッシュ**: グリッド分割数とシフト（`0` または `1`）の指定
 - **逆空間分解能による設定**: 目標間隔（$\mathrm{\AA}^{-1}$）から必要な k 点分割数を自動計算。間隔は $2\pi$ を**含まない**値で指定します（$n_i = \lceil |\mathbf{b}_i| / \Delta k \rceil$）。VASP の `KSPACING` や pymatgen は $2\pi$ を含むため、それらの 0.2 はここでの約 0.032 に相当します。
@@ -100,15 +112,15 @@
 
 -----
 
-## 利用上の注意
+## 7. 保存と投入
 
-追加 namelist／card のテキストは出力前に検証します。四面体法の占有には自動の一様 k 点メッシュが必要です。対角化法は `david`、`cg`、`paro`、`rmm-davidson`、`rmm-paro` から選べます。
+**Save Input...** で入力ファイル（ワークフローではすべての入力とスクリプト）を保存し、**Copy** でプレビューの内容をコピーします。
 
-[Job Manager](./Plugin-Job-Manager-JP) がインストールされていると、Save の隣に **Submit to Cluster...** が表示されます。入力ファイルを保存し（未保存か、保存後に設定を変えた場合だけ保存先を尋ねます）、ファイル名をジョブ名として Job Manager に渡してダイアログを閉じます。Job Manager がなければボタンは表示されません。
+[Job Manager](./Plugin-Job-Manager-JP) がインストールされていると、**Submit to Cluster...** も表示されます。入力を保存し（未保存か、保存後に設定を変えた場合だけ保存先を尋ねます）、ファイル名をジョブ名として Job Manager に渡してダイアログを閉じます。ワークフローでは、スクリプト、入力、必要に応じて UPF フォルダで見つかった UPF ファイルをまとめて送ります。Job Manager がなければボタンは表示されません。
 
 -----
 
-## 6. 関連ページ
+## 8. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP) — `pw.x` およびポストプロセス出力の解析

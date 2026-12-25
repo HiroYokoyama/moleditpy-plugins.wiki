@@ -1,4 +1,4 @@
-# Plugin: GROMACS Input Generator（日本語）
+# プラグイン: GROMACS Input Generator
 
 **GROMACS Input Generator** は、MoleditPy で開いている分子や MD 系から、そのまま実行できる GROMACS の入力一式を書き出します。周期ボックス付きの座標、`moleditpy-mdff` 力場ファイルから作るトポロジー、エネルギー最小化・平衡化・本計算の `.mdp`、インデックスファイル、実行スクリプトです。オプションを変えるたびに、すべてのファイルがプレビューに反映されます。
 
@@ -13,7 +13,7 @@
 | メニュー位置 | `File ▸ Export ▸ GROMACS Input (.gro/.top/.mdp)...` |
 | 追加の依存関係 | なし（GROMACS は書き出したファイルの実行にだけ必要） |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を、MD 計算の流れ全体については [MD System Builder](./Plugin-MD-System-Builder-JP) を参照してください。
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を、MD 計算の流れ全体については [MD System Builder](./Plugin-MD-System-Builder-JP) を参照してください。
 
 ![Topology preview](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gromacs_input_generator/main/docs/images/dialog_system_topology.png)
 
@@ -49,7 +49,7 @@
 
 右手系のセルは、座標と一緒に GROMACS の向き（a を x 軸、b を xy 平面）へ回転し、GROMACS の制限内に縮約します。カットオフがボックスの最小幅の半分を超える場合は、`grompp` の前に知らせます。
 
-MoleditPy は元に戻す操作とプロジェクト保存で `moleditpy_cell` プロパティを落とします。プラグインは最後に見たセルを覚えてプロジェクトに保存し、読み込み後に原子数が一致すれば分子に戻します。`moleditpy_cell` の記録は正しい場合にだけ使います：有限で縮退していない 3×3 の格子、`pbc` があればちょうど3つの真偽値（省略時は全方向周期）、`origin` があれば3つの有限値。形式が崩れた記録は推測で補わずに無視します。
+5.4.0 より前の MoleditPy は、元に戻す操作とプロジェクト保存で `moleditpy_cell` プロパティを落とします。そのためプラグインは最後に見たセルをプロジェクトに保存し、読み込み後に原子数が一致すれば分子に戻します。形式の崩れたセルの記録は無視します。
 
 ![Box and coordinates](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gromacs_input_generator/main/docs/images/dialog_box_gro.png)
 
@@ -73,7 +73,7 @@ MoleditPy は元に戻す操作とプロジェクト保存で `moleditpy_cell` �
 
 -----
 
-## 6. See also
+## 6. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [MD System Builder](./Plugin-MD-System-Builder-JP)、[Force Field Builder](./Plugin-Force-Field-Builder-JP)

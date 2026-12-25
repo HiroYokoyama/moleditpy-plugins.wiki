@@ -28,7 +28,7 @@ The plugin supports four structural inputs:
 
 A supercell is limited to 100,000 atoms.
 
-Surface slabs created with the **Slab Builder** plugin can be imported directly for heterogeneous catalysis and surface science calculations.
+For surface calculations, save a slab from the **Slab Builder** plugin as CIF and load it as **CIF File**.
 
 -----
 
@@ -46,7 +46,19 @@ Supports all primary `pw.x` run types (`calculation` parameter in `&CONTROL`):
 
 Namelists `&IONS` and `&CELL` are dynamically included only when required by the chosen calculation type.
 
-A **Workflow** tab chains multi-step runs into one job and writes every input together with a `run_<prefix>.sh` script that stops at the first step without `JOB DONE`: optional initial `relax`/`vc-relax` (copying the final cell and atomic positions into subsequent inputs), Gamma-point or dispersion phonons (`ph.x`, `q2r.x`, `matdyn.x`, `dynmat.x`), band structure along Setyawan–Curtarolo high-symmetry k-paths (`pw.x` bands + `bands.x`), and denser-mesh DOS / projected DOS (`pw.x` nscf + `dos.x` + `projwfc.x`). **Submit to Cluster...** submits the script, inputs, and optionally scanned UPF files together to Job Manager. With `vdw_corr = 'grimme-d3'`, a phonon workflow runs `d3hess.x` before `ph.x` and writes `dftd3_threebody = .false.` into every pw.x input. This needs Quantum ESPRESSO 7.2 or later. The **Dielectric function** step runs `epsilon.x` after an nscf run on every k point of the mesh (`nosym`, `noinv`), with a chosen energy range and broadening. Use `occupations = fixed` for an insulator or a molecule, and norm-conserving pseudopotentials with Quantum ESPRESSO 7.5 or earlier.
+-----
+
+## 3. Workflows
+
+The **Workflow** tab chains several runs into one job. It writes every input together with a `run_<prefix>.sh` script that stops at the first step without `JOB DONE`. The steps are:
+
+- An optional first `relax`/`vc-relax`. The final cell and atomic positions are copied into the later inputs.
+- Γ-point or dispersion phonons (`ph.x`, `q2r.x`, `matdyn.x`, `dynmat.x`).
+- Band structure along Setyawan–Curtarolo high-symmetry k-paths (`pw.x` bands + `bands.x`).
+- DOS and projected DOS on a denser mesh (`pw.x` nscf + `dos.x` + `projwfc.x`).
+- **Dielectric function**: `epsilon.x` after an nscf run on every k point of the mesh (`nosym`, `noinv`), with a chosen energy range and broadening. Use `occupations = fixed` for an insulator or a molecule, and norm-conserving pseudopotentials with Quantum ESPRESSO 7.5 or earlier.
+
+A phonon workflow of an insulator or a molecule needs fixed occupations for Born charges, IR intensities and the LO-TO splitting; the tab warns otherwise. With `vdw_corr = 'grimme-d3'`, it runs `d3hess.x` before `ph.x` and writes `dftd3_threebody = .false.` into every pw.x input. This needs Quantum ESPRESSO 7.2 or later.
 
 More steps:
 
@@ -56,22 +68,22 @@ More steps:
 
 -----
 
-## 3. Physical settings and namelists
+## 4. Physical settings and namelists
 
 ### &SYSTEM settings
 
-- **Plane-wave cutoffs**: Set kinetic energy cutoff for wavefunctions (`ecutwfc`) with an automatic recommendation for charge density cutoff (`ecutrho = 8 × ecutwfc` for ultrasoft/PAW or `4 × ecutwfc` for norm-conserving).
-- **Occupations and smearing**: Fixed occupations for insulators/molecules, or smearing (`smearing = 'gaussian'`, `'marzari-vanderbilt'`, `'methfessel-paxton'`, `'fermi-dirac'`) with user-specified `degauss`. A phonon workflow of an insulator or a molecule needs fixed occupations for Born charges, IR intensities and the LO-TO splitting; the Workflow tab warns otherwise. `assume_isolated = 'makov-payne'` is written with `ibrav = 1` and needs a cubic cell.
-- **Spin and magnetization**: Support for spin-polarized calculations (`nspin = 2`) with per-species `starting_magnetization`.
-- **DFT functional override**: Specify `input_dft` to override functional definitions in pseudopotentials.
-- **Dispersion correction (`vdw_corr`)**: Grimme-D2 (`'grimme-d2'`), Grimme-D3 zero damping (`'dft-d3'`), Grimme-D3(BJ) (`'dft-d3bj'`), XDM (`'xdm'`), or Tkatchenko-Scheffler (`'ts'`).
+- **Plane-wave cutoffs**: Set the wavefunction cutoff (`ecutwfc`). **ecutrho = 8 x ecutwfc** (on by default) writes the charge density cutoff from it; untick it to type `ecutrho`. 8 times suits ultrasoft and PAW potentials, 4 times is enough for norm-conserving ones.
+- **Occupations and smearing**: `smearing` (default), `fixed`, `tetrahedra` or `tetrahedra_opt`. Smearing types are `mv` (Marzari-Vanderbilt, default), `gaussian`, `mp` (Methfessel-Paxton) and `fd` (Fermi-Dirac), with `degauss`. Tetrahedron occupations require an automatic uniform k-point mesh. `assume_isolated = 'makov-payne'` is written with `ibrav = 1` and needs a cubic cell.
+- **Spin and magnetization**: Support for spin-polarized calculations (`nspin = 2`). The `starting_magnetization` value is written for every species.
+- **DFT functional override**: `input_dft` overrides the functional of the pseudopotentials (PBE, PBEsol, revPBE, BLYP, PW91, SCAN; SCAN needs pw.x built with libxc).
+- **Dispersion correction (`vdw_corr`)**: `grimme-d2`, `grimme-d3`, `xdm` or `ts-vdw`.
 
 ### &ELECTRONS settings
 
 - **Convergence criteria**: Self-consistency threshold `conv_thr`.
-- **Mixing**: Charge density mixing factor `mixing_beta` and mixing mode (`mixing_mode = 'plain'`, `'TF'`, `'local-TF'`).
+- **Mixing**: Charge density mixing factor `mixing_beta`. Other mixing keywords, such as `mixing_mode`, go in the Advanced tab.
 - **Iteration limit**: `electron_maxstep`.
-- **Diagonalization method**: Davidson or conjugate gradient.
+- **Diagonalization method**: `david` (default), `cg`, `paro`, `rmm-davidson` or `rmm-paro`.
 
 ### Any other keyword or card (Advanced tab)
 
@@ -82,7 +94,7 @@ More steps:
 
 -----
 
-## 4. Pseudopotentials and ATOMIC_SPECIES
+## 5. Pseudopotentials and ATOMIC_SPECIES
 
 The plugin provides smart pseudopotential handling:
 - **Local directory scanning**: Point the plugin to your local UPF pseudopotential repository (e.g. SSSP or PseudoDojo); it automatically scans the directory and matches filenames to each element present. A file named by the pattern comes first, then one made for the chosen functional; when an element has several files, choose one from its list.
@@ -91,7 +103,7 @@ The plugin provides smart pseudopotential handling:
 
 -----
 
-## 5. K_POINTS grid options
+## 6. K_POINTS grid options
 
 - **Automatic grid**: Calculates a uniform Monkhorst-Pack grid with user-defined coordinate shifts (`0` or `1`).
 - **Reciprocal spacing target**: Automatically computes grid divisions based on a desired spacing (in $\mathrm{\AA}^{-1}$). The spacing is given **without** the $2\pi$ factor, $n_i = \lceil |\mathbf{b}_i| / \Delta k \rceil$; VASP's `KSPACING` and pymatgen include $2\pi$, so their 0.2 corresponds to about 0.032 here.
@@ -100,15 +112,15 @@ The plugin provides smart pseudopotential handling:
 
 -----
 
-## Usage notes
+## 7. Saving and submitting
 
-Additional namelist/card text is validated before export. Tetrahedron occupations require an automatic uniform k-point mesh. Diagonalization choices are `david`, `cg`, `paro`, `rmm-davidson` and `rmm-paro`.
+**Save Input...** writes the input file (or, for a workflow, all inputs and the script) and **Copy** puts the preview on the clipboard.
 
-With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It saves the input file (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. Without Job Manager the button is not shown.
+With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** also appears. It saves the input (asking for a name only when it has not been saved yet or the settings have changed since), hands it to Job Manager under the file's name, then closes the dialog. For a workflow it sends the script, the inputs and, optionally, the UPF files found in the UPF folder together. Without Job Manager the button is not shown.
 
 -----
 
-## 6. See also
+## 8. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer) — analyze `pw.x` and post-processing outputs

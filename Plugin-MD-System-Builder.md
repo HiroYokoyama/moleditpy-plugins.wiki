@@ -82,7 +82,7 @@ A report lists residues, chains, added hydrogens and atoms, histidine states, di
 
 The result replaces the current molecule as **one undo step**, with PDB residue information so identical molecules can be counted downstream. With **Write a file and open it**, or always above a size limit (default 50,000 atoms), the system is written as PDB (with `CRYST1`), GRO or extended XYZ and opened through File ▸ Open, where Large System Viewer takes it. Long jobs run in the background with a progress bar and **Cancel**.
 
-The cell is kept in the `moleditpy_cell` property (`{"lattice": [[...],[...],[...]], "origin": [...], "pbc": [...]}`, Å). MoleditPy drops molecule properties on undo and project save, so the plugin tags each undo state with its cell and saves the cell in the project. A `moleditpy_cell` record is used only when it is valid: a finite, non-degenerate 3×3 lattice, `pbc` (if given) as exactly three true/false flags, a missing one meaning fully periodic, and `origin` (if given) as three finite numbers. A malformed record is ignored rather than guessed at.
+The cell is kept in the `moleditpy_cell` property (`{"lattice": [[...],[...],[...]], "origin": [...], "pbc": [...]}`, Å). MoleditPy older than 5.4.0 drops molecule properties on undo and project save, so the plugin also keeps the cell with each undo state and in the project. A malformed cell record is ignored.
 
 -----
 

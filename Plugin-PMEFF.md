@@ -19,7 +19,11 @@ See [Official Plugins](./Official-Plugins) for the full catalogue, and [Tips for
 
 ## 1. Overview
 
-PMEFF is selected through the main application’s **Optimize 3D** action. Choose "PMEFF" to calculate on a molecule copy in a background worker with a progress/cancel dialog. Optimization and single-point results use the status bar; only the minimum check opens a compact result dialog with **Details…** for the complete data. Settings and metal-coordination overrides are also available.
+PMEFF is one of the methods of the main application's **Optimize 3D** action. When you choose "PMEFF", it works on a copy of the molecule in the background, showing **Calculating…** and **Cancel**. Cancelling keeps the original geometry. Optimization applies the computed coordinates, including unconverged ones reported as `stopped (max iterations)`. Optimization and single-point results appear in the status bar; only the minimum check opens a result dialog, with **Details…** for the complete data and copying.
+
+PMEFF gives approximate starting structures for DFT preparation. Use DFT for quantitative geometries, energies and spectra.
+
+A standalone **`pmeff`** package without a GUI requires NumPy and optionally RDKit (`pip install "pmeff[rdkit]"`). Its optimization functions accept progress and cancellation callbacks.
 
 -----
 
@@ -68,11 +72,11 @@ A modeless window (also reachable directly from `3D Edit ▸ PMEFF Metal Geometr
 
 ## 5. Optimizer and diagnostics
 
-The optimizer runs a FIRE 2.0 minimizer far from the minimum, handing off to an L-BFGS finisher near convergence, with analytical gradients throughout (including the dihedral and Coulomb terms). It uses an O(N) cell-list pair search with a Verlet list (rebuilt when any atom drifts past half the list skin), a 12&nbsp;Å van der Waals cutoff with a CHARMM-style switching function over the last 2&nbsp;Å, and a per-atom displacement clamp (default 0.20&nbsp;Å per step) to keep FIRE stable on badly strained starting geometries.
+The optimizer runs a FIRE 2.0 minimizer and finishes with L-BFGS near convergence, using analytical gradients.
 
 - **Optimize with PMEFF** (`Analysis` menu) runs the PMEFF optimization on the loaded 3D structure. It works even when the host's Optimize 3D button is disabled, such as for a structure that failed RDKit sanitization. The result is redrawn and can be undone.
 - **PMEFF Single-Point Energy** (`Analysis` menu) reports a 9-term energy decomposition (bond/angle/torsion/out-of-plane/vdW/electrostatic/H-bond/dispersion/total) without moving any atoms.
-- **PMEFF Minimum Check (Vibrational)** (`Analysis` menu) computes a finite-difference Hessian over the analytical gradient and runs a unit-mass normal-mode analysis, reporting the number of imaginary and zero modes and whether the PMEFF curvature is consistent with a minimum; residual force must also be checked for stationarity. The reported modes classify curvature within PMEFF. Use ORCA/Gaussian/PySCF for physical vibrational frequencies.
+- **PMEFF Minimum Check (Vibrational)** (`Analysis` menu) computes a finite-difference Hessian over the analytical gradient and runs a unit-mass normal-mode analysis, reporting the number of imaginary and zero modes and whether the PMEFF curvature is consistent with a minimum; residual force must also be checked for stationarity. The reported modes are unit-mass curvature modes within PMEFF. Physical wavenumbers and accurate IR/Raman spectra need a quantum-chemical calculation (ORCA, Gaussian, PySCF).
 
 -----
 
@@ -81,19 +85,9 @@ The optimizer runs a FIRE 2.0 minimizer far from the minimum, handing off to an 
 1. Draw or load a rough 3D structure, especially one with unusual metal coordination.
 2. If needed, open **PMEFF Metal Geometry Override...** to set the correct coordination geometry for ambiguous metal centers before optimizing.
 3. Select "PMEFF" as the Optimize 3D method and run it.
-4. Run **PMEFF Minimum Check (Vibrational)** to inspect imaginary modes and residual force. Assess stationarity using both modes and residual force.
+4. Run **PMEFF Minimum Check (Vibrational)** and judge stationarity from both the imaginary modes and the residual force.
 5. Optionally run **PMEFF Single-Point Energy** for a term-by-term energy breakdown.
 6. Hand the cleaned-up geometry to the ORCA, PySCF, or Gaussian plugins for a real DFT calculation.
-
------
-
-## Usage notes
-
-Optimization, single-point energy and minimum checks run in the background with **Calculating…** and **Cancel**. Cancellation preserves the original geometry. Optimization and single-point results appear in the status bar; the minimum check opens a result dialog with **Details…** for full data and copying. Optimization applies completed coordinates, including unconverged results marked `stopped (max iterations)`. Set the maximum steps in Settings (default 1,000).
-
-**Accuracy:** PMEFF provides approximate initial structures for DFT preparation. Use DFT for quantitative geometries, energies and spectra. The checker reports unit-mass curvature modes; assess imaginary modes together with residual force. Physical wavenumbers and accurate IR/Raman spectra require a quantum-chemical vibrational calculation.
-
-The GUI-free standalone **`pmeff`** package requires NumPy and offers optional RDKit support (`pip install "pmeff[rdkit]"`). Its optimization APIs provide progress and cancellation callbacks.
 
 -----
 

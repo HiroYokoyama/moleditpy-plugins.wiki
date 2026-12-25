@@ -27,8 +27,13 @@ Opening or dragging in a `.cif` file docks a control panel with five tabs: **Str
 
 - File loader showing the current filename.
 - A structure-selector table for CIFs containing multiple structures.
+- **Disorder Part** selector for disordered structures.
+- **Display Mode**: **Whole Molecule** (default), **Asymmetric Unit** or **Packing**.
+- **Display Style**: **Show hydrogen atoms** (including deuterium and tritium), **Show bonds**, and **Determine bond order (RDKit)** (off by default, not available with all disorder parts shown, limited to **Max number of atoms**, default 300).
+- Bond detection uses the sum of covalent radii plus a 0.45&nbsp;Å tolerance, including for heavy-element solids. It accounts for occupancy, disorder group and disorder assembly.
 - A summary box: unit-cell atom count, currently-rendered atom count, inferred bond count, and the current supercell repetition. View errors appear in the summary box.
-- **Export CIF** — writes the currently rendered supercell (including any duplicated/connectivity-fixed atoms) back out as a new `.cif` file. Occupancies are kept, and a mixed site (e.g. Fe 0.3 / Ni 0.7 on one position) is written as one line per element.
+- **Export Current View CIF...** writes the currently rendered supercell (including any duplicated/connectivity-fixed atoms) as a new `.cif` file. Occupancies are kept, and a mixed site (e.g. Fe 0.3 / Ni 0.7 on one position) is written as one line per element.
+- A CIF needs positive cell lengths and angles between 0° and 180°. Limits are 64 MiB per file, 100,000 expanded atoms and 5,000 sites for periodic connectivity.
 - **Occupancy and mixed sites** — partial occupancies are read from the file for every atom. When two elements share a position, the one with the higher occupancy is drawn, while the powder pattern and the export use the full composition.
 - **Fallback reader** — if pymatgen cannot read a file, the built-in reader takes over. It follows CIF quoting rules, so primed labels such as `C1'` and `O5''` (nucleotides, sugars) load, and it finds the coordinate loop even when the anisotropic-displacement loop comes first. It applies the symmetry of the file, and a note under the file name says that it was used, or that something was left out or assumed.
 
@@ -50,12 +55,9 @@ Any field the CIF does not provide reads `N/A`. A **Simulate Powder Pattern (XRD
 
 ## 4. Supercell tab
 
-- Three spinboxes for a/b/c repetitions (range 0.1–8, default 1), each with independent `+1`/`-1`/`+0.1`/`-0.1` step buttons. A **decimal** repetition produces a geometric slab clipped flush at both faces — this is intentional, not a rendering bug: a molecule straddling a cut face is cut along with it.
-- **Keep Molecules Connected** — auto-completes molecules that would otherwise be split across a cell boundary.
-- **Show Bonds** and **Show Hydrogen Atoms** toggles.
-- **Reset Supercell** (back to 1×1×1) and one-click **2×2×2** / **3×3×3** presets.
-
-Bond detection uses the sum of covalent radii plus a tolerance (default 0.45&nbsp;Å), including for heavy-element solids. Bond inference accounts for occupancy, disorder group and disorder assembly.
+- Three spinboxes for a/b/c repetitions (range 0.1–8, default 1). The arrows step by 0.1, and the `+1`/`-1`/`+0.5`/`-0.5` buttons beside each box make larger steps. A **decimal** repetition produces a geometric slab clipped flush at both faces: a molecule straddling a cut face is cut along with it.
+- **Keep molecules connected** (on by default) completes molecules that would otherwise be split across a cell boundary. Turn it off for large packing views.
+- **Apply**, and the **1x1x1** / **2x2x2** / **3x3x3** presets.
 
 -----
 
@@ -85,26 +87,20 @@ If a non-CIF molecule becomes active while the Thermal Ellipsoids style is selec
 
 1. Open a `.cif` file (`File ▸ Import` or drag-and-drop — the `.cif` opener is registered automatically) — the CIF Viewer panel docks itself.
 2. Check the Info tab for the parsed space group, cell parameters, and refinement statistics.
-3. On the Supercell tab, set the a/b/c repetitions you need, toggle Keep Molecules Connected if working with a polymeric or extended structure, and adjust bonds/hydrogen visibility.
+3. On the Supercell tab, set the a/b/c repetitions you need, toggle **Keep molecules connected** if working with a polymeric or extended structure, and adjust bonds and hydrogen visibility on the Structure tab.
 4. Switch to the Thermal Ellipsoids style from the Ellipsoids tab if you want displacement-ellipsoid rendering, and tune the probability level and hydrogen scale.
 5. Use Cell / Axes to show the unit cell box and align the camera along a crystallographic axis for a publication view.
-6. Export CIF if you want to save the currently rendered supercell as a new file, or Simulate Powder Pattern (XRD) from the Info tab for a diffraction comparison.
+6. Use **Export Current View CIF...** if you want to save the currently rendered supercell as a new file, or Simulate Powder Pattern (XRD) from the Info tab for a diffraction comparison.
 
 -----
 
-## 8. Usage notes
-
-Use positive cell lengths and finite angles between 0° and 180°. Limits are 64 MiB per CIF file, 100,000 expanded atoms and 5,000 sites for periodic connectivity. For larger packing views, turn off **Keep connected**. Hydrogen visibility controls include isotopic hydrogen.
-
------
-
-## 9. For plugin developers
+## 8. For plugin developers
 
 Other plugins can read the loaded structure through `mw.moleditpy_cif_viewer` (`api_version` 1, `structure()`, `path()`). The contract is documented in `cif_viewer/api.py`. File > New (or opening another file) unloads the CIF, and `structure()` returns None.
 
 -----
 
-## 10. See also
+## 9. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [File Formats and Import/Export](https://github.com/HiroYokoyama/python_molecular_editor/wiki/File-Formats-and-Import-Export)

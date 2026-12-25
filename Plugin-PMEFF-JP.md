@@ -1,4 +1,4 @@
-# Plugin: PMEFF（日本語）
+# プラグイン: PMEFF
 
 **PMEFF**（"Python Molecular Editor Force Field"）は、周期表全体（Z=1–118）をカバーする、依存関係の少ない自己完結型の汎用力場です。**DFT 実行前の構造クリーンアップツール** として使用します。パラメータは Pyykkö の共有結合半径などの元素特性に基づきます。
 
@@ -13,13 +13,17 @@
 | メニュー位置 | 選択可能な最適化手法 **PMEFF** + `Analysis ▸ Optimize with PMEFF` + `Analysis ▸ PMEFF Single-Point Energy` + `Analysis ▸ PMEFF Minimum Check (Vibrational)` + `Settings ▸ PMEFF Settings...` + `3D Edit ▸ PMEFF Metal Geometry Override...` |
 | 追加の依存関係 | NumPy, RDKit |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を、MoleditPy 標準の最適化手法との比較については [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization-JP) を参照してください。
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を、MoleditPy 標準の最適化手法との比較については [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization-JP) を参照してください。
 
 -----
 
 ## 1. 概要
 
-PMEFF はメインアプリの **Optimize 3D** で選べる最適化手法です。"PMEFF" を選ぶと、分子のコピーをバックグラウンドで計算し、進捗とキャンセルのダイアログを表示します。最適化・単一点の結果はステータスバーに表示し、最小点チェックのみ簡潔な結果ダイアログと **Details…** からの全データ表示を利用できます。設定と金属配位ジオメトリの上書きも利用できます。
+PMEFF はメインアプリの **Optimize 3D** で選べる最適化手法の 1 つです。"PMEFF" を選ぶと、分子のコピーをバックグラウンドで計算し、**Calculating…** と **Cancel** を表示します。キャンセル時は元の構造を保持します。最適化は計算した座標を適用し、未収束の場合は `stopped (max iterations)` と表示します。最適化・単一点の結果はステータスバーに表示します。最小点チェックだけは結果ダイアログを開き、**Details…** から全データの表示とコピーができます。
+
+PMEFF は DFT 前の初期構造を近似的に準備する力場です。定量的な構造・エネルギー・スペクトルには DFT を使用してください。
+
+GUI を持たない単独の **`pmeff`** パッケージは NumPy が必須で、RDKit は任意です（`pip install "pmeff[rdkit]"`）。最適化の関数は進捗とキャンセルのコールバックを受け付けます。
 
 -----
 
@@ -68,11 +72,11 @@ PMEFF はメインアプリの **Optimize 3D** で選べる最適化手法です
 
 ## 5. 最適化と診断
 
-最適化ルーチンは、極小点から遠い領域では FIRE 2.0 ミニマイザーを実行し、収束が近づくと L-BFGS フィニッシャーに引き継ぎます。二面角項とクーロン項を含め、全体を通して解析的勾配を使用します。O(N) のセルリスト探索とベルレリスト（原子がスキン幅の半分を超えて移動すると再構築）、最後の 2&nbsp;Å で CHARMM 型のスイッチング関数を適用した 12&nbsp;Å の van der Waals カットオフ、著しく歪んだ初期構造でも FIRE を安定させるための原子ごとの変位クランプ（デフォルト 1ステップあたり 0.20&nbsp;Å）を使用します。
+最適化は FIRE 2.0 で行い、収束が近づくと L-BFGS に引き継ぎます。勾配は解析的に計算します。
 
 - **Optimize with PMEFF**（`Analysis` メニュー）は、読み込んだ 3D 構造に PMEFF の最適化を実行します。RDKit のサニタイズに失敗した構造などで本体の Optimize 3D ボタンが無効なときにも使えます。結果は再描画され、元に戻せます。
 - **PMEFF Single-Point Energy**（`Analysis` メニュー）は、原子を一切動かさずに9項のエネルギー内訳（結合/角度/二面角/面外/vdW/静電/水素結合/分散/合計）を報告します。
-- **PMEFF Minimum Check (Vibrational)**（`Analysis` メニュー）は解析的勾配上で有限差分ヘッシアンを計算し、単位質量の基準振動モード解析を実行して、虚数モードとゼロモードの数、および PMEFF の曲率が極小点と整合するかを報告します。停留点の判断には残留力も確認します。表示するモードは PMEFF の曲率を分類する値です。物理的な振動数には ORCA/Gaussian/PySCF の振動解析を使用します。
+- **PMEFF Minimum Check (Vibrational)**（`Analysis` メニュー）は解析的勾配上で有限差分ヘッシアンを計算し、単位質量の基準振動モード解析を実行して、虚数モードとゼロモードの数、および PMEFF の曲率が極小点と整合するかを報告します。停留点の判断には残留力も確認します。表示するモードは単位質量で計算した PMEFF の曲率モードです。物理的な波数や正確な IR/Raman スペクトルには量子化学計算（ORCA、Gaussian、PySCF）が必要です。
 
 -----
 
@@ -81,23 +85,13 @@ PMEFF はメインアプリの **Optimize 3D** で選べる最適化手法です
 1. 特に金属配位が特殊な、大まかな3D構造を描画または読み込む。
 2. 必要であれば **PMEFF Metal Geometry Override...** を開き、最適化前に曖昧な金属中心の正しい配位ジオメトリを設定する。
 3. Optimize 3D の手法として "PMEFF" を選択して実行する。
-4. **PMEFF Minimum Check (Vibrational)** を実行し、虚数モードと残留力を確認する。モードと残留力を合わせて停留点を判断します。
+4. **PMEFF Minimum Check (Vibrational)** を実行し、虚数モードと残留力の両方から停留点かどうかを判断する。
 5. 必要に応じて **PMEFF Single-Point Energy** を実行し、項ごとのエネルギー内訳を確認する。
 6. クリーンアップした構造を ORCA、PySCF、Gaussian のプラグインに渡し、本格的な DFT 計算を行う。
 
 -----
 
-## 利用上の注意
-
-最適化、単一点、最小点チェックはバックグラウンドで実行し、**Calculating…** と **Cancel** を表示します。キャンセル時は元の構造を保持します。最適化・単一点の結果はステータスバーに表示し、最小点チェックは結果ダイアログの **Details…** から全データの表示・コピーができます。最適化は完了した座標を適用し、未収束の場合は `stopped (max iterations)` と表示します。最大ステップ数は Settings で設定でき、既定は1,000です。
-
-**精度:** PMEFF は DFT 前の初期構造を近似的に準備する力場です。定量的な構造・エネルギー・スペクトルには DFT を使用してください。チェックは単位質量の曲率モードを示し、虚振動と残留力を合わせて判断します。物理的な波数や正確な IR/Raman スペクトルには量子化学計算による振動解析が必要です。
-
-GUI 非依存の単独 **`pmeff`** パッケージは NumPy が必須で、RDKit をオプションで利用できます（`pip install "pmeff[rdkit]"`）。最適化 API は進捗・キャンセルのコールバックを提供します。
-
------
-
-## 7. See also
+## 7. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [Tips for force-field selection in 3D optimization](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Tips-for-force-field-selection-in-3D-optimization-JP)

@@ -29,7 +29,9 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Analyses
 
-- **Opening files**: **File ▸ Open** on a `vasprun.xml`, dropping it (or the `OUTCAR`, `OSZICAR`, `CONTCAR`, ... beside it) on MoleditPy or on the analyzer window, or `Extensions ▸ VASP Result Analyzer`.
+- **Opening files**: **File ▸ Select File** (`Ctrl+O`) in the analyzer window to open a `vasprun.xml`, dropping it (or the `OUTCAR`, `OSZICAR`, `CONTCAR`, ... beside it) on MoleditPy or on the analyzer window, or `Extensions ▸ VASP Result Analyzer`.
+  - `vasprun.xml` is the file that is opened. OUTCAR, OSZICAR and the other output files only complete it, and dropping one of them opens the `vasprun.xml` beside it.
+  - POTCAR files are licensed VASP data. The plugin never needs or reads them.
   - Other `.xml` files go on to the plugin that handles them.
   - Large files load on a background thread behind a progress dialog that can be cancelled.
 - **Structure, unit cell and supercell**: loads the final structure and its cell box into MoleditPy's 3D view and stores `moleditpy_cell` on the molecule for the other periodic plugins. A supercell control repeats it a × b × c times.
@@ -57,7 +59,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
   - The direct/indirect gap is shown with VBM/CBM markers; ISPIN = 2 runs also get the spin-flip gap, and GW runs the quasiparticle gap.
   - Effective masses at the VBM and CBM, from the band curvature on each side of the edge along the path; values the path is too coarse for are shown in brackets.
   - The DOS is spin-resolved.
-- **Post-processing** (enabled when the file holds the data):
+- **Post-processing** (enabled when the file holds the data). There is no molecular orbital window, because VASP uses a plane-wave basis.
   - **Projected DOS** (LORBIT): by atom, element or orbital, per spin.
   - **Fat bands** (LORBIT): the weight of each orbital as the marker size, plus OUTCAR's orbital charges.
   - **Γ-point modes** (IBRION 5–8):
@@ -72,7 +74,8 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
     - the planar average along any cell vector, and the integral in electrons;
     - for LOCPOT, the vacuum levels of a slab and the work function, with a warning when the vacuum has no plateau or the SCF did not converge;
     - charge differences (the whole system minus its parts) and AECCAR0 + AECCAR2 for Bader analysis;
-    - export as Gaussian cube or VASP format.
+    - export as Gaussian cube (for Cube File Viewer) or VASP format.
+    - Files are read as VASP writes them; uncompress gzipped copies first.
   - **Elastic constants** (IBRION 6, ISIF 3): the total, clamped-ion and ionic tensors from OUTCAR in GPa (Voigt order), the Voigt / Reuss / Hill bulk and shear moduli, Young's modulus, Poisson's ratio, the anisotropy index and Born stability.
   - **NEB**: opening the run's folder (with the image folders 00, 01, ...) shows the energy of each image along the reaction coordinate, the tangent forces, the forward and reverse barriers from the highest image, and each image in the 3D view.
 - **Export**: CSV from tables and plots, PNG graphs, GIF animations, and the structure via **File ▸ Export Structure**.
@@ -80,16 +83,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 2. Usage notes
-
-- `vasprun.xml` is the file to open. OUTCAR, OSZICAR and the other output files are read only to complete it, and dropping one of them opens the `vasprun.xml` beside it.
-- There is no molecular orbital window: VASP uses a plane-wave basis. The Volumetric data window exports CHGCAR, PARCHG and the others as `.cube` for Cube File Viewer.
-- The volumetric files are read as VASP writes them; uncompress gzipped copies first.
-- POTCAR files are licensed VASP data. The plugin never needs or reads them.
-
------
-
-## 3. See also
+## 2. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [VASP Input Generator](./Plugin-VASP-Input-Generator), [Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer), [Cell Editor](./Plugin-Cell-Editor), [Large System Viewer](./Plugin-Large-System-Viewer)

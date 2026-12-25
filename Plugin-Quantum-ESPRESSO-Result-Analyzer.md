@@ -27,7 +27,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Bands, band gap and DOS**: eigenvalues along the k-path (with automatic high-symmetry labels from the sibling `.in` `K_POINTS` `!` comments or cubic `ibrav` defaults), direct/indirect band gap with VBM/CBM markers (spin-polarized runs also get the spin-flip gap), effective masses at the VBM and CBM of a `bands` run from the band curvature on each side of the edge, and broadened spin-resolved DOS.
 - **Forces**: per-atom forces in Ry/Bohr (respecting `if_pos` fixed components) and a convergence threshold graph (`etot_conv_thr`, `forc_conv_thr`, `press_conv_thr`).
 - **Optimization / MD**: energy against step for `relax`, `vc-relax`, `md`, and `vc-md` with 3D playback and GIF export; **Cell** tab (lengths, angles, volume) for `vc-relax`; **MD** tab (temperature, kinetic/potential/conserved energy, drift per ps) and **RDF / MSD** tab (g(r) of any pair of species with the coordination number; mean squared displacement per species with a diffusion coefficient) for MD runs.
-- **Post-processing**: auto-discovers sibling files from `projwfc.x` (PDOS, fat bands, Löwdin charges), `dos.x` (DOS + integrated DOS), `bands.x` (band symmetry representations), `matdyn.x` (phonon dispersion, phonon DOS, and `flvec`/`fleig` supercell mode animation with `exp(iq·R)` phase across all QE `ibrav` Bravais lattices), `ph.x`/`dynmat.x` (Γ-point IR/Raman modes), `epsilon.x` (dielectric function and EELS, and the refractive index, absorption coefficient and reflectivity calculated from it, against energy or wavelength), `ph.x` with `fpol` (polarizability at imaginary frequencies, as printed; 1.3.0), `pp.x` cube / XSF grids (planar average, integral, vacuum levels and work function of a slab, charge difference, cube export), and `neb.x` runs (energy of each image along the reaction coordinate, joined by straight lines; the barrier from the highest image; each image in the 3D view).
+- **Post-processing**: auto-discovers sibling files from `projwfc.x` (PDOS, fat bands, Löwdin charges), `dos.x` (DOS + integrated DOS), `bands.x` (band symmetry representations), `matdyn.x` (phonon dispersion, phonon DOS, and `flvec`/`fleig` supercell mode animation with `exp(iq·R)` phase across all QE `ibrav` Bravais lattices), `ph.x`/`dynmat.x` (Γ-point IR/Raman modes), `epsilon.x` (dielectric function and EELS, and the refractive index, absorption coefficient and reflectivity calculated from it, against energy or wavelength), `ph.x` with `fpol` (polarizability at imaginary frequencies, as printed), `pp.x` cube / XSF grids (planar average, integral, vacuum levels and work function of a slab, charge difference, cube export), and `neb.x` runs (energy of each image along the reaction coordinate, joined by straight lines; the barrier from the highest image; each image in the 3D view). There is no molecular orbital window, because `pw.x` uses a plane-wave basis and prints no orbital coefficients. Write orbitals or densities as `.cube` files with `pp.x`; this window analyzes them and Cube File Viewer draws them.
 - **Export**: CSV from tables and plots, PNG graphs, GIF animations, and CIF (P1) / POSCAR (preserving `if_pos` as Selective dynamics along the lattice vectors; the export says when the two cannot match) via **File ▸ Export Structure** or **Save Frame**.
 - **Command line (headless)**: `moleditpy -r quantum_espresso_result_analyzer parse FILE [--json] [-s SECTION]` and `xyz FILE [--all] [-o PATH]` inspect outputs or extract XYZ trajectories without opening a GUI window.
 
@@ -35,13 +35,7 @@ Large outputs load on a background thread behind a progress dialog that can be c
 
 -----
 
-## 2. Usage notes
-
-There is no molecular orbital window: `pw.x` uses a plane-wave basis and does not print orbital coefficients. Generate volumetric orbitals/densities as `.cube` files with `pp.x`: the Post-processing window analyzes them, and Cube File Viewer draws them.
-
------
-
-## 3. See also
+## 2. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator), [Cell Editor](./Plugin-Cell-Editor), [Large System Viewer](./Plugin-Large-System-Viewer)

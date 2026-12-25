@@ -1,4 +1,4 @@
-# Plugin: MD System Builder（日本語）
+# プラグイン: MD System Builder
 
 **MD System Builder** は、分子動力学用の周期系を組み立てます。PDB ファイルからのタンパク質の準備、セルの設定、分子の充填、水とイオンによる溶媒和、セルの編集ができます。描いた分子や PDB ファイルから、そのまま実行できる GROMACS・LAMMPS・OpenMM の入力までを MoleditPy の中で作る一連のプラグインの最初の 1 つで、MoleditPy 以外に何も要りません。
 
@@ -13,7 +13,7 @@
 | メニュー位置 | `MD ▸ MD System Builder...`（5 つのタブを持つドックパネル） |
 | 追加の依存関係 | なし |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
 **スクリーンショット付きチュートリアル**（英語）：水中の酢酸イオンを、描画から GROMACS の実行、軌跡の解析まで — [Web ページ](https://hiroyokoyama.github.io/moleditpy_md_system_builder/docs/tutorial_acetate_in_water.html) または [GitHub](https://github.com/HiroYokoyama/moleditpy_md_system_builder/blob/main/docs/tutorial_acetate_in_water.md)。
 
@@ -82,7 +82,7 @@ PDB ファイルから開いたタンパク質を、Amber ff14SB での MD 用�
 
 結果は現在の分子を **1 回の元に戻す操作** で置き換えます。PDB の残基情報を持つので、後のプラグインで同一の分子を数えられます。**Write a file and open it** をオンにした場合、またはサイズの上限（既定 50,000 原子）を超える場合は、PDB（`CRYST1` 付き）、GRO、拡張 XYZ に書き出して File ▸ Open で開き、Large System Viewer が表示します。時間のかかる処理はバックグラウンドで実行し、進捗バーと **Cancel** があります。
 
-セルは `moleditpy_cell` プロパティ（`{"lattice": [[...],[...],[...]], "origin": [...], "pbc": [...]}`、Å）に保持します。MoleditPy は元に戻す操作とプロジェクト保存で分子プロパティを落とすため、プラグインが元に戻す各状態にセルを記録し、プロジェクトにもセルを保存します。`moleditpy_cell` の記録は正しい場合にだけ使います：有限で縮退していない 3×3 の格子、`pbc` があればちょうど3つの真偽値（省略時は全方向周期）、`origin` があれば3つの有限値。形式が崩れた記録は推測で補わずに無視します。
+セルは `moleditpy_cell` プロパティ（`{"lattice": [[...],[...],[...]], "origin": [...], "pbc": [...]}`、Å）に保持します。5.4.0 より前の MoleditPy は元に戻す操作とプロジェクト保存で分子プロパティを落とすため、プラグインは元に戻す各状態とプロジェクトにもセルを保存します。形式の崩れたセルの記録は無視します。
 
 -----
 
@@ -95,7 +95,7 @@ PDB ファイルから開いたタンパク質を、Amber ff14SB での MD 用�
 
 -----
 
-## 6. See also
+## 6. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [Force Field Builder](./Plugin-Force-Field-Builder-JP)、[Large System Viewer](./Plugin-Large-System-Viewer-JP)、[Trajectory Analysis](./Plugin-Trajectory-Analysis-JP)

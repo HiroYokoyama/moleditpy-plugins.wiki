@@ -62,11 +62,11 @@
 - **交換相関汎関数**: PBE, PBEsol, RPBE, LDA (`GGA = PE / PS / RP / CA`。LDA の POTCAR コマンドは `potpaw_LDA` を指します)、ハイブリッドの HSE06 (`LHFCALC`, `HFSCREEN = 0.2`) と PBE0（いずれも `ALGO = Damped`, `TIME = 0.4`）、メタ GGA の SCAN と r2SCAN (`METAGGA`, `LASPH`)
 - **平面波カットオフ (`ENCUT`)**: ユーザー指定。POTCAR ライブラリがあれば最大の ENMAX（可変セル計算では 1.3 × ENMAX）と照合します
 - **収束条件**: 電子状態収束閾値 (`EDIFF`) および原子間力収束閾値 (`EDIFFG`)
-- **スメアリング**: ガウス法 (`ISMEAR = 0`), フェルミ・ディラック法 (`ISMEAR = -1`), Methfessel-Paxton 法 (`ISMEAR = 1`), 四面体法 (`ISMEAR = -5`)、および `SIGMA` の設定
+- **スメアリング**: ガウス法 (`ISMEAR = 0`), フェルミ・ディラック法 (`ISMEAR = -1`), Methfessel-Paxton 法 (`ISMEAR = 1`), 四面体法 (`ISMEAR = -5`)、および `SIGMA` の設定。DOS 計算は選択したスメアリングを使います。四面体法には適切な k 点メッシュが必要です
 - **スピン**: なし、コリニア (`ISPIN = 2`)、ノンコリニア (`LNONCOLLINEAR`)、スピン軌道相互作用 (`LSORBIT`)。ノンコリニアの 2 モードは `GGA_COMPAT = .FALSE.` と原子あたり 3 成分の MAGMOM を書き、`vasp_ncl` が必要です。初期磁気モーメントは元素ごとに入力でき（`Fe=3 O=0`）、未指定の元素は推定値（d 金属 5 µB、それ以外 0.6）または 0 になります
 - **ファンデルワールス分散力補正**: DFT-D2 (`IVDW = 1`), DFT-D3 zero damping (`IVDW = 11`), DFT-D3(BJ) (`IVDW = 12`), Tkatchenko-Scheffler (`IVDW = 2`)
 - **並列・計算効率設定**: `PREC`, `ALGO`, `LREAL`, `NELM`, `NCORE`
-- **カスタム INCAR タグ**: 自由入力テキストエリアにより、任意の追加タグを INCAR の末尾に追記可能
+- **カスタム INCAR タグ**: 任意のタグを自由に入力できます。ここに書いた有効なタグは生成値を上書きし、チェックも実際に書かれる値で行います。同じタグは 1 回だけ指定します
 
 ### Corrections タブ
 
@@ -91,9 +91,12 @@
 
 ## 5. Selective Dynamics（座標固定）
 
-構造緩和中に特定の原子座標を固定できます：
-- 2D または 3D エディタ上で固定したい原子を選択
-- **Selective Dynamics** を有効にすると、`POSCAR` のヘッダーおよび座標ブロックに `F F F` が付与され、下層基板を固定した表面緩和などが容易に行えます。
+構造緩和中に原子を固定できます。
+
+- 2D または 3D エディタで固定したい原子を選択します。
+- **Selective dynamics (freeze the atoms selected in MoleditPy)** にチェックを入れます。`POSCAR` に `Selective dynamics` の行が入り、選択した原子は `F F F`（スーパーセルではすべてのコピー）、ほかは `T T T` になります。
+
+選択を解除しても、プロジェクトを開き直しても、固定は保たれます。別の原子を選ぶと置き換わり、チェックを外すとすべて解除されます。分子の原子数が変わった場合や、別のドキュメントを開いた場合も解除されます。
 
 -----
 
@@ -111,13 +114,13 @@ cat "$VASP_PP_PATH/potpaw_PBE/C/POTCAR" \
     "$VASP_PP_PATH/potpaw_PBE/O/POTCAR" > POTCAR
 ```
 
-データセット名は VASP の現在の推奨（`Fe_pv`, `Co_pv`, `Ni_pv`, `Cu_pv`, `Mg_pv`, `Be_sv`, `Re_pv`, `Os_pv`、`Pr_3`〜`Lu_3`）に従い、DFT+U・ハイブリッド・非共線の計算では `LASPH = .TRUE.` を書きます。データセットが異なる計算の間では、全エネルギーを比較できません。1 つの研究の中では、同じバージョンか同じデータセット名を使ってください。
+データセット名は VASP の現在の推奨（`Fe_pv`, `Co_pv`, `Ni_pv`, `Cu_pv`, `Mg_pv`, `Be_sv`, `Re_pv`, `Os_pv`、`Pr_3`〜`Lu_3`）に従い、DFT+U・ハイブリッド・メタ GGA・非共線の計算では `LASPH = .TRUE.` を書きます。データセットが異なる計算の間では、全エネルギーを比較できません。1 つの研究の中では、同じデータセット名の組を使ってください。
 
 -----
 
 ## 7. ワークフローと NEB
 
-**Workflow** タブでは、任意の構造緩和・SCF・バンド構造・DOS をつなげられます。Save すると `run_vasp.sh` と、ステップごとの INCAR・KPOINTS（`INCAR.scf`、`KPOINTS.bands` など）を POSCAR・POTCAR と同じ階層に書き出します。スクリプトは各ステップを専用のディレクトリ（`01_relax`、`02_scf`、`03_bands`、`04_dos`）で実行します：
+**Workflow** タブでは、任意の構造緩和・SCF・バンド構造・DOS をつなげられます。**Save Files...** で `run_vasp.sh` と、ステップごとの INCAR・KPOINTS（`INCAR.scf`、`KPOINTS.bands` など）を POSCAR・POTCAR と同じ階層に書き出します。スクリプトは各ステップを専用のディレクトリ（`01_relax`、`02_scf`、`03_bands`、`04_dos`）で実行します：
 
 - 緩和後の CONTCAR を以降の全ステップの POSCAR にし、緩和が収束しなければ停止します
 - バンドと DOS は SCF の CHGCAR を読みます（`ICHARG = 11`）。DOS は密なメッシュと四面体法を使い、SCF は読み手に必要な `LMAXMIX` で CHGCAR を書きます
@@ -141,15 +144,15 @@ cat "$VASP_PP_PATH/potpaw_PBE/C/POTCAR" \
 
 -----
 
-## 利用上の注意
+## 9. 保存と投入
 
-DOS 計算は選択したスメアリングを使用します。有効な追加 INCAR タグは生成値を上書きし、実際に適用される `ISMEAR` で検証します。四面体法には適切な k 点メッシュが必要です。追加タグのトップレベル定義は一意で有効なものを指定します。
+**Save Files...** で入力ファイルを書き出し、**Copy Preview** でプレビューの内容をコピーします。
 
-[Job Manager](./Plugin-Job-Manager-JP) がインストールされていると、Save の隣に **Submit to Cluster...** が表示されます。選んだディレクトリにファイルを書き出し（内容が最新なら書き直しません）、ディレクトリ名のジョブ 1 件として Job Manager に渡してダイアログを閉じます。単発計算は INCAR が先頭、ワークフローと NEB は `run_vasp.sh` が先頭なので、Job Manager は Bash スクリプトとして実行します。Job Manager がなければボタンは表示されません。
+[Job Manager](./Plugin-Job-Manager-JP) がインストールされていると、**Submit to Cluster...** も表示されます。選んだディレクトリにファイルを書き出し（内容が最新なら書き直しません）、ディレクトリ名のジョブ 1 件として Job Manager に渡してダイアログを閉じます。単発計算は INCAR が先頭、ワークフローと NEB は `run_vasp.sh` が先頭なので、Job Manager は Bash スクリプトとして実行します。Job Manager がなければボタンは表示されません。
 
 -----
 
-## 9. 関連ページ
+## 10. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator-JP) — 平面波 DFT の代替

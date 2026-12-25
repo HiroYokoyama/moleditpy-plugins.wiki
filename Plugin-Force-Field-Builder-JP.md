@@ -1,4 +1,4 @@
-# Plugin: Force Field Builder（日本語）
+# プラグイン: Force Field Builder
 
 **Force Field Builder** は、現在の構造に分子力学の力場パラメータを割り当て、MD 用に書き出します。出力は GROMACS の `.top`/`.itp`、OpenMM ForceField XML、LAMMPS データ、そして MoleditPy の MD 入力ジェネレーターが読む中立形式 `moleditpy-mdff` JSON です。標準の使い方では MoleditPy 以外に何も要りません。同梱の **OpenFF Sage 2.3.0** を内蔵の SMIRNOFF エンジンで適用し、タンパク質には同梱の **Amber ff14SB** を残基ごとに適用します。
 
@@ -13,7 +13,7 @@
 | メニュー位置 | `MD ▸ Force Field Builder...` |
 | 追加の依存関係 | なし。任意で `openff-toolkit`、`openff-nagl`、`openmmforcefields`、`acpype`、AmberTools、`xtb` |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を、MD 計算の流れ全体については [MD System Builder](./Plugin-MD-System-Builder-JP) を参照してください。
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を、MD 計算の流れ全体については [MD System Builder](./Plugin-MD-System-Builder-JP) を参照してください。
 
 ![Aspirin, three TIP3P waters and NaCl: molecule types and per-atom parameters](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_force_field_builder/main/docs/images/dialog_atoms.png)
 
@@ -24,7 +24,8 @@
 - **OpenFF Sage 2.3.0**（追加パッケージ不要）：結合、角度、proper・improper ねじれ、van der Waals パラメータを SMIRNOFF の `.offxml` から取り、RDKit の SMARTS で照合します（MDL 芳香族性、最後に一致したものを採用。OpenFF toolkit と同じ）。`openff-toolkit` があれば項ごとに toolkit の結果と比べ、違いを Warnings に表示します。
 - **タンパク質用の Amber ff14SB**：標準アミノ酸残基でできた分子は、ff14SB の残基テンプレートからパラメータを付けます。N 末端・C 末端の形、HIE / HID / HIP、ASH、GLH、LYN、CYX / CYM、ACE / NME キャップを含みます。テンプレートは結合グラフで照合するので水素の名前は関係なく、プロトン化状態はある水素から読み取ります。[タンパク質](#3-タンパク質) を参照してください。
 - **GAFF / GAFF2**（`acpype` 経由の antechamber）と、**GAFF 2.11**（`openmmforcefields` 経由）。それぞれインストールされている場合。
-- **水とイオン**は表から：TIP3P、SPC/E、OPC3 の水。単原子イオンは Sage のライブラリ電荷と Lennard-Jones パラメータ。
+- **水とイオン**は表から：TIP3P、SPC/E、OPC3 の水。単原子イオンは Sage のライブラリ電荷と Lennard-Jones パラメータ。4 点モデルの OPC は mdff 形式で表せないため用意していません。OPC3 を使ってください。
+- **非対応**：仮想サイト、分極力場、CMAP、Urey-Bradley 項。そのため CMAP を持つタンパク質力場（ff19SB、CHARMM36m）は提供していません。
 
 同一の分子（同じグラフと原子順）は 1 つの分子タイプを共有し、個数を数えます。MoleditPy の 3D 変換はすべての水素を重原子の後ろに置くため、複数分子の系では分子が混ざります。プラグインはパラメータを付ける前に、原子を分子ごとに並べ替えるよう提案します（元に戻せます）。並べ替えの前に読み込んだ電荷は、原子と一緒に移動します。
 
@@ -61,6 +62,7 @@ ff14SB には CMAP も仮想サイトもないので、どの出力形式でも�
 - MoleditPy の 3D 表示で、原子を電荷で色分けしたり、電荷や原子タイプのラベルを表示したりできます。
 - 電荷、sigma、epsilon（原子タイプ全体に適用）と、すべての結合・角度・ねじれの値を表で編集できます。編集は Warnings に手作業として記録します。
 - Sage に該当がない項は UFF 由来の値で補い、一覧にします。足りない proper ねじれも報告します。
+- Sage は水素への結合を拘束してフィットされているので、本計算では **Mark bonds to hydrogen as constraints** をオンのままにしてください。
 - 設定と割り当てた（編集した）パラメータは MoleditPy のプロジェクトに保存します。使えるパラメータのない原子や結合があるとき、または **Assign Parameters** の後に設定を変えたときは、ファイルを書き出す前に確認します。
 
 ![Colour by charge with charge labels](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_force_field_builder/main/docs/images/view3d_charges.png)
@@ -81,17 +83,11 @@ ff14SB には CMAP も仮想サイトもないので、どの出力形式でも�
 1. 系を作るか開いて 3D に変換する（水素は明示）。タンパク質は先に MD System Builder で準備する。
 2. `MD ▸ Force Field Builder...` を開き、力場、電荷の方式、水モデルを選んで **Assign Parameters** を押す。
 3. 分子タイプ、原子ごとの表、Warnings タブを確認し、必要なら値を編集する。
-4. MDFF JSON を保存して MD 入力ジェネレーターで読み込むか、GROMACS、OpenMM XML、LAMMPS のファイルを直接保存する。
+4. **Save MDFF JSON...** で保存して MD 入力ジェネレーターで読み込むか、**Save GROMACS...**、**Save OpenMM XML...**、**Save LAMMPS Data...** でファイルを直接保存する。
 
 -----
 
-## 利用上の注意
-
-OPC は仮想サイトを持つ 4 点モデルで、mdff 形式のバージョン 1 では表せないため、3 点の OPC3 を代わりに用意しています。Sage は水素への結合を拘束してフィットされているので、本計算では「Mark bonds to hydrogen as constraints」をオンのままにしてください。仮想サイト、分極力場、CMAP、Urey-Bradley 項には対応していないため、CMAP を持つタンパク質力場（ff19SB、CHARMM36m）は提供していません。
-
------
-
-## 7. See also
+## 7. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [MD System Builder](./Plugin-MD-System-Builder-JP)

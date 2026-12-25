@@ -1,4 +1,4 @@
-# Plugin: LAMMPS Input Generator（日本語）
+# プラグイン: LAMMPS Input Generator
 
 **LAMMPS Input Generator** は、MoleditPy で開いている構造から LAMMPS のデータファイルと対応する `in.*` スクリプトを書き出します。2 つのファイルをライブでプレビューし、保存前に確認項目の一覧を表示します。
 
@@ -13,7 +13,7 @@
 | メニュー位置 | `File ▸ Export ▸ LAMMPS Input (data + in script)...` |
 | 追加の依存関係 | なし（LAMMPS は書き出したファイルの実行にだけ必要） |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を、MD 計算の流れ全体については [MD System Builder](./Plugin-MD-System-Builder-JP) を参照してください。
+全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を、MD 計算の流れ全体については [MD System Builder](./Plugin-MD-System-Builder-JP) を参照してください。
 
 ![Input script preview with an mdff force field](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_lammps_input_generator/main/docs/images/dialog_mdff_input_script.png)
 
@@ -43,7 +43,7 @@ mdff の項と LAMMPS のスタイルの対応：
 
 ## 2. ボックス
 
-ボックスは次の順に取ります：分子の `moleditpy_cell` プロパティ、[CIF Viewer](./Plugin-CIF-Viewer-JP) で開いている構造のセル、ユーザーが設定したボックス（分子の周りの余白、または長さと角度。周期・非周期）。三斜晶セルは LAMMPS の制限形式に回転し、LAMMPS が受け付けない傾き因子は縮約し、原子は分子が切れないイメージフラグ付きでボックス内に折り返します。MoleditPy は元に戻す操作と保存で `moleditpy_cell` を落とすため、プラグインがセルをプロジェクトに保存します。`moleditpy_cell` の記録は正しい場合にだけ使います：有限で縮退していない 3×3 の格子、`pbc` があればちょうど3つの真偽値（省略時は全方向周期）、`origin` があれば3つの有限値。形式が崩れた記録は推測で補わずに無視します。
+ボックスは次の順に取ります：分子の `moleditpy_cell` プロパティ、[CIF Viewer](./Plugin-CIF-Viewer-JP) で開いている構造のセル、ユーザーが設定したボックス（分子の周りの余白、または長さと角度。周期・非周期）。三斜晶セルは LAMMPS の制限形式に回転し、LAMMPS が受け付けない傾き因子は縮約し、原子は分子が切れないイメージフラグ付きでボックス内に折り返します。5.4.0 より前の MoleditPy は元に戻す操作と保存で `moleditpy_cell` を落とすため、プラグインもセルをプロジェクトに保存します。形式の崩れたセルの記録は無視します。
 
 -----
 
@@ -71,7 +71,7 @@ mdff の項と LAMMPS のスタイルの対応：
 
 -----
 
-## 5. See also
+## 5. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [MD System Builder](./Plugin-MD-System-Builder-JP)、[Force Field Builder](./Plugin-Force-Field-Builder-JP)

@@ -62,11 +62,11 @@ Pre-configured task presets configure standard INCAR parameters for common calcu
 - **XC Functional**: PBE, PBEsol, RPBE, LDA (`GGA = PE / PS / RP / CA`; for LDA the POTCAR command points at `potpaw_LDA`), the hybrids HSE06 (`LHFCALC`, `HFSCREEN = 0.2`) and PBE0, both with `ALGO = Damped`, `TIME = 0.4`, and the meta-GGAs SCAN and r2SCAN (`METAGGA`, `LASPH`).
 - **Plane-wave cutoff (`ENCUT`)**: user-defined; with a POTCAR library it is checked against the largest ENMAX (and 1.3 × ENMAX for variable-cell runs).
 - **Convergence criteria**: Electronic convergence (`EDIFF`) and ionic force convergence (`EDIFFG`).
-- **Smearing**: Gaussian (`ISMEAR = 0`), Fermi-Dirac (`ISMEAR = -1`), Methfessel-Paxton (`ISMEAR = 1`), or Tetrahedron method (`ISMEAR = -5`), with configurable `SIGMA`.
+- **Smearing**: Gaussian (`ISMEAR = 0`), Fermi-Dirac (`ISMEAR = -1`), Methfessel-Paxton (`ISMEAR = 1`), or Tetrahedron method (`ISMEAR = -5`), with configurable `SIGMA`. DOS tasks use the selected smearing. Tetrahedron settings need a suitable k-point mesh.
 - **Spin**: none, collinear (`ISPIN = 2`), noncollinear (`LNONCOLLINEAR`) or spin-orbit coupling (`LSORBIT`); the two noncollinear modes write `GGA_COMPAT = .FALSE.` and a MAGMOM with three components per atom, and need `vasp_ncl`. Initial moments can be typed per species (`Fe=3 O=0`); species left out take a guess (5 µB for d metals, 0.6 otherwise) or zero.
 - **Van der Waals dispersion**: DFT-D2 (`IVDW = 1`), DFT-D3 zero damping (`IVDW = 11`), DFT-D3(BJ) (`IVDW = 12`), or Tkatchenko-Scheffler (`IVDW = 2`).
 - **Performance parameters**: `PREC`, `ALGO`, `LREAL`, `NELM`, `NCORE`.
-- **Custom INCAR tags**: Free-form text area to supply site-specific or advanced tags appended directly to the INCAR file.
+- **Custom INCAR tags**: Free-form text area for site-specific or advanced tags. A valid tag typed here overrides the generated value, and the checks use the value actually written. Each tag may be defined once.
 
 ### Corrections tab
 
@@ -91,9 +91,12 @@ Generates a standard `KPOINTS` file using one of several schemes:
 
 ## 5. Selective dynamics
 
-Freeze specific atomic coordinates during geometric relaxation:
-- Select atoms in the 3D or 2D editor.
-- Check **Selective Dynamics** to mark the selected atoms with `F F F` (fixed in $x, y, z$) in the `POSCAR` header and coordinate block, allowing surface relaxation above a frozen substrate.
+Freeze atoms during a relaxation:
+
+- Select the atoms in the 3D or 2D editor.
+- Check **Selective dynamics (freeze the atoms selected in MoleditPy)**. `POSCAR` gets a `Selective dynamics` line, with `F F F` for the selected atoms (in every copy of a supercell) and `T T T` for the others.
+
+The atoms stay frozen when the selection is cleared and when the project is opened again. Select other atoms to replace them, or untick the box to free them all. They are also forgotten when the molecule gets a different number of atoms or another document is opened.
 
 -----
 
@@ -111,13 +114,13 @@ cat "$VASP_PP_PATH/potpaw_PBE/C/POTCAR" \
     "$VASP_PP_PATH/potpaw_PBE/O/POTCAR" > POTCAR
 ```
 
-The dataset names follow VASP's current recommendation (`Fe_pv`, `Co_pv`, `Ni_pv`, `Cu_pv`, `Mg_pv`, `Be_sv`, `Re_pv`, `Os_pv`, and `Pr_3` to `Lu_3`), and `LASPH = .TRUE.` is written for DFT+U, hybrid and noncollinear runs. Total energies do not compare between different datasets: keep one set of names within a study.
+The dataset names follow VASP's current recommendation (`Fe_pv`, `Co_pv`, `Ni_pv`, `Cu_pv`, `Mg_pv`, `Be_sv`, `Re_pv`, `Os_pv`, and `Pr_3` to `Lu_3`), and `LASPH = .TRUE.` is written for DFT+U, hybrid, meta-GGA and noncollinear runs. Total energies do not compare between different datasets, so keep one set of names within a study.
 
 -----
 
 ## 7. Workflows and NEB
 
-The **Workflow** tab chains an optional relaxation, the SCF, a band structure and a DOS. Save then writes `run_vasp.sh` with one INCAR and KPOINTS per step (`INCAR.scf`, `KPOINTS.bands`, ...), flat beside POSCAR and POTCAR. The script runs each step in its own directory (`01_relax`, `02_scf`, `03_bands`, `04_dos`):
+The **Workflow** tab chains an optional relaxation, the SCF, a band structure and a DOS. **Save Files...** then writes `run_vasp.sh` with one INCAR and KPOINTS per step (`INCAR.scf`, `KPOINTS.bands`, ...), flat beside POSCAR and POTCAR. The script runs each step in its own directory (`01_relax`, `02_scf`, `03_bands`, `04_dos`):
 
 - the relaxed CONTCAR becomes every later step's POSCAR, and the script stops if the relaxation did not converge;
 - bands and DOS read the SCF's CHGCAR (`ICHARG = 11`); the DOS uses a denser mesh with the tetrahedron method, and the SCF writes CHGCAR with the `LMAXMIX` its readers need;
@@ -141,15 +144,15 @@ The plugin includes an active warning banner that alerts you to common pitfalls:
 
 -----
 
-## Usage notes
+## 9. Saving and submitting
 
-DOS tasks use the selected smearing. Valid additional INCAR tags override generated values, and validation uses the effective `ISMEAR`. Tetrahedron settings require a suitable k-point mesh. Additional tags must have unique, valid top-level definitions.
+**Save Files...** writes the input files and **Copy Preview** puts the preview on the clipboard.
 
-With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** appears beside Save. It writes the files to a directory you choose (skipping the write when they are already current) and hands them to Job Manager as one job named after the directory, then closes the dialog. A single run goes INCAR first; a workflow or NEB run goes `run_vasp.sh` first, so Job Manager runs it as a Bash script. Without Job Manager the button is not shown.
+With [Job Manager](./Plugin-Job-Manager) installed, **Submit to Cluster...** also appears. It writes the files to a directory you choose (skipping the write when they are already current) and hands them to Job Manager as one job named after the directory, then closes the dialog. A single run goes INCAR first; a workflow or NEB run goes `run_vasp.sh` first, so Job Manager runs it as a Bash script. Without Job Manager the button is not shown.
 
 -----
 
-## 9. See also
+## 10. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator) — plane-wave DFT alternative
