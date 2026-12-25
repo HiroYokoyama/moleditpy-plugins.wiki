@@ -65,4 +65,4 @@ Molecule names written as links load that structure into the editor. HTTP and HT
 
 -----
 
-*This page documents **Chat with Molecule Neo (Gemini) v2026.10.22**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Chat with Molecule Neo (Gemini) v2026.12.26**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

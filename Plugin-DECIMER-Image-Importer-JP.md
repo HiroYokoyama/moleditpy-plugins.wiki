@@ -21,7 +21,7 @@
 
 対応する画像形式は PNG、JPG、JPEG です。
 
-- **メニュー**: `File ▸ Import from Image (DECIMER)...` を選び、**Browse…** で画像を指定します。**Predict Structure** を押し、表示された SMILES を確認してから **Load into Editor** を押します。
+- **メニュー**: `File ▸ Import from Image (DECIMER)...` を選び、**Browse…** で画像を指定します。**Predict Structure** を押し、表示された SMILES を確認し、必要なら修正してから **Load into Editor** を押します。
 - **ドラッグ＆ドロップ**: 画像ファイルを MoleditPy のメインウィンドウにドロップすると、認識から読み込みまで自動で行います。
 
 認識中は進捗ウィンドウを表示します（CPU では通常 10〜30 秒）。DECIMER は別プロセスで動くため、TensorFlow が MoleditPy の使うライブラリと衝突しません。10分を過ぎると処理を打ち切ります。モデルのダウンロード中に起こることがあるので、もう一度試してください。
@@ -45,4 +45,4 @@ DECIMER は TensorFlow を使います。
 
 -----
 
-*このページは **DECIMER Image Importer v2.0.2** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **DECIMER Image Importer v2.0.3** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -42,7 +42,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 4. Brackets, shapes and lines
 
-Click a selected tool button again to open its options.
+Right-click a tool button, or click a selected one again, to open its options.
 
 - **Bracket**: square, round or curly brackets, as pairs or single sides.
 - **Circle**: solid or dashed rectangles and ellipses. The same menu also switches to straight, dashed, curved and freehand lines.
@@ -83,4 +83,4 @@ Click a selected tool button again to open its options.
 
 -----
 
-*This page documents **Reaction Sketcher v4.1.0**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Reaction Sketcher v4.1.1**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -24,7 +24,7 @@
 - **基底関数**：cc-pVXZ、aug-cc-pVXZ、cc-pVXZ-F12、def2（Molpro の短い名前 SV(P)、SVP、TZVP などで書き出し）、Pople 系。
 - **ジョブ**：一点計算、構造最適化（`OPTG`）、最適化＋振動数、遷移状態探索、EOM-CCSD の励起。EOM-CCSD は閉殻のみです。
 - **オプション**：密度フィッティング（`DF-`）、COSMO（HF/DFT）、Mulliken 電子密度解析、双極子・四極子、`GPRINT`、メモリ、`symmetry,nosym`。
-- **元素**：H〜Ca、Fe、Zn、Br、I。それ以外の元素は受け付けません。XYZ Editor のゴースト原子は書き出せません。その旨を表示し、保存しません。
+- **元素**：H〜Kr と I。それ以外の元素は受け付けません。XYZ Editor のゴースト原子は書き出せません。その旨を表示し、保存しません。
 
 プログラムの公式マニュアルで確認したキーワードだけを書き出します。確認したキーワードとその出典、意図的に除外したものはリポジトリの `design.md` にあります。
 
@@ -45,4 +45,4 @@
 
 -----
 
-*このページは **Molpro Input Generator v0.1.4** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Molpro Input Generator v0.1.5** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

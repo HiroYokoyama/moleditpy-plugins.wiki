@@ -40,7 +40,7 @@ Supports six distinct rotation axes:
 ## 3. Controls and responsiveness
 
 - **Speed**: -360 to 360 degrees per second (45 by default). Negative values reverse the direction.
-- **Start / Stop**: starts or stops the rotation at any time. The **Close** button stops it and closes the window.
+- **Start / Stop**: starts or stops the rotation at any time. The **Close** button or **Esc** stops it and closes the window.
 
 -----
 
@@ -52,4 +52,4 @@ Supports six distinct rotation axes:
 
 -----
 
-*This page documents **Auto Rotator v2.0.2**, and was last updated on 2026-12-16. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Auto Rotator v2.0.3**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

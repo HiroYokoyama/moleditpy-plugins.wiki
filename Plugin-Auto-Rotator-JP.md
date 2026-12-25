@@ -40,7 +40,7 @@
 ## 3. 操作と制御
 
 - **Speed**: 毎秒 -360～360 度（初期値 45）。負の値で逆回転します。
-- **Start / Stop**: いつでも回転を開始・停止できます。**Close** ボタンは回転を止めてウィンドウを閉じます。
+- **Start / Stop**: いつでも回転を開始・停止できます。**Close** ボタンか **Esc** キーで、回転を止めてウィンドウを閉じます。
 
 -----
 
@@ -52,4 +52,4 @@
 
 -----
 
-*このページは **Auto Rotator v2.0.2** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Auto Rotator v2.0.3** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

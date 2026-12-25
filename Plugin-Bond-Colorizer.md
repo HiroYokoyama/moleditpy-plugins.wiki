@@ -41,4 +41,4 @@ Colors are saved in the `.pmeprj` project file and restored when you reopen it. 
 
 -----
 
-*This page documents **Bond Colorizer v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Bond Colorizer v2026.12.26**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

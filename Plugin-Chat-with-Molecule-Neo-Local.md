@@ -31,7 +31,7 @@ Settings, including the API key as plain text, are stored in `chat_with_molecule
 
 A notice above the chat shows where messages go: this machine (localhost or a loopback address), the local network, or an external server.
 
-**Enable PubChem InChIKey resolve** sends the InChIKey of the current molecule to PubChem to find its name. To keep it off, leave the box unchecked and click **Save & Reload** once; until settings have been saved, the InChIKey is still sent. The `load_molecule_by_name` tool sends the name to PubChem in either case.
+**Enable PubChem InChIKey resolve** sends the InChIKey of the current molecule to PubChem to find its name. It is off until you check the box and click **Save & Reload**. The `load_molecule_by_name` tool sends the name to PubChem in either case.
 
 Answers can be wrong; check them.
 
@@ -74,4 +74,4 @@ Molecule names written as links load that structure into the editor. HTTP and HT
 
 -----
 
-*This page documents **Chat with Molecule Neo (Local) v2026.10.22**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Chat with Molecule Neo (Local) v2026.12.26**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

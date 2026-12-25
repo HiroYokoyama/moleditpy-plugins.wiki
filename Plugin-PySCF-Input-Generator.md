@@ -28,7 +28,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Solvent (ddCOSMO)**: water, ethanol, methanol, acetone, THF, chloroform, dichloromethane, toluene or benzene.
 - **Dispersion**: D3(BJ), D3(zero) or D4, for HF and DFT only, and not with the VV10 functionals (ωB97X-V, ωB97M-V). The script then needs `pyscf-dispersion`.
 
-The script writes a checkpoint file named after the script and stops with an error if the SCF or CCSD does not converge. It prints only the CCSD(T) energies; add your own `print` lines for other results. Geometry optimization is not offered.
+The script writes a checkpoint file named after the script and stops with an error if the SCF or CCSD does not converge. PySCF prints the SCF, MP2 and CCSD energies as it runs; the script adds the CCSD(T) correction and total energy. Geometry optimization is not offered.
 
 -----
 

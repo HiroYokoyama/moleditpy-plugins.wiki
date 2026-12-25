@@ -231,7 +231,7 @@
 | [Large System Viewer](./Plugin-Large-System-Viewer-JP) | Visualization, File, MD | **Large System (Fast)** 3D スタイル + `.pdb`/`.gro`/`.xyz`/`.sdf` オープナー | リボン表示、大きな MD の箱、軌跡の再生 — **[詳細ページ](./Plugin-Large-System-Viewer-JP)** |
 | [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer-JP) | MD, Visualization, File | `MD ▸ Open Trajectory...` + `.xtc`/`.trr`/`.dcd` オープナー | GROMACS の XTC/TRR と DCD を Large System Viewer で再生 — **[詳細ページ](./Plugin-MD-Trajectory-Viewer-JP)** |
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis-JP) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF、MSD、RMSD/RMSF、回転半径、密度、エネルギー — **[詳細ページ](./Plugin-Trajectory-Analysis-JP)** |
-| [Molden Analyzer](./Plugin-Molden-Analyzer-JP) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` オープナー + `Extensions ▸ Molden Analyzer` | どのプログラムの Molden ファイルでも軌道・基準振動・最適化を表示 — **[詳細ページ](./Plugin-Molden-Analyzer-JP)** |
+| [Molden Analyzer](./Plugin-Molden-Analyzer-JP) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` オープナー + `Extensions ▸ Molden Analyzer` | どのプログラムの Molden ファイルでも軌道・電子密度と ESP・基準振動・最適化を表示 — **[詳細ページ](./Plugin-Molden-Analyzer-JP)** |
 | [Cell Editor](./Plugin-Cell-Editor-JP) | Editing, Utility | `3D Edit ▸ Cell Editor...` | 単位胞・空間群・対称性の編集。spglib、GPL-3.0-or-later — **[詳細ページ](./Plugin-Cell-Editor-JP)** |
 | [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator-JP) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | 機械学習ポテンシャルによる DFT に近い精度のエネルギー・力・最適化・振動数。Python 3.11 以上 |
 | [OrbMol Calculator](./Plugin-OrbMol-Calculator-JP) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | H から Bi まで、任意の電荷・スピンに使える機械学習ポテンシャル。Python 3.12 のみ |
@@ -442,7 +442,7 @@ POSCAR/INCAR/KPOINTS を出力します。タスクプリセット（一点計�
 
 ### Molden Analyzer
 
-ORCA、Psi4、PySCF、Molpro、xtb、Turbomole などが書く Molden ファイル（`.molden`、`.molden.input`、`.mold`）を読みます。分子軌道の等値面、IR 強度付きの基準振動とアニメーション、エネルギー変化付きの最適化ステップを表示します。軌道はファイルの基底関数から計算し、ORCA 自身のキューブファイルと一致します。Molden ファイルには電荷も多重度もなく、推測もしません。ORCA Result Analyzer と軌道計算エンジンを共有しています。メニュー：`.molden`/`.molden.input`/`.mold` オープナー + `Extensions ▸ Molden Analyzer`。**[詳細ページ](./Plugin-Molden-Analyzer-JP)**
+ORCA、Psi4、PySCF、Molpro、xtb、Turbomole などが書く Molden ファイル（`.molden`、`.molden.input`、`.mold`）を読みます。分子軌道の等値面、電子密度と静電ポテンシャル、IR 強度付きの基準振動とアニメーション、エネルギー変化付きの最適化ステップを表示します。軌道はファイルの基底関数から計算し、ORCA 自身のキューブファイルと一致します。Molden ファイルには電荷も多重度もなく、推測もしません。ORCA Result Analyzer と軌道計算エンジンを共有しています。メニュー：`.molden`/`.molden.input`/`.mold` オープナー + `Extensions ▸ Molden Analyzer`。**[詳細ページ](./Plugin-Molden-Analyzer-JP)**
 
 ### Cell Editor
 

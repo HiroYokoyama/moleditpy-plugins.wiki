@@ -20,7 +20,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 1. Coloring atoms
 
 1. Open the window. It switches the 3D view to **3D Select** mode.
-2. Click atoms in the 3D view. Their indices (starting at 0) appear in the **Selection** box.
+2. Click atoms in the 3D view. Their indices (starting at 0) appear in the **Selection** box. You can also type them there.
 3. Pick a color with **Choose Color** (red at first) and click **Apply Color**.
 
 **Reset to Element Colors** returns every atom to its element color. Closing the window clears the selection and restores the previous 3D mode.
@@ -41,4 +41,4 @@ Colors are saved in the `.pmeprj` project file and restored when you reopen it. 
 
 -----
 
-*This page documents **Atom Colorizer v2026.10.19**, and was last updated on 2026-10-19. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Atom Colorizer v2026.12.26**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

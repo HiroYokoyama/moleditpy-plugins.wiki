@@ -42,7 +42,7 @@
 
 ## 4. 括弧、図形、線
 
-選択中のツールボタンをもう一度クリックすると、選択肢が開きます。
+ツールボタンを右クリックするか、選択中のボタンをもう一度クリックすると、選択肢が開きます。
 
 - **Bracket**: 選択肢で、角・丸・波括弧を両側または片側で選びます。
 - **Circle**: 選択肢で、実線・破線の長方形や楕円、直線・破線・曲線・フリーハンドの線を選びます。
@@ -83,4 +83,4 @@
 
 -----
 
-*このページは **Reaction Sketcher v4.1.0** を対象に、2026-12-16 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Reaction Sketcher v4.1.1** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

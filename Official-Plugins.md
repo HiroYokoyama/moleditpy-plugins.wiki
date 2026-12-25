@@ -232,7 +232,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux and WS
 | [Large System Viewer](./Plugin-Large-System-Viewer) | Visualization, File, MD | **Large System (Fast)** 3D style + `.pdb`/`.gro`/`.xyz`/`.sdf` opener | ribbons, large MD boxes, trajectory playback — **[full page](./Plugin-Large-System-Viewer)** |
 | [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer) | MD, Visualization, File | `MD ▸ Open Trajectory...` + `.xtc`/`.trr`/`.dcd` opener | GROMACS XTC/TRR and DCD playback in the Large System Viewer — **[full page](./Plugin-MD-Trajectory-Viewer)** |
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF, MSD, RMSD/RMSF, Rg, density, energies — **[full page](./Plugin-Trajectory-Analysis)** |
-| [Molden Analyzer](./Plugin-Molden-Analyzer) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` opener + `Extensions ▸ Molden Analyzer` | orbitals, normal modes and optimization steps from any Molden writer — **[full page](./Plugin-Molden-Analyzer)** |
+| [Molden Analyzer](./Plugin-Molden-Analyzer) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` opener + `Extensions ▸ Molden Analyzer` | orbitals, electron density and ESP, normal modes and optimization steps from any Molden writer — **[full page](./Plugin-Molden-Analyzer)** |
 | [Cell Editor](./Plugin-Cell-Editor) | Editing, Utility | `3D Edit ▸ Cell Editor...` | unit cell, space group and symmetry editing; spglib; GPL-3.0-or-later — **[full page](./Plugin-Cell-Editor)** |
 | [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | near-DFT machine-learning potential: energy, forces, optimisation, frequencies; Python 3.11+ |
 | [OrbMol Calculator](./Plugin-OrbMol-Calculator) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | near-DFT machine-learning potential for H to Bi, with any charge and spin; Python 3.12 only |
@@ -443,7 +443,7 @@ Cuts a surface slab out of a bulk crystal and writes it back as a P1 CIF, which 
 
 ### Molden Analyzer
 
-Reads Molden files (`.molden`, `.molden.input`, `.mold`) from ORCA, Psi4, PySCF, Molpro, xtb, Turbomole and others: molecular orbitals as isosurfaces, vibrational modes with IR intensities and animation, and optimization steps with their energy profile. Orbitals are evaluated from the file's basis set and agree with ORCA's own cube files. A Molden file carries no charge or multiplicity, and none is guessed. Shares its orbital engine with the ORCA Result Analyzer. `.molden`/`.molden.input`/`.mold` opener + `Extensions ▸ Molden Analyzer`. **[Full page](./Plugin-Molden-Analyzer)**
+Reads Molden files (`.molden`, `.molden.input`, `.mold`) from ORCA, Psi4, PySCF, Molpro, xtb, Turbomole and others: molecular orbitals as isosurfaces, electron density and electrostatic potential, vibrational modes with IR intensities and animation, and optimization steps with their energy profile. Orbitals are evaluated from the file's basis set and agree with ORCA's own cube files. A Molden file carries no charge or multiplicity, and none is guessed. Shares its orbital engine with the ORCA Result Analyzer. `.molden`/`.molden.input`/`.mold` opener + `Extensions ▸ Molden Analyzer`. **[Full page](./Plugin-Molden-Analyzer)**
 
 ### Cell Editor
 

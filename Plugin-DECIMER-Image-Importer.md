@@ -21,7 +21,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 PNG, JPG and JPEG images are supported.
 
-- **Menu**: Choose `File ▸ Import from Image (DECIMER)...`, pick the file with **Browse…**, press **Predict Structure**, check the predicted SMILES, then press **Load into Editor**.
+- **Menu**: Choose `File ▸ Import from Image (DECIMER)...`, pick the file with **Browse…**, press **Predict Structure**, check the predicted SMILES and correct it if needed, then press **Load into Editor**.
 - **Drag and drop**: Drop an image file onto MoleditPy's main window. The structure is predicted and loaded without further steps.
 
 A progress window is shown while DECIMER works (typically 10–30 seconds on CPU). DECIMER runs in a separate process, so TensorFlow does not clash with the libraries MoleditPy uses. A run is stopped after 10 minutes. This can happen while the model is still downloading; try again.
@@ -45,4 +45,4 @@ DECIMER relies on TensorFlow.
 
 -----
 
-*This page documents **DECIMER Image Importer v2.0.2**, and was last updated on 2026-10-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **DECIMER Image Importer v2.0.3**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

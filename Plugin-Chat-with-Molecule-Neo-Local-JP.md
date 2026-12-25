@@ -31,7 +31,7 @@
 
 チャット欄の上の表示で、メッセージの送り先（このマシン（localhost・ループバックアドレス）、ローカルネットワーク、外部サーバー）を確認できます。
 
-**Enable PubChem InChIKey resolve** を使うと、分子名を調べるために現在の分子の InChIKey が PubChem に送られます。使わない場合は、チェックを外したまま **Save & Reload** を一度クリックしてください。設定を保存するまでは、InChIKey が送られます。`load_molecule_by_name` ツールは、どちらの設定でも名前を PubChem に送ります。
+**Enable PubChem InChIKey resolve** を使うと、分子名を調べるために現在の分子の InChIKey が PubChem に送られます。チェックを入れて **Save & Reload** をクリックするまでは無効です。`load_molecule_by_name` ツールは、どちらの設定でも名前を PubChem に送ります。
 
 回答は誤ることがあるので確認してください。
 
@@ -74,4 +74,4 @@
 
 -----
 
-*このページは **Chat with Molecule Neo (Local) v2026.10.22** を対象に、2026-10-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Chat with Molecule Neo (Local) v2026.12.26** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

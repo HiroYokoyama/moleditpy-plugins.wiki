@@ -23,7 +23,7 @@
 2. `File ▸ Paste XYZ...` を選びます。
 3. 入力欄にテキストを貼り付け（`Ctrl+V`）、**Load** を押します。
 
-読み込んだ分子は、現在の図と分子を置き換えます。
+読み込んだ分子は、現在の図と分子を置き換えます。未保存の変更があれば、先に保存するかどうかを確認します。読み込んだ分子はまだファイルに結び付いていないので、次の保存ではファイル名を指定します。
 
 -----
 
@@ -50,4 +50,4 @@
 
 -----
 
-*このページは **Paste XYZ v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Paste XYZ v2026.12.26** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

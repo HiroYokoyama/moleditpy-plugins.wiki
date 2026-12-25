@@ -24,7 +24,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Basis sets**: cc-pVXZ, aug-cc-pVXZ, cc-pVXZ-F12, def2 (written under Molpro's short names SV(P), SVP, TZVP, ...) and Pople sets.
 - **Jobs**: single point, optimization (`OPTG`), optimization + frequencies, transition-state search, EOM-CCSD excitations. EOM-CCSD is for closed shells only.
 - **Options**: density fitting (`DF-`), COSMO (HF/DFT), Mulliken populations, dipole/quadrupole properties, `GPRINT`, memory, `symmetry,nosym`.
-- **Elements**: H to Ca, Fe, Zn, Br and I. Other elements are refused. Ghost atoms of the XYZ Editor cannot be written: the plugin says so and saves nothing.
+- **Elements**: H to Kr, and I. Other elements are refused. Ghost atoms of the XYZ Editor cannot be written: the plugin says so and saves nothing.
 
 Only keywords checked against the program's official manual are written; the repository's `design.md` lists the verified keywords, their sources and what was deliberately left out.
 
@@ -45,4 +45,4 @@ Only keywords checked against the program's official manual are written; the rep
 
 -----
 
-*This page documents **Molpro Input Generator v0.1.4**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molpro Input Generator v0.1.5**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

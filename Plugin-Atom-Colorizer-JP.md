@@ -20,7 +20,7 @@
 ## 1. 原子の着色
 
 1. ウィンドウを開くと、3D ビューが **3D Select** モードになります。
-2. 3D ビューで原子をクリックします。原子番号（0 始まり）が **Selection** 欄に表示されます。
+2. 3D ビューで原子をクリックします。原子番号（0 始まり）が **Selection** 欄に表示されます。この欄に直接入力することもできます。
 3. **Choose Color** で色を選び（初期値は赤）、**Apply Color** をクリックします。
 
 **Reset to Element Colors** は、すべての原子を元素の色に戻します。ウィンドウを閉じると選択が解除され、元の 3D モードに戻ります。
@@ -41,4 +41,4 @@
 
 -----
 
-*このページは **Atom Colorizer v2026.10.19** を対象に、2026-10-19 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Atom Colorizer v2026.12.26** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

@@ -23,7 +23,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 2. Choose `File ▸ Paste XYZ...`.
 3. Paste the text into the box (`Ctrl+V`) and press **Load**.
 
-The new molecule replaces the current drawing and molecule.
+The new molecule replaces the current drawing and molecule. If there are unsaved changes, MoleditPy first asks whether to save them. The pasted molecule belongs to no file yet, so the next save asks for a name.
 
 -----
 
@@ -50,4 +50,4 @@ Bonds and bond orders are determined from the geometry. As in **File > Open**, c
 
 -----
 
-*This page documents **Paste XYZ v2026.12.24**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Paste XYZ v2026.12.26**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
