@@ -1,7 +1,7 @@
 # Plugin: ORCA Result Analyzer
 
 > [!WARNING]
-> **Upgrade if you used v3.11.1 or earlier.** The isosurfaces and cube files of MOs with `f` or `g` functions had the wrong shape (fixed in v3.12.0); `s`, `p` and `d` functions were correct. Regenerate MO cubes and figures made from basis sets with `f` or `g` functions.
+> **Upgrade if you used v5.5.2 or earlier.** The isosurfaces and cube files of MOs with `f` or `g` functions were wrong: the functions had the wrong shape up to v3.11.1, and `f(±3)`, `g(±3)` and `g(±4)` had the wrong sign up to v5.5.2 (fixed in v5.6.0). `s`, `p` and `d` functions were correct. Regenerate MO cubes and figures made from basis sets with `f` or `g` functions.
 
 **ORCA Result Analyzer** is a comprehensive analyzer for ORCA output files (`.out`): a single hub window with one button per analysis category — SCF convergence, molecular orbitals, geometry optimization/scan trajectories, forces, atomic charges, dipole moment, vibrational frequencies, thermochemistry, TD-DFT, NMR, bond analysis, and post-HF energies — each opening its own modeless window so you can compare several at once.
 
