@@ -23,7 +23,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It replaces t
 
 ## 1. Analyses
 
-The main window has a button for each common analysis, enabled when the output holds the data. The `Analysis` menu has them all. In a file with several jobs, the **job selector** shows the whole file or one job alone.
+The main window has a button for each common analysis, enabled when the output holds the data. The `Analysis` menu has them all. For a file with several jobs, a drop-down list at the top of the window chooses between the whole file and one job alone.
 
 ### Convergence and structure
 

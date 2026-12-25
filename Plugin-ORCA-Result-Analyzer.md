@@ -25,7 +25,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 Drop an ORCA `.out` file, or a folder of them, onto MoleditPy, or choose `Extensions ▸ ORCA Result Analyzer` and press **Select File**. A window opens with a button for each common kind of result; the `Analysis` menu has them all. Each opens its own window, and several can stay open side by side.
 
 - **Shortcuts**: Ctrl+O opens a file, Ctrl+D a folder, Ctrl+R reloads, Ctrl+Shift+O opens the output as text, Ctrl+W closes the window. Ctrl+C copies from tables.
-- **Several jobs in one file** (`$new_job`, compound jobs): each job is read separately. The last one is shown first, and the **job selector** switches between them.
+- **Several jobs in one file** (`$new_job`, compound jobs): a drop-down list appears under the ORCA version, with entries such as `Job 1: B3LYP def2-SVP`. The last job is shown first. Choosing another closes the open result windows and shows that job's structure and results.
 - Display presets, NMR references and saved peak merges are remembered between sessions.
 
 -----
