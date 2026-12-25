@@ -23,7 +23,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 2. Add **Password**, enter and confirm a password, and save — or add key-based methods from the same dialog.
 3. Open the file through `File ▸ Import`, by drag and drop, or from the command line (`moleditpy project.pmeecp`), and supply the requested credentials. A project that cannot be read is refused before the open one is closed, and the message names the cause, for example a wrong YubiKey PIN.
 
-A file has one policy: **Any one method** (any listed method opens it; add recovery alternatives here) or **All methods** (every listed method is required; losing any one makes the file unrecoverable). Up to eight methods can be listed; use independent credentials for each. There is no backdoor, password reset or automatic recovery, so keep backups of your keys and files.
+A file has one policy: **Any one method can unlock (recovery alternatives)** (any listed method opens it) or **All listed methods are required** (losing any one makes the file unrecoverable). Up to eight methods can be listed, including at most one YubiKey. Use independent credentials for each. There is no backdoor, password reset or automatic recovery, so keep backups of your keys and files.
 
 | Method | Credentials |
 | :--- | :--- |

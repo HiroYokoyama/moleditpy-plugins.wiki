@@ -13,7 +13,7 @@
 | メニュー位置 | `View ▸ Note Editor...` |
 | 追加の依存関係 | なし |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+全プラグインの一覧は [Official Plugins](./Official-Plugins-JP) を参照してください。
 
 -----
 
@@ -31,7 +31,7 @@
 
 ## 2. 保存形式
 
-メモは保存・読み込みハンドラーでプロジェクトの `plugins` データに保存するので、別の Markdown ファイルは要りません。
+メモはプロジェクトファイルの `plugins` データに保存するので、別の Markdown ファイルは要りません。
 
 ```json
 {
@@ -46,7 +46,7 @@ Markdown はただの文字列で、Base64 化も暗号化もしません（暗�
 
 -----
 
-## 3. See also
+## 3. 関連項目
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [Metadata Saver](./Plugin-Metadata-Saver-JP)

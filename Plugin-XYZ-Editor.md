@@ -1,6 +1,6 @@
 # Plugin: XYZ Editor
 
-**XYZ Editor** provides a comprehensive table-based inspector and editor for Cartesian atomic coordinates, element symbols, custom labels, and ghost atoms, with interactive two-way synchronization with MoleditPy's 3D viewport.
+**XYZ Editor** shows the atoms of the 3D structure in a table of symbols and X, Y, Z coordinates. You can edit them, and the table selection is linked to the 3D view.
 
 | | |
 | :--- | :--- |
@@ -17,44 +17,47 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Key Features
+## 1. Selecting atoms
 
-- **Bidirectional 3D viewport selection**:
-  - Clicking any atom in the 3D viewport highlights and scrolls to its corresponding row in the table.
-  - Selecting rows in the table instantly places a visual halo/glyph over the atoms in the 3D viewport.
-  - **Box selection mode**: Drag a rectangular marquee across the 3D viewport to select multiple atoms at once.
-  - **Whole fragment selection**: Check "Select whole molecule on 3D click" to select entire covalently-bonded components (e.g. ligands, solvents, counter-ions) with a single click.
-- **Coordinate & symbol editing**:
-  - Edit X, Y, Z coordinates directly in the table with floating-point precision.
-  - Modify element symbols or specify custom labels (e.g. ghost atoms, labeled dummy centers).
-  - Click **Apply to View** to commit table modifications back to the active 3D model.
-- **Immediate structural transformations**:
-  - **Adjust H**: Intelligently adds missing hydrogens with realistic 3D geometries or removes excess hydrogens from selected atoms (or the whole structure). An atom left as a radical by a deleted C-H bond gets its hydrogen back, and the detached hydrogen still sitting at bonding distance is removed rather than duplicated. Note that any radical atom in scope is saturated, so select only the atoms you want adjusted.
-  - **Duplicate with offset**: Clone selected atoms or the whole molecule with user-defined $\Delta X, \Delta Y, \Delta Z$ coordinate translations.
-  - **Delete Atoms**: Immediately remove chosen atoms and clean up dangling bonds.
-- **Import / Export**:
-  - **Save as XYZ...**: Export the edited table directly as a standard `.xyz` file.
-  - **Copy to Clipboard**: Quick tab-delimited copying for spreadsheets or script inputs.
+Open `3D Edit ▸ XYZ Editor...`.
+
+- Click an atom in the 3D view to select its row, or select rows to highlight the atoms in yellow. Hold **Ctrl** to add to the selection.
+- **Select whole molecule on 3D click**: one click selects the whole connected fragment, such as a ligand or a solvent molecule.
+- **Box Selection**: drag a rectangle in the 3D view. Camera rotation is off while it is on.
+- **Unselect** clears the selection.
 
 -----
 
-## 2. Typical Workflow
+## 2. Editing the table
 
-1. Open `3D Edit ▸ XYZ Editor...`.
-2. Inspect the table listing atom index, symbol, and Cartesian coordinates $(X, Y, Z)$.
-3. Select an atom directly in the 3D view or click rows in the table.
-4. Tweak coordinates, adjust hydrogens, or duplicate fragments.
-5. Click **Apply to View** to update the MoleditPy 3D scene.
+Table edits take effect only when you press **Apply to View**.
 
------
+- Edit coordinates (finite numbers only) and symbols. A symbol that is not an element, such as `Ag*`, is kept as a custom label and saved with the project.
+- **Add Atom** adds a row.
+- **Remove Selected** (or the **Delete** key) removes rows.
 
-## Usage notes
-
-Coordinate edits preserve the molecule’s atom properties and require finite values. Reload the table if atom indices change.
+If the molecule changes outside the editor, the table reloads and unapplied edits are lost.
 
 -----
 
-## 3. See also
+## 3. Editing the molecule
+
+These act on the molecule immediately.
+
+- **Adjust H**: adds missing hydrogens and removes excess ones, on the selected atoms or the whole molecule. It also gives a hydrogen back to a radical left by a deleted C-H bond, and removes a detached hydrogen still at bonding distance. All radicals in scope are saturated, so select only the atoms you want to change.
+- **Duplicate**: copies the selected atoms (or the whole molecule) with the **Offset** in X, Y and Z.
+- **Delete Atoms**: deletes the selected atoms and their bonds, together with any pending table edits.
+
+-----
+
+## 4. Export
+
+- **Save as XYZ...** writes the table to a `.xyz` file.
+- **Copy to Clipboard** copies the same XYZ text.
+
+-----
+
+## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Paste XYZ](./Plugin-Paste-XYZ) — import Cartesian coordinates from clipboard

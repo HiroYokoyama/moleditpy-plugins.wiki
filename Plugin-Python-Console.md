@@ -55,7 +55,7 @@ context.draw_molecule_3d(mol)
 # Or construct an entirely new molecule from SMILES
 new_mol = Chem.MolFromSmiles("c1ccccc1CC(=O)O")
 AllChem.EmbedMolecule(new_mol)
-context.current_molecule = new_mol  # Automatically updates 2D and 3D views
+context.current_molecule = new_mol  # Updates the 3D view
 ```
 
 -----

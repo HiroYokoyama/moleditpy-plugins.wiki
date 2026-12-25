@@ -23,7 +23,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
   - Click any atom in the 3D viewport to select it as the target for replacement without needing to memorize atom index numbers.
 - **Native 3D Selected Atom Label**:
   - Automatically displays a yellow point label (`"1"`) pinned to the selected atom in the 3D scene (identical to MoleditPy's native 3D geometry editing tools). Deselecting, replacing, or closing cleans up the label.
-- **60+ Curated Functional Groups**:
+- **70+ Curated Functional Groups**:
   - Spans 7 categories: Alkyl & Aliphatic, Alkenyl & Alkynyl, Aryl & Heteroaryl, Oxygen & Carbonyl, Nitrogen & Amine, Halogen, and Sulfur, Phosphorus & Boron.
   - Attachment point `[*:1]` dynamically bonds to the target atom's neighbor while preserving all existing connectivity and remaining neighbors.
 - **Real-Time Search by Name, Abbreviation or SMILES**:
@@ -38,19 +38,13 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 2. Typical Workflow
 
 1. Open a molecule and choose `3D Edit ▸ 3D Functional Group Replacer...`.
-2. Choose the desired group using the category and search controls.
-3. **Replace terminal hydrogen** starts checked. Click an explicit hydrogen to choose its bond direction, or a heavy atom to target an attached terminal hydrogen. If the heavy atom has no terminal hydrogen but a free valence (for example a radical left after deleting its C-H bond in the Bond or XYZ Editor), the group is attached to it directly; otherwise the missing hydrogen is reported.
-4. Uncheck this option to replace the clicked atom itself; replacing a heavy atom removes its attached terminal hydrogens too.
-5. In **Click to select**, pick the target and press **Replace Selected Atom**. In **Click to replace**, each viewport click immediately applies the chosen group.
-6. Keep **Relax group 3D geometry (MMFF/UFF)** enabled for relaxation with the parent molecule fixed. Each replacement can be undone with **Ctrl+Z**.
+2. Choose the group with **Category**, **Search** and **Group**.
+3. Choose the target. **Replace terminal hydrogen** is on by default. Click a hydrogen to choose its bond direction, or click a heavy atom to target its terminal hydrogen with the lowest atom index. If the heavy atom has no terminal hydrogen but a free valence (for example a radical left after deleting its C-H bond in the Bond or XYZ Editor), the group is bonded to it, pointing away from its neighbors. If it has neither, the status bar says so.
+4. To replace the clicked atom itself, turn **Replace terminal hydrogen** off. Replacing a heavy atom removes its terminal hydrogens too.
+5. With **Click mode** set to **Click to select**, click the target and press **Replace Selected Atom**. With **Click to replace**, each click applies the group at once. Changing the click mode or the hydrogen option clears the selection.
+6. Keep **Relax group 3D geometry (MMFF/UFF force field)** on to relax the new group. Each replacement can be undone with **Ctrl+Z**.
 
------
-
-## Usage notes
-
-**Replace terminal hydrogen** is on by default. Clicking a heavy atom targets its attached terminal hydrogen with the lowest atom index. A heavy atom with no terminal hydrogen but a free valence gets the group bonded to it, pointing away from its neighbours, and the status bar reads "Attached <group> to atom N". Click an explicit hydrogen to choose its bond direction, or turn off the option to replace the clicked atom.
-
-**Click to select** chooses a target for **Replace Selected Atom**; **Click to replace** applies the selected group immediately. Changing these options clears the selection. Group, click-mode, hydrogen and relaxation preferences are saved in `settings.json`.
+The group, click mode, hydrogen and relaxation settings are saved in `settings.json`.
 
 -----
 

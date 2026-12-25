@@ -22,42 +22,28 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Security Architecture & Features
+## 1. Save and open
 
-- **Fernet encryption standard**: Employs AES-128 in CBC mode with PKCS7 padding and HMAC-SHA256 authentication to guarantee confidentiality and tamper resistance.
-- **Key derivation**: Passwords are stretched into encryption keys using `PBKDF2HMAC` with SHA-256 and 1,200,000 iterations alongside a cryptographically secure 16-byte random salt. Both are stored in the file header.
-- **Seamless save interception**: When a project is loaded from or exported to a `.pmeenc` file, pressing standard `Ctrl+S` (`File ▸ Save Project`) will automatically re-encrypt and update the file using the active session key without prompting for the password again. The "Yes" answer to the unsaved-changes question does the same. While a `.pmeenc` is open, the other entry is **Save Project As (Not Encrypted)...** and warns before it writes a plain file.
-- **Drag-and-drop & file association**: `.pmeenc` files can be opened via drag-and-drop or standard open dialogs, triggering a password prompt before decrypting the model into memory.
-- **Memory security & clean reset**: Clearing or resetting the document wipes the derived key and salt from memory.
+1. Choose `File ▸ Export ▸ Export Encrypted (.pmeenc)...` and pick the file name.
+2. Enter a password twice. A lost password cannot be recovered.
+3. To reopen the file, drop it onto MoleditPy or open it as usual, and enter the password.
 
------
+While a `.pmeenc` file is open, `Ctrl+S` (`File ▸ Save Project`) encrypts it again without asking for the password. Answering "Yes" to the unsaved-changes question does the same. The other menu entry becomes **Save Project As (Not Encrypted)...**, which warns before it writes a plain file.
 
-## 2. File Format Structure (`.pmeenc`)
-
-The exported `.pmeenc` file is encoded in JSON format with base64 components:
-```json
-{
-  "version": 1,
-  "salt": "<base64-encoded 16-byte salt>",
-  "encrypted_data": "<base64-encoded Fernet token (IV + AES-128 ciphertext + HMAC)>"
-}
-```
+If writing fails, the existing file is kept. A project can be up to 64 MiB before encryption. The password-derived key is discarded when you start a new document.
 
 -----
 
-## 3. Typical Workflow
+## 2. Encryption
 
-1. Select `File ▸ Export ▸ Export Encrypted (.pmeenc)...`.
-2. Enter a strong password twice when prompted.
-3. Save the `.pmeenc` file to disk.
-4. Subsequent `Ctrl+S` commands will transparently overwrite and encrypt the file during your session.
-5. To reopen, drag the `.pmeenc` file into MoleditPy and enter your password.
+- **Cipher**: Fernet (AES-128 in CBC mode with HMAC-SHA256 authentication), so a changed file is rejected.
+- **Key derivation**: `PBKDF2HMAC` with SHA-256, 1,200,000 iterations and a random 16-byte salt.
 
 -----
 
-## Usage notes
+## 3. File format (`.pmeenc`)
 
-Encrypted project saves preserve the existing file if writing fails. Loading checks decrypted project data and supports up to 64 MiB of plaintext.
+A `.pmeenc` file is binary: the marker `PMEENC`, a format version, the iteration count, the salt and the Fernet token. The salt and iteration count are not secret.
 
 -----
 

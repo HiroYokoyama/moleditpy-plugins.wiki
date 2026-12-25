@@ -34,24 +34,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 | :--- | :--- |
 | Atoms, charges, radicals | Same |
 | Single, double, triple bonds | Same |
-| Aromatic bonds (including circle rings) | Kekulé structure, assigned with RDKit |
+| Aromatic bonds (including circle rings) | Kekulé structure, assigned with RDKit for each ring system |
 | Wedge, hollow wedge, bold single bond | Wedge |
 | Hash, hashed single bond | Dash |
 | Abbreviations (Ph, OMe, …) | Their full structures |
 | Dative, partial bonds | Single bond (reported) |
 | Quadruple bonds | Triple bond (reported) |
 
-Coordinates are scaled to MoleditPy's bond length and centred in the view.
+Coordinates are scaled to MoleditPy's bond length and centred in the view. An atom with more than 2 radical electrons is imported unchanged and counted in the status-bar message. An aromatic ring with an odd number of electrons, such as a neutral cyclopentadienyl, gets one radical electron.
 
 **Left out, and reported:** reaction arrows, text, shapes, reaction schemes, isotope labels, centroid atoms of π-complexes and their bonds, hydrogen-interaction bonds, generic-structure sites (atom lists, link-node ranges, repeat units) and 3D models. Bonds ReShiki inferred from crystal distances are imported, with a note that their chemistry was never validated. The editor holds molecules, not figures. MoleditPy's 2D editor has no field for the number of hydrogens; the message counts the atoms that get another number than in ReShiki. Check metal hydrides imported earlier.
 
-**Format support:** written against ReShiki document format version 62 (ReShiki 0.18.0). A newer file still imports, with a note that its version is newer than the importer knows.
-
------
-
-## Usage notes
-
-Supports ReShiki document format 62 (ReShiki 0.18.0). Newer formats are imported on a best-effort basis, with messages identifying unsupported content. An atom with more than 2 radical electrons (possible since format 37) is imported unchanged and counted in the status-bar note, rather than passed through silently. Each connected aromatic ring system is kekulized on its own; a ring with an odd electron count, such as a neutral cyclopentadienyl, gets the one radical electron its count implies.
+**Format support:** written against ReShiki document format version 62 (ReShiki 0.18.0). A newer file is still imported as far as possible, with messages about its newer version and unsupported content.
 
 -----
 

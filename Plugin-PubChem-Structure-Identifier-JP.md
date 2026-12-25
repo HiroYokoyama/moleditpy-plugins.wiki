@@ -17,28 +17,18 @@
 
 -----
 
-## 1. 主な機能
+## 1. 分子の同定
 
-- **InChIKeyによる分子同定**:
-  - 2D の構造式から RDKit で InChIKey を生成します。読める構造式がなければ 3D 構造を使います。
-  - PubChem の PUG-REST Webサービスに照会し、データベース内の化合物レコードと完全一致検索を行います。
-- **化合物詳細ダイアログ**:
-  - 一般名・慣用名（Common Name）、IUPAC名、分子式（Formula）、分子量（Mol. Weight）、InChIKey を見やすく整理してダイアログ表示。
-  - **Copy Details** ボタンにより、実験ノートや論文執筆用にワンクリックで全項目をクリップボードへコピー可能。
+1. MoleditPy で構造を描くか読み込みます。
+2. `Plugin ▸ PubChem Structure Identifier` を選びます。
 
------
+InChIKey は 2D の構造式からお使いのコンピュータで計算します。読める構造式がない場合は 3D 構造を使います。計算した InChIKey を PubChem に送信します。
 
-## 2. 基本的な操作手順
-
-1. MoleditPy で分子を描画または読み込みます。
-2. メニューから `Plugin ▸ PubChem Structure Identifier` を選択します。
-3. 自動的にInChIKeyが算出され、PubChemへ問い合わせが行われます。
-4. 化合物情報ダイアログが開き、同定された名称や分子量が表示されます。
-5. **Copy Details** をクリックして結果をコピーします。
+ウィンドウには、一般名、IUPAC 名、分子式、分子量、InChIKey と、どの構造を使ったか（**Identified From**）を表示します。**Copy Info** で名称、分子式、分子量、InChIKey をクリップボードにコピーします。
 
 -----
 
-## 3. 関連項目
+## 2. 関連項目
 
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: PubChem Name Resolver (日本語)](./Plugin-PubChem-Name-Resolver-JP) — 名称やCAS番号によるPubChem候補検索

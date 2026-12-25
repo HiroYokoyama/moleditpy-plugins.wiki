@@ -19,27 +19,26 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Key Features
 
-- **Per-atom charge & radical assignment**:
-  - Sets formal charge on each atom (from $-4$ to $+4$).
-  - Sets number of radical electrons (from $0$ to $4$) for open-shell systems, radicals, and diradicaloids.
-- **Automatic quantum state summary**:
-  - **Net Formal Charge**: Automatically calculates the overall molecular charge $\sum q_i$.
-  - **Spin Multiplicity**: Automatically computes $2S + 1$ based on total radical electrons (singlet, doublet, triplet, quartet, quintet), directly matching input requirements for Gaussian, ORCA, and PySCF.
-- **Interactive 3D viewport pick**:
-  - Left-click any atom in the 3D viewport to instantly select and highlight it in the table.
-  - Hold `Ctrl` while clicking to add or remove multiple atoms from the selection.
-  - Selected atoms are highlighted with a translucent yellow halo.
-- **Batch application**: Apply charges or radical electrons to multiple selected atoms simultaneously.
+- **Per-atom charge and radicals**:
+  - Set the formal charge of each atom (from $-4$ to $+4$) and its number of radical electrons (from $0$ to $4$) with the spin boxes in the table. Each change is applied at once and can be undone.
+  - A charge that the atom cannot carry with its present bonds and hydrogens is refused. For example, to turn NH4+ into NH3, remove a hydrogen first.
+  - An unpaired electron needs a free valence. If there is none, a warning appears.
+- **Summary line** below the table:
+  - **Total charge** is the sum of the formal charges.
+  - **Multiplicity** is the number of unpaired electrons plus one.
+- **3D viewport pick**:
+  - Click an atom in the 3D view to select its row. Hold `Ctrl` to add or remove atoms from the selection.
+  - Selected atoms are marked with a translucent yellow halo.
+- **Clear buttons**: **Clear All Charges**, **Clear All Radicals** and **Unselect**.
 
 -----
 
 ## 2. Typical Workflow
 
 1. Open `3D Edit ▸ Charge Editor...`.
-2. Click an atom (e.g. an ionized nitrogen, oxygen, or metal center) in the 3D view.
-3. Use the spin box to set the **Formal Charge** or **Radical Electrons**.
-4. Read off the calculated **Total Charge** and **Spin Multiplicity** displayed in the summary banner.
-5. Click **Apply to Molecule** to commit the electronic state to MoleditPy's internal model. A charge that the atom cannot carry with its present bonds is refused: for NH4+ to NH3, remove a hydrogen first.
+2. Click an atom (for example an ionized nitrogen or oxygen, or a metal center) in the 3D view.
+3. Change its **Formal Charge** or **Radical e⁻** in the highlighted row.
+4. Check **Total charge** and **Multiplicity** below the table.
 
 -----
 

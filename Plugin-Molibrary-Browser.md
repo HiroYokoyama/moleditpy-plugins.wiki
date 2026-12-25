@@ -11,7 +11,11 @@ Search a local Molibrary server by text/name, substructure or similarity and imp
 | Extra dependencies | Host PySide6 and RDKit; run the separate server |
 | First-party plugin license | LGPL-3.0-or-later; the separate server remains GPLv3 |
 
-Install `molibrary_plugin.py`, start the Molibrary server and configure its URL (default `http://127.0.0.1:5000`). Choose text, substructure or similarity search and import a result. Network searches run in worker threads. Closing the browser cancels delayed requests and waits for active requests to finish before their widgets are destroyed.
+Install `molibrary_plugin.py` and start the Molibrary server. Enter its URL in the **Server** box (default `http://127.0.0.1:5000`); it is saved between sessions.
+
+- **Search Mode**: **Text**, **Exact (InChI Key)**, **Substructure / Fragment** or **Similarity** (with a **Threshold**, default 0.50). **Current Molecule** searches with the molecule open in MoleditPy, and **All** lists every compound.
+- **Load into MoleditPy** imports the selected compound's structure into the 2D editor. **Open in Browser** (or double-click) shows its page on the server.
+- **Add New Entry** adds a compound to the server, pre-filled with the current molecule.
 
 Search terms and query structures are sent to the configured server. Check the endpoint and data handling when using a shared server. See [compatibility and security](./Compatibility-and-Security).
 

@@ -22,13 +22,12 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Wildcard / dummy atom support**: Seamlessly maps `*` to RDKit atomic number 0, allowing users to draw attachment points, generic R-groups, polymer connection sites, or ghost-atom reference positions in 2D sketches.
 - **Dedicated toolbar button**: Adds a toggleable `Dummy Atom *` action to MoleditPy's plugin toolbar that synchronizes with the 2D scene edit mode.
 - **Custom CPK coloring**: Renders dummy atoms with a distinctive neutral gray color (`#808080`) in both 2D sketches and 3D PyVista viewports to differentiate them from standard elements.
-- **RDKit stays unchanged**: Dummy atoms are drawn without replacing any part of RDKit, so other plugins see the normal library.
 
 -----
 
 ## 2. Typical Workflow
 
-1. Click the **Dummy Atom \*** button on the toolbar (or press its associated shortcut if configured).
+1. Click the **Dummy Atom \*** button on the toolbar. Click it again to return to selection mode.
 2. Click in the 2D sketcher to place dummy atoms or connect them to existing scaffolds.
 3. Use the dummy atoms as connection anchors for templates, polymer repeating units, or quantum chemistry ghost centers.
 

@@ -17,34 +17,27 @@
 
 -----
 
-## 1. 機能とワークフロー
+## 1. 画像の読み込み
 
-論文、特許文書、スライド、Web ページなどに含まれる構造式画像を、手作業で再描画することなく取り込めます：
+対応する画像形式は PNG、JPG、JPEG です。
 
-1. **メニューからのファイル読み込み**: `File ▸ Import from Image (DECIMER)...` から対象画像を選択。
-2. **ドラッグ＆ドロップ対応**: ファイルマネージャーから画像ファイル（`.png`, `.jpg`, `.jpeg`）を MoleditPy のメインウィンドウへ直接ドラッグ＆ドロップするだけで自動認識が始まります。
-3. **深層学習による推論**: Transformer ベースの DECIMER モデルが結合性や立体化学を解析し、正規化 SMILES を出力します。
-4. **自動描画**: 得られた SMILES を RDKit 分子オブジェクトに変換し、2D 座標を自動生成してキャンバス上に展開します。
+- **メニュー**: `File ▸ Import from Image (DECIMER)...` を選び、**Browse…** で画像を指定します。**Predict Structure** を押し、表示された SMILES を確認してから **Load into Editor** を押します。
+- **ドラッグ＆ドロップ**: 画像ファイルを MoleditPy のメインウィンドウにドロップすると、認識から読み込みまで自動で行います。
 
------
-
-## 2. アーキテクチャと非同期設計
-
-- **UI をブロックしないバックグラウンド処理**: CPU 環境で 10〜30 秒程度を要する深層学習推論は、独立したバックグラウンドスレッドで非同期に実行されます。進捗バーが表示され、推論中も MoleditPy の UI 操作が固まることはありません。
-- **サブプロセス分離**: TensorFlow および DECIMER はクリーンな独立子プロセス内でロード・実行されます。これにより、Windows 環境などで発生しやすい TensorFlow と PySide6 / PyVista 間の C++ ランタイムや DLL シンボルの競合を回避しています。
+認識中は進捗ウィンドウを表示します（CPU では通常 10〜30 秒）。DECIMER は別プロセスで動くため、TensorFlow が MoleditPy の使うライブラリと衝突しません。10分を過ぎると処理を打ち切ります。モデルのダウンロード中に起こることがあるので、もう一度試してください。
 
 -----
 
-## 3. インストール要件と注意点
+## 2. インストール
 
-TensorFlow をバックエンドとするため、以下の点にご留意ください：
-- **対応 Python**: Python $\ge 3.11$。
-- **Windows での推奨インストール手順**: Windows 環境では、巨大な CUDA ライブラリの無駄なダウンロードや GPU DLL の不整合を避けるため、先に `pip install tensorflow-cpu` を実行した上で `pip install DECIMER` をインストールしてください。
-- **Linux / macOS**: 通常の `pip install DECIMER` で問題なく依存関係が導入されます。
+DECIMER は TensorFlow を使います。
+- **Python**: DECIMER 本体には Python 3.11 以降が必要です。
+- **Windows**: 先に `tensorflow-cpu` をインストールします（`pip install tensorflow-cpu` の後に `pip install DECIMER`）。DLL の読み込みエラーや、大きな CUDA のダウンロードを避けられます。
+- **Linux / macOS**: `pip install DECIMER` だけで構いません。
 
 -----
 
-## 4. 関連ページ
+## 3. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP) — IUPAC 名テキストから化学構造式への変換

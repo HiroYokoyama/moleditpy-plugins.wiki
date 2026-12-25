@@ -11,7 +11,11 @@
 | 依存関係 | 本体の PySide6 と RDKit。サーバーは別途起動します |
 | プラグイン本体のライセンス | LGPL-3.0-or-later。別サーバーは GPLv3 |
 
-`molibrary_plugin.py` を導入し、Molibrary サーバーを起動して接続 URL（初期値 `http://127.0.0.1:5000`）を設定します。文字列・部分構造・類似度の検索モードを選び、結果の構造を読み込めます。ネットワーク検索はワーカースレッドで動作し、閉じる際は遅延要求を取り消し、稼働中の要求が終了してからウィジェットを破棄します。
+`molibrary_plugin.py` をインストールし、Molibrary サーバーを起動します。**Server** 欄にサーバーの URL を入力します（初期値 `http://127.0.0.1:5000`）。URL は次回も保持されます。
+
+- **Search Mode**: **Text**、**Exact (InChI Key)**、**Substructure / Fragment**、**Similarity**（**Threshold** の既定値は 0.50）から選びます。**Current Molecule** は MoleditPy で開いている分子で検索し、**All** は全化合物を一覧表示します。
+- **Load into MoleditPy** は、選んだ化合物の構造を 2D エディタに読み込みます。**Open in Browser**（またはダブルクリック）でサーバー上のページを開きます。
+- **Add New Entry** はサーバーに化合物を登録します。現在の分子があれば入力欄に反映されます。
 
 接続先サーバーに検索条件と検索構造が送信されます。共有サーバーを利用する場合は、接続先と取り扱うデータを確認してください。[互換性とセキュリティ](./Compatibility-and-Security-JP)も参照してください。
 

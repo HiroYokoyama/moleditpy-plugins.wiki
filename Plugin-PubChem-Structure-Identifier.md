@@ -17,28 +17,18 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Key Features
+## 1. Identifying a molecule
 
-- **InChIKey-based molecular identification**:
-  - Automatically calculates the standard InChIKey locally via RDKit from the 2D drawing, or from the 3D structure when there is no readable drawing.
-  - Queries PubChem's PUG-REST web service to find matching compound records.
-- **Detailed property display dialog**:
-  - Displays Common / Trivial Name, IUPAC Systematic Name, Molecular Formula, Exact Molecular Weight, and InChIKey in a clean dialog.
-  - One-click **Copy Details** button formats all fields for research notes or lab notebooks.
-
------
-
-## 2. Typical Workflow
-
-1. Draw or load any molecular structure in MoleditPy.
+1. Draw or load a structure in MoleditPy.
 2. Select `Plugin ▸ PubChem Structure Identifier`.
-3. The plugin calculates the InChIKey and queries PubChem in the background.
-4. A details window displays the identified compound name, IUPAC name, formula, and weight.
-5. Click **Copy Details** to paste the metadata into your report or lab notebook.
+
+The InChIKey is calculated on your computer from the 2D drawing, or from the 3D structure when there is no readable drawing. It is then sent to PubChem.
+
+A window shows the common name, IUPAC name, formula, molecular weight, InChIKey and which structure was used (**Identified From**). **Copy Info** copies the names, formula, weight and InChIKey to the clipboard.
 
 -----
 
-## 3. See also
+## 2. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: PubChem Name Resolver](./Plugin-PubChem-Name-Resolver) — search PubChem by name or CAS number

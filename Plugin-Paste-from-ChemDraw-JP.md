@@ -1,6 +1,6 @@
 # Plugin: Paste from ChemDraw (日本語)
 
-**Paste from ChemDraw** は、PerkinElmer ChemDraw で描画・コピーした分子構造を、クリップボード経由（`MDLCT` / `MDLSK` 形式）で MoleditPy へ直接貼り付けて即座に3Dモデル化できるプラグインです。
+**Paste from ChemDraw** は、ChemDraw でコピーした構造を MoleditPy の 2D エディタに貼り付けるプラグインです。ChemDraw のクリップボード形式（`MDLCT` / `MDLSK`）を読み取ります。
 
 | | |
 | :--- | :--- |
@@ -17,30 +17,18 @@
 
 -----
 
-## 1. 主な機能
+## 1. 貼り付け
 
-- **ChemDraw独自クリップボードの直接解釈**: ChemDraw の標準クリップボード MIME 形式（`MDLCT`, `application/x-qt-windows-mime;value="MDLCT"`, `MDLSK`）をパースし、2Dスケッチのトポロジーを忠実に読み込みます。
-- **直感的なショートカット**: `Ctrl+Shift+V` にバインドされており、ChemDraw でコピーした直後にワンキーで貼り付け可能です。
-- **2Dから3Dへの自動コンバージョン**: 読み込まれた2D構造と立体化学情報を RDKit 表現へ変換し、自動的に歪みの少ない初期3D配座を生成します。
-- **電荷・結合次数の保持**: 形式電荷、多重結合（単結合、二重結合、三重結合、芳香族結合）、ヘテロ原子の情報が正しく保持されます。
+1. ChemDraw で構造を選択し、`Ctrl+C` を押します。
+2. MoleditPy で `Ctrl+Shift+V` を押すか、`Edit ▸ Paste from ChemDraw` を選びます。
 
------
+構造は 2D の描画の表示中央に、既存の図に追加する形で貼り付けます。原子、形式電荷、ラジカル、結合次数（芳香環は単結合と二重結合の交互表記）、くさび結合と破線くさび結合を保持します。3D 構造は作らないので、通常どおり MoleditPy で変換してください。MOL ブロックを含むクリップボードのテキストも貼り付けられます。
 
-## 2. 基本的な操作手順
-
-1. ChemDraw 上で任意の分子構造を選択し、`Ctrl+C` でコピーします。
-2. MoleditPy に切り替え、`Ctrl+Shift+V` を押すかメニューの `Edit ▸ Paste from ChemDraw` をクリックします。
-3. クリップボードの分子が解析され、即座にMoleditPyの3D編集画面に配置されます。
+このプラグインは ChemDraw 25.5 で開発しています。
 
 -----
 
-## 利用上の注意
-
-貼り付け時に ChemDraw のくさび結合・破線くさび結合の立体情報を保持します。
-
------
-
-## 3. 関連項目
+## 2. 関連項目
 
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: Paste XYZ (日本語)](./Plugin-Paste-XYZ-JP) — クリップボードからの直交座標貼り付け

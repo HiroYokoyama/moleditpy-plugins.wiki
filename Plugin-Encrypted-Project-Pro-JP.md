@@ -13,7 +13,7 @@
 | メニュー位置 | `File ▸ Export ▸ Encrypted Project Pro (.pmeecp)...` + `.pmeecp` のオープナー + `File ▸ Generate encryption key file...` |
 | 追加の依存関係 | `cryptography>=46,<52`。任意で `yubikey-manager>=5.9,<6` |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+全プラグインの一覧は [Official Plugins](./Official-Plugins-JP) を参照してください。
 
 -----
 
@@ -23,7 +23,7 @@
 2. **Password** を追加してパスワードを入力・確認し、保存する。同じダイアログで鍵による方法も追加できます。
 3. `File ▸ Import`、ドラッグ＆ドロップ、またはコマンドライン（`moleditpy project.pmeecp`）でファイルを開き、求められた認証情報を入力する。読めないプロジェクトは、開いているものを閉じる前に断り、YubiKey の PIN の誤りなど原因を表示します。
 
-ファイルごとにポリシーは 1 つです。**Any one method**（登録したどれか 1 つで開ける。予備の手段はここに追加）か、**All methods**（登録したすべてが必要。1 つでも失うと復元できない）です。手段は 8 つまで登録でき、それぞれ独立した認証情報を使ってください。バックドア、パスワードのリセット、自動復旧はないので、鍵とファイルのバックアップを取ってください。
+ファイルごとにポリシーは 1 つです。**Any one method can unlock (recovery alternatives)**（登録したどれか 1 つで開ける）か、**All listed methods are required**（1 つでも失うと復元できない）です。手段は 8 つまで登録でき、YubiKey は 1 つまでです。それぞれ独立した認証情報を使ってください。バックドア、パスワードのリセット、自動復旧はないので、鍵とファイルのバックアップを取ってください。
 
 | 手段 | 認証情報 |
 | :--- | :--- |
@@ -50,7 +50,7 @@ AES-256-GCM で暗号化したプロジェクトとヘッダーを認証し、�
 
 -----
 
-## 4. See also
+## 4. 関連項目
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [Encrypted Project](./Plugin-Encrypted-Project-JP) — パスワードだけの基本形式 `.pmeenc`

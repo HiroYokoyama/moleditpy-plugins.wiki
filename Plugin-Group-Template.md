@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ Group Template...` (also adds a dedicated toolbar button) |
+| Menu location | `Plugin ▸ Editing ▸ Group Template` (also adds a **Groups** toolbar button) |
 | Extra dependencies | None (uses RDKit, PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -23,7 +23,7 @@ The library encompasses 310 widely used chemical fragments:
 - **Alkyl & Aryl groups**: Me, Et, i-Pr, t-Bu, Ph, Bn, Mes, Tol, naphthyl, biphenyl.
 - **Protecting groups**: Boc, Cbz, Fmoc, Ts, Ms, Tf, Ac, Bz, TBS, TBDPS, TMS, TIPS, PMB, Trityl.
 - **Heterocycles**: Pyridyl, thienyl, furyl, oxazolyl, thiazolyl, indolyl, quinolyl, morpholinyl, piperidinyl.
-- **Biomolecules**: Natural and unnatural amino-acid side chains, nucleobases (Adenine, Cytosine, Guanine, Thymine, Uracil), sugars.
+- **Biomolecules**: Side chains of natural amino acids and the nucleobases (adenine, guanine, cytosine, thymine, uracil).
 - **Borylation & Cross-coupling**: Bpin, Bneop, $-\mathrm{BF}_3\mathrm{K}$, stannyl fragments, phosphines ($\mathrm{PPh}_2, \mathrm{PCy}_2$).
 
 -----
@@ -39,11 +39,13 @@ This differs intentionally from built-in User Templates (which overwrite the cli
 
 -----
 
-## 3. Search and interactive placement
+## 3. Search and placement
 
-- **Real-time filtering**: Filter the list instantaneously by typing abbreviations (e.g. `Boc`), systematic IUPAC fragments, or formulas.
-- **Live hover preview**: Hovering over the 2D canvas displays a translucent preview of the substituent aligned along the incoming bond vector at MoleditPy's standard bond distance.
-- **Full Undo integration**: Group placements are registered as standard atomic additions and are fully reversible with **Ctrl+Z**.
+1. Type a name, alias or category (for example `tosyl`, `tert butyl`, `silyl`) in the search box, or pick a category. `Enter` selects the first match.
+2. Click a group, then click in the 2D editor. A preview follows the mouse, using the editor's standard bond length.
+3. Undo a placement with **Ctrl+Z**.
+
+The **Recently used** category lists the last groups you picked. Tick **Save history** to keep that list between sessions (off by default; unticking it erases the stored list). `Esc` clears the search, then closes the palette.
 
 -----
 

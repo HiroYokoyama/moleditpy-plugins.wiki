@@ -1,6 +1,6 @@
 # Plugin: Settings Saver
 
-**Settings Saver** manages, saves, loads, and exports multiple configuration presets for MoleditPy (such as rendering styles, color maps, bond parameters, and calculation defaults) and supports embedding settings directly into project files.
+**Settings Saver** keeps named presets of your MoleditPy settings and can store settings inside a project file.
 
 | | |
 | :--- | :--- |
@@ -17,28 +17,27 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Key Features
+## 1. Presets
 
-- **Named Preset Library**:
-  - Save current viewport and application settings under custom preset names (e.g., "Publication High-Contrast", "Presentation Dark", "Compact Ball-and-Stick").
-  - Switch between presets with one click, applying all changes live without restarting the application.
-- **Embedded Project Mode**:
-  - Embed custom visual presets directly into individual `.pmeprj` files so that anyone opening the project sees the exact styling intended by the author.
-  - Optional "Always save settings to project" mode prevents overwriting global user preferences when opening project-specific files.
-- **Import & Export**:
-  - Export presets as standalone JSON files to share with colleagues or synchronize across computers.
-- **Fine-grained settings inspector**:
-  - Inspect individual keys, values, and types in a detailed settings table.
+Open `Settings ▸ Presets...`.
+
+- **Save New...**: saves the current settings as a preset.
+- **Load Preset** (or double-click): applies the selected preset immediately.
+- **Edit...**: renames a preset and edits its keys and values. Unchecked keys are skipped when the preset is loaded.
+- **Delete**: removes the selected preset.
+- **Export...** / **Import...**: saves the selected preset or all presets as JSON, and reads them back.
+
+Presets are stored in `settings_saver.json` next to the plugin.
 
 -----
 
-## 2. Typical Workflow
+## 2. Project settings
 
-1. Adjust your desired visual settings in MoleditPy (e.g. background color, atom radii, bond thickness).
-2. Open `Settings ▸ Presets...`.
-3. Click **Save Current as Preset...** and give it a memorable name.
-4. To apply a saved preset later, select it from the list and click **Load Preset**.
-5. (Optional) Check **Embed in Project** before saving the project file.
+- **Save Settings to Project (This Project Only)**: stores the current settings in the `.pmeprj` file when you save it. While this is on, your own settings file is not overwritten.
+- **Default: Always enable for new projects**: turns the option above on for every new project.
+- **Set as Global Default** (available while project saving is on): overwrites your `settings.json` with the current settings, after a confirmation.
+
+Opening a project with embedded settings applies them. A new document restores your own settings.
 
 -----
 

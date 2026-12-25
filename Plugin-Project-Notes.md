@@ -31,7 +31,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 2. Storage
 
-The notes are stored in the project's `plugins` data through the save and load handlers; no separate Markdown file is needed:
+The notes are stored in the project file's `plugins` data, so no separate Markdown file is needed:
 
 ```json
 {

@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ OPSIN Name to Structure...` |
+| Menu location | `Plugin ▸ Import ▸ OPSIN Name to Structure` |
 | Extra dependencies | `py2opsin` — **plus a Java runtime (JRE), which pip cannot install** |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -98,17 +98,7 @@ Options apply to the next **Convert**, so a batch that failed can be re-run with
 
 -----
 
-## 6. Typical workflow
-
-1. Paste a list of names from a paper, an SI, or a spreadsheet column.
-2. **Ctrl+Enter**.
-3. Read the Status column. If a group of names failed for the same reason, tick the matching option and convert again.
-4. Sort by **Name** or **Formula** to scan the batch; click **#** to return to input order.
-5. Double-click the one you want to draw, or **Export CSV...** to keep the whole batch.
-
------
-
-## 7. Scope
+## 6. Scope
 
 OPSIN is a one-way parser: **name → structure**. There is no reverse mode, and no pip-installable structure → name engine works on current Python.
 
@@ -116,7 +106,7 @@ For the other direction, and for trade names and CAS numbers — which are looku
 
 -----
 
-## 8. See also
+## 7. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins) — installing, managing, and trusting plugins

@@ -1,6 +1,6 @@
 # Plugin: Structural Updater
 
-**Structural Updater** automatically detects when you modify the 2D molecular drawing and intelligently applies those changes to the existing 3D conformation without performing a full, destructive re-embedding.
+**Structural Updater** applies changes made to the 2D drawing to the existing 3D structure, without re-embedding the whole molecule.
 
 | | |
 | :--- | :--- |
@@ -17,25 +17,23 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Key Features
+## 1. Applying changes
 
-- **Preservation of carefully adjusted 3D geometries**:
-  - In vanilla workflows, modifying a substituent on a 2D sketch and converting to 3D completely re-embeds and re-orients the entire molecule, wiping out customized dihedral angles or dockings.
-  - Structural Updater tracks atom identity mappings (`_original_atom_id`) between 2D and 3D.
-  - When the 2D sketch is modified, it fixes the coordinates of all unchanged atoms in space and embeds only newly added atoms or modified substituents. If all atoms already have their 3D position, also with a new metal-ligand bond at bond distance, the coordinates stay as they are and no force field runs.
-- **Constrained force-field relaxation**:
-  - Runs constrained UFF/MMFF minimization holding the original scaffold fixed while relaxing newly attached groups into optimal bond lengths and angles.
-- **Dynamic button state**:
-  - The main conversion button dynamically transforms into **"Apply 2D Changes to 3D"** when an existing 3D structure is loaded and matched, giving visual clarity of what action will occur.
-- **Graceful fallback**:
-  - If a structural change is too drastic or causes severe topological strain, it automatically falls back to full 3D conversion to ensure structural validity.
+1. Convert a drawing to 3D. The button changes to **Apply 2D Changes to 3D**.
+2. Edit the 2D drawing.
+3. Press **Apply 2D Changes to 3D**.
+
+- Unchanged atoms keep their positions, so adjusted dihedral angles and placements are kept. Only new or changed parts are built and relaxed with MMFF (or UFF).
+- If every atom already has a position (for example, after drawing a metal-ligand bond between atoms at bonding distance), the coordinates stay as they are and no force field runs.
+- A full conversion is done instead when too few atoms match, the optimization fails, or the old positions do not fit the new bonds or stereochemistry. The status bar says so.
+- 3D constraints on deleted atoms are removed.
+- To force a full conversion, pick a mode from the convert button's right-click menu.
 
 -----
 
-## 2. Configuration & Settings
+## 2. Settings
 
-Access the plugin configuration via `Settings ▸ Structural Updater...`:
-- **Enable Plugin**: Toggle the partial structural updater on or off. When disabled, MoleditPy reverts to default full 3D embedding on every conversion.
+`Settings ▸ Structural Updater...` has one option, **Enable Plugin**. When it is off, the button converts the whole molecule as usual.
 
 -----
 

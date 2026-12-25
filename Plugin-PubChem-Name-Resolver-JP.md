@@ -1,6 +1,6 @@
 # Plugin: PubChem Name Resolver (日本語)
 
-**PubChem Name Resolver** は、慣用名、IUPAC組織名、CAS登録番号、SMILES文字列から [PubChem REST API](https://pubchem.ncbi.nlm.nih.gov/) を検索し、取得した化学構造をMoleditPyのワークスペースへ直接ロードするプラグインです。
+**PubChem Name Resolver** は、慣用名、IUPAC 名、CAS 番号で [PubChem](https://pubchem.ncbi.nlm.nih.gov/) を検索し、構造を MoleditPy に読み込むプラグインです。SMILES を直接入力することもできます。
 
 | | |
 | :--- | :--- |
@@ -17,29 +17,18 @@
 
 -----
 
-## 1. 主な機能
-
-- **多彩な検索条件**:
-  - **Auto (Name/CAS)**: 一般名・慣用名（「アスピリン」「カフェイン」など）、IUPAC名、CAS番号から柔軟にPubChemを照会。
-  - **SMILES**: SMILES文字列の直接検証と構造展開。
-- **候補リストブラウザ**:
-  - 検索結果をテーブル形式（化合物名、分子式、SMILES）で一覧表示。
-  - 異性体や類似候補の中から目的の分子を目視で選んでからインポート可能。
-- **ワークスペースへの直接取り込み**:
-  - 選択した化合物をワンクリックでMoleditPyの編集画面へ展開します。
-
------
-
-## 2. 基本的な操作手順
+## 1. 検索
 
 1. `Plugin ▸ PubChem Name Resolver` を開きます。
-2. 入力欄に化合物名やCAS番号（例: `Ibuprofen`）を入力し、Enterキーを押すか **Search** をクリックします。`(+/-)-menthol` のように `/` を含む名前も検索できます。サーバーのエラーを「Not found」と表示することもなくなりました。
-3. テーブルに表示された候補一覧を確認します。
-4. 目的の分子を選択し、**Load into MoleditPy** をクリックします。
+2. 入力の種類を選びます。
+   - **Auto (Name/CAS)**（既定）: PubChem を検索します。`(+/-)-menthol` のように `/` を含む名前も検索できます。
+   - **SMILES**: お使いのコンピュータで SMILES を確認します。PubChem には送信しません。
+3. 検索語を入力し、**Enter** キー（または **Search Online**）を押します。
+4. 表（**Name/Synonym**、**Formula**、**SMILES**）の行を選び、**Load to 2D Editor** を押します。
 
 -----
 
-## 3. 関連項目
+## 2. 関連項目
 
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: PubChem Structure Identifier (日本語)](./Plugin-PubChem-Structure-Identifier-JP) — 現在開いている分子のPubChem同定と物性取得

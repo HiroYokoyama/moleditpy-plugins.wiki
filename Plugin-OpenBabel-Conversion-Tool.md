@@ -29,7 +29,17 @@ Use a Python-installed MoleditPy environment with this plugin. Portable executab
 
 -----
 
-## 2. Supported Formats Highlights
+## 2. Importing and limits
+
+- Install the release ZIP with the Plugin Manager.
+- Open Babel runs in a separate Python process. A progress dialog with **Cancel** is shown during a conversion.
+- An import replaces the current document. It asks about unsaved changes first and cannot be undone.
+- SMILES, InChI and other line notations, and 2D drawings without hydrogens, get a generated 3D structure with hydrogens. It is not optimized (the status bar says so), and it is only generated for up to 300 heavy atoms.
+- A conversion times out after 30 seconds. Limits are 32 MiB of input or output, 500 molecules and 10,000 atoms per molecule. Split larger files first.
+
+-----
+
+## 3. Supported Formats Highlights
 
 | Extension | Format Description |
 | :--- | :--- |
@@ -43,15 +53,7 @@ Use a Python-installed MoleditPy environment with this plugin. Portable executab
 
 -----
 
-## Usage notes
-
-Install the release ZIP through Plugin Manager. Open Babel runs in a separate Python process and is never imported into the editor. Startup and plugin-reload format discovery run without a dialog. Actual conversions retain progress and Cancel. Line notations and 2D drawings without hydrogens get a generated 3D structure with hydrogens (up to 300 heavy atoms, not optimized; the status bar says so). An import replaces the document, asks about unsaved changes first and cannot be undone.
-
-The progress dialog provides **Cancel**. Conversion has a 30-second timeout and supports up to 32 MiB of input/output, 500 molecules and 10,000 atoms per molecule. Split larger files before converting.
-
------
-
-## 3. See also
+## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: CIF Viewer](./Plugin-CIF-Viewer) — dedicated crystallographic information viewer

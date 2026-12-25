@@ -36,7 +36,7 @@
 | `os_version` | OS Version | OSのビルド・バージョン詳細文字列 |
 | `os_release` | OS Release | OSリリース識別子 (例: 10, 11, Ubuntu 22.04) |
 | `machine` | Machine Architecture | CPUアーキテクチャ (AMD64, x86_64, arm64) |
-| `platform_full` | Platform String | プラットフォーム詳細識別文字列 |
+| `platform_full` | Full Platform String | プラットフォーム詳細識別文字列 |
 | `python_version` | Python Version | 実行中のPythonバージョン |
 | `app_version` | App Version | MoleditPy本体のバージョン |
 | `installed_plugins`| Installed Plugins | インストールされているプラグイン名とバージョンのリスト |
@@ -46,13 +46,16 @@
 
 ## 2. 基本的な操作手順
 
+**Enable Metadata Saver** は既定でオンです。プラグインを入れると、保存するすべてのプロジェクトにメタデータが追加されます。**Installed Plugins** と **Custom Note** を除く項目は、既定で記録されます。
+
 1. `Settings ▸ Metadata Saver...` を開きます。
-2. 記録したいメタデータ項目のチェックボックスを選択します。
-3. （任意）**Custom Note** に実験メモやバージョン番号などを入力します。
-4. **Live Preview** を押すと、現時点で記録されるデータの内容を確認できます。
-5. **Save Settings** をクリックします。
-6. プロジェクトを通常通り保存（`Ctrl+S` または `File ▸ Save`）すると、選択されたメタデータがプロジェクトファイルに埋め込まれます。
-7. 再度プロジェクトを開いた際、本ダイアログの「Metadata Viewer」で過去の保存情報を確認できます。
+2. 記録する項目を選びます。何も記録しない場合は **Enable Metadata Saver (capture metadata on every Save)** をオフにします。
+3. 必要に応じて **Custom Note** をオンにし、メモを入力します。
+4. **Preview current capture** で、埋め込まれる内容を確認します。
+5. **Save Settings** を押します。設定はプラグインと同じ場所の `metadata_saver.json` に保存されます。
+6. プロジェクトを保存します（`Ctrl+S` または `File ▸ Save`）。選んだメタデータが `.pmeprj` に書き込まれます。
+
+プロジェクトを開くと、ダイアログの **Metadata in current project** 欄で内容を確認できます。**Silence privacy notice in console on save** は、コンソールの通知を消します。
 
 -----
 

@@ -1,6 +1,6 @@
 # Plugin: Compound Info Report
 
-**Compound Info Report** generates comprehensive compound characterization sheets containing 2D structure diagrams, IUPAC identifiers, physicochemical descriptors, and mass spectrometry adduct tables, exportable as styled HTML, PDF, or text reports.
+**Compound Info Report** makes a one-page characterization sheet for the current compound: a 2D structure drawing, basic properties, adduct ion *m/z* values and, on request, data from PubChem. The report can be printed or saved as PDF.
 
 | | |
 | :--- | :--- |
@@ -17,32 +17,19 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Generated compound properties
+## 1. Report contents
 
-Compiles comprehensive chemical information for synthesized or studied compounds:
-- **Identifiers**: Canonical SMILES, Standard InChI, Standard InChIKey, and formula.
-- **Molecular metrics**: Exact monoisotopic mass, average molecular weight, heavy atom count, chiral center count.
-- **Physicochemical descriptors (Lipinski & Veber rules)**:
-  - Calculated $\log P$ (Wildman-Crippen CrippenLogP).
-  - Topological Polar Surface Area (TPSA in $\mathrm{\AA}^2$).
-  - Hydrogen Bond Donors (HBD) and Acceptors (HBA).
-  - Rotatable bond count and Fraction Csp3.
-- **Mass Spectrometry Adduct Table**: Precomputed theoretical $m/z$ values for common ionization adducts:
-  - Positive mode: $[M+H]^+$, $[M+\mathrm{Na}]^+$, $[M+\mathrm{K}]^+$, $[M+\mathrm{NH_4}]^+$, $[2M+H]^+$.
-  - Negative mode: $[M-H]^-$, $[M+\mathrm{HCOO}]^-$, $[M+\mathrm{CH_3COO}]^-$, $[2M-H]^-$.
+- **Structure**: The 2D drawing. The numbers are calculated from the same drawing. If the 3D structure is a different compound, or the drawing cannot be read, a line in the window says which one the report describes. Without a 2D drawing (for example an XYZ file), the 3D structure is used.
+- **Molecule Information**: Formula, molecular weight, exact (monoisotopic) mass and LogP (Crippen).
+- **Adduct Ions**: $[M+H]^+$, $[M+\mathrm{Na}]^+$, $[M+\mathrm{K}]^+$, $[M-H]^-$ and $[M+\mathrm{Cl}]^-$. $[M-H]^-$ is left out for compounds without hydrogen. For a charged molecule only the $m/z$ of the ion itself is listed.
+- **Online Data (PubChem)**: Tick **Fetch Online Data (CAS via PubChem)** to add the common name, physical state or color, density and up to five CAS numbers (main number first). This sends the compound's InChIKey to PubChem. **Cancel** stops a running request.
 
 -----
 
-## 2. Report formatting and export
+## 2. Output
 
-- **Embedded 2D structure rendering**: Embeds a vector or high-resolution 2D chemical diagram of the compound. The numbers come from the same 2D drawing; a line in the window says so when the 3D structure is a different compound.
-- **Multi-format output**: Export reports directly to print-ready HTML (styled with modern typography), PDF, or plain text for lab notebook integration.
-
------
-
-## Usage notes
-
-Reports include validated identifiers and charged/isotopic masses. PubChem responses support up to 8 MiB. Use Cancel to stop a pending report. CAS numbers keep the order of PubChem, main number first; with 2026.12.23 or earlier the main one could be missing.
+- **Print...** prints the report.
+- **Save PDF...** writes it to a PDF file (default name `synthesis_report.pdf`).
 
 -----
 

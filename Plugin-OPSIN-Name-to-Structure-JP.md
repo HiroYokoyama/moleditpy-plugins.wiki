@@ -10,10 +10,10 @@
 | 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | `Plugins ▸ OPSIN Name to Structure...` |
+| メニュー位置 | `Plugin ▸ Import ▸ OPSIN Name to Structure` |
 | 追加の依存関係 | `py2opsin` — **加えて Java ランタイム（JRE）が必要です。pip ではインストールできません** |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+全プラグインの一覧は [Official Plugins](./Official-Plugins-JP) を参照してください。
 
 -----
 
@@ -98,17 +98,7 @@ OPSIN は名前を却下した理由を出力します。本プラグインは�
 
 -----
 
-## 6. 典型的なワークフロー
-
-1. 論文、SI、表計算ソフトの列などから名前のリストをペーストします。
-2. **Ctrl+Enter**。
-3. Status 列を確認します。同じ理由でまとまって失敗している場合は、対応するオプションを有効にして再変換します。
-4. **Name** や **Formula** で並び替えてバッチ全体を確認し、**#** をクリックして入力順に戻します。
-5. 描画したい構造をダブルクリックするか、**Export CSV...** でバッチ全体を保存します。
-
------
-
-## 7. 適用範囲
+## 6. 適用範囲
 
 OPSIN は一方向のパーサーです：**名前 → 構造**。逆方向のモードはなく、現行の Python で動作する pip インストール可能な「構造 → 名前」エンジンも存在しません。
 
@@ -116,7 +106,7 @@ OPSIN は一方向のパーサーです：**名前 → 構造**。逆方向の�
 
 -----
 
-## 8. See also
+## 7. 関連項目
 
 - [Official Plugins](./Official-Plugins-JP) — プラグイン全カタログ
 - [Using Plugins](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Using-Plugins-JP) — プラグインのインストール・管理・信頼設定

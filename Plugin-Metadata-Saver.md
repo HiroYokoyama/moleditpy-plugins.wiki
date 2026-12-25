@@ -36,7 +36,7 @@ The settings dialog allows you to select which fields are collected upon saving:
 | `os_version` | OS Version | OS kernel build and version string |
 | `os_release` | OS Release | Release identifier (e.g. 10, 11, Ubuntu 22.04) |
 | `machine` | Machine Architecture | CPU architecture (AMD64, x86_64, arm64) |
-| `platform_full` | Platform String | Comprehensive OS platform identification |
+| `platform_full` | Full Platform String | Comprehensive OS platform identification |
 | `python_version` | Python Version | Running Python interpreter version |
 | `app_version` | App Version | Version of MoleditPy |
 | `installed_plugins`| Installed Plugins | Comma-separated list of installed plugins & versions |
@@ -46,13 +46,16 @@ The settings dialog allows you to select which fields are collected upon saving:
 
 ## 2. Typical Workflow
 
+**Enable Metadata Saver** is on by default, so metadata is added to every project you save once the plugin is installed. All fields are on except **Installed Plugins** and **Custom Note**.
+
 1. Open `Settings ▸ Metadata Saver...`.
-2. Review the checkboxes for each metadata field you wish to track.
-3. (Optional) Enter a **Custom Note** describing the project version or experimental notes.
-4. Click **Live Preview** to check exactly what data will be embedded.
-5. Click **Save Settings**.
-6. Whenever you save a project (`Ctrl+S` or `File ▸ Save`), the selected metadata is automatically written into the `.pmeprj` file.
-7. Opening a `.pmeprj` file populates the Metadata Viewer in the dialog so you can inspect provenance.
+2. Tick the fields to record, or turn off **Enable Metadata Saver (capture metadata on every Save)** to record nothing.
+3. Optionally tick **Custom Note** and enter a note.
+4. Press **Preview current capture** to check what would be embedded.
+5. Press **Save Settings**. The settings are stored in `metadata_saver.json` next to the plugin.
+6. Save the project (`Ctrl+S` or `File ▸ Save`). The selected metadata is written into the `.pmeprj` file.
+
+When you open a project, the **Metadata in current project** box in the dialog shows what it contains. **Silence privacy notice in console on save** hides the console message.
 
 -----
 

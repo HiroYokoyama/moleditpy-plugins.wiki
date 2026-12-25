@@ -1,6 +1,6 @@
 # Plugin: Paste XYZ
 
-**Paste XYZ** allows users to paste raw Cartesian XYZ coordinate text directly from the clipboard into MoleditPy to instantly construct a new 3D molecule or merge into the scene.
+**Paste XYZ** builds a 3D molecule from XYZ coordinate text that you paste into a dialog.
 
 | | |
 | :--- | :--- |
@@ -17,31 +17,31 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Key Features
+## 1. Pasting coordinates
 
-- **Tolerant text parsing**: Automatically skips header lines, atom counts, energy comments, and blank lines. It extracts any rows formatted as `Element X Y Z` (e.g. `C  0.000  0.000  0.000`).
-- **Clipboard auto-fetch**: Opening the dialog automatically grabs text from the system clipboard and places it in the input editor.
-- **Topology reconstruction**: Automatically assigns 3D conformer coordinates and determines chemical bonds using standard covalent radii connectivity thresholds. As in File > Open, charge 0 is tried first and the charge prompt opens when it does not fit; the app's XYZ import settings apply.
-- **Quick validation**: Displays atom counts, detected elements, and checks whether coordinates are valid before importing into the workspace.
+1. Copy XYZ coordinates to the clipboard.
+2. Choose `File ▸ Paste XYZ...`.
+3. Paste the text into the box (`Ctrl+V`) and press **Load**.
 
------
-
-## 2. Typical Workflow
-
-1. Copy XYZ coordinates from a research paper, computational output log, or web database to your clipboard.
-2. Select `File ▸ Paste XYZ...`.
-3. The dialog automatically populates with the clipboard contents.
-4. Review the parsed lines and click **OK** to load the 3D molecular structure into MoleditPy.
+The new molecule replaces the current drawing and molecule.
 
 -----
 
-## Usage notes
+## 2. What is read
 
-For multi-frame XYZ clipboard text, the first frame is pasted. The declared atom count must match the coordinate records, and coordinates must be finite.
+- Rows of the form `Element X Y Z`. Header lines, comments, prose and blank lines are skipped. A row that looks like an atom but has unreadable or non-finite coordinates stops the import with a message.
+- If the first line gives an atom count, only that many atoms are read, so only the first frame of multi-frame text is pasted. If fewer rows are found, you are asked whether to load them anyway.
+- Ghost and unknown labels (for example `Bq` or `X`) become dummy atoms.
 
 -----
 
-## 3. See also
+## 3. Bonds and charge
+
+Bonds and bond orders are determined from the geometry. As in **File > Open**, charge 0 is tried first and a charge prompt opens if it does not fit. The prompt's **Skip chemistry** button estimates bonds from distances only. Distances are also used for ghost atoms and for metals that RDKit cannot give bond orders. The app's XYZ import settings apply.
+
+-----
+
+## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: XYZ Editor](./Plugin-XYZ-Editor) — direct in-app tabular and raw XYZ editing

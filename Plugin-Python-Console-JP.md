@@ -55,7 +55,7 @@ context.draw_molecule_3d(mol)
 # 新規分子をSMILESから生成して差し替え
 new_mol = Chem.MolFromSmiles("c1ccccc1CC(=O)O")
 AllChem.EmbedMolecule(new_mol)
-context.current_molecule = new_mol  # 2Dおよび3Dのビューが自動更新されます
+context.current_molecule = new_mol  # 3Dビューが更新されます
 ```
 
 -----

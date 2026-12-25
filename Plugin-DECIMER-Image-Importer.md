@@ -17,34 +17,27 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Features and workflow
+## 1. Importing an image
 
-Extract structures from publications, patents, slides, and web pages without manual redrawing:
+PNG, JPG and JPEG images are supported.
 
-1. **File dialog import**: Select `File ▸ Import from Image (DECIMER)...` to browse for an image file.
-2. **Drag-and-drop**: Directly drag an image file (`.png`, `.jpg`, `.jpeg`) from your file manager and drop it onto MoleditPy's main window.
-3. **Deep learning inference**: DECIMER parses the image bitmap, reconstructs the connectivity and stereochemistry, and outputs a canonical SMILES string.
-4. **Automatic loading**: The recognized structure is converted to an RDKit molecule and loaded onto the 2D canvas with cleaned coordinates.
+- **Menu**: Choose `File ▸ Import from Image (DECIMER)...`, pick the file with **Browse…**, press **Predict Structure**, check the predicted SMILES, then press **Load into Editor**.
+- **Drag and drop**: Drop an image file onto MoleditPy's main window. The structure is predicted and loaded without further steps.
 
------
-
-## 2. Architecture and responsiveness
-
-- **Non-blocking UI**: Inference (which typically takes 10–30 seconds on CPU) runs in an asynchronous background worker thread. A progress bar indicates status while MoleditPy's user interface remains completely responsive.
-- **Subprocess isolation**: TensorFlow and DECIMER are executed in an isolated child process. This prevents C++ library and DLL symbol conflicts between TensorFlow and PySide6/PyVista, which is especially critical on Windows.
+A progress window is shown while DECIMER works (typically 10–30 seconds on CPU). DECIMER runs in a separate process, so TensorFlow does not clash with the libraries MoleditPy uses. A run is stopped after 10 minutes. This can happen while the model is still downloading; try again.
 
 -----
 
-## 3. Installation requirements and Windows notes
+## 2. Installation
 
-Because DECIMER relies on TensorFlow, note the following platform-specific prerequisites:
-- **Python requirement**: Python $\ge 3.11$.
-- **Windows installation order**: On Windows, install `tensorflow-cpu` before installing `DECIMER` (`pip install tensorflow-cpu`, followed by `pip install DECIMER`) to avoid GPU runtime incompatibilities and large CUDA wheel downloads when running on standard desktops.
-- **Linux / macOS**: Standard `pip install DECIMER` installs dependencies cleanly.
+DECIMER relies on TensorFlow.
+- **Python**: DECIMER itself needs Python 3.11 or newer.
+- **Windows**: Install `tensorflow-cpu` first (`pip install tensorflow-cpu`, then `pip install DECIMER`). This avoids DLL load errors and large CUDA downloads.
+- **Linux / macOS**: `pip install DECIMER` is enough.
 
 -----
 
-## 4. See also
+## 3. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) — parse IUPAC text names into structures
