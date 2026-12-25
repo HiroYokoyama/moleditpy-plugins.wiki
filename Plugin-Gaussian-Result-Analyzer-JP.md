@@ -1,6 +1,6 @@
 # Plugin: Gaussian Result Analyzer（日本語）
 
-**Gaussian Result Analyzer** は、Gaussian の出力（`.log`、`.out`）と formatted checkpoint（`.fchk`、`.fch`）を読み、軌道、基準振動、スペクトル、電荷、最適化経路を解析ウィンドウで表示します。MoleditPy のウィンドウの隣で動き、軌道・基準振動・スキャン点を選ぶと MoleditPy の 3D 表示が追従します。パーサーと軌道エンジンは実際の Gaussian 16 の出力で確認しています。
+**Gaussian Result Analyzer** は、Gaussian の出力（`.log`、`.out`）と formatted checkpoint（`.fchk`、`.fch`）を読み、軌道、基準振動、スペクトル、電荷、最適化経路を解析ウィンドウで表示します。MoleditPy のウィンドウの隣で動き、軌道・基準振動・スキャン点を選ぶと MoleditPy の 3D 表示が追従します。実際の Gaussian 16 の出力でテストし、軌道と電子密度は `cubegen` と照合しています。`.log` と `.out` はほかのプログラムと共通なので、まずヘッダーを確認し、ほかのプログラムの出力はそれを扱うプラグインに渡します。
 
 Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独立したプロジェクトで、Gaussian, Inc. との提携や承認はありません。読み込むファイルを作るには、ライセンスを受けた Gaussian が必要です。
 
@@ -23,30 +23,63 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 
 ## 1. 解析
 
-メインウィンドウには解析ごとのボタンがあり、出力にそのデータがあるときに有効になります。複数ジョブのファイルでは、**ジョブ選択**（2.4.1）でファイル全体か 1 つのジョブだけかを選べます。
+メインウィンドウによく使う解析のボタンがあり、出力にそのデータがあるときに有効になります。すべての項目は `Analysis` メニューにあります。複数ジョブのファイルでは、**ジョブ選択** でファイル全体か 1 つのジョブだけかを選べます。
 
-- **SCF の推移**：ジョブ中のすべての SCF について、反復回数に対するエネルギー。
-- **分子軌道**：HOMO/LUMO を示したエネルギー準位（2.0.0 から Gaussian と同じ 1 始まり番号）と、制限・非制限波動関数の 3D 等値面。純粋（球面）・デカルトの `s`〜`i` 殻（`5D`/`6D`、`7F`/`10F`、`9G`/`15G`、`11H`/`21H`、`13I`/`28I`、`.fchk`・`.log` 両対応）に対応します。**Compare MOs** で最大 4 つの軌道を並べられます。2.2.0 からは、複数軌道のキューブ生成が基底評価共有＋並列処理と書き出し最適化により約 3〜3.5 倍高速化（出力は完全一致）され、MO プリセットに Grid Resolution と Calc Boundary Margin も保存・復元されます。
-- **最適化とスキャン**：ステップに対するエネルギー、緩和スキャンではスキャン座標に対するエネルギー。アニメーションと GIF 書き出し付き。 2 つの座標を動かすスキャンは 2D エネルギーマップで表示されます。3 つ以上の座標の場合（2.4.1）は、選んだ 2 つをマップにし、残りは選択した値に固定します。**Graph Settings...** に、絶対/相対エネルギー・単位・対数表示・X 軸のほか、タイトル、軸ラベル、文字サイズ、色、等高線の数、線上の数値、軸の入れ替え、エネルギー上限をまとめました。変更はすぐ反映され、グラフの設定は次回も使われます。**Unselect** で、選択中の点の印を消してからグラフを保存できます。
-- **力**：各構造の勾配を、表示している向きに回転して示します。
-- **原子電荷**：Mulliken、APT、CHELPG、Merz-Kollman、Hirshfeld、CM5、NPA。
-- **双極子モーメント**：構造上のベクトルとして表示。向きはプログラムの出力どおりで、**Reverse vector** で反転できます（以前のバージョンで保存した反転設定は引き継ぎます）。**Anchor** で基準点を幾何重心・質量中心・核電荷中心・座標原点から選び、**Position** で矢印の中点（デフォルト）・根元・先端のどれをそこに置くかを選びます。軸の太さ **Width** は Å 単位で一定なので、大きな双極子でも太い矢印が構造を隠しません。
-- **振動数**：IR と Raman 強度付きの基準振動をアニメーション表示。小さな虚振動を含め、すべての振動を一覧に表示します（1.7.1。それ以前は先頭の 6 本または 5 本が ±20 cm⁻¹ 以内だと隠していたため、柔らかい分子の低い振動が隠れることがありました）。Mode 列には、ログと同じ 1 から数えた Gaussian 自身のモード番号を表示します（1.7.2。それ以前は 0 から数えていました）。 1つのジョブが振動数を複数回計算している場合（`Opt=CalcFC`、`CalcAll`、`RecalcFC=N` のあとの `Freq`）、**Frequency Set**（2.3.0）でどの組をモード一覧・スペクトル・3D 矢印に表示するか選べます。最初は最後の組を表示します。
-- **熱化学**：ZPE、エンタルピー、ギブズエネルギー、エントロピー項。**虚振動**（1.7.0）：負の振動数はすべて虚振動として数え、Gaussian は振動モードだけを出力するのでそのまま数えます。値は表・ステータス表示・CLI の要約に一覧します。10 cm⁻¹ より小さいものも数えたうえで、数値誤差の可能性がある旨（モードを確認するよう）を添えます。0.1.1〜1.6.1 はこれを黙って除いていたため、小さな虚振動のある構造が極小と表示されていました。これらの版で読んだ極小構造は確認し直してください。
-- **TD-DFT**：励起状態とシミュレートしたスペクトル。1.6.0 から、各状態にラベル（`Singlet-A`、`Triplet-B2`）から読んだ多重度を付けます。三重項を含む閉殻計算では、スペクトルウィンドウに一重項だけを表示します。
-- **NMR**：遮蔽定数と J 結合、シミュレートしたスペクトル。1.6.0 から、ゴースト中心（Bq、NICS の点など）を区別します。ウィンドウには実在の核だけを表示し、組成式から除き、読み取ったデータには各ゴースト点を NICS 値（−σ）付きで載せます。
-- **NBO**：自然軌道と二次摂動 E(2) 相互作用。
-- **post-HF エネルギー**：MP2、CCSD、CCSD(T) の補正と D3 分散。
-- **Electron Density / ESP**（2.5.0、`Analysis` メニュー）: 電子密度、スピン密度、電子密度の等値面に色付けした静電ポテンシャル（ESP）を表示します。等値、色、不透明度、グリッドは、それぞれ別に設定できます。計算結果は保存され、**Regenerate** を押すまで再利用されます（2.5.5。ESP は等値面の値ごとに保存）。使われたグリッドもウィンドウに表示されます。ESP のカラーマップは Mapped Cube Viewer と同じで（既定は `jet_r`、負が赤）、色の範囲は変更でき、**Fit to Surface** で面上の値に合わせられます。占有軌道から計算し（キーワードは 3D 軌道と同じ。checkpoint でも可）、MP2、結合クラスター、TD-DFT の後は SCF 軌道のものになります。結果は `cubegen`（全格子点で比較） に一致します（[リリースノート](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/releases/tag/v2.5.0)を参照）。
-- **Density of States**（2.5.0）: 軌道エネルギーからの全状態密度。α と β は上下に分けて描きます。
-- **Vibronic Spectrum (FC / HT)**（2.5.0）: `Freq=FC`、`HT`、`FCHT` のスペクトルを nm、eV、cm⁻¹ で表示し、励起モード数ごとの成分と帰属したバンドも示します。**VCD** スペクトル（`Freq=VCD`）は Frequencies のスペクトルウィンドウにあります。
-- **EPR**（2.5.0）: g テンソル、等方的 Fermi 接触結合、異方的スピン双極子結合。
-- **Solvation**、**Counterpoise Correction**（2.5.0）: PCM と SMD の設定と非静電エネルギー、補正後のエネルギーと BSSE。
-- **Properties**（2.5.0）に、回転定数、四極子から十六極子までのモーメント、静的・動的分極率と超分極率、旋光度を追加しました。
+### 収束と構造
 
-**周期系（PBC）ジョブ**：orientation の表にある並進ベクトルと、formatted checkpoint の "Translation vectors" を、3つのダミー原子ではなく単位胞として読みます。**File ▸ Attach Unit Cell (PBC)** で単位胞を読み込んだ分子に `moleditpy_cell` として保存するので、Large System Viewer で単位胞を描画でき、MD 入力ジェネレーターでも使えます。3次元未満の周期系は原子を残し、単位胞は付けません。
+**SCF Trace** は、すべての SCF のエネルギーを反復回数に対してグラフにします。
 
-`.log` と `.out` はほかのプログラムと共通の拡張子なので、まずヘッダーを確認し、ほかのプログラムの出力はそれを扱うプラグインに渡します。
+**Optimization / Scan** は、各ステップ、またはスキャン座標に対するエネルギーをグラフにします。アニメーションの再生と GIF への保存ができます。2 つの座標のスキャンは 2D のエネルギーマップになります。3 つ以上の場合は、マップにする 2 つと、残りを固定する値を選びます。**Graph Settings...** で、タイトル、文字、色、等高線、エネルギーの上限を設定します。**Unselect** は、グラフを保存する前に選択中の点の印を消します。
+
+**Forces** は、各構造の勾配を矢印で表示します。
+
+### 軌道と電子密度
+
+**MO Analysis** は、エネルギー準位を HOMO/LUMO の印付きで一覧にし（番号は Gaussian と同じ）、軌道を等値面で表示します。制限・非制限の波動関数の、球面とデカルトの `s` から `i` までの殻に対応します。**Compare MOs** は最大 4 つの軌道を同時に表示します。色、等値、スタイル、グリッドはプリセットとして保存できます。
+
+**Electron Density / ESP** は、電子密度、スピン密度、または電子密度の等値面に色付けした静電ポテンシャルを表示します。
+
+- ポテンシャルは、既定では負の部分が赤です。**Fit to Surface** で色の範囲を面上の値に合わせます。
+- 計算した結果は、**Regenerate** を押すまで再利用します。
+- MP2、結合クラスター、TD-DFT の後の密度は、SCF 軌道のものです。
+
+**Density of States** は、軌道エネルギーから状態密度を描きます。α と β は上下に分けます。
+
+### 振動と熱化学
+
+**Frequencies** は、すべての振動を Gaussian 自身のモード番号で一覧にし、アニメーションで表示します。スペクトルウィンドウで IR、Raman、VCD を表示します。1 つのジョブが振動数を複数回計算している場合は、**Frequency Set** で選びます。最初は最後の組を表示します。
+
+**Thermochemistry** は、ZPE、エンタルピー、Gibbs エネルギー、エントロピー項を一覧にします。負の振動数はすべて虚振動として数えます。10 cm⁻¹ より小さいものには数値誤差の可能性があると表示するので、振動そのものを確認してください。
+
+### スペクトルと磁気的性質
+
+**TDDFT** は、励起状態を多重度付きで一覧にし、スペクトルを描きます。三重項を含む閉殻計算では、一重項だけを描きます。
+
+**Vibronic Spectrum (FC / HT)** は、`Freq=FC`、`HT`、`FCHT` のスペクトルを、励起モード数ごとの成分と帰属したバンドとともに描きます。
+
+**NMR** は、遮蔽定数と J 結合から計算したスペクトルを描きます。ゴースト中心（Bq、NICS の計算点など）は、スペクトルと組成式から除きます。
+
+**EPR** は、g テンソルと、等方的・異方的な超微細結合を一覧にします。
+
+### 電荷、結合、エネルギー
+
+**Atomic Charges** は、Mulliken、APT、CHELPG、Merz-Kollman、Hirshfeld、CM5、NPA の電荷を読みます。
+
+**Dipole Moment** は、双極子をプログラムの出力どおりの向きの矢印で表示します。**Reverse vector** で反転し、**Anchor** で基準点を、**Position** で矢印の中点、根元、先端のどれをそこに置くかを選びます。
+
+**Bond Analysis** は、NBO の結果（自然軌道と二次摂動 E(2) 相互作用）を表示します。
+
+**Energy Components** は、MP2、CCSD、CCSD(T) のエネルギーを表示します。
+
+**Counterpoise Correction** は、補正後のエネルギーと BSSE を表示します。
+
+**Solvation** は、PCM と SMD の設定と非静電エネルギーを表示します。
+
+**Properties** は、回転定数、十六極子までの多極子モーメント、分極率、超分極率、旋光度を一覧にします。
+
+### 周期系のジョブ
+
+周期系（PBC）のジョブの並進ベクトルは、単位胞として読みます。**File ▸ Attach Unit Cell (PBC)** で単位胞を分子に保存すると、Large System Viewer で描画でき、MD 入力ジェネレーターでも使えます。3 次元未満の周期系には単位胞を付けません。
 
 ![Benzene IR-active mode with displacement vectors](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/main/img/frequencies.png)
 
@@ -56,7 +89,7 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 
 `.log`/`.out` と `.fchk`/`.fch` は、同じ **Open** ボタン、File ▸ Open、ドロップで開けます。どちらかを開くと、同じ名前で同じジョブのもう一方が隣にあればそれも使うので、`Pop=Full` のないジョブでも `formchk job.chk job.fchk` で 3D の軌道を表示できます。checkpoint だけでも、構造、軌道、電荷、双極子、力、基準振動、励起状態、最適化ステップが得られます。
 
-checkpoint に自然遷移軌道や自然軌道があり、出力に分子軌道がある場合は、MO ウィンドウのボタンで切り替えられます（2.5.3）。どの励起状態の遷移軌道かは題名に表示されます（2.5.4）。checkpoint に入るのは 1 つの状態の分だけなので（`Density=Transition=N`）、状態ごとに NTO の計算を分けてください。checkpoint には自然遷移軌道であることが書かれていないので、`.log`/`.out` を隣に置いてください。
+checkpoint に自然遷移軌道や自然軌道があり、出力に分子軌道がある場合は、MO ウィンドウのボタンで切り替えられます。どの励起状態の遷移軌道かは題名に表示されます。checkpoint に入るのは 1 つの状態の分だけなので（`Density=Transition=N`）、状態ごとに NTO の計算を分けてください。checkpoint には自然遷移軌道であることが書かれていないので、`.log`/`.out` を隣に置いてください。
 
 一部の解析で route セクションに必要なキーワード：
 
@@ -84,24 +117,19 @@ moleditpy -r gaussian_result_analyzer parse job.log                 # 要約
 moleditpy -r gaussian_result_analyzer parse job.log --json -s thermal -s frequencies
 moleditpy -r gaussian_result_analyzer xyz job.log -o final.xyz      # 最終構造
 moleditpy -r gaussian_result_analyzer xyz job.log --all -o path.xyz # 全ステップ
-moleditpy -r gaussian_result_analyzer parse job.log --job 2         # Link1 の 1 ステップ（1.6.0）
+moleditpy -r gaussian_result_analyzer parse job.log --job 2         # Link1 の 1 ステップ
 ```
 
 `parse` は要約（バージョン、終了状態、組成式、電荷と多重度、SCF エネルギー、<S²>、HOMO/LUMO ギャップ、双極子、最適化、振動数、ギブズエネルギー、励起状態、NMR、電荷、NBO）を、`--json` ではウィンドウが読むデータを出力します。`xyz` は最終構造を、`--all` ではスキャン・IRC の各点または最適化の各サイクルを、コメント行にエネルギーを付けて書き出します。プラグインを含むフォルダーから `python -m gaussian_result_analyzer ...` としても同じです。
 
-**Link1 のジョブステップ**（1.6.0）：読み取ったデータに各ステップ（ルート、SCF エネルギー、<S²>、最適化、熱化学、件数）を並べます。最上位の値はこれまでどおりファイル全体から読みます。ステップごとに最終エネルギーが異なるときは、要約の各値に `[job N]` を付けてステップを一覧し、`--job N` で 1 ステップだけを表示します。
-
------
-
-## 利用上の注意
-
-球面・デカルトの `s`〜`i` 軌道（Gaussian `cubegen` 出力との照合）を含め、すべての機能はリポジトリの自動テストにある実際の Gaussian 16 のジョブで確認しています。
+Link1 で複数のステップがあるファイルでは、値をファイル全体から読みます。ステップごとに最終エネルギーが異なるときは、要約の各値に `[job N]` を付けます。`--job N` で 1 ステップだけを表示します。
 
 -----
 
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
+- [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md)、[Changelog](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/blob/main/CHANGELOG.md)
 - [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP)、[ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP)、[GAMESS Result Analyzer](./Plugin-GAMESS-Result-Analyzer-JP)
 
 -----

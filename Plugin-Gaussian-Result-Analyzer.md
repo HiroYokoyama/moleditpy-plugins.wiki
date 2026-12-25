@@ -1,6 +1,6 @@
 # Plugin: Gaussian Result Analyzer
 
-**Gaussian Result Analyzer** reads Gaussian output (`.log`, `.out`) and formatted checkpoints (`.fchk`, `.fch`) and presents them as analysis windows: orbitals, vibrational modes, spectra, charges and optimisation paths. It works beside the MoleditPy window: pick an orbital, a normal mode or a scan point, and MoleditPy's 3D view follows. The parsers and the orbital engine are checked against real Gaussian 16 output.
+**Gaussian Result Analyzer** reads Gaussian output (`.log`, `.out`) and formatted checkpoints (`.fchk`, `.fch`) and presents them as analysis windows: orbitals, vibrational modes, spectra, charges and optimisation paths. It works beside the MoleditPy window: pick an orbital, a normal mode or a scan point, and MoleditPy's 3D view follows. It is tested against real Gaussian 16 output, and orbitals and densities against `cubegen`. `.log` and `.out` are shared with other programs, so the header is checked first and another program's output goes to the plugin that handles it.
 
 Gaussian is a registered trademark of Gaussian, Inc. This plugin is an independent project, not affiliated with or endorsed by Gaussian, Inc.; you need your own licensed copy of Gaussian to produce the files it reads.
 
@@ -23,30 +23,63 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It replaces t
 
 ## 1. Analyses
 
-The main window has one button per analysis, enabled when the output holds the data. A file with several jobs has a **job selector** (2.4.1): the whole file, or one job alone.
+The main window has a button for each common analysis, enabled when the output holds the data. The `Analysis` menu has them all. In a file with several jobs, the **job selector** shows the whole file or one job alone.
 
-- **SCF trace**: energy against iteration for every SCF in the job.
-- **Molecular orbitals**: energy levels with HOMO/LUMO marked (1-based numbering matching Gaussian from 2.0.0), and 3D isosurfaces for restricted and unrestricted wavefunctions; pure (spherical) and Cartesian `s` through `i` shells (`5D`/`6D`, `7F`/`10F`, `9G`/`15G`, `11H`/`21H`, `13I`/`28I`, from both `.fchk` and `.log`). Up to four orbitals side by side in **Compare MOs**. From 2.2.0, multi-orbital cube generation uses shared-basis parallel evaluation and optimized cube writing (~3–3.5× faster with byte-identical output), and MO presets also save and restore Grid Resolution and Calc Boundary Margin.
-- **Optimisation and scan**: energy against step, or against the scanned coordinate for relaxed scans, with animation and GIF export. A scan over two coordinates is drawn as a 2D energy map. With three or more coordinates (2.4.1), the map shows two chosen ones and the others are held at selectable values. **Graph Settings...** holds absolute/relative energy, unit, log scale and X axis, together with titles, labels, fonts, colors, contour levels, line labels, swapped axes and an energy limit; these apply at once, and the graph options are remembered. **Unselect** hides the mark of the current step before you save the graph.
-- **Forces**: gradients for each geometry, rotated into the orientation shown.
-- **Atomic charges**: Mulliken, APT, CHELPG, Merz-Kollman, Hirshfeld, CM5, NPA.
-- **Dipole moment** as a vector on the structure, pointing the way the program prints it (**Reverse vector** flips it; a reverse saved by an older version is kept). **Anchor** places it at the geometric centroid, center of mass, center of nuclear charge or coordinate origin, and **Position** puts the arrow's middle (default), tail or head there. The shaft **Width** is fixed in Å, so a large dipole does not draw a thick arrow over the structure.
-- **Frequencies**: normal modes with IR and Raman intensities, animated. Every vibration is listed, a small imaginary one included (1.7.1; earlier versions hid the first six or five modes whenever all were within 20 cm⁻¹, which could hide real low vibrations of a floppy molecule). The Mode column shows Gaussian's own mode numbers, counted from 1 as in the log (1.7.2; earlier versions counted from 0). When a job computes frequencies more than once (`Opt=CalcFC`, `CalcAll` or `RecalcFC=N` followed by `Freq`), **Frequency Set** (2.3.0) chooses which block the mode list, spectrum and 3D arrows show; the last one opens first.
-- **Thermochemistry**: ZPE, enthalpy, Gibbs energy and entropy term. **Imaginary frequencies** (1.7.0): every negative frequency is counted as imaginary, as Gaussian prints only the vibrations, and the values are listed in the table, the status label and the CLI summary. Those smaller than 10 cm⁻¹ are still counted, only marked as possibly numerical noise, to check against the mode itself. Versions 0.1.1 to 1.6.1 silently dropped them, so a structure with a small imaginary mode was reported as a minimum; recheck minima read with those versions.
-- **TD-DFT**: excited states with simulated spectra. From 1.6.0 each state carries its multiplicity from its label (`Singlet-A`, `Triplet-B2`); a closed-shell run with triplets shows only its singlets in the spectrum window.
-- **NMR**: shieldings and J couplings, with simulated spectra. From 1.6.0 ghost centres (Bq, e.g. NICS points) are flagged: the window shows real nuclei only, the formula leaves them out, and the parsed data lists each ghost point with its NICS value (−σ).
-- **NBO**: natural orbitals and second-order E(2) interactions.
-- **Post-HF energies**: MP2, CCSD and CCSD(T) corrections; D3 dispersion.
-- **Electron Density / ESP** (2.5.0, `Analysis` menu): the electron density, the spin density, or the electrostatic potential mapped on an isosurface of the electron density. Each keeps its own isovalue, colors, opacity and grid. A finished result is saved and reused, for every isovalue of the potential too, until **Regenerate** is pressed (2.5.5); the window shows the grid it was made with. The potential has the color maps of the Mapped Cube Viewer (`jet_r` by default: red where negative), an adjustable range and **Fit to Surface**. They are computed from the occupied orbitals of the log (same keywords as for 3D orbitals) or the checkpoint; after MP2, coupled cluster or TD-DFT they are those of the SCF orbitals. The results agree with `cubegen` at every grid point (see the [release notes](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/releases/tag/v2.5.0)).
-- **Density of States** (2.5.0): total density of states from the orbital energies, alpha and beta mirrored.
-- **Vibronic Spectrum (FC / HT)** (2.5.0): the spectrum of `Freq=FC`, `HT` or `FCHT` in nm, eV or cm⁻¹, with its parts by number of excited modes and the assigned bands. A **VCD** spectrum (`Freq=VCD`) is in the spectrum window of Frequencies.
-- **EPR** (2.5.0): g tensor, isotropic Fermi contact and anisotropic spin-dipole couplings.
-- **Solvation** and **Counterpoise Correction** (2.5.0): settings and non-electrostatic energies of PCM and SMD; corrected energies and BSSE.
-- **Properties** (2.5.0) also lists rotational constants, quadrupole to hexadecapole moments, static and dynamic polarizability and hyperpolarizability, and optical rotation.
+### Convergence and structure
 
-**Periodic (PBC) jobs**: the translation vectors in the orientation tables, and a formatted checkpoint's "Translation vectors", are read as the unit cell rather than as three dummy atoms. **File ▸ Attach Unit Cell (PBC)** stores the cell on the loaded molecule (`moleditpy_cell`), so the Large System Viewer draws it and the MD input generators can use it. A job periodic in fewer than three dimensions keeps its atoms but carries no cell.
+**SCF Trace** plots the energy of every SCF in the job against the iteration.
 
-`.log` and `.out` are shared with other programs, so the header is checked first and another program's output goes on to the plugin that handles it.
+**Optimization / Scan** plots the energy of each step, or against the scanned coordinate, with animation and GIF export. A scan over two coordinates is drawn as a 2D energy map; with three or more, choose the two to map and the values at which the others are held. **Graph Settings...** holds the titles, fonts, colors, contour levels and energy limit. **Unselect** hides the mark of the current step before you save the graph.
+
+**Forces** draws the gradient of each geometry.
+
+### Orbitals and electron density
+
+**MO Analysis** lists the energy levels with HOMO and LUMO marked, numbered as in Gaussian, and draws the orbitals as isosurfaces. Spherical and Cartesian `s` to `i` shells are supported, for restricted and unrestricted wavefunctions. **Compare MOs** shows up to four orbitals at once. Colors, isovalue, style and grid can be saved as presets.
+
+**Electron Density / ESP** draws the electron density, the spin density, or the electrostatic potential colored on a density isosurface.
+
+- The potential is red where negative by default. **Fit to Surface** sets the color range from the values on the surface.
+- Finished results are reused until you press **Regenerate**.
+- After MP2, coupled cluster or TD-DFT, the density is that of the SCF orbitals.
+
+**Density of States** is built from the orbital energies, with alpha and beta mirrored.
+
+### Vibrations and thermochemistry
+
+**Frequencies** lists every vibration under Gaussian's own mode number and animates it. The spectrum window shows IR, Raman and VCD spectra. When a job computes frequencies more than once, **Frequency Set** chooses the set; the last one is shown first.
+
+**Thermochemistry** lists the ZPE, enthalpy, Gibbs energy and entropy term. Every negative frequency is counted as imaginary. Those smaller than 10 cm⁻¹ are marked as possibly numerical noise: check the mode itself.
+
+### Spectra and magnetic properties
+
+**TDDFT** lists the excited states with their multiplicity and draws the spectrum. For a closed-shell run with triplets, only the singlets are drawn.
+
+**Vibronic Spectrum (FC / HT)** draws the spectrum of `Freq=FC`, `HT` or `FCHT`, with its parts by number of excited modes and the assigned bands.
+
+**NMR** draws simulated spectra from the shieldings and J couplings. Ghost centers (Bq, for example NICS points) are left out of the spectrum and the formula.
+
+**EPR** lists the g tensor and the isotropic and anisotropic hyperfine couplings.
+
+### Charges, bonding and energies
+
+**Atomic Charges** reads Mulliken, APT, CHELPG, Merz-Kollman, Hirshfeld, CM5 and NPA charges.
+
+**Dipole Moment** draws the dipole as an arrow in the direction the program prints. **Reverse vector** flips it, **Anchor** chooses the reference point, and **Position** puts the middle, tail or head of the arrow there.
+
+**Bond Analysis** shows the NBO results: natural orbitals and second-order E(2) interactions.
+
+**Energy Components** shows the MP2, CCSD and CCSD(T) energies.
+
+**Counterpoise Correction** shows the corrected energies and the BSSE.
+
+**Solvation** shows the settings and non-electrostatic energies of PCM and SMD.
+
+**Properties** lists the rotational constants, multipole moments up to hexadecapole, polarizabilities, hyperpolarizabilities and optical rotation.
+
+### Periodic jobs
+
+The translation vectors of a periodic (PBC) job are read as the unit cell. **File ▸ Attach Unit Cell (PBC)** stores the cell on the loaded molecule, so the Large System Viewer can draw it and the MD input generators can use it. A job periodic in fewer than three dimensions gets no cell.
 
 ![Benzene IR-active mode with displacement vectors](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/main/img/frequencies.png)
 
@@ -56,7 +89,7 @@ The main window has one button per analysis, enabled when the output holds the d
 
 The `.log`/`.out` and the `.fchk`/`.fch` open through the same **Open** button, File ▸ Open or a drop. Opening either one also uses the other when it sits beside it with the same name and comes from the same job, so a job without `Pop=Full` still shows 3D orbitals from `formchk job.chk job.fchk`. A checkpoint alone gives structure, orbitals, charges, dipole, forces, modes, excited states and optimisation steps.
 
-When the checkpoint holds natural transition orbitals or natural orbitals and the output its own molecular orbitals, a button in the MO window switches between them (2.5.3). The title says which excited state the transition orbitals belong to (2.5.4); a checkpoint holds those of one state (`Density=Transition=N`), so run one NTO job per state. A checkpoint does not say that it holds natural transition orbitals, so keep the `.log`/`.out` beside it.
+When the checkpoint holds natural transition orbitals or natural orbitals and the output its own molecular orbitals, a button in the MO window switches between them. The title says which excited state the transition orbitals belong to. A checkpoint holds those of one state (`Density=Transition=N`), so run one NTO job per state. A checkpoint does not say that it holds natural transition orbitals, so keep the `.log`/`.out` beside it.
 
 Keywords some analyses need in the route section:
 
@@ -84,24 +117,19 @@ moleditpy -r gaussian_result_analyzer parse job.log                 # summary
 moleditpy -r gaussian_result_analyzer parse job.log --json -s thermal -s frequencies
 moleditpy -r gaussian_result_analyzer xyz job.log -o final.xyz      # final structure
 moleditpy -r gaussian_result_analyzer xyz job.log --all -o path.xyz # every step
-moleditpy -r gaussian_result_analyzer parse job.log --job 2         # one Link1 step (1.6.0)
+moleditpy -r gaussian_result_analyzer parse job.log --job 2         # one Link1 step
 ```
 
 `parse` prints a summary (version, termination, formula, charge and multiplicity, SCF energy, <S²>, HOMO/LUMO gap, dipole, optimisation, frequencies, Gibbs energy, excited states, NMR, charges, NBO) or, with `--json`, the data the windows read. `xyz` writes the final structure, or with `--all` every scan/IRC point or optimisation cycle, with the energy in each comment line. `python -m gaussian_result_analyzer ...` works the same from the folder that contains the plugin.
 
-**Link1 job steps** (1.6.0): the parsed data lists every step (route, SCF energy, <S²>, optimisation, thermochemistry, counts). Top-level values are read across the whole file as before. When the steps end on different energies, the summary marks each value with `[job N]` and lists the steps; `--job N` reports one step on its own.
-
------
-
-## Usage notes
-
-Every feature — including spherical and Cartesian `s`–`i` orbitals (checked against Gaussian `cubegen` outputs) — is covered by real Gaussian 16 jobs in the repository's automated tests.
+For a file with several Link1 steps, the values are read across the whole file. When the steps end on different energies, the summary marks each value with `[job N]`; `--job N` reports one step on its own.
 
 -----
 
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) and [Changelog](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/blob/main/CHANGELOG.md)
 - [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro), [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer), [GAMESS Result Analyzer](./Plugin-GAMESS-Result-Analyzer)
 
 -----

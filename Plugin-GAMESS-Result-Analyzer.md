@@ -1,6 +1,6 @@
 # Plugin: GAMESS Result Analyzer
 
-**GAMESS Result Analyzer** reads GAMESS (US) output (`.log`, `.out`) and presents it as analysis windows: orbitals, vibrational modes, spectra, charges and optimisation paths. It works beside the MoleditPy window: pick an orbital, a normal mode or an optimisation step, and MoleditPy's 3D view follows. The parsers and the orbital engine are checked against real output from GAMESS 2024 R2.
+**GAMESS Result Analyzer** reads GAMESS (US) output (`.log`, `.out`) and presents it as analysis windows: orbitals, vibrational modes, spectra, charges and optimisation paths. It works beside the MoleditPy window: pick an orbital, a normal mode or an optimisation step, and MoleditPy's 3D view follows. It is tested against real output from GAMESS 2024 R2, and densities against the grids GAMESS writes itself. `.log` and `.out` are shared with other programs, so the header is checked first and another program's output goes to the plugin that handles it.
 
 This plugin is an independent project, not affiliated with or endorsed by the Gordon Group at Iowa State University; you need your own copy of GAMESS to produce the files it reads.
 
@@ -23,29 +23,59 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Analyses
 
-The main window has one button per analysis, enabled when the output holds the data.
+The main window has a button for each common analysis, enabled when the output holds the data. The `Analysis` menu has them all.
 
-- **SCF trace**: energy against iteration for every SCF in the job (RHF, UHF, ROHF).
-- **Molecular orbitals**: energy levels with HOMO/LUMO marked, and 3D isosurfaces for restricted and unrestricted wavefunctions, Cartesian `s` through `i` shells (`21H`/`28I` including GAMESS's numberless labels, verified against PySCF from 2.0.0). Up to four orbitals side by side in **Compare MOs**. From 2.2.0, multi-orbital cube generation uses shared-basis parallel evaluation and optimized cube writing (~3–3.5× faster with byte-identical output), and MO presets also save and restore Grid Resolution and Calc Boundary Margin.
-- **Optimisation**: energy against step, with animation and GIF export. A scan over two coordinates is drawn as a 2D energy map. **Graph Settings...** holds absolute/relative energy, unit, log scale and X axis, together with titles, labels, fonts, colors, contour levels, line labels, swapped axes and an energy limit; these apply at once, and the graph options are remembered. **Unselect** hides the mark of the current step before you save the graph.
-- **Forces**: gradients for each geometry.
-- **Atomic charges**: Mulliken, Lowdin, and fitted ESP charges from `$ELPOT`/`$PDC`.
-- **Dipole moment** as a vector on the structure, pointing the way the program prints it (**Reverse vector** flips it; a reverse saved by an older version is kept). **Anchor** places it at the geometric centroid, center of mass, center of nuclear charge or coordinate origin, and **Position** puts the arrow's middle (default), tail or head there. The shaft **Width** is fixed in Å, so a large dipole does not draw a thick arrow over the structure.
-- **Frequencies**: normal modes with IR intensities, and Raman activities from `RUNTYP=RAMAN`, animated. Every vibration is listed, a small imaginary one included (1.5.1; earlier versions hid the first six or five modes whenever all were within 20 cm⁻¹, which could hide real low vibrations of a floppy molecule). The Mode column shows GAMESS's own mode numbers, as printed above each FREQUENCY column, rotations and translations included in the count (so the first vibration is usually 7) (1.5.2; earlier versions counted the vibrations from 0). When a job computes frequencies more than once (a search with `HESS=CALC` or `IHREP`, followed by `HSSEND`), **Frequency Set** (2.3.0) chooses which block the mode list, spectrum and 3D arrows show; the last one opens first.
-- **Thermochemistry**: ZPE, enthalpy, Gibbs energy and entropy term. **Imaginary frequencies** (1.5.0): every negative frequency is counted as imaginary, after leaving out by position the modes GAMESS takes as rotations and translations, and the values are listed in the table, the status label and the CLI summary. Those smaller than 10 cm⁻¹ are still counted, only marked as possibly numerical noise, to check against the mode itself. Versions 0.1.1 to 1.4.0 silently dropped them, so a structure with a small imaginary mode was reported as a minimum; recheck minima read with those versions.
-- **TD-DFT**: excited states with simulated absorption spectra. From 1.4.0 each state carries its multiplicity: the run's `$TDDFT MULT` (3 with `TRIPLET = T`) for a closed-shell reference, the ground-state multiplicity for UHF/ROHF.
-- **NMR**: GIAO shieldings, with a stick spectrum. From 1.4.0 ghost centres (nuclear charge 0, e.g. NICS points) are flagged: the window shows real nuclei only, the formula no longer shows them as X, and the parsed data lists each ghost point with its NICS value (−σ).
-- **Bond analysis**: Mayer bond orders.
-- **Post-HF energies**: MP2, SCS-MP2, CCSD and CCSD(T); dispersion corrections.
-- **Electron Density / ESP** (2.5.0, `Analysis` menu): the electron density, the spin density, or the electrostatic potential mapped on an isosurface of the electron density. Each keeps its own isovalue, colors, opacity and grid. A finished result is saved and reused, for every isovalue of the potential too, until **Regenerate** is pressed (2.5.3); the window shows the grid it was made with. The potential has the color maps of the Mapped Cube Viewer (`jet_r` by default: red where negative), an adjustable range and **Fit to Surface**. They are computed from the occupied orbitals; after MP2, coupled cluster or TD-DFT they are those of the SCF orbitals. The results agree with the grids GAMESS writes itself (`$ELDENS`, `$ELPOT`) at every point (see the [release notes](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer/releases/tag/v2.5.0)).
-- **Density of States** (2.5.0): total density of states from the orbital energies, alpha and beta mirrored. After a geometry search it ends at the last virtual orbital GAMESS printed.
-- **Properties at Nuclei** (2.5.0): spin density, electron density, electrostatic potential, electric field and field gradient.
-- **Interaction Energy (EDA)** (2.5.0): LMOEDA, CMOEDA and Kitaura-Morokuma decompositions.
-- **Spin-Orbit Coupling** (2.5.0): coupling constants between CI roots, and the spin-mixed states.
-- **Solvation** (2.5.0): energy terms and settings of PCM and SMD.
-- **Properties** (2.5.0) also lists rotational constants, quadrupole and octupole moments, polarizability and hyperpolarizability.
+### Convergence and structure
 
-`.log` and `.out` are shared with other programs, so the header is checked first and another program's output goes on to the plugin that handles it.
+**SCF Trace** plots the energy of every SCF in the job against the iteration.
+
+**Optimization** plots the energy of each step, with animation and GIF export. **Graph Settings...** holds the titles, fonts, colors, contour levels and energy limit. **Unselect** hides the mark of the current step before you save the graph.
+
+**Forces** draws the gradient of each geometry.
+
+### Orbitals and electron density
+
+**MO Analysis** lists the energy levels with HOMO and LUMO marked and draws the orbitals as isosurfaces. Cartesian `s` to `i` shells are supported, for restricted and unrestricted wavefunctions. **Compare MOs** shows up to four orbitals at once. Colors, isovalue, style and grid can be saved as presets.
+
+**Electron Density / ESP** draws the electron density, the spin density, or the electrostatic potential colored on a density isosurface.
+
+- The potential is red where negative by default. **Fit to Surface** sets the color range from the values on the surface.
+- Finished results are reused until you press **Regenerate**.
+- After MP2, coupled cluster or TD-DFT, the density is that of the SCF orbitals.
+
+**Density of States** is built from the orbital energies, with alpha and beta mirrored. After an optimization it ends at the last virtual orbital GAMESS printed.
+
+### Vibrations and thermochemistry
+
+**Frequencies** lists every vibration under GAMESS's own mode number and animates it. IR intensities are shown, and Raman activities from `RUNTYP=RAMAN`. Rotations and translations are included in GAMESS's count, so the first vibration is usually number 7. When a job computes frequencies more than once, **Frequency Set** chooses the set; the last one is shown first.
+
+**Thermochemistry** lists the ZPE, enthalpy, Gibbs energy and entropy term. Every negative frequency is counted as imaginary. Those smaller than 10 cm⁻¹ are marked as possibly numerical noise: check the mode itself.
+
+### Spectra and magnetic properties
+
+**TDDFT** lists the excited states with their multiplicity and draws the absorption spectrum.
+
+**NMR** draws a stick spectrum from the GIAO shieldings. Ghost centers (for example NICS points) are left out of the spectrum and the formula.
+
+**Spin-Orbit Coupling** lists the coupling constants between CI roots and the spin-mixed states.
+
+**Properties at Nuclei** lists the spin density, electron density, electrostatic potential, electric field and field gradient.
+
+### Charges, bonding and energies
+
+**Atomic Charges** reads Mulliken and Lowdin charges, and fitted ESP charges from `$ELPOT`/`$PDC`.
+
+**Dipole Moment** draws the dipole as an arrow in the direction the program prints. **Reverse vector** flips it, **Anchor** chooses the reference point, and **Position** puts the middle, tail or head of the arrow there.
+
+**Bond Analysis** shows the Mayer bond orders.
+
+**Energy Components** shows the MP2, SCS-MP2, CCSD and CCSD(T) energies.
+
+**Interaction Energy (EDA)** shows LMOEDA, CMOEDA and Kitaura-Morokuma decompositions.
+
+**Solvation** shows the energy terms and settings of PCM and SMD.
+
+**Properties** lists the rotational constants, quadrupole and octupole moments, polarizability and hyperpolarizability.
 
 -----
 
@@ -87,13 +117,12 @@ These follow from what GAMESS prints:
 - No NBO tables, and no relaxed-scan view (GAMESS has no scan keyword).
 - After an optimisation, GAMESS repeats only the occupied and a few virtual orbitals at the final geometry; run a single point with `NPRINT=7` to see all of them.
 
-Every feature is covered by a real GAMESS job in the repository's tests; the orbitals are checked for orthonormality on a real-space grid, and water at RHF/6-31G(d) is compared with Gaussian 16.
-
 -----
 
 ## 4. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) and [Changelog](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer/blob/main/CHANGELOG.md)
 - [GAMESS Input Generator Pro](./Plugin-GAMESS-Input-Generator-Pro), [Gaussian Result Analyzer](./Plugin-Gaussian-Result-Analyzer), [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer)
 
 -----
