@@ -90,4 +90,4 @@ Projects (`.pmeprj`) remember the trajectory file, frame, representation and nam
 
 -----
 
-*This page documents **Large System Viewer v1.2.1**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Large System Viewer v1.2.2**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
