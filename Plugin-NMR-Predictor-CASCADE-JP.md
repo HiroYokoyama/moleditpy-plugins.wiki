@@ -59,6 +59,8 @@ CASCADE が予測するのはシフトだけです。多重度は `coupling.py` 
 
 OH・NH・SH のプロトンは交換するものとして扱い、分裂させません。等価なプロトン同士は分裂せず、カップリングは等価クラスごとに平均されます（速い回転や環反転と同じ効果）。スペクトルは一次近似で描きます。値は目安となる典型値で、実測スペクトルへのフィットではありません。
 
+スペクトルは一次近似モデルです。同位体標識水素を通常の 1H として数えず、共鳴周波数を変えても J は Hz 単位で保持します。
+
 -----
 
 ## 4. 引用
@@ -67,15 +69,10 @@ CASCADE の予測を利用する場合は次を引用してください：Y. Gua
 
 -----
 
-スペクトルは一次近似モデルです。同位体標識水素を通常の 1H として数えず、共鳴周波数を変えても J は Hz 単位で保持します。
-
-数値検証の範囲と残る制約は [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) を参照してください。
-
------
-
 ## 5. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
+- [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) — 数値検証の範囲と残る制約
 - [プラグイン: NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2-JP) — 同じカップリング推定を備えたオフラインの $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ 予測（外部送信なし）
 - [プラグイン: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer-JP) — 量子化学計算による NMR 磁気遮蔽テンソル解析
 

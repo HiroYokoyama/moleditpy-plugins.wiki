@@ -87,7 +87,7 @@ The translation vectors of a periodic (PBC) job are read as the unit cell. **Fil
 
 ## 2. Output files and formatted checkpoints
 
-The `.log`/`.out` and the `.fchk`/`.fch` open through the same **Open** button, File ▸ Open or a drop. Opening either one also uses the other when it sits beside it with the same name and comes from the same job, so a job without `Pop=Full` still shows 3D orbitals from `formchk job.chk job.fchk`. A checkpoint alone gives structure, orbitals, charges, dipole, forces, modes, excited states and optimisation steps.
+The `.log`/`.out` and the `.fchk`/`.fch` open with the same **Select File** button, `File ▸ Select File` or a drop. Opening either one also uses the other when it sits beside it with the same name and comes from the same job, so a job without `Pop=Full` still shows 3D orbitals from `formchk job.chk job.fchk`. A checkpoint alone gives structure, orbitals, charges, dipole, forces, modes, excited states and optimisation steps.
 
 When the checkpoint holds natural transition orbitals or natural orbitals and the output its own molecular orbitals, a button in the MO window switches between them. The title says which excited state the transition orbitals belong to. A checkpoint holds those of one state (`Density=Transition=N`), so run one NTO job per state. A checkpoint does not say that it holds natural transition orbitals, so keep the `.log`/`.out` beside it.
 

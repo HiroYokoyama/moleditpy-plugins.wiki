@@ -34,9 +34,9 @@ NICS is a computational probe of aromaticity based on magnetic shielding tensors
 
 ## 2. Ring detection and planar orientation
 
-- **Automatic ring perception**: Identifies aromatic, antiaromatic, and non-aromatic rings (5-membered, 6-membered, and larger cycles) using RDKit's SSSR (Smallest Set of Smallest Rings).
+- **Automatic ring perception**: Lists every ring of RDKit's SSSR (Smallest Set of Smallest Rings) and shows whether RDKit finds it aromatic. Ring-plane placement needs at least three atoms that define a plane.
 - **Consistent face alignment**: Ring normal vectors are automatically aligned against a global molecular reference direction so that "NICS(1) above" refers to the identical face across all fused rings (e.g. naphthalene, anthracene, porphyrins).
-- **Ring planarity column**: Reports the Root Mean Square (RMS) deviation of ring atoms from the SVD best-fit plane, alerting the user with a warning badge ($\Delta > 0.1\ \mathrm{\AA}$) when non-planarity makes a perpendicular distance ill-defined.
+- **Ring planarity column**: Reports the Root Mean Square (RMS) deviation of ring atoms from the SVD best-fit plane, marking the value with a warning sign ($\Delta > 0.1\ \mathrm{\AA}$) when non-planarity makes a perpendicular distance ill-defined.
 
 -----
 
@@ -62,12 +62,6 @@ Each probe is a dummy atom carrying a `custom_symbol` property, which the input 
 - **`H:`** for **ORCA Input Generator Pro**. ORCA does not recognise `Bq`. An `H:` ghost keeps a full hydrogen basis, which perturbs the shielding it measures, so set it to **Bare** in the generator's Per-atom Basis box.
 
 The label is shared by both windows and saved with the project. Changing it in either window relabels every probe already placed and updates the other window, so one molecule never carries a mix of `Bq` and `H:`.
-
------
-
-## Usage notes
-
-Ring-plane placement requires at least three points that define a plane. Probe coordinates, grid spacing and extents must be valid finite values. Probe insertion preserves existing conformers.
 
 -----
 

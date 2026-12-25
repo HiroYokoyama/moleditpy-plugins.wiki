@@ -16,7 +16,7 @@
 | メニュー位置 | `.out` ファイルオープナー（ドラッグ&ドロップまたは `File ▸ Import`）+ `Extensions ▸ ORCA Result Analyzer` |
 | 追加の依存関係 | RDKit, PySide6, matplotlib, Pillow, scipy；`nmrsim` はオプション（NMR ツールの J カップリング多重線シミュレーション用） |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+プラグインの一覧は [Official Plugins](./Official-Plugins-JP) を参照してください。
 
 -----
 

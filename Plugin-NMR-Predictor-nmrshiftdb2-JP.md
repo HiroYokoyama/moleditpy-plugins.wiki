@@ -56,19 +56,16 @@
 
 ## 4. カップリングの推定
 
-nmrshiftdb2 が予測するのはシフトだけです。多重度と J 値は `coupling.py` が推定します。これは [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE-JP) と共有している小さなルールベースのモジュールで、バージョンは About に表示されます。ジェミナル 12 Hz（=CH2 は 2 Hz）、自由回転する結合越しのビシナル 7 Hz、環内の結合では 3D 二面角からの Karplus 式、アルケン cis 10 / trans 17 Hz、芳香族 ortho 7.5 / meta 1.5 Hz、アルデヒド 2.5 Hz、$^{13}\mathrm{C}$ では $^{1}\mathrm{H}$ 非デカップル時の多重度と $^{1}J_{\mathrm{CH}}$（混成により 125 / 157 / 159 / 249 Hz、ヘテロ原子による増分あり）です。OH・NH・SH のプロトンは交換するものとして扱います。値は目安となる典型値で、一次近似で描いています（実測スペクトルへのフィットではありません）。全ルールの表は [CASCADE のページ](./Plugin-NMR-Predictor-CASCADE-JP) を参照してください。アミドの窒素や C=N に付く基は、3D 構造での位置で区別します。参照データは少なく、1H ではほとんどありません。
-
------
+nmrshiftdb2 が予測するのはシフトだけです。多重度と J 値は、[NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE-JP) と共通のルールで推定します。ジェミナル 12 Hz（=CH2 は 2 Hz）、自由回転する結合越しのビシナル 7 Hz、環内の結合では 3D 二面角からの Karplus 式、アルケン cis 10 / trans 17 Hz、芳香族 ortho 7.5 / meta 1.5 Hz、アルデヒド 2.5 Hz、$^{13}\mathrm{C}$ では $^{1}\mathrm{H}$ 非デカップル時の多重度と $^{1}J_{\mathrm{CH}}$（混成により 125 / 157 / 159 / 249 Hz、ヘテロ原子による増分あり）です。OH・NH・SH のプロトンは交換するものとして扱います。値は目安となる典型値で、一次近似で描いています（実測スペクトルへのフィットではありません）。全ルールの表は [CASCADE のページ](./Plugin-NMR-Predictor-CASCADE-JP) を参照してください。アミドの窒素や C=N に付く基は、3D 構造での位置で区別します。参照データは少なく、1H ではほとんどありません。
 
 スペクトルは一次近似モデルです。同位体標識水素を通常の 1H として数えず、共鳴周波数を変えても J は Hz 単位で保持します。
-
-数値検証の範囲と残る制約は [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) を参照してください。
 
 -----
 
 ## 5. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
+- [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) — 数値検証の範囲と残る制約
 - [プラグイン: NMR 2D Predictor (nmrshiftdb2)](./Plugin-NMR-2D-Predictor-nmrshiftdb2-JP) — 3D 構造からの HSQC・HMBC・COSY・NOESY 相関ピーク予測
 - [プラグイン: NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE-JP) — Web サーバー上のグラフニューラルネットワークによる $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ 予測（SMILES を外部送信）
 - [プラグイン: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo-JP) — 質量分析（MS）分子イオン同位体パターンの予測・シミュレーション

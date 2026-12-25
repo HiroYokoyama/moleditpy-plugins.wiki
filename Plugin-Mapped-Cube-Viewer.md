@@ -10,41 +10,41 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `Plugins ▸ Mapped Cube Viewer...` |
+| Menu location | `Plugin ▸ Mapped Cube Viewer` |
 | Extra dependencies | None (uses NumPy, PyVista, PySide6, RDKit from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Dual-cube scalar mapping workflow
+## 1. Mapping two cube files
 
-The plugin orchestrates the classic molecular electrostatic potential (MEP) mapping procedure:
-1. **Surface Cube File**: Defines the 3D isosurface geometry (typically total electron density, $\rho = 0.001\ \mathrm{a.u.}$ or $0.002\ \mathrm{a.u.}$, representing the van der Waals molecular envelope).
-2. **Property Cube File**: Contains the scalar field to evaluate across that surface (typically electrostatic potential $V(\mathbf{r})$).
-3. **Spatial Interpolation**: Trilinearly interpolates the property values at each vertex of the triangulated surface mesh, assigning colors according to the chosen colormap.
+Choose the two files with **Browse**:
 
------
+1. **Surface (Density)**: the cube that gives the shape, typically the total electron density.
+2. **Property (Color)**: the cube whose values color that surface, typically the electrostatic potential.
 
-## 2. Colormaps and scale calibration
+The property is interpolated onto the surface. **Surface Isovalue** sets the surface, usually 0.001 or 0.002 a.u. for a density.
 
-- **Scientific Colormaps**: Supports Rainbow / Jet, Coolwarm, Viridis, Plasma, Spectral, and traditional red-white-blue palettes.
-- **Symmetric range scaling**: Manually lock colorbar minimum and maximum limits (e.g. $[-0.05, +0.05]\ \mathrm{a.u.}$ or $[-30, +30]\ \mathrm{kcal/mol}$) to ensure consistent visual comparisons across different molecules.
-- **Colorbar display**: Includes an interactive, labeled scalar colorbar directly in the 3D viewport.
+The units and grid geometry are read from the headers. A file needs complete atom and field data, finite coordinates and independent grid axes, and can be up to 256 MiB and 10,000,000 grid points. A file with several orbitals or data sets has a selector for the one to use. Opening asks before it replaces an unsaved structure.
 
 -----
 
-## 3. Chemical applications
+## 2. Color and export
 
-- **Electrophilic and nucleophilic sites**: Negative ESP regions (red) highlight electron-rich areas prone to electrophilic attack; positive regions (blue) highlight electron-poor sites.
-- **Hydrogen bonding**: Pinpoint hydrogen bond donor ($+$) and acceptor ($-$) potential on ligand surfaces.
-- **Aromatic $\pi$-face charge**: Clearly display negative $\pi$-electron clouds over aromatic rings and positive $\sigma$-holes on halogens.
+- **Style** chooses the colormap: jet, rainbow, bwr, seismic, coolwarm, viridis, plasma, magma or inferno, each also reversed (`_r`). The default is `jet_r`.
+- **Min** and **Max** fix the color range, in the units of the property cube, so different molecules can be compared. **Fit Range to Surface** takes the range from the values on the surface.
+- **Opacity** sets the transparency of the surface.
+- **Export View** saves the 3D view as PNG, and **Export Color Bar** saves the color bar as PNG. **Transparent Background** applies to both.
 
 -----
 
-## Usage notes
+## 3. Reading an ESP map
 
-Cube files support up to 256 MiB and 10,000,000 grid points. The header supplies units and grid geometry. Loading requires complete atom and field data, finite coordinates and independent grid axes. A file with several orbitals or data sets has a selector for the one to show, and opening a cube asks before it replaces an unsaved structure.
+With the default `jet_r`, negative potential is red and positive is blue.
+
+- Red regions are electron-rich and prone to electrophilic attack. Blue regions are electron-poor.
+- The same map shows hydrogen bond donors and acceptors, π faces of aromatic rings and σ-holes on halogens.
 
 -----
 

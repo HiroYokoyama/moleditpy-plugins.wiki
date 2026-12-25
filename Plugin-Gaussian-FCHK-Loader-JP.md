@@ -2,7 +2,7 @@
 
 > **引退しました。** このプラグインは Plugin Installer に表示されなくなりました。後継の [Gaussian Result Analyzer](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) を使用してください。インストール済みの場合、Plugin Installer に移行先として表示されます。以下は旧版の記録です。
 
-**Gaussian FCHK Loader** は、MoleditPy で Gaussian のフォーマット済みチェックポイントファイル（`.fchk`, `.fch`, `.fck`）を開いた際に内部データを自動検知し、内容に応じて Gaussian Freq Analyzer または Gaussian MO Analyzer へと適切に振り分ける（ディスパッチする）プラグインです。
+**Gaussian FCHK Loader** は、Gaussian の formatted checkpoint ファイル（`.fchk`, `.fch`, `.fck`）を開き、Gaussian Freq Analyzer または Gaussian MO Analyzer に渡すプラグインです。
 
 | | |
 | :--- | :--- |
@@ -12,39 +12,26 @@
 | 対応 Python | `>=3.9, <3.15` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | なし（拡張子関連付けハンドラーとして優先度 100 で自動常駐） |
+| メニュー位置 | `Plugin ▸ Gaussian FCHK Loader`、および `.fchk`・`.fch`・`.fck` ファイルを開く操作 |
 | 追加依存関係 | なし（MoleditPy 環境の PySide6 を使用） |
 
 全カタログは [Official Plugins (JP)](./Official-Plugins-JP) を参照してください。
 
 -----
 
-## 1. インテリジェント・ディスパッチャーとしての役割
+## 1. checkpoint ファイルを開く
 
-本プラグインは独立した UI ウィンドウを持たず、バックグラウンドの制御役として機能します：
-- `.fchk`, `.fch`, `.fck` の拡張子に対して高い優先度（`priority = 100`）でファイルオープンハンドラーを登録。
-- ドラッグ＆ドロップや `File ▸ Open` でファイルが開かれた際、ファイル先頭のデータブロックを高速スキャン。
-- 含まれるデータタイプに応じて自動振り分け：
-  - **振動数データが含まれる場合**: **Gaussian Freq Analyzer** を自動起動。
-  - **分子軌道・基底関数データが含まれる場合**: **Gaussian MO Analyzer** を自動起動。
-  - **両方のデータが含まれる場合**: どちらの解析ツールで開くかをユーザーに問い合わせる選択ダイアログを簡潔に表示。
+`.fchk`、`.fch`、`.fck` ファイルを開くか、ドロップします。この拡張子は 2 つの解析プラグインより先にローダーが受け取り、インストールされているものに応じて振り分けます。
 
------
+- 両方ある場合は、**Frequency Analysis (IR/Vib)** か **MO Analysis (Orbitals)** をダイアログで選びます。
+- 片方だけの場合は、そのまま開きます。
+- どちらもない場合は、警告を表示します。
 
-## 2. スムーズなファイル連携
-
-- 開こうとしている `.fchk` ファイルが構造最適化＋振動数計算の結果なのか、分子軌道解析用の単一点計算なのかを事前に意識することなく、ファイルをドロップするだけで最適なツールが立ち上がります。
-- 複数のプラグインが同一の拡張子を取り合う競合を回避し、一貫性のある快適な操作性を保ちます。
+解析を開くと、開いている解析パネルは置き換わります。計算が停止中の場合は、終わってからもう一度実行してください。起動時のエラーはメッセージで表示します。
 
 -----
 
-## 利用上の注意
-
-解析画面を開くと既存の解析ドックを置き換えます。計算が停止待ちの場合は完了後に再試行してください。起動エラーはメッセージに表示します。
-
------
-
-## 3. 関連ページ
+## 2. 関連ページ
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Gaussian Freq Analyzer](./Plugin-Gaussian-Freq-Analyzer-JP) — `.fchk` からの振動数・IR 解析

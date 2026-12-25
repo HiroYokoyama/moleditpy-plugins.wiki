@@ -56,19 +56,16 @@ All carbon-bound protons on one carbon receive the same group estimate. Individu
 
 ## 4. Coupling estimates
 
-nmrshiftdb2 predicts shifts only. The multiplicities and J values come from `coupling.py`, a small rule-based module shared with [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) (its version is shown in the About box): geminal 12 Hz (=CH2 2 Hz), vicinal 7 Hz across a freely rotating bond, a Karplus curve on the 3D dihedral across ring bonds, alkene cis 10 / trans 17 Hz, aromatic ortho 7.5 / meta 1.5 Hz, aldehyde 2.5 Hz, and for $^{13}\mathrm{C}$ the $^{1}\mathrm{H}$-coupled multiplicity with $^{1}J_{\mathrm{CH}}$ (125 / 157 / 159 / 249 Hz by hybridisation, plus heteroatom increments). OH/NH/SH protons are treated as exchanging. These are typical values for orientation, drawn first-order — not a fit to a measured spectrum. See the [CASCADE page](./Plugin-NMR-Predictor-CASCADE#3-coupling-estimates) for the full table. The groups on an amide nitrogen or a C=N are told apart by their position in the 3D structure; the reference data for them are few, and almost none exist for 1H.
-
------
+nmrshiftdb2 predicts shifts only. The multiplicities and J values come from rules shared with [NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE): geminal 12 Hz (=CH2 2 Hz), vicinal 7 Hz across a freely rotating bond, a Karplus curve on the 3D dihedral across ring bonds, alkene cis 10 / trans 17 Hz, aromatic ortho 7.5 / meta 1.5 Hz, aldehyde 2.5 Hz, and for $^{13}\mathrm{C}$ the $^{1}\mathrm{H}$-coupled multiplicity with $^{1}J_{\mathrm{CH}}$ (125 / 157 / 159 / 249 Hz by hybridisation, plus heteroatom increments). OH/NH/SH protons are treated as exchanging. These are typical values for orientation, drawn first-order — not a fit to a measured spectrum. See the [CASCADE page](./Plugin-NMR-Predictor-CASCADE#3-coupling-estimates) for the full table. The groups on an amide nitrogen or a C=N are told apart by their position in the 3D structure; the reference data for them are few, and almost none exist for 1H.
 
 Spectra use a first-order model. Isotopically labelled hydrogen is not counted as ordinary 1H, and changing spectrometer frequency preserves J in Hz.
-
-See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) for the numerical checks and remaining limits.
 
 -----
 
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) — numerical checks and remaining limits
 - [Plugin: NMR 2D Predictor (nmrshiftdb2)](./Plugin-NMR-2D-Predictor-nmrshiftdb2) — HSQC, HMBC, COSY and NOESY correlation peaks from the 3D structure
 - [Plugin: NMR Predictor (CASCADE)](./Plugin-NMR-Predictor-CASCADE) — $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ prediction with a graph neural network on a web server (sends the SMILES externally)
 - [Plugin: MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — mass spectrometry molecular ion isotopic pattern simulation

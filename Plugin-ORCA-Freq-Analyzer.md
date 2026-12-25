@@ -2,7 +2,7 @@
 
 > **Retired.** This plugin is no longer listed in the Plugin Installer. Use [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) instead; for an existing installation, the Plugin Installer shows it as the migration target. The page below is kept for reference.
 
-**ORCA Freq Analyzer** is the ORCA counterpart to Gaussian Freq Analyzer, parsing vibrational frequency calculations from ORCA output (`.out`, `.log`) files to display interactive IR spectra, animate 3D vibrational normal modes, and export animated GIFs.
+**ORCA Freq Analyzer** is the ORCA counterpart to Gaussian Freq Analyzer, reading vibrational frequency calculations from ORCA output (`.out`, `.log`) files to draw IR spectra, animate normal modes in 3D, and export GIFs.
 
 | | |
 | :--- | :--- |
@@ -12,7 +12,7 @@
 | Supported Python | `>=3.9, <3.15` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | Associated with `.out` and `.log` files, and `Plugins ▸ ORCA Freq Analyzer...` |
+| Menu location | Associated with `.out` and `.log` files, and `Plugin ▸ ORCA Freq Analyzer` |
 | Extra dependencies | None (uses RDKit, PySide6, NumPy, Pillow from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -21,32 +21,26 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Opening ORCA output files
 
-- **File associations**: Automatically associates with `.out` and `.log` files produced by ORCA runs (`! NumFreq` or `! AnFreq`).
-- **Data extracted**: Wavenumbers ($\mathrm{cm^{-1}}$), IR dipole derivative intensities ($\mathrm{km/mol}$), Raman scattering activities (if calculated), reduced masses, and Cartesian normal mode displacement coordinates.
-- **Imaginary frequency alert**: Flags negative/imaginary frequencies ($\nu < 0\ \mathrm{cm^{-1}}$) in orange/red, identifying transition states (one imaginary frequency) or higher-order saddle points.
+The plugin opens ORCA `.out` and `.log` files from a frequency calculation (`! NumFreq` or `! AnFreq`). You can also drop a file onto the window or use **Open ORCA Output**.
+
+It reads the structure, the frequencies (cm⁻¹), the IR intensities (km/mol) and the normal modes. When a file holds several frequency calculations, the last one is used.
 
 -----
 
-## 2. Interactive IR spectrum
+## 2. IR spectrum
 
-- **Broadened spectral curves**: Generates simulated continuous IR spectra using Lorentzian peak broadening functions.
-- **Spectrum interaction**: Zoom in on fingerprint or functional group regions, pan across frequencies, and hover over peaks to read exact wavenumbers.
-- **Vibrational mode table**: Browse all calculated modes with corresponding frequencies, intensities, and symmetry labels.
+The mode table lists the number, frequency and intensity of each mode. **Scaling Factor** scales the frequencies.
 
------
-
-## 3. 3D mode animation and GIF export
-
-- **Dynamic normal mode animation**: Click any mode in the table to immediately start smooth, periodic atomic oscillations along the mode vector in the 3D PyVista viewer.
-- **Amplitude scaling**: Dynamically adjust displacement vector scale.
-- **Displacement vectors**: Toggle 3D vector arrows on vibrating atoms.
-- **Animated GIF export**: Render and save seamless looping animated GIFs of any vibrational mode for slides, websites, or reports.
+**Show Spectrum** draws the IR spectrum with Gaussian broadening. You can set the width (FWHM) and the wavenumber range, and save the data as CSV or the plot as PNG.
 
 -----
 
-## Usage notes
+## 3. 3D animation and GIF export
 
-Frequency and normal-mode tables use the corresponding calculation in the output. Each mode requires a unique ID and a complete finite vector. Animation stops when its molecule is replaced.
+- Select a mode in the table and press **Play** to animate it. **Amplitude** and **FPS** change the motion.
+- **Show Vectors** draws displacement arrows on the atoms, with their own **Scale**.
+- **Export GIF** saves the animation as a looping GIF. You can set the frame rate, a transparent background and high quality.
+- The animation stops when another molecule replaces the current one.
 
 -----
 

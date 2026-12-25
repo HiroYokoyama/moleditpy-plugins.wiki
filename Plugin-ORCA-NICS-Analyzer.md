@@ -40,6 +40,8 @@ The plugin adapts its visualization based on probe distribution:
 | Coplanar grid | **2D Contour Map** | Filled 2D isoline map projected onto a designated molecular plane, with color gradients illustrating aromatic shielding regions. |
 | 3D spatial grid | **3D ICSS Surfaces** | Renders positive and negative 3D Iso-Chemical Shielding Surfaces directly inside MoleditPy's 3D PyVista viewport. |
 
+A 1D scan is plotted against the height above one ring. The summary warns when the grid normal is tilted by more than 14° against the ring normal.
+
 **Probe colours and spheres.** Below the Probes Table, a **Colour** row sets one colour scale: the component ($\mathrm{NICS}_{zz}$ or $\mathrm{NICS}_{\mathrm{iso}}$), the colormap and the range (± ppm, or **Auto** from the largest value of that component). It colours the table's NICS cells, with black or white text so dark colours stay readable. While the tab is open, each probe is also drawn in the 3D view as a semi-transparent sphere on the same scale, with a scale bar; the **3D spheres** box holds only what concerns the spheres (show, opacity, radius).
 
 **NICS(iso) or NICS_zz.** The Probes, 2D Contour Map and 3D ICSS tabs each have a component selector: $\mathrm{NICS}_{zz}$ (the default, and the usual ICSS quantity) or $\mathrm{NICS}_{\mathrm{iso}}$. The choice is remembered between sessions, and the cube saved for the 3D view is written per component. The 1D Scan has a checkbox for each, so both curves can be plotted together, and the extremum is marked on each. The Probes Table always lists both. When the output has no shielding tensors, only $\mathrm{NICS}_{\mathrm{iso}}$ exists, so the selectors are disabled rather than guessing.
@@ -48,23 +50,20 @@ The plugin adapts its visualization based on probe distribution:
 
 ## 3. Data export and formats
 
-All analyzed data can be exported individually or in bulk (**Export all...**):
-- **CSV files**: Raw numerical values for probe tables, 1D scans, and 2D grid coordinates.
-- **Plot graphics**: Publication-ready plots exported as PNG, high-resolution PDF, or vector SVG.
-- **Gaussian Cube format**: 3D spatial grids exported as `.cube` files for rendering in external molecular graphics software. The field drawn in the 3D view is also saved beside the output in a `<name>_nics_cubes` folder. A cube holds one step per axis, so an unevenly spaced grid can be mapped and drawn in 3D but not exported as a cube.
-- **Text report**: Comprehensive plain-text summary of calculation parameters, tensor values, and aromaticity diagnostics.
+Each analysis tab saves its own data and plots, and **Export all...** writes the data files into one folder at once.
+
+- **CSV files**: the probe table (**Export CSV...** or **Copy CSV**), the 1D scan (**Export scan CSV...**) and the 2D grid (**Export grid CSV...**).
+- **Plot images**: **Save image...** on the 1D Scan and 2D Map tabs writes PNG, PDF or SVG.
+- **Gaussian Cube format**: 3D grids can be saved as `.cube` files for other molecular graphics programs. The field drawn in the 3D view is also saved beside the output in a `<name>_nics_cubes` folder. A cube holds one step per axis, so an unevenly spaced grid can be mapped and drawn in 3D but not exported as a cube.
+- **Text report**: the **Summary** tab lists the calculation settings and the results.
+
+**Export all...** writes the probe CSV, the summary, the scan CSV (for a scan) and the cubes (for a grid). Plot images and the grid CSV are saved from their tabs.
 
 -----
 
 ## 4. Integration with ORCA Result Analyzer
 
-When **ORCA Result Analyzer** opens a finished calculation that contains `Bq` ghost atom shielding tensors, an **Analysis ▸ NICS Analysis...** entry becomes available in its menu. Clicking this automatically launches **ORCA NICS Analyzer** with the current output preloaded.
-
------
-
-## Usage notes
-
-Shielding tensors and NICS data use the corresponding ORCA calculation. Cube input requires finite field values, independent axes, matching atom coordinates and complete data counts. Use supported single-field cubes. A scan is plotted against the height above one ring, and the summary warns when the grid normal is tilted by more than 14° against the ring normal.
+When this plugin is installed, **ORCA Result Analyzer** shows **Analysis ▸ NICS Analysis...**. It opens **ORCA NICS Analyzer** with the current output loaded.
 
 -----
 

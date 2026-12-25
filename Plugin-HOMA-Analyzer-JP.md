@@ -55,7 +55,7 @@
 
 結合 *n* 本の環について、HOMA = 1 − (1/*n*) Σ α<sub>j</sub>(R<sub>opt,j</sub> − R<sub>i</sub>)² です。パラメータは Krygowski（1993）の C–C、C–N、C–O、C–P、C–S、N–N、N–O を使います。それ以外の結合を含む環は *n/a* です。すべての結合が同じ種類の環は、Krygowski と Cyrański（1996）に従って EN（平均結合長の伸び）と GEO（結合交替）に分けます。環は RDKit の最小環集合（SSSR）で、結合長は 3D 座標から求めます。
 
-式・パラメータ・EN/GEO の分解・引用文献は、文献と Crossref に照らして独立に確認しました。テストでは、文献値のベンゼン（C–C 1.397 Å で HOMA 0.979）と、ORCA の B3LYP/def2-SVP で最適化したベンゼン（HOMA 0.968）を再現し、r2SCAN-3c で最適化したナフタレン（0.812。文献値 0.802）とフェナントレン（外側の環 0.885、中央の環 0.535。MMFF94s では中央の環が 0.788）も確かめます。パラメータ表と文献の一覧は [README](https://github.com/HiroYokoyama/moleditpy_homa_analyzer#method) にあります。
+参考値として、C–C 1.397 Å のベンゼンは HOMA 0.979 です。パラメータ表と文献の一覧は [README](https://github.com/HiroYokoyama/moleditpy_homa_analyzer#method) にあります。
 
 -----
 

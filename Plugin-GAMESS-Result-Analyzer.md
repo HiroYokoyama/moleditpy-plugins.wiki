@@ -29,13 +29,13 @@ The main window has a button for each common analysis, enabled when the output h
 
 **SCF Trace** plots the energy of every SCF in the job against the iteration.
 
-**Optimization** plots the energy of each step, with animation and GIF export. **Graph Settings...** holds the titles, fonts, colors, contour levels and energy limit. **Unselect** hides the mark of the current step before you save the graph.
+**Optimization** plots the energy of each step, with animation and GIF export. **Graph Settings...** holds the titles, fonts, colors, contour levels and energy limit. **Unselect** hides the mark of the current step before you save the graph. There is no relaxed-scan view, because GAMESS has no scan keyword.
 
 **Forces** draws the gradient of each geometry.
 
 ### Orbitals and electron density
 
-**MO Analysis** lists the energy levels with HOMO and LUMO marked and draws the orbitals as isosurfaces. Cartesian `s` to `i` shells are supported, for restricted and unrestricted wavefunctions. **Compare MOs** shows up to four orbitals at once. Colors, isovalue, style and grid can be saved as presets.
+**MO Analysis** lists the energy levels with HOMO and LUMO marked and draws the orbitals as isosurfaces. Cartesian `s` to `i` shells are supported, for restricted and unrestricted wavefunctions. **Compare MOs** shows up to four orbitals at once. Colors, isovalue, style and grid can be saved as presets. After an optimization, GAMESS repeats only the occupied and a few virtual orbitals at the final geometry. Run a single point with `NPRINT=7` to see all of them.
 
 **Electron Density / ESP** draws the electron density, the spin density, or the electrostatic potential colored on a density isosurface.
 
@@ -53,9 +53,9 @@ The main window has a button for each common analysis, enabled when the output h
 
 ### Spectra and magnetic properties
 
-**TDDFT** lists the excited states with their multiplicity and draws the absorption spectrum.
+**TD-DFT** lists the excited states with their multiplicity and draws the absorption spectrum. GAMESS reports length-gauge oscillator strengths only, so there is no velocity gauge and no CD.
 
-**NMR** draws a stick spectrum from the GIAO shieldings. Ghost centers (for example NICS points) are left out of the spectrum and the formula.
+**NMR** draws a stick spectrum from the GIAO shieldings. Ghost centers (for example NICS points) are left out of the spectrum and the formula. GAMESS prints no J couplings, so the peaks have no multiplets.
 
 **Spin-Orbit Coupling** lists the coupling constants between CI roots and the spin-mixed states.
 
@@ -67,7 +67,7 @@ The main window has a button for each common analysis, enabled when the output h
 
 **Dipole Moment** draws the dipole as an arrow in the direction the program prints. **Reverse vector** flips it, **Anchor** chooses the reference point, and **Position** puts the middle, tail or head of the arrow there.
 
-**Bond Analysis** shows the Mayer bond orders.
+**Bond Analysis** shows the Mayer bond orders. There are no NBO tables.
 
 **Energy Components** shows the MP2, SCS-MP2, CCSD and CCSD(T) energies.
 
@@ -105,17 +105,6 @@ moleditpy -r gamess_result_analyzer xyz job.log --all -o path.xyz # every step
 ```
 
 No editor and no Qt window is opened (MoleditPy 5.3.0 or later; `python -m gamess_result_analyzer ...` also works from the folder that contains the plugin).
-
------
-
-## Usage notes
-
-These follow from what GAMESS prints:
-
-- No J couplings, so NMR shows sticks without multiplets.
-- TD-DFT reports length-gauge oscillator strengths only: no velocity gauge and no CD.
-- No NBO tables, and no relaxed-scan view (GAMESS has no scan keyword).
-- After an optimisation, GAMESS repeats only the occupied and a few virtual orbitals at the final geometry; run a single point with `NPRINT=7` to see all of them.
 
 -----
 

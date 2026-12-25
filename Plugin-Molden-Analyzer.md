@@ -1,6 +1,6 @@
 # Plugin: Molden Analyzer
 
-**Molden Analyzer** reads Molden files (`.molden`, `.molden.input`, `.mold`) and shows them beside the MoleditPy window: molecular orbitals as isosurfaces, vibrational modes as arrows and animation, and optimization geometries step by step. Molden files are written by many programs — ORCA (`orca_2mkl name -molden`), Psi4, PySCF, Molpro, xtb, Turbomole and others — so this is one viewer for all of them. It started as a copy of the [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) and shares its orbital engine and analysis windows.
+**Molden Analyzer** reads Molden files (`.molden`, `.molden.input`, `.mold`, `.molf`) and shows them beside the MoleditPy window: molecular orbitals as isosurfaces, vibrational modes as arrows and animation, and optimization geometries step by step. Molden files are written by many programs — ORCA (`orca_2mkl name -molden`), Psi4, PySCF, Molpro, xtb, Turbomole and others — so this is one viewer for all of them. It started as a copy of the [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer) and shares its orbital engine and analysis windows.
 
 | | |
 | :--- | :--- |
@@ -10,7 +10,7 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | `.molden` / `.molden.input` / `.mold` file opener (drag-and-drop or `File ▸ Open`) + `Extensions ▸ Molden Analyzer` |
+| Menu location | `.molden` / `.molden.input` / `.mold` / `.molf` file opener (drag-and-drop or `File ▸ Import`) + `Extensions ▸ Molden Analyzer` |
 | Extra dependencies | none (RDKit, matplotlib and Pillow from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
@@ -29,7 +29,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 | `[FREQ]`, `[FR-COORD]`, `[FR-NORM-COORD]`, `[INT]` | Normal modes and IR spectrum |
 | `[GEOCONV]`, `[GEOMETRIES]` (XYZ) | Optimization steps and energy profile |
 
-Orbitals are evaluated from the basis set and coefficients in the file and were checked against cube files ORCA wrote for the same orbitals (restricted and unrestricted, up to `i` functions); they agree to the precision the cube is printed at. Writer conventions are handled automatically: contraction coefficients given for normalized primitives or with the primitive norm folded in (as `orca_2mkl` writes them), the inverted signs `orca_2mkl` uses for `l=3..6` (`f`–`i`), and Cartesian normalization/ordering conventions for Turbomole, CFOUR, and Psi4. Symmetry-ordered `[MO]` blocks sort by energy for HOMO/LUMO detection, `[FR-COORD]` is preferred over `[Atoms]` for normal modes, and elements are identified correctly with ECP nuclear charges.
+Orbitals are computed from the basis set and coefficients in the file. The conventions of different writers, such as `orca_2mkl`, Turbomole, CFOUR and Psi4, are handled automatically.
 
 A Molden file records neither the charge nor the multiplicity, and the plugin does not guess them: both are shown as unknown, and no bond orders are assigned for an invented charge.
 
@@ -39,7 +39,7 @@ A Molden file records neither the charge nor the multiplicity, and the plugin do
 
 - **MO Analysis**: orbital list and energy diagram; isosurfaces drawn in the MoleditPy 3D view. MO presets also save the grid resolution and boundary margin.
 - **Frequencies**: normal modes with IR intensities, displacement arrows and animation.
-- **Geometry steps**: the energy profile across an optimization, with each step's structure.
+- **Geometry Steps**: the energy profile across an optimization, with each step's structure.
 
 ![Frequencies](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_molden_analyzer/main/img/freq.png)
 

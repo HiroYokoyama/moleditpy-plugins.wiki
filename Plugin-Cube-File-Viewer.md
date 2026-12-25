@@ -10,33 +10,27 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | Associated with `.cube` and `.cub` files (drag-and-drop or `File ▸ Open`) |
+| Menu location | `.cube` / `.cub` files (drag-and-drop or `File ▸ Import`) + `Plugin ▸ Cube File Viewer` |
 | Extra dependencies | None (uses RDKit, PyVista, NumPy from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Opening and parsing Cube files
+## 1. Opening a cube file
 
-- **Automatic file association**: Automatically registers file openers for `.cube` and `.cub` extensions. Opening a cube file via `File ▸ Open` or dragging it into the 3D window parses the file immediately.
-- **Embedded geometry**: Reads the atomic numbers and Cartesian coordinates stored in the cube file header, populating the molecular geometry alongside the volumetric grid.
-- **Volumetric data support**: Handles molecular orbitals (signed wavefunctions), total electron density (positive-only), electrostatic potential (ESP), and spin density ($\alpha - \beta$).
+Drop a `.cube` or `.cub` file on the window, open it from `File ▸ Import`, or choose the plugin in the `Plugin` menu. The atoms in the file header are shown with the isosurfaces. It works for molecular orbitals, electron densities, electrostatic potentials and spin densities.
+
+The units and grid geometry are read from the header. The file needs complete atom and field data, finite coordinates and independent grid axes. It can be up to 256 MiB and 10,000,000 grid points. A file with several orbitals or data sets has a **Data set** selector. Opening a cube asks before it replaces an unsaved structure.
 
 -----
 
 ## 2. Isosurface controls
 
-- **Dual-phase rendering**: For signed wavefunctions (molecular orbitals), renders paired positive (blue) and negative (red/orange) isosurfaces simultaneously.
-- **Isovalue adjustment**: Interactive slider allows real-time adjustment of the contour threshold value.
-- **Opacity and styling**: Adjust surface transparency to see the underlying ball-and-stick atomic skeleton through the volumetric cloud.
-- **Solid, wireframe, and points**: Switch rendering representation between solid surfaces, wireframe meshes, and point clouds.
-
------
-
-## Usage notes
-
-Cube files support up to 256 MiB and 10,000,000 grid points. The header supplies units and grid geometry. Loading requires complete atom and field data, finite coordinates and independent grid axes. A file with several orbitals or data sets has a selector for the one to show, and opening a cube asks before it replaces an unsaved structure.
+- A positive and a negative isosurface are drawn, blue and red by default. **Pos Color** and **Neg Color** change them, and **Use complementary color for neg** derives the negative color from the positive one.
+- Change **Isovalue** with the box or the slider.
+- **Opacity** lets you see the molecule through the surfaces.
+- **Style** is Surface, Smoothed Surface, Wireframe or Points. **Smooth Shading** can be turned off.
 
 -----
 

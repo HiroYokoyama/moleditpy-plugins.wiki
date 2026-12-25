@@ -1,6 +1,6 @@
 # Plugin: Molden Analyzer（日本語）
 
-**Molden Analyzer** は Molden ファイル（`.molden`、`.molden.input`、`.mold`）を読み、MoleditPy のウィンドウの横に表示します。分子軌道は等値面で、基準振動は矢印とアニメーションで、構造最適化はステップごとの構造で見られます。Molden ファイルは ORCA（`orca_2mkl name -molden`）、Psi4、PySCF、Molpro、xtb、Turbomole など多くのプログラムが書くので、それらを1つのビューアーで扱えます。[ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) を元に作られ、軌道計算エンジンと解析ウィンドウを共有しています。
+**Molden Analyzer** は Molden ファイル（`.molden`、`.molden.input`、`.mold`、`.molf`）を読み、MoleditPy のウィンドウの横に表示します。分子軌道は等値面で、基準振動は矢印とアニメーションで、構造最適化はステップごとの構造で見られます。Molden ファイルは ORCA（`orca_2mkl name -molden`）、Psi4、PySCF、Molpro、xtb、Turbomole など多くのプログラムが書くので、それらを1つのビューアーで扱えます。[ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) を元に作られ、軌道計算エンジンと解析ウィンドウを共有しています。
 
 | | |
 | :--- | :--- |
@@ -10,10 +10,10 @@
 | 対応 Python | `>=3.9` |
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
-| メニュー位置 | `.molden` / `.molden.input` / `.mold` のファイルオープナー（ドラッグ＆ドロップまたは `File ▸ Open`）+ `Extensions ▸ Molden Analyzer` |
+| メニュー位置 | `.molden` / `.molden.input` / `.mold` / `.molf` のファイルオープナー（ドラッグ＆ドロップまたは `File ▸ Import`）+ `Extensions ▸ Molden Analyzer` |
 | 追加の依存関係 | なし（RDKit、matplotlib、Pillow は MoleditPy の環境のもの） |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。
+プラグインの一覧は [Official Plugins](./Official-Plugins-JP) を参照してください。
 
 ![Molden Analyzer](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_molden_analyzer/main/img/mo.png)
 
@@ -29,7 +29,7 @@
 | `[FREQ]`、`[FR-COORD]`、`[FR-NORM-COORD]`、`[INT]` | 基準振動と IR スペクトル |
 | `[GEOCONV]`、`[GEOMETRIES]`（XYZ） | 最適化のステップとエネルギー変化 |
 
-軌道はファイル内の基底関数と係数から計算します。同じ軌道について ORCA が書いたキューブファイル（制限・非制限、`i` 関数まで）と照合し、キューブの印字精度で一致することを確認しています。書き出し側の流儀を自動で扱います：規格化した原始関数に対する縮約係数か原始関数のノルムを掛け込んだ係数か（`orca_2mkl` は後者）、`orca_2mkl` が `l=3..6`（`f`〜`i`）成分に使う符号反転、Turbomole・CFOUR・Psi4 のデカルト規格化と順序規約に対応します。対称性順に並んだ `[MO]` の HOMO/LUMO 判定、基準振動での `[FR-COORD]` 優先、ECP 核電荷での元素誤認識も修正しました。
+軌道は、ファイル内の基底関数と係数から計算します。`orca_2mkl`、Turbomole、CFOUR、Psi4 などの書き出し側の流儀の違いは、自動で扱います。
 
 Molden ファイルには電荷も多重度も記録されておらず、プラグインはこれらを推測しません。どちらも不明と表示し、推測した電荷で結合次数を割り当てることもしません。
 
@@ -39,7 +39,7 @@ Molden ファイルには電荷も多重度も記録されておらず、プラ�
 
 - **MO Analysis**：軌道一覧とエネルギー準位図。等値面は MoleditPy の 3D ビューに描きます。MO プリセットには、グリッドの解像度と境界の余白も保存されます。
 - **Frequencies**：IR 強度付きの基準振動、変位の矢印とアニメーション。
-- **Geometry steps**：最適化全体のエネルギー変化と、各ステップの構造。
+- **Geometry Steps**：最適化全体のエネルギー変化と、各ステップの構造。
 
 ![Frequencies](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_molden_analyzer/main/img/freq.png)
 
@@ -55,7 +55,7 @@ moleditpy -r molden_analyzer xyz file.molden --all      # すべての構造ス�
 
 -----
 
-## 4. See also
+## 4. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP)、[Gaussian Result Analyzer](./Plugin-Gaussian-Result-Analyzer-JP)、[GAMESS Result Analyzer](./Plugin-GAMESS-Result-Analyzer-JP)

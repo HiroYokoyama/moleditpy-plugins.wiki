@@ -20,27 +20,22 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Mass spectrometry simulation features
+## 1. Ions and isotope patterns
 
-- **Molecular ion & isotope distribution**: Calculates exact monoisotopic mass and simulates isotopic cluster abundances ($M, M+1, M+2, \dots$) based on IUPAC natural isotopic abundances ($^{13}\mathrm{C}, ^{2}\mathrm{H}, ^{15}\mathrm{N}, ^{18}\mathrm{O}, ^{34}\mathrm{S}, ^{37}\mathrm{Cl}, ^{81}\mathrm{Br}$, etc.). Faithfully reproduces isotope distributions for halogenated and heteroatomic compounds.
-- **Charge & adduct selection**: Supports customizable ionization charges ($z = \pm 1, \pm 2, \dots$) and common adduct species ($[M]^{+\bullet}, [M+\mathrm{H}]^+, [M+\mathrm{Na}]^+, [M+\mathrm{K}]^+, [M-\mathrm{H}]^-$, etc.).
-- **No fragmentation**: Simulates only the molecular ion / adduct isotopic envelope; fragmentation pathways (e.g. $\alpha$-cleavage, McLafferty rearrangements, radical fragmentations, or neutral losses) are not simulated.
-- **Gaussian peak broadening**: Applies realistic instrumental peak-broadening convolutions (with adjustable width $\sigma$ in Da) across discrete $m/z$ stick peaks to generate continuous profile curves.
+The plugin takes the formula of the current molecule. **Sync with Main Window** follows your edits, and **Use 2D molecule** reads the drawing; without a drawing (XYZ import) the 3D structure is used. You can also type a formula, with isotope labels such as `[13C]` or `D`. Typing turns synchronization off.
 
------
-
-## 2. Interactive spectrum viewer & export
-
-- **Navigation**: Pan, zoom, and cursor tracking across the mass-to-charge ($m/z$) domain.
-- **Peak labeling**: Automatically annotates isotopic peak $m/z$ values and relative abundances within the molecular ion cluster.
-- **Export & reporting**: Export simulated spectra as high-resolution images, CSV peak tables, or PDF summary reports.
-- **Live synchronization**: Real-time synchronization with edits from the MoleditPy main window (supports both 2D and 3D molecular structures). Without a drawing (XYZ import) the 3D structure is used.
+- **Charge (z)** runs from -10 to 10. It starts from the formal charge of the molecule, or +1.
+- **Adduct** lists the choices for that sign. Positive: M, H, Na, K, NH4 and CH3CN+H. Negative: M, deprotonation, Cl, formate and acetate.
+- **Mass Information** shows the neutral average and exact masses and the monoisotopic m/z of the ion.
+- Isotope patterns use natural abundances. Labeled isotopes keep their stated composition. A formula or ion can have up to 10,000 atoms.
 
 -----
 
-## Usage notes
+## 2. Spectrum and export
 
-Ion masses and isotope patterns use explicit isotope composition. The m/z calculation includes ion charge and uses the molecule’s formal charge when available. Limits are 10,000 atoms per formula or ion and 500,000 profile grid points.
+- **Gaussian Broadening** (on by default) draws a smooth curve. **Width** is the sigma in Da (default 0.04).
+- Scroll to zoom, drag to pan and double-click to reset the view. Peaks are labeled with their m/z.
+- **Export to Image**, **Export CSV** and **PDF Report** save the result.
 
 -----
 

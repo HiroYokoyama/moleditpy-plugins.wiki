@@ -1,6 +1,6 @@
 # Plugin: Cube File Viewer Advanced
 
-**Cube File Viewer Advanced** enhances volumetric Gaussian Cube file visualization with advanced post-processing effects, including Physically Based Rendering (PBR), Screen Space Ambient Occlusion (SSAO), depth peeling for transparent isosurfaces, and tone mapping.
+**Cube File Viewer Advanced** enhances volumetric Gaussian Cube file visualization with advanced post-processing effects, including physically based rendering (PBR), screen space ambient occlusion (SSAO) and depth peeling for transparent isosurfaces.
 
 | | |
 | :--- | :--- |
@@ -10,35 +10,29 @@
 | Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | Associated with `.cube` and `.cub` files |
+| Menu location | `.cube` / `.cub` files (drag-and-drop or `File ▸ Import`) + `Plugin ▸ Cube File Viewer Advanced` |
 | Extra dependencies | None (uses RDKit, PyVista, NumPy, PySide6 from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Advanced post-processing pipeline
+## 1. Opening a cube file
 
-While the standard Cube File Viewer focuses on basic geometric isosurfaces, the Advanced viewer routes rendering through the modern PyVista / VTK graphics pipeline:
-- **Screen Space Ambient Occlusion (SSAO)**: Generates soft contact shadows in recessed grooves, cavities, and intersecting lobes of molecular orbitals, dramatically improving 3D depth perception.
-- **Physically Based Rendering (PBR)**: Realistic specular highlights, roughness, and metallic material properties on isosurfaces.
-- **Depth Peeling**: Solves order-dependent transparency sorting artifacts when viewing multiple overlapping transparent isosurfaces.
-- **Tone Mapping & Anti-Aliasing**: High-dynamic-range tone mapping with Multi-Sample Anti-Aliasing (MSAA).
+The viewer opens `.cube` and `.cub` files and draws the isosurfaces with the same controls as the [Cube File Viewer](./Plugin-Cube-File-Viewer): isovalue, colors, opacity, style and **Data set**. Files can be up to 256 MiB and 10,000,000 grid points, and need complete atom and field data, finite coordinates and independent grid axes. Opening a cube asks before it replaces an unsaved structure. It also closes the viewer that is already open, also when another plugin or a script (for example through the MCP Server) opens it.
 
 -----
 
-## 2. Controls and options
+## 2. Rendering options
 
-- **Interactive Shading Controls**: Sliders for ambient occlusion radius, bias, and blur.
-- **Material parameters**: Custom roughness, metallic luster, and specular intensity.
-- **Publication-quality exports**: Direct high-resolution figure generation with ambient occlusion shadows preserved.
+**Advanced Rendering** has two tabs.
 
------
+- **Scene**: **Env Texture** (a `.png` or `.jpg` image; the path must not contain spaces), **Shadows**, **Light Int**, **SSAO**, **Anti-Aliasing** and **EDL (Depth)**.
+- **Orbital**: **Enable PBR** with **Metallic** and **Roughness**, **Silhouette**, and **Depth Peeling**, which draws overlapping transparent surfaces in the right order.
 
-## Usage notes
+Depth peeling cannot be combined with shadows, SSAO or EDL: turning one on turns the other off.
 
-Cube files support up to 256 MiB and 10,000,000 grid points. The header supplies units and grid geometry. Loading requires complete atom and field data, finite coordinates and independent grid axes. A file with several orbitals or data sets has a selector for the one to show, and opening a cube asks before it replaces an unsaved structure.
-Opening a new cube closes the viewer that is already open, also when the new one comes from another plugin or a script (for example through the MCP Server).
+**Preset** applies a set of settings. **Save** stores your own, and **Reset All Settings** returns to the defaults.
 
 -----
 

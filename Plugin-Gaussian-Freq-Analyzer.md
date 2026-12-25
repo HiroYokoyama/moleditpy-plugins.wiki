@@ -2,7 +2,7 @@
 
 > **Retired.** This plugin is no longer listed in the Plugin Installer. Use [Gaussian Result Analyzer](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer) instead; for an existing installation, the Plugin Installer shows it as the migration target. The page below is kept for reference.
 
-**Gaussian Freq Analyzer** parses vibrational frequency calculations from Gaussian Formatted Checkpoint (`.fchk`, `.fch`, `.fck`) files, rendering interactive IR spectra, animating vibrational normal modes in 3D, and exporting mode animations as animated GIFs.
+**Gaussian Freq Analyzer** reads vibrational frequency calculations from Gaussian Formatted Checkpoint (`.fchk`, `.fch`, `.fck`) files, draws IR spectra, animates normal modes in 3D, and exports GIFs.
 
 | | |
 | :--- | :--- |
@@ -12,42 +12,35 @@
 | Supported Python | `>=3.9, <3.15` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
-| Menu location | Associated with `.fchk` files (via Gaussian FCHK Loader) and `Plugins ▸ Gaussian Freq Analyzer...` |
+| Menu location | Associated with `.fchk` files (via Gaussian FCHK Loader) and `Plugin ▸ Gaussian Freq Analyzer` |
 | Extra dependencies | None (uses RDKit, PySide6, NumPy, Pillow from the MoleditPy environment) |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 -----
 
-## 1. Opening Gaussian frequency data
+## 1. Opening frequency data
 
-The analyzer loads Gaussian frequency calculations:
-- **Automatic dispatch**: Opening a `.fchk` file via `File ▸ Open` or drag-and-drop automatically hands off to this analyzer if frequency data is detected (coordinated by **Gaussian FCHK Loader**).
-- **Direct launch**: Available from the `Plugins ▸ Gaussian Freq Analyzer...` menu.
-- **Data extracted**: Harmonic vibrational frequencies ($\mathrm{cm^{-1}}$), infrared (IR) intensities ($\mathrm{km/mol}$), Raman activities (where calculated), reduced masses, force constants, and Cartesian normal mode displacement vectors.
+Open or drop a `.fchk`, `.fch` or `.fck` file, use `Plugin ▸ Gaussian Freq Analyzer`, or press **Open FCHK File**. When [Gaussian FCHK Loader](./Plugin-Gaussian-FCHK-Loader) is installed, it receives the file first and passes it on.
 
------
-
-## 2. Interactive IR spectrum
-
-- **Simulated IR spectrum**: Calculates continuous spectral curves by applying Lorentzian or Gaussian peak broadening to discrete calculated stick intensities.
-- **Spectrum navigation**: Pan, zoom, and cursor tracking across the full infrared range ($0 - 4000\ \mathrm{cm^{-1}}$).
-- **Frequency table**: Detailed table listing mode index, wavenumber ($\mathrm{cm^{-1}}$), symmetry species, IR intensity, and imaginary frequencies (flagged for transition states).
+The plugin reads the structure, the frequencies (cm⁻¹), the IR intensities (km/mol) and the normal modes.
 
 -----
 
-## 3. 3D normal mode animation and GIF export
+## 2. IR spectrum
 
-- **Real-time 3D animation**: Selecting any vibration animates atomic displacements periodically along the normal mode vector in MoleditPy's 3D viewport.
-- **Displacement scaling**: Adjust vector amplitude scaling to emphasize subtle ring breathing, bending, or stretching modes.
-- **Vector overlay**: Toggle directional arrows showing atomic displacement trajectories.
-- **Animated GIF export**: Export looping animated GIFs of any chosen vibrational mode, complete with antialiasing for presentations and publications.
+The mode table lists the number, frequency and intensity of each mode. **Scaling Factor** scales the frequencies.
+
+**Show Spectrum** draws the IR spectrum with Gaussian broadening. You can set the width (FWHM) and the wavenumber range, and save the data as CSV or the plot as PNG.
 
 -----
 
-## Usage notes
+## 3. 3D animation and GIF export
 
-FCHK input requires complete, finite coordinate, mass, frequency and mode-vector records with matching declared counts. Animation stops when the structure is replaced or the analyzer closes.
+- Select a mode in the table and press **Play** to animate it. **Amplitude** and **FPS** change the motion.
+- **Show Vectors** draws displacement arrows on the atoms, with their own **Scale**.
+- **Export GIF** saves the animation as a looping GIF. You can set the frame rate, a transparent background and high quality.
+- The animation stops when the structure is replaced or the analyzer is closed.
 
 -----
 

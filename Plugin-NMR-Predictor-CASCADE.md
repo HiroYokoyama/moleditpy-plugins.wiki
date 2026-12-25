@@ -59,6 +59,8 @@ CASCADE predicts shifts only. The multiplets come from `coupling.py`, a small ru
 
 OH, NH and SH protons are treated as exchanging (uncoupled). Equivalent protons do not split each other, and couplings are averaged over each equivalence class, as fast rotation and ring flipping do. Spectra are drawn first-order. The values are typical, for orientation, not a fit to a measured spectrum.
 
+Spectra use a first-order model. Isotopically labelled hydrogen is not counted as ordinary 1H, and changing spectrometer frequency preserves J in Hz.
+
 -----
 
 ## 4. Citation
@@ -67,15 +69,10 @@ If you use CASCADE's predictions, please cite: Y. Guan, S. V. Shree Sowndarya, L
 
 -----
 
-Spectra use a first-order model. Isotopically labelled hydrogen is not counted as ordinary 1H, and changing spectrometer frequency preserves J in Hz.
-
-See [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) for the numerical checks and remaining limits.
-
------
-
 ## 5. See also
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
+- [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md) — numerical checks and remaining limits
 - [Plugin: NMR Predictor (nmrshiftdb2)](./Plugin-NMR-Predictor-nmrshiftdb2) — offline $^{1}\mathrm{H}$/$^{13}\mathrm{C}$ prediction with the same coupling estimates (sends nothing)
 - [Plugin: ORCA NICS Analyzer](./Plugin-ORCA-NICS-Analyzer) — quantum-chemical NMR shielding tensor analysis
 

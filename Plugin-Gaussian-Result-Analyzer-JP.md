@@ -15,7 +15,7 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 | メニュー位置 | `.log` / `.out` / `.fchk` / `.fch` のオープナー + `Extensions ▸ Gaussian Result Analyzer` |
 | 追加の依存関係 | RDKit, PySide6, matplotlib, Pillow。任意で `nmrsim` |
 
-インストール方法については [Official Plugins](./Official-Plugins-JP) を参照してください。廃止された Gaussian FCHK Loader、Gaussian Freq Analyzer、Gaussian MO Analyzer を置き換えます。
+プラグインの一覧は [Official Plugins](./Official-Plugins-JP) を参照してください。廃止された Gaussian FCHK Loader、Gaussian Freq Analyzer、Gaussian MO Analyzer を置き換えます。
 
 ![Formaldehyde HOMO](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/main/img/mo.png)
 
@@ -87,7 +87,7 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 
 ## 2. 出力ファイルと formatted checkpoint
 
-`.log`/`.out` と `.fchk`/`.fch` は、同じ **Open** ボタン、File ▸ Open、ドロップで開けます。どちらかを開くと、同じ名前で同じジョブのもう一方が隣にあればそれも使うので、`Pop=Full` のないジョブでも `formchk job.chk job.fchk` で 3D の軌道を表示できます。checkpoint だけでも、構造、軌道、電荷、双極子、力、基準振動、励起状態、最適化ステップが得られます。
+`.log`/`.out` と `.fchk`/`.fch` は、同じ **Select File** ボタン、`File ▸ Select File`、ドロップで開けます。どちらかを開くと、同じ名前で同じジョブのもう一方が隣にあればそれも使うので、`Pop=Full` のないジョブでも `formchk job.chk job.fchk` で 3D の軌道を表示できます。checkpoint だけでも、構造、軌道、電荷、双極子、力、基準振動、励起状態、最適化ステップが得られます。
 
 checkpoint に自然遷移軌道や自然軌道があり、出力に分子軌道がある場合は、MO ウィンドウのボタンで切り替えられます。どの励起状態の遷移軌道かは題名に表示されます。checkpoint に入るのは 1 つの状態の分だけなので（`Density=Transition=N`）、状態ごとに NTO の計算を分けてください。checkpoint には自然遷移軌道であることが書かれていないので、`.log`/`.out` を隣に置いてください。
 
@@ -126,7 +126,7 @@ Link1 で複数のステップがあるファイルでは、値をファイル�
 
 -----
 
-## 4. See also
+## 4. 関連ページ
 
 - [Official Plugins](./Official-Plugins-JP) — プラグインの一覧
 - [Scientific validation](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/docs/SCIENTIFIC_VALIDATION.md)、[Changelog](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer/blob/main/CHANGELOG.md)
