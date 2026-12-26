@@ -24,6 +24,7 @@
 
 ORCA の `.out` ファイル、またはそれが入ったフォルダーを MoleditPy にドロップします。`Extensions ▸ ORCA Result Analyzer` から **Select File** で開くこともできます。よく使う結果のボタンが並んだウィンドウが開きます。すべての項目は `Analysis` メニューにあります。それぞれ別のウィンドウで開くので、複数の結果を並べて見られます。
 
+- **Shift+クリック**: 一部のボタンは、Shift+クリックで別のウィンドウを開きます。Shift を押している間は、ボタンの表示がその名前に変わります。**MO Analysis** は電子密度 / ESP、**Forces** は収束のグラフ、**Atomic Charges** は結合の解析、**Dipole Moment** は Properties、**Thermochemistry** はエネルギー成分、**NMR** は EPR、**Select File** はフォルダーの選択です。
 - **ショートカット**: Ctrl+O でファイル、Ctrl+D でフォルダーを開き、Ctrl+R で再読み込み、Ctrl+Shift+O で出力をテキストとして表示、Ctrl+W でウィンドウを閉じます。表は Ctrl+C でコピーできます。
 - **1 つのファイルに複数のジョブがある場合**（`$new_job`、compound ジョブ）: ORCA のバージョンの下に、`Job 1: B3LYP def2-SVP` のような項目のドロップダウンが現れます。最初は最後のジョブを表示します。別のジョブを選ぶと、開いている結果のウィンドウを閉じ、そのジョブの構造と結果に切り替わります。
 - 表示のプリセット、NMR の参照値、保存したピークのマージは次回も使われます。
@@ -41,7 +42,7 @@ ORCA の `.out` ファイル、またはそれが入ったフォルダーを Mol
 - 2 つの座標のスキャンは 2D のエネルギーマップになります。3 つ以上の場合は、マップにする 2 つと、残りを固定する値を選びます。
 - **Graph Settings...** で、タイトル、文字、色、等高線、エネルギーの上限を設定します。**Unselect** は、グラフを保存する前に選択中の点の印を消します。
 
-**Forces** は、各原子にかかる力をステップごとに矢印で表示します。ORCA の収束条件は、満たしたものを緑、満たしていないものを赤で示します。ボタンを Shift+クリックすると、全ステップの収束条件をグラフで表示します。
+**Forces** は、各原子にかかる力をステップごとに矢印で表示します。ORCA の収束条件は、満たしたものを緑、満たしていないものを赤で示します。全ステップの収束条件のグラフは `Analysis ▸ Convergence Thresholds` で開きます。
 
 -----
 
@@ -100,7 +101,7 @@ ORCA の `.out` ファイル、またはそれが入ったフォルダーを Mol
 
 **Atomic Charges** は、ファイルにある電荷（Mulliken、Löwdin、Hirshfeld、Mayer、CHELPG、MBIS、RESP、NBO）を一覧にし、原子を電荷で色分けします。
 
-**Dipole Moment** は、双極子を ORCA の出力どおりの向きの矢印で表示します。**Reverse vector** で反転し、**Anchor** で基準点を、**Position** で矢印の中点、根元、先端のどれをそこに置くかを選びます。
+**Dipole Moment** は、双極子を ORCA の出力どおりの向きの矢印で表示します。**Reverse vector** で反転し、**Anchor** で基準点を、**Position** で矢印の中点、根元、先端のどれをそこに置くかを選びます。励起状態の密度も出力されているときは、**Density** で基底状態と切り替えられます。
 
 **Bond Analysis**（`Analysis` メニュー）は、Mayer 結合次数と NBO の結果（軌道と混成、E(2) ドナー–アクセプター相互作用、占有数、電子配置、NAO、結合の曲がり）を表示します。ファイルに含まれる項目のタブだけが現れます。行を選ぶと 3D の原子が強調されます。
 
@@ -146,4 +147,4 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステッ�
 
 -----
 
-*このページは **ORCA Result Analyzer v6.5.6** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v6.6.1** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

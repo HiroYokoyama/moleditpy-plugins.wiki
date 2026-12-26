@@ -25,13 +25,15 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 The main window has a button for each common analysis, enabled when the output holds the data. The `Analysis` menu has them all.
 
+Some buttons open a second window with Shift+click, and show its name while Shift is held: **MO Analysis** the density / ESP, **Forces** the convergence graph, **Atomic Charges** the bond analysis, **Dipole Moment** the properties, **Thermochemistry** the energy components, and **Select File** a folder.
+
 ### Convergence and structure
 
 **SCF Trace** plots the energy of every SCF in the job against the iteration.
 
 **Optimization** plots the energy of each step, with animation and GIF export. **Graph Settings...** holds the titles, fonts, colors, contour levels and energy limit. **Unselect** hides the mark of the current step before you save the graph. There is no relaxed-scan view, because GAMESS has no scan keyword.
 
-**Forces** draws the gradient of each geometry.
+**Forces** draws the gradient of each geometry. `Analysis ▸ Convergence Thresholds` draws the convergence criteria over all steps of an optimization.
 
 ### Orbitals and electron density
 
@@ -65,7 +67,7 @@ The main window has a button for each common analysis, enabled when the output h
 
 **Atomic Charges** reads Mulliken and Lowdin charges, and fitted ESP charges from `$ELPOT`/`$PDC`.
 
-**Dipole Moment** draws the dipole as an arrow in the direction the program prints. **Reverse vector** flips it, **Anchor** chooses the reference point, and **Position** puts the middle, tail or head of the arrow there.
+**Dipole Moment** draws the dipole as an arrow in the direction the program prints. **Reverse vector** flips it, **Anchor** chooses the reference point, and **Position** puts the middle, tail or head of the arrow there. The window names the density when it is that of MP2, CCSD or an excited state.
 
 **Bond Analysis** shows the Mayer bond orders. There are no NBO tables.
 
@@ -116,4 +118,4 @@ No editor and no Qt window is opened (MoleditPy 5.3.0 or later; `python -m games
 
 -----
 
-*This page documents **GAMESS Result Analyzer v2.5.5**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Result Analyzer v2.6.1**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

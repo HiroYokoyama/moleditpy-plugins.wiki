@@ -25,13 +25,15 @@
 
 メインウィンドウによく使う解析のボタンがあり、出力にそのデータがあるときに有効になります。すべての項目は `Analysis` メニューにあります。
 
+一部のボタンは、Shift+クリックで別のウィンドウを開きます。Shift を押している間は、ボタンの表示がその名前に変わります。**MO Analysis** は電子密度 / ESP、**Forces** は収束のグラフ、**Atomic Charges** は結合の解析、**Dipole Moment** は Properties、**Thermochemistry** はエネルギー成分、**Select File** はフォルダーの選択です。
+
 ### 収束と構造
 
 **SCF Trace** は、すべての SCF のエネルギーを反復回数に対してグラフにします。
 
 **Optimization** は、各ステップに対するエネルギーをグラフにします。アニメーションの再生と GIF への保存ができます。**Graph Settings...** で、タイトル、文字、色、等高線、エネルギーの上限を設定します。**Unselect** は、グラフを保存する前に選択中の点の印を消します。GAMESS にはスキャンのキーワードがないため、緩和スキャンの表示はありません。
 
-**Forces** は、各構造の勾配を矢印で表示します。
+**Forces** は、各構造の勾配を矢印で表示します。`Analysis ▸ Convergence Thresholds` は、最適化の収束条件を全ステップのグラフで表示します。
 
 ### 軌道と電子密度
 
@@ -65,7 +67,7 @@
 
 **Atomic Charges** は、Mulliken と Lowdin の電荷、`$ELPOT`/`$PDC` によるフィット ESP 電荷を読みます。
 
-**Dipole Moment** は、双極子をプログラムの出力どおりの向きの矢印で表示します。**Reverse vector** で反転し、**Anchor** で基準点を、**Position** で矢印の中点、根元、先端のどれをそこに置くかを選びます。
+**Dipole Moment** は、双極子をプログラムの出力どおりの向きの矢印で表示します。**Reverse vector** で反転し、**Anchor** で基準点を、**Position** で矢印の中点、根元、先端のどれをそこに置くかを選びます。MP2、CCSD、励起状態の密度によるときは、その名前を表示します。
 
 **Bond Analysis** は、Mayer 結合次数を表示します。NBO の表はありません。
 
@@ -116,4 +118,4 @@ moleditpy -r gamess_result_analyzer xyz job.log --all -o path.xyz # 全ステッ
 
 -----
 
-*このページは **GAMESS Result Analyzer v2.5.5** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GAMESS Result Analyzer v2.6.1** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

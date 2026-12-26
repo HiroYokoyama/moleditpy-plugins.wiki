@@ -25,13 +25,15 @@ See [Official Plugins](./Official-Plugins) for the full catalogue. It replaces t
 
 The main window has a button for each common analysis, enabled when the output holds the data. The `Analysis` menu has them all. For a file with several jobs, a drop-down list at the top of the window chooses between the whole file and one job alone.
 
+Some buttons open a second window with Shift+click, and show its name while Shift is held: **MO Analysis** the density / ESP, **Forces** the convergence graph, **Atomic Charges** the bond analysis, **Dipole Moment** the properties, **Thermochemistry** the energy components, **NMR** the EPR parameters, and **Select File** a folder.
+
 ### Convergence and structure
 
 **SCF Trace** plots the energy of every SCF in the job against the iteration.
 
 **Optimization / Scan** plots the energy of each step, or against the scanned coordinate, with animation and GIF export. A scan over two coordinates is drawn as a 2D energy map; with three or more, choose the two to map and the values at which the others are held. **Graph Settings...** holds the titles, fonts, colors, contour levels and energy limit. **Unselect** hides the mark of the current step before you save the graph.
 
-**Forces** draws the gradient of each geometry.
+**Forces** draws the gradient of each geometry. `Analysis ▸ Convergence Thresholds` draws the convergence criteria over all steps of an optimization.
 
 ### Orbitals and electron density
 
@@ -65,7 +67,7 @@ The main window has a button for each common analysis, enabled when the output h
 
 **Atomic Charges** reads Mulliken, APT, CHELPG, Merz-Kollman, Hirshfeld, CM5 and NPA charges.
 
-**Dipole Moment** draws the dipole as an arrow in the direction the program prints. **Reverse vector** flips it, **Anchor** chooses the reference point, and **Position** puts the middle, tail or head of the arrow there.
+**Dipole Moment** draws the dipole as an arrow in the direction the program prints. **Reverse vector** flips it, **Anchor** chooses the reference point, and **Position** puts the middle, tail or head of the arrow there. For the optimization of an excited state, **Density** switches between the ground state and that state.
 
 **Bond Analysis** shows the NBO results: natural orbitals and second-order E(2) interactions.
 
@@ -134,4 +136,4 @@ For a file with several Link1 steps, the values are read across the whole file. 
 
 -----
 
-*This page documents **Gaussian Result Analyzer v2.5.7**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v2.6.1**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

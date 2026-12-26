@@ -24,6 +24,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 Drop an ORCA `.out` file, or a folder of them, onto MoleditPy, or choose `Extensions ▸ ORCA Result Analyzer` and press **Select File**. A window opens with a button for each common kind of result; the `Analysis` menu has them all. Each opens its own window, and several can stay open side by side.
 
+- **Shift+click**: Some buttons open a second window with Shift+click, and show its name while Shift is held: **MO Analysis** the density / ESP, **Forces** the convergence graph, **Atomic Charges** the bond analysis, **Dipole Moment** the properties, **Thermochemistry** the energy components, **NMR** the EPR parameters, and **Select File** a folder.
 - **Shortcuts**: Ctrl+O opens a file, Ctrl+D a folder, Ctrl+R reloads, Ctrl+Shift+O opens the output as text, Ctrl+W closes the window. Ctrl+C copies from tables.
 - **Several jobs in one file** (`$new_job`, compound jobs): a drop-down list appears under the ORCA version, with entries such as `Job 1: B3LYP def2-SVP`. The last job is shown first. Choosing another closes the open result windows and shows that job's structure and results.
 - Display presets, NMR references and saved peak merges are remembered between sessions.
@@ -41,7 +42,7 @@ Drop an ORCA `.out` file, or a folder of them, onto MoleditPy, or choose `Extens
 - A scan over two coordinates is drawn as a 2D energy map. With three or more, choose the two to map and the values at which the others are held.
 - **Graph Settings...** holds the titles, fonts, colors, contour levels and energy limit. **Unselect** hides the mark of the current step before you save the graph.
 
-**Forces** draws the force on each atom, step by step, with ORCA's convergence criteria in green (met) or red (not met). Shift+click the button for a graph of the criteria over all steps.
+**Forces** draws the force on each atom, step by step, with ORCA's convergence criteria in green (met) or red (not met). `Analysis ▸ Convergence Thresholds` draws the criteria over all steps.
 
 -----
 
@@ -100,7 +101,7 @@ Every negative frequency is counted as imaginary, as in ORCA. Those smaller than
 
 **Atomic Charges** lists the charges in the file (Mulliken, Löwdin, Hirshfeld, Mayer, CHELPG, MBIS, RESP, NBO) and colors the atoms by them.
 
-**Dipole Moment** draws the dipole as an arrow in the direction ORCA prints. **Reverse vector** flips it, **Anchor** chooses the reference point, and **Position** puts the middle, tail or head of the arrow there.
+**Dipole Moment** draws the dipole as an arrow in the direction ORCA prints. **Reverse vector** flips it, **Anchor** chooses the reference point, and **Position** puts the middle, tail or head of the arrow there. With an excited-state density in the output, **Density** switches between the ground state and that state.
 
 **Bond Analysis** (`Analysis` menu) shows the Mayer bond orders and the NBO results: orbitals with their hybridization, E(2) donor-acceptor energies, populations, electron configurations, NAOs and bond bending. Tabs appear only for the parts the file contains. Selecting a row highlights the atoms in 3D.
 
@@ -146,4 +147,4 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # every step
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.5.6**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.6.1**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

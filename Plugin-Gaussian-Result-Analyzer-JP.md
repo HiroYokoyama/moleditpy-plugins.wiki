@@ -25,13 +25,15 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 
 メインウィンドウによく使う解析のボタンがあり、出力にそのデータがあるときに有効になります。すべての項目は `Analysis` メニューにあります。複数ジョブのファイルでは、ウィンドウ上部に現れるドロップダウンで、ファイル全体か 1 つのジョブだけかを選べます。
 
+一部のボタンは、Shift+クリックで別のウィンドウを開きます。Shift を押している間は、ボタンの表示がその名前に変わります。**MO Analysis** は電子密度 / ESP、**Forces** は収束のグラフ、**Atomic Charges** は結合の解析、**Dipole Moment** は Properties、**Thermochemistry** はエネルギー成分、**NMR** は EPR、**Select File** はフォルダーの選択です。
+
 ### 収束と構造
 
 **SCF Trace** は、すべての SCF のエネルギーを反復回数に対してグラフにします。
 
 **Optimization / Scan** は、各ステップ、またはスキャン座標に対するエネルギーをグラフにします。アニメーションの再生と GIF への保存ができます。2 つの座標のスキャンは 2D のエネルギーマップになります。3 つ以上の場合は、マップにする 2 つと、残りを固定する値を選びます。**Graph Settings...** で、タイトル、文字、色、等高線、エネルギーの上限を設定します。**Unselect** は、グラフを保存する前に選択中の点の印を消します。
 
-**Forces** は、各構造の勾配を矢印で表示します。
+**Forces** は、各構造の勾配を矢印で表示します。`Analysis ▸ Convergence Thresholds` は、最適化の収束条件を全ステップのグラフで表示します。
 
 ### 軌道と電子密度
 
@@ -65,7 +67,7 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 
 **Atomic Charges** は、Mulliken、APT、CHELPG、Merz-Kollman、Hirshfeld、CM5、NPA の電荷を読みます。
 
-**Dipole Moment** は、双極子をプログラムの出力どおりの向きの矢印で表示します。**Reverse vector** で反転し、**Anchor** で基準点を、**Position** で矢印の中点、根元、先端のどれをそこに置くかを選びます。
+**Dipole Moment** は、双極子をプログラムの出力どおりの向きの矢印で表示します。**Reverse vector** で反転し、**Anchor** で基準点を、**Position** で矢印の中点、根元、先端のどれをそこに置くかを選びます。励起状態の構造最適化では、**Density** で基底状態と切り替えられます。
 
 **Bond Analysis** は、NBO の結果（自然軌道と二次摂動 E(2) 相互作用）を表示します。
 
@@ -134,4 +136,4 @@ Link1 で複数のステップがあるファイルでは、値をファイル�
 
 -----
 
-*このページは **Gaussian Result Analyzer v2.5.7** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Result Analyzer v2.6.1** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
