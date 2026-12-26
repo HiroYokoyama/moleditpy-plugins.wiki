@@ -118,4 +118,4 @@ No editor and no Qt window is opened (MoleditPy 5.3.0 or later; `python -m games
 
 -----
 
-*This page documents **GAMESS Result Analyzer v2.7.0**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Result Analyzer v2.7.1**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

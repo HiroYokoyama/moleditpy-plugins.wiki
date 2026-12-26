@@ -148,4 +148,4 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # every step
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.8.0**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.8.1**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
