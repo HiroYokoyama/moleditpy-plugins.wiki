@@ -47,7 +47,7 @@ A Molden file records neither the charge nor the multiplicity, and the plugin do
 
 ### Density / ESP
 
-![Density / ESP](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_molden_analyzer/main/img/density.png)
+![Density / ESP](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_molden_analyzer/main/img/esp.png)
 
 - The density is the sum of the orbitals in the file, weighted by their occupations. A file without all occupied orbitals, or without occupations, is refused.
 - The spin density needs separate alpha and beta orbitals.
