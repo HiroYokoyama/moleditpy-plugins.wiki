@@ -19,7 +19,7 @@
 
 ## 1. 使い方
 
-1. `Analysis ▸ Multiwfn Console...` を選び、Multiwfn の実行ファイルと入力ファイルを指定します。出力フォルダは必要なら指定します。
+1. `Analysis ▸ Multiwfn Console...` を選び、Multiwfn の実行ファイルと入力ファイルを指定します。出力フォルダは必要なら指定します。入力欄が空なら、MoleditPy で開いているファイルが自動で入ります（Multiwfn が読める形式のみ）。使われるのはディスク上のファイルで、保存していない編集は反映されません。
 2. メインメニューとそのサブメニューを、お使いの Multiwfn から読み取ってツリーに表示します。検索欄に入力すると絞り込めます。さらに下のメニューは、その項目を開いたときに読み取り、以後は検索にもかかります。
 3. 項目をダブルクリックすると、そこまで Multiwfn を進めます。続きの質問にはコンソールで答えます。**Finish** は Multiwfn を終了させ、**Stop** はすぐに止めます。
 4. 出力ファイルを選び、**Open in MoleditPy** を押します。XYZ、MOL、SDF 以外のファイルを開くには、対応するプラグインが必要です。`.cub` なら [Cube File Viewer](./Plugin-Cube-File-Viewer-JP) などです。
@@ -74,4 +74,4 @@ Multiwfn とこのプラグインの両方を引用してください。Multiwfn
 
 -----
 
-*このページは **Multiwfn Console v0.1.0** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Multiwfn Console v0.1.1** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

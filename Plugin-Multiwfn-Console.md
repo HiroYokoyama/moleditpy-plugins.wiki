@@ -19,7 +19,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 
 ## 1. Usage
 
-1. Choose `Analysis ▸ Multiwfn Console...` and set the Multiwfn executable, an input file and, if you like, an output folder.
+1. Choose `Analysis ▸ Multiwfn Console...` and set the Multiwfn executable, an input file and, if you like, an output folder. An empty input field takes the file open in MoleditPy when Multiwfn reads that type; the file on disk is used, without unsaved edits.
 2. The main menu and its submenus are read from your Multiwfn and shown as a tree. Type in the search field to filter it. Deeper menus are read, and can then be found, once you open their option.
 3. Double-click an option to run Multiwfn up to it, then answer its questions in the console. **Finish** lets Multiwfn end; **Stop** ends it at once.
 4. Select an output file and press **Open in MoleditPy**. File types other than XYZ, MOL and SDF need a plugin that opens them, such as [Cube File Viewer](./Plugin-Cube-File-Viewer) for `.cub` files.
@@ -74,4 +74,4 @@ Cite both Multiwfn and this plugin. Multiwfn asks for its two papers whenever it
 
 -----
 
-*This page documents **Multiwfn Console v0.1.0**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Multiwfn Console v0.1.1**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
