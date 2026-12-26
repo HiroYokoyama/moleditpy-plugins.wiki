@@ -47,6 +47,8 @@ Molden ファイルには電荷も多重度も記録されておらず、プラ�
 
 ### Density / ESP
 
+![Density / ESP](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_molden_analyzer/main/img/density.png)
+
 - 電子密度は、ファイル内の軌道を占有数で重み付けして足したものです。占有軌道がそろっていないファイルや、占有数のないファイルでは計算しません。
 - スピン密度には、アルファとベータの軌道が別々に必要です。
 - ESP には有効核電荷が必要です。内殻ポテンシャルを使った計算では、`[Pseudo]`（`orca_2mkl`）または `[Atoms]`（PySCF）から読みます。内殻電子が含まれず、その数がファイルに書かれていないときは、ESP を計算しません。電子密度は描けます。
