@@ -71,7 +71,7 @@ CPU, memory and GPU budgets are advisory: they decide when jobs start, not what 
 ## 2. Quick start
 
 1. Install the latest Job Server ZIP with the [Plugin Installer](./Plugin-Plugin-Installer).
-2. Open `Extensions ▸ Job Server...`. If Python libraries are missing, it names them.
+2. Open `Extensions ▸ Job Server...`. If Python libraries are missing or outdated, it names them and shows the command to install them. Close MoleditPy before you run it.
 3. On first use, the setup guide asks for a resource budget and an administrator, then starts the server and signs this window in. A new server's budget starts at this PC's size.
 4. To reach it from another PC, follow [Connecting from another PC](https://github.com/HiroYokoyama/moleditpy_job_server/blob/main/docs/LAN_SETUP.md).
 5. In Job Manager, add a Job Server host and choose **Sign in / register device**.
@@ -111,4 +111,4 @@ The repository's `docs/` folder covers [accounts](https://github.com/HiroYokoyam
 
 -----
 
-*This page documents **Job Server v1.13.3**, and was last updated on 2026-12-23. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Server v1.13.4**, and was last updated on 2026-12-27. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -71,7 +71,7 @@ CPU・メモリ・GPU の予算は目安です。ジョブをいつ始めるか�
 ## 2. はじめかた
 
 1. [Plugin Installer](./Plugin-Plugin-Installer-JP) で最新の Job Server ZIP をインストールする。
-2. `Extensions ▸ Job Server...` を開く。Python ライブラリが足りなければ、その名前を表示します。
+2. `Extensions ▸ Job Server...` を開く。Python ライブラリが足りないか古い場合は、その名前とインストール用のコマンドを表示します。コマンドは MoleditPy を閉じてから実行してください。
 3. 初回はセットアップガイドが資源の予算と管理者を尋ね、サーバーを起動してこのウィンドウでサインインします。新しいサーバーの予算は、この PC の大きさから始まります。
 4. 別の PC から使うには、[別の PC からの接続](https://github.com/HiroYokoyama/moleditpy_job_server/blob/main/docs/LAN_SETUP_JP.md) の手順に従う。
 5. Job Manager で Job Server のホストを追加し、**Sign in / register device** を選ぶ。
@@ -111,4 +111,4 @@ CPU・メモリ・GPU の予算は目安です。ジョブをいつ始めるか�
 
 -----
 
-*このページは **Job Server v1.13.3** を対象に、2026-12-23 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Job Server v1.13.4** を対象に、2026-12-27 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
