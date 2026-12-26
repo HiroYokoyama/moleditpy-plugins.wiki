@@ -395,4 +395,4 @@ Each job leaves a record, `.moleditpy_job.json`, in its directory on the host (n
 
 -----
 
-*This page documents **Job Manager v3.24.7**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Job Manager v3.24.8**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
