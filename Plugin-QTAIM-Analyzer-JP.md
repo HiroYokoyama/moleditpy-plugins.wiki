@@ -22,7 +22,7 @@
 ## 1. 使い方
 
 1. 波動関数ファイルを書き出します。ORCA では計算後に `orca_2aim 名前` を実行します。Gaussian ではルートに `Output=WFN` を加え、入力の最後にファイル名を書きます。有効内殻ポテンシャル（ECP）を使う場合は `Output=WFX` にしてください（§6 参照）。
-2. `Extensions ▸ QTAIM Analyzer...` を選び、**Open WFN/WFX File...** でファイルを開くか、このウィンドウにファイルをドロップします。MoleditPy の現在のファイルにはなりません。
+2. `Extensions ▸ QTAIM Analyzer...` を選び、**Open WFN/WFX File...** でファイルを開くか、このウィンドウにファイルをドロップします。開いていたドキュメントは、ファイルの分子に置き換わります。未保存の変更があれば、先に確認が出ます。開いたファイルは MoleditPy の現在のファイルにはなりません。
 3. 計算する項目にチェックを入れ、**Calculate** を押します。最初は **Critical points and bond paths** がオンです。**Atomic charges and shared electrons** は時間がかかるためオフになっています。どちらも後から追加でき、計算済みの項目はグレーアウトします。
 4. 表の行を選ぶと、その臨界点が 3D 表示で強調されます。**Export CSV...** は表示中の表を保存します。
 
@@ -96,4 +96,4 @@
 
 -----
 
-*このページは **QTAIM Analyzer v0.4.0** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **QTAIM Analyzer v0.4.1** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

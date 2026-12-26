@@ -22,7 +22,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 1. Usage
 
 1. Write a wavefunction file. ORCA: run `orca_2aim name` after the calculation. Gaussian: put `Output=WFN` in the route and the file name at the end of the input. With an effective core potential, use `Output=WFX` (see §6).
-2. Choose `Extensions ▸ QTAIM Analyzer...` and open the file with **Open WFN/WFX File...** or drop it on this window. It does not become the current file of MoleditPy.
+2. Choose `Extensions ▸ QTAIM Analyzer...` and open the file with **Open WFN/WFX File...** or drop it on this window. Its molecule replaces the open document; MoleditPy asks first if there are unsaved changes. The file does not become the current file of MoleditPy.
 3. Check what you want and press **Calculate**. **Critical points and bond paths** is on at first; **Atomic charges and shared electrons** takes longer and is off. Either can be added later, and what is calculated already is grayed out.
 4. Select a row of the table to mark that critical point in 3D. **Export CSV...** saves the table that is shown.
 
@@ -96,4 +96,4 @@ The calculation, its verification and the literature are described in [AIM_CALCU
 
 -----
 
-*This page documents **QTAIM Analyzer v0.4.0**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **QTAIM Analyzer v0.4.1**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
