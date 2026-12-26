@@ -49,7 +49,7 @@ Each run has its own folder with a copy of the input file, the output files, `CI
 
 Multiwfn runs as a separate process. If it crashes, MoleditPy keeps running and the log and files written so far stay, though they may be incomplete.
 
-Most of Multiwfn's own windows are suppressed, but some functions open one even so. MoleditPy stays usable meanwhile. Leave such a window with its **RETURN** button: closing it with X ends Multiwfn.
+Multiwfn's own windows are shown. **Suppress most Multiwfn windows** holds back most of them, but some functions open one even so. MoleditPy stays usable meanwhile. Leave such a window with its **RETURN** button: closing it with X ends Multiwfn.
 
 -----
 
@@ -74,4 +74,4 @@ Cite both Multiwfn and this plugin. Multiwfn asks for its two papers whenever it
 
 -----
 
-*This page documents **Multiwfn Console v0.1.2**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Multiwfn Console v0.1.3**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

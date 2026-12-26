@@ -49,7 +49,7 @@
 
 Multiwfn は別のプロセスとして動きます。クラッシュしても MoleditPy は動き続け、それまでのログとファイルも残りますが、内容は途中までの場合があります。
 
-Multiwfn 自身の画面はほとんど抑制しますが、それでも開く機能があります。その間も MoleditPy は使えます。画面は **RETURN** ボタンで閉じてください。X で閉じると Multiwfn が終了します。
+Multiwfn 自身の画面はそのまま表示されます。**Suppress most Multiwfn windows** を有効にするとほとんど開かなくなりますが、それでも開く機能があります。画面が開いている間も MoleditPy は使えます。画面は **RETURN** ボタンで閉じてください。X で閉じると Multiwfn が終了します。
 
 -----
 
@@ -74,4 +74,4 @@ Multiwfn とこのプラグインの両方を引用してください。Multiwfn
 
 -----
 
-*このページは **Multiwfn Console v0.1.2** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Multiwfn Console v0.1.3** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
