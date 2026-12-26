@@ -62,7 +62,7 @@ Charges are accurate to about 0.002. The line under the table compares the sum o
 
 ## 4. 2D maps
 
-**2D Map...** draws ρ or ∇²ρ on a plane through three atoms. **From Selected Point** chooses the atoms around the critical point selected in the table, and **Offset** moves the plane along its normal. In a map of ∇²ρ, red with solid lines is positive, and blue with dashed lines is negative, where the density is concentrated.
+**2D Map...** draws ρ or ∇²ρ on a plane through three atoms. **From Selected Point** chooses the atoms around the critical point selected in the table, and **Offset** moves the plane along its normal. By default, in a map of ∇²ρ, red with solid lines is positive, and blue with dashed lines is negative, where the density is concentrated.
 
 Critical points and bond paths near the plane are marked once they are calculated. **Show in 3D view** puts the map on its plane in the main window. **Export CSV...** saves the values, **Save Image...** a PNG, SVG or PDF.
 
@@ -70,11 +70,13 @@ Critical points and bond paths near the plane are marked once they are calculate
 
 ## 5. Display and projects
 
-**Model** shows the molecule as the AIM model (small atoms, thin sticks), as usual, translucent or not at all. **Atom labels** names the atoms in 3D as in the tables and the 2D map (C1, H2, ...). **Drawing Settings...** sets colors, sizes, opacity and labels, and the ρ below which a bond path is dashed. All of these are kept for later sessions.
+**Model** shows the molecule as the AIM model (small atoms, thin sticks), as usual, translucent or not at all. **Drawing Settings...** sets the colors, sizes, opacity and labels of the 3D view, the colors, line widths and sizes of the 2D map, and the ρ below which a bond path is dashed. **Atom labels** there names the atoms in 3D as in the tables and the 2D map (C1, H2, ...). **Save As...** keeps the values of that window as a preset. The settings are saved when the window closes.
 
 If you move atoms in the main window, the drawing is hidden, because the results belong to the geometry of the file. Undo brings it back.
 
 A project saved while the window is open keeps the results and the full path of the wavefunction file. Opening the project shows the results again without calculating and without the file. Maps are not saved.
+
+Exported CSV files start with comment lines (`#`) with the version of the plugin and the name of the wavefunction file, and the version that calculated the results if it was another one. pandas skips them with `comment="#"`. Images hold the version in their metadata.
 
 -----
 
@@ -98,4 +100,4 @@ The calculation, its verification and the literature are described in [AIM_CALCU
 
 -----
 
-*This page documents **QTAIM Analyzer v0.5.0**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **QTAIM Analyzer v0.6.0**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
