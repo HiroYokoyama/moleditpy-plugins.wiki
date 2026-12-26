@@ -72,7 +72,7 @@ Plugin code is GPL-3.0-only. The bundled reference data is under the nmrshiftdb2
 - Four-bond HMBC peaks, one-bond HMBC artefacts and exchangeable protons (OH, NH, SH) are left out.
 - Charged molecules, radicals and elements other than H, C, N, O, F, Si, P, S, Cl, Br and I are rejected.
 
-See [Validation](https://github.com/HiroYokoyama/moleditpy_nmr_2d_predictor_nmrshiftdb2/blob/v0.1.1/docs/VALIDATION.md) for details.
+See [Validation](https://github.com/HiroYokoyama/moleditpy_nmr_2d_predictor_nmrshiftdb2/blob/v0.1.2/docs/VALIDATION.md) for details.
 
 -----
 
@@ -84,4 +84,4 @@ See [Validation](https://github.com/HiroYokoyama/moleditpy_nmr_2d_predictor_nmrs
 
 -----
 
-*This page documents **NMR 2D Predictor (nmrshiftdb2) v0.1.1**, and was last updated on 2026-12-25. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **NMR 2D Predictor (nmrshiftdb2) v0.1.2**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -72,7 +72,7 @@
 - 4 結合の HMBC ピーク、HMBC に残る 1 結合ピーク、交換性水素（OH、NH、SH）は表示しません。
 - 荷電分子、ラジカル、H・C・N・O・F・Si・P・S・Cl・Br・I 以外の元素を含む分子は扱えません。
 
-詳しくは [Validation](https://github.com/HiroYokoyama/moleditpy_nmr_2d_predictor_nmrshiftdb2/blob/v0.1.1/docs/VALIDATION.md)（英語）を参照してください。
+詳しくは [Validation](https://github.com/HiroYokoyama/moleditpy_nmr_2d_predictor_nmrshiftdb2/blob/v0.1.2/docs/VALIDATION.md)（英語）を参照してください。
 
 -----
 
@@ -84,4 +84,4 @@
 
 -----
 
-*このページは **NMR 2D Predictor (nmrshiftdb2) v0.1.1** を対象に、2026-12-25 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **NMR 2D Predictor (nmrshiftdb2) v0.1.2** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
