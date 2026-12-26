@@ -22,7 +22,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 ## 1. Usage
 
 1. Write a wavefunction file. ORCA: run `orca_2aim name` after the calculation. Gaussian: put `Output=WFN` in the route and the file name at the end of the input. With an effective core potential, use `Output=WFX` (see §6).
-2. Choose `Extensions ▸ QTAIM Analyzer...` and open the file with **Open WFN/WFX File...**. It does not become the current file of MoleditPy.
+2. Choose `Extensions ▸ QTAIM Analyzer...` and open the file with **Open WFN/WFX File...** or drop it on this window. It does not become the current file of MoleditPy.
 3. Check what you want and press **Calculate**. **Critical points and bond paths** is on at first; **Atomic charges and shared electrons** takes longer and is off. Either can be added later, and what is calculated already is grayed out.
 4. Select a row of the table to mark that critical point in 3D. **Export CSV...** saves the table that is shown.
 
@@ -47,7 +47,7 @@ The line under the table says whether the numbers of critical points satisfy the
 
 ## 3. Atomic charges and shared electrons
 
-The molecule is divided into atomic basins, bounded by the surfaces that no gradient path of ρ crosses, and the density is integrated over each. Water takes a few seconds and benzene about 20 s.
+The molecule is divided into atomic basins, bounded by the surfaces that no gradient path of ρ crosses, and the density is integrated over each. Water takes a few seconds and benzene about 12 s.
 
 | Column | Meaning |
 | :--- | :--- |
@@ -70,7 +70,7 @@ Critical points and bond paths near the plane are marked once they are calculate
 
 ## 5. Display and projects
 
-**Change Model** switches the molecule between the AIM model (small atoms, thin sticks), the normal view, a translucent one and none. **Drawing Settings...** sets colors, sizes, opacity and labels, and the ρ below which a bond path is dashed. Both are kept for later sessions.
+**Model** shows the molecule as the AIM model (small atoms, thin sticks), as usual, translucent or not at all. **Drawing Settings...** sets colors, sizes, opacity and labels, and the ρ below which a bond path is dashed. Both are kept for later sessions.
 
 A project saved while the window is open keeps the results and the full path of the wavefunction file. Opening the project shows the results again without calculating and without the file. Maps are not saved.
 
@@ -96,4 +96,4 @@ The calculation, its verification and the literature are described in [AIM_CALCU
 
 -----
 
-*This page documents **QTAIM Analyzer v0.3.1**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **QTAIM Analyzer v0.4.0**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
