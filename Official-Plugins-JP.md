@@ -414,7 +414,7 @@ Atom Colorizer の結合版です — 3Dビューアでインデックスや原�
 
 ### Gaussian Result Analyzer
 
-Gaussian の出力（`.log`、`.out`）とフォーマット済みチェックポイント（`.fchk`、`.fch`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化と緩和スキャンの経路、力、原子電荷、双極子、振動数、熱化学、TD-DFT、NMR、NBO、post-HF エネルギー。`.log` と `.out` は他のプログラムと共通のため、まずヘッダーを確認し、他のプログラムの出力は対応するプラグインに渡します。`Extensions ▸ Gaussian Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow、オプション：nmrsim。引退した Gaussian FCHK Loader、Gaussian Freq Analyzer、Gaussian MO Analyzer の後継です。ORCA の出力については、引退した ORCA Freq Analyzer の後継は [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer)を参照してください。**[詳細ページ](./Plugin-Gaussian-Result-Analyzer-JP)**
+Gaussian の出力（`.log`、`.out`）とフォーマット済みチェックポイント（`.fchk`、`.fch`）を読み込み、解析ウィンドウに表示します：SCF の推移、分子軌道の 3D 表示、構造最適化と緩和スキャンの経路、力、原子電荷、双極子、振動数、熱化学、TD-DFT、NMR、NBO、post-HF エネルギー。`.log` と `.out` は他のプログラムと共通のため、まずヘッダーを確認し、他のプログラムの出力は対応するプラグインに渡します。`Extensions ▸ Gaussian Result Analyzer`。依存関係：RDKit、PySide6、matplotlib、Pillow。引退した Gaussian FCHK Loader、Gaussian Freq Analyzer、Gaussian MO Analyzer の後継です。ORCA の出力については、引退した ORCA Freq Analyzer の後継は [ORCA Result Analyzer](./Plugin-ORCA-Result-Analyzer-JP) です。詳細は[リポジトリ](https://github.com/HiroYokoyama/moleditpy_gaussian_result_analyzer)を参照してください。**[詳細ページ](./Plugin-Gaussian-Result-Analyzer-JP)**
 
 ### GAMESS Result Analyzer
 

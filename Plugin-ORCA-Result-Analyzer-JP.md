@@ -14,7 +14,7 @@
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `.out` ファイルオープナー（ドラッグ&ドロップまたは `File ▸ Import`）+ `Extensions ▸ ORCA Result Analyzer` |
-| 追加の依存関係 | RDKit, PySide6, matplotlib, Pillow, scipy；`nmrsim` はオプション（NMR ツールの J カップリング多重線シミュレーション用） |
+| 追加の依存関係 | RDKit, PySide6, matplotlib, Pillow, scipy |
 
 プラグインの一覧は [Official Plugins](./Official-Plugins-JP) を参照してください。
 
@@ -86,7 +86,8 @@ ORCA の `.out` ファイル、またはそれが入ったフォルダーを Mol
 
 - ピークを選ぶと 3D の原子が、原子を選ぶとピークが強調されます。
 - 等価な原子は手動でマージでき、**Save Merges** で保存します。
-- J カップリングによる多重線の計算は既定でオフです。`nmrsim` が必要です。
+- **Simulate Coupling** は J カップリングの多重線を一次で描きます。既定ではオフです。
+- **Second Order** はスピンハミルトニアンから計算し、近いピークどうしのルーフ効果や余分な線も再現します。等価な原子は先に統合してください。結合したピークの組が 100 を超えると **Calculate** を押すまで計算しません。計算は途中でキャンセルできます。最新の結果は出力の隣に `<名前>-nmr_second_order.npz` として残り、次に開いたときに復元されます。
 - ゴースト原子（NICS の計算点）は水素として数えません。[ORCA NICS Analyzer](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) を入れていれば、`Analysis ▸ NICS Analysis...` で開いているファイルをそのまま渡せます。
 
 **Vibronic Spectrum (ESD)**（`Analysis` メニュー）は、吸収、蛍光、りん光のスペクトルと、その Franck-Condon / Herzberg-Teller 成分、速度定数を表示します。曲線は、出力の隣にある ORCA の `.spectrum` ファイルから読みます。
@@ -147,4 +148,4 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステッ�
 
 -----
 
-*このページは **ORCA Result Analyzer v6.6.1** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v6.7.0** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

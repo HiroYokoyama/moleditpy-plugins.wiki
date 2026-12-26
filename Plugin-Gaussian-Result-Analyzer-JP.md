@@ -13,7 +13,7 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `.log` / `.out` / `.fchk` / `.fch` のオープナー + `Extensions ▸ Gaussian Result Analyzer` |
-| 追加の依存関係 | RDKit, PySide6, matplotlib, Pillow。任意で `nmrsim` |
+| 追加の依存関係 | RDKit, PySide6, matplotlib, Pillow |
 
 プラグインの一覧は [Official Plugins](./Official-Plugins-JP) を参照してください。廃止された Gaussian FCHK Loader、Gaussian Freq Analyzer、Gaussian MO Analyzer を置き換えます。
 
@@ -59,7 +59,7 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 
 **Vibronic Spectrum (FC / HT)** は、`Freq=FC`、`HT`、`FCHT` のスペクトルを、励起モード数ごとの成分と帰属したバンドとともに描きます。
 
-**NMR** は、遮蔽定数と J 結合から計算したスペクトルを描きます。ゴースト中心（Bq、NICS の計算点など）は、スペクトルと組成式から除きます。
+**NMR** は、遮蔽定数と J 結合から計算したスペクトルを描きます。**Simulate Coupling** は多重線を一次で描き、**Second Order** はスピンハミルトニアンから計算してルーフ効果も再現します。等価な原子は先に統合してください。結合したピークの組が 100 を超えると **Calculate** を押すまで計算しません。最新の結果は出力の隣に `<名前>-nmr_second_order.npz` として残り、次に開いたときに復元されます。ゴースト中心（Bq、NICS の計算点など）は、スペクトルと組成式から除きます。
 
 **EPR** は、g テンソルと、等方的・異方的な超微細結合を一覧にします。
 
@@ -136,4 +136,4 @@ Link1 で複数のステップがあるファイルでは、値をファイル�
 
 -----
 
-*このページは **Gaussian Result Analyzer v2.6.1** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Result Analyzer v2.7.0** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

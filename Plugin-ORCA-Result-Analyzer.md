@@ -14,7 +14,7 @@
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `.out` file opener (drag-and-drop or `File ▸ Import`) + `Extensions ▸ ORCA Result Analyzer` |
-| Extra dependencies | RDKit, PySide6, matplotlib, Pillow, scipy; `nmrsim` optional (J-coupling multiplet simulation in the NMR tool) |
+| Extra dependencies | RDKit, PySide6, matplotlib, Pillow, scipy |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 
@@ -86,7 +86,8 @@ Every negative frequency is counted as imaginary, as in ORCA. Those smaller than
 
 - Selecting a peak highlights its atoms in 3D, and the reverse.
 - Equivalent atoms can be merged by hand. **Save Merges** keeps the merges.
-- Simulation of J-coupling multiplets is off by default. It needs `nmrsim`.
+- **Simulate Coupling** draws the J-coupling multiplets in first order. It is off by default.
+- **Second Order** calculates them from the spin Hamiltonian, with the roof effect and the extra lines of peaks that are close to each other. Merge equivalent atoms first. Above 100 coupled pairs of peaks it waits for **Calculate**, and it can be cancelled. The latest spectrum is kept as `<name>-nmr_second_order.npz` beside the output and comes back when the window is opened again.
 - Ghost atoms (NICS probes) are not counted as hydrogens. `Analysis ▸ NICS Analysis...` passes the open file to the [ORCA NICS Analyzer](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) when that plugin is installed.
 
 **Vibronic Spectrum (ESD)** (`Analysis` menu) shows absorption, fluorescence and phosphorescence with their Franck-Condon and Herzberg-Teller parts, and the rate constant. The curve is read from ORCA's `.spectrum` file, which must be beside the output.
@@ -147,4 +148,4 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # every step
 
 -----
 
-*This page documents **ORCA Result Analyzer v6.6.1**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Result Analyzer v6.7.0**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
