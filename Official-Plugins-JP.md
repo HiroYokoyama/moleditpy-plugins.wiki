@@ -64,6 +64,7 @@
 - [Molden Analyzer (日本語)](./Plugin-Molden-Analyzer-JP) — [EN](./Plugin-Molden-Analyzer)
 - [Molpro Input Generator (日本語)](./Plugin-Molpro-Input-Generator-JP) — [EN](./Plugin-Molpro-Input-Generator)
 - [MOPAC Input Generator (日本語)](./Plugin-MOPAC-Input-Generator-JP) — [EN](./Plugin-MOPAC-Input-Generator)
+- [Multiwfn Console (日本語)](./Plugin-Multiwfn-Console-JP) — [EN](./Plugin-Multiwfn-Console)
 - [MS Spectrum Simulation Neo (日本語)](./Plugin-MS-Spectrum-Simulation-Neo-JP) — [EN](./Plugin-MS-Spectrum-Simulation-Neo)
 - [Mapped Cube Viewer (日本語)](./Plugin-Mapped-Cube-Viewer-JP) — [EN](./Plugin-Mapped-Cube-Viewer)
 - [Metadata Saver (日本語)](./Plugin-Metadata-Saver-JP) — [EN](./Plugin-Metadata-Saver)
@@ -126,7 +127,7 @@
 
 -----
 
-## 一覧表（119件）
+## 一覧表（120件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -233,6 +234,7 @@
 | [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer-JP) | MD, Visualization, File | `MD ▸ Open Trajectory...` + `.xtc`/`.trr`/`.dcd` オープナー | GROMACS の XTC/TRR と DCD を Large System Viewer で再生 — **[詳細ページ](./Plugin-MD-Trajectory-Viewer-JP)** |
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis-JP) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF、MSD、RMSD/RMSF、回転半径、密度、エネルギー — **[詳細ページ](./Plugin-Trajectory-Analysis-JP)** |
 | [Molden Analyzer](./Plugin-Molden-Analyzer-JP) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold`/`.molf` オープナー + `Extensions ▸ Molden Analyzer` | どのプログラムの Molden ファイルでも軌道・電子密度と ESP・基準振動・最適化を表示 — **[詳細ページ](./Plugin-Molden-Analyzer-JP)** |
+| [Multiwfn Console](./Plugin-Multiwfn-Console-JP) | Analysis | `Analysis ▸ Multiwfn Console...` | インストール済みの Multiwfn を操作：検索できるメニューツリー、コンソール、レシピ、出力を MoleditPy で表示 — **[詳細ページ](./Plugin-Multiwfn-Console-JP)** |
 | [Cell Editor](./Plugin-Cell-Editor-JP) | Editing, Utility | `3D Edit ▸ Cell Editor...` | 単位胞・空間群・対称性の編集。spglib、GPL-3.0-or-later — **[詳細ページ](./Plugin-Cell-Editor-JP)** |
 | [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator-JP) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | 機械学習ポテンシャルによる DFT に近い精度のエネルギー・力・最適化・振動数。Python 3.11 以上 |
 | [OrbMol Calculator](./Plugin-OrbMol-Calculator-JP) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | H から Bi まで、任意の電荷・スピンに使える機械学習ポテンシャル。Python 3.12 のみ |
@@ -444,6 +446,10 @@ POSCAR/INCAR/KPOINTS を出力します。タスクプリセット（一点計�
 ### Molden Analyzer
 
 ORCA、Psi4、PySCF、Molpro、xtb、Turbomole などが書く Molden ファイル（`.molden`、`.molden.input`、`.mold`、`.molf`）を読みます。分子軌道の等値面、電子密度と静電ポテンシャル、IR 強度付きの基準振動とアニメーション、エネルギー変化付きの最適化ステップを表示します。軌道はファイルの基底関数から計算し、ORCA 自身のキューブファイルと一致します。Molden ファイルには電荷も多重度もなく、推測もしません。ORCA Result Analyzer と軌道計算エンジンを共有しています。メニュー：`.molden`/`.molden.input`/`.mold`/`.molf` オープナー + `Extensions ▸ Molden Analyzer`。**[詳細ページ](./Plugin-Molden-Analyzer-JP)**
+
+### Multiwfn Console
+
+お使いの PC に入っている Multiwfn を操作します（本体は含まれません）。メニューは Multiwfn 自身から読み取り、検索できるツリーで表示するので、インストールした版に合わせて変わります。選んだ機能をコンソールで実行し、手順はレシピとして別のファイルにも使えます。Cube などの出力ファイルは MoleditPy で開けます。実行ごとにログを残し、Multiwfn が引用を求める文献を一覧にします。Multiwfn がクラッシュしても MoleditPy には影響しません。Python `>=3.10`。メニュー：`Analysis ▸ Multiwfn Console...`。**[詳細ページ](./Plugin-Multiwfn-Console-JP)**
 
 ### Cell Editor
 

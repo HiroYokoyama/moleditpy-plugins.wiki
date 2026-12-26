@@ -82,6 +82,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [Molibrary Browser](./Plugin-Molibrary-Browser) — [JP](./Plugin-Molibrary-Browser-JP)
   * [Molpro Input Generator](./Plugin-Molpro-Input-Generator) — [JP](./Plugin-Molpro-Input-Generator-JP)
   * [MOPAC Input Generator](./Plugin-MOPAC-Input-Generator) — [JP](./Plugin-MOPAC-Input-Generator-JP)
+  * [Multiwfn Console](./Plugin-Multiwfn-Console) — [JP](./Plugin-Multiwfn-Console-JP)
   * [MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — [JP](./Plugin-MS-Spectrum-Simulation-Neo-JP)
   * [NICS Placer](./Plugin-NICS-Placer) — [JP](./Plugin-NICS-Placer-JP)
   * [NMR 2D Predictor (nmrshiftdb2)](./Plugin-NMR-2D-Predictor-nmrshiftdb2) — [JP](./Plugin-NMR-2D-Predictor-nmrshiftdb2-JP)

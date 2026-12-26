@@ -64,6 +64,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [Molden Analyzer](./Plugin-Molden-Analyzer) — [JP](./Plugin-Molden-Analyzer-JP)
 - [Molpro Input Generator](./Plugin-Molpro-Input-Generator) — [JP](./Plugin-Molpro-Input-Generator-JP)
 - [MOPAC Input Generator](./Plugin-MOPAC-Input-Generator) — [JP](./Plugin-MOPAC-Input-Generator-JP)
+- [Multiwfn Console](./Plugin-Multiwfn-Console) — [JP](./Plugin-Multiwfn-Console-JP)
 - [MS Spectrum Simulation Neo](./Plugin-MS-Spectrum-Simulation-Neo) — [JP](./Plugin-MS-Spectrum-Simulation-Neo-JP)
 - [Mapped Cube Viewer](./Plugin-Mapped-Cube-Viewer) — [JP](./Plugin-Mapped-Cube-Viewer-JP)
 - [Metadata Saver](./Plugin-Metadata-Saver) — [JP](./Plugin-Metadata-Saver-JP)
@@ -126,7 +127,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux and WS
 
 -----
 
-## Summary table (119 plugins)
+## Summary table (120 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -233,6 +234,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux and WS
 | [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer) | MD, Visualization, File | `MD ▸ Open Trajectory...` + `.xtc`/`.trr`/`.dcd` opener | GROMACS XTC/TRR and DCD playback in the Large System Viewer — **[full page](./Plugin-MD-Trajectory-Viewer)** |
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF, MSD, RMSD/RMSF, Rg, density, energies — **[full page](./Plugin-Trajectory-Analysis)** |
 | [Molden Analyzer](./Plugin-Molden-Analyzer) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold`/`.molf` opener + `Extensions ▸ Molden Analyzer` | orbitals, electron density and ESP, normal modes and optimization steps from any Molden writer — **[full page](./Plugin-Molden-Analyzer)** |
+| [Multiwfn Console](./Plugin-Multiwfn-Console) | Analysis | `Analysis ▸ Multiwfn Console...` | runs your installed Multiwfn: searchable menu tree, console, recipes, outputs opened in MoleditPy — **[full page](./Plugin-Multiwfn-Console)** |
 | [Cell Editor](./Plugin-Cell-Editor) | Editing, Utility | `3D Edit ▸ Cell Editor...` | unit cell, space group and symmetry editing; spglib; GPL-3.0-or-later — **[full page](./Plugin-Cell-Editor)** |
 | [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | near-DFT machine-learning potential: energy, forces, optimisation, frequencies; Python 3.11+ |
 | [OrbMol Calculator](./Plugin-OrbMol-Calculator) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | near-DFT machine-learning potential for H to Bi, with any charge and spin; Python 3.12 only |
@@ -444,6 +446,10 @@ Cuts a surface slab out of a bulk crystal and writes it back as a P1 CIF, which 
 ### Molden Analyzer
 
 Reads Molden files (`.molden`, `.molden.input`, `.mold`, `.molf`) from ORCA, Psi4, PySCF, Molpro, xtb, Turbomole and others: molecular orbitals as isosurfaces, electron density and electrostatic potential, vibrational modes with IR intensities and animation, and optimization steps with their energy profile. Orbitals are evaluated from the file's basis set and agree with ORCA's own cube files. A Molden file carries no charge or multiplicity, and none is guessed. Shares its orbital engine with the ORCA Result Analyzer. `.molden`/`.molden.input`/`.mold`/`.molf` opener + `Extensions ▸ Molden Analyzer`. **[Full page](./Plugin-Molden-Analyzer)**
+
+### Multiwfn Console
+
+Drives the Multiwfn installed on your computer (not included). Its menus are read from the program itself and shown as a searchable tree, so they follow the installed version. A console runs the chosen function, recipes repeat the steps on other files, and output files such as cubes open in MoleditPy. Each run keeps a log and lists the papers Multiwfn asks you to cite. A crash of Multiwfn does not affect MoleditPy. Python `>=3.10`. `Analysis ▸ Multiwfn Console...`. **[Full page](./Plugin-Multiwfn-Console)**
 
 ### Cell Editor
 
