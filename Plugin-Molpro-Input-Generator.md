@@ -7,7 +7,7 @@
 | Repository | [`moleditpy_molpro_input_generator`](https://github.com/HiroYokoyama/moleditpy_molpro_input_generator) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
-| Supported Python | `>=3.10` |
+| Supported Python | `>=3.9` |
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `File ▸ Export ▸ Molpro Input...` + Plugins menu |
@@ -45,4 +45,4 @@ Only keywords checked against the program's official manual are written; the rep
 
 -----
 
-*This page documents **Molpro Input Generator v0.1.5**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Molpro Input Generator v0.1.6**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

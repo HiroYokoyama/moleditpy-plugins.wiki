@@ -71,7 +71,7 @@ Simple Input Line の **Builder...** をクリックすると、`!` ルートラ
 
 ### 2.2 Method/Basis
 
-- **Method** ドロップダウン：GGA、ハイブリッド、メタ GGA、メタハイブリッド、二重ハイブリッド汎関数、`3c` 複合法、HF、MP2/RI-MP2、CCSD および CCSD(T)（DLPNO 変種を含む）、多参照法（CASSCF、NEVPT2、MRCI、MR-MP2）をカバーします。
+- **Method** ドロップダウン：GGA、ハイブリッド、メタ GGA、メタハイブリッド、二重ハイブリッド汎関数、`3c` 複合法（HF-3c を含む）、HF、MP2/RI-MP2、CCSD および CCSD(T)（DLPNO 変種を含む）、多参照法（CASSCF、NEVPT2、MRCI、MR-MP2）をカバーします。
 - **Basis set** ドロップダウン（デフォルト `def2-SVP`、オートコンプリート付きで編集可能）：Karlsruhe 系（`def2-SV(P)` から `def2-QZVPP` まで、加えて拡散関数付きの `def2-*PD` と最小拡張の `ma-def2-*` 変種）、Dunning 系（`cc-pVDZ`–`cc-pV5Z` と `aug-cc-pVDZ`–`aug-cc-pV5Z`）、Pople 系（`6-31G` から `6-311++G**` まで）、Jensen 系（`pc-0`–`pc-3`、`aug-pc-1`、`aug-pc-2`）、および NMR 用の `EPR-II`、`EPR-III`、`IGLO-II`、`IGLO-III` にグループ分けされています。明示的相関法（F12）を選ぶと、専用の CABS 補助基底ドロップダウン（例：`cc-pVDZ-F12-CABS`）が表示されます。
 - **Aux Basis (RI)** セレクタ（Auto、None、Def2/J、Def2/JK、AutoAux）。RI-MP2、DLPNO、HFLD、ダブルハイブリッドでは、指定がなければ軌道基底に対応する `/C` 補助基底か `AutoAux` を付けます。相対論ハミルトニアンでは、`Def2/J` の代わりに `SARC/J`（ZORA、DKH）か `X2C/J` を使います。
 
@@ -134,4 +134,4 @@ RIJCOSX/RI、積分グリッド、**相対論**の選択（DKH2、ZORA、X2C、D
 
 -----
 
-*このページは **ORCA Input Generator Pro v4.4.4** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Input Generator Pro v4.4.5** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

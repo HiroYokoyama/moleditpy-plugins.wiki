@@ -71,7 +71,7 @@ The tab also has the **SCF Convergence** group (SloppySCF to ExtremeSCF, SlowCon
 
 ### 2.2 Method/Basis
 
-- **Method** dropdown spanning GGA, hybrid, meta-GGA, meta-hybrid, and double-hybrid functionals; the `3c` composite methods; HF; MP2/RI-MP2; CCSD and CCSD(T) (including DLPNO variants); and multireference methods (CASSCF, NEVPT2, MRCI, MR-MP2).
+- **Method** dropdown spanning GGA, hybrid, meta-GGA, meta-hybrid, and double-hybrid functionals; the `3c` composite methods (including HF-3c); HF; MP2/RI-MP2; CCSD and CCSD(T) (including DLPNO variants); and multireference methods (CASSCF, NEVPT2, MRCI, MR-MP2).
 - **Basis set** dropdown (default `def2-SVP`, editable with autocomplete), grouped as: Karlsruhe (`def2-SV(P)` through `def2-QZVPP`, plus the diffuse `def2-*PD` and minimally-augmented `ma-def2-*` variants), Dunning (`cc-pVDZ`–`cc-pV5Z` and `aug-cc-pVDZ`–`aug-cc-pV5Z`), Pople (`6-31G` through `6-311++G**`), Jensen (`pc-0`–`pc-3`, `aug-pc-1`, `aug-pc-2`), and NMR-specific `EPR-II`, `EPR-III`, `IGLO-II`, `IGLO-III`. Explicitly-correlated F12 methods get a separate CABS auxiliary-basis dropdown (e.g. `cc-pVDZ-F12-CABS`).
 - **Aux Basis (RI)** selector (Auto, None, Def2/J, Def2/JK, AutoAux). RI-MP2, DLPNO, HFLD and double-hybrid methods get the `/C` fitting basis of the orbital basis, or `AutoAux`, when none is given. With a relativistic Hamiltonian, `Def2/J` becomes `SARC/J` (ZORA, DKH) or `X2C/J`.
 
@@ -134,4 +134,4 @@ Open an `.inp` file, including one written outside MoleditPy, with **Load Input 
 
 -----
 
-*This page documents **ORCA Input Generator Pro v4.4.4**, and was last updated on 2026-12-24. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **ORCA Input Generator Pro v4.4.5**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
