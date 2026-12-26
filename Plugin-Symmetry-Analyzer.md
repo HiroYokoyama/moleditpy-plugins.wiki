@@ -40,7 +40,7 @@ If you change the molecule after a scan, run **Analyze (Scan)** again. If some a
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Molecule Comparator](./Plugin-Molecule-Comparator) — structural alignment and RMSD calculation
-- [Plugin: Camera Position Setter](./Plugin-Camera-Position-Setter) — align viewing angles to principal axes
+- [Plugin: Camera Position Setter](./Plugin-Camera-Position-Setter) — axis and isometric views, rotation, zoom and saved views
 
 -----
 

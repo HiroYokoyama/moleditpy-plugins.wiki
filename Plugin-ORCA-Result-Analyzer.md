@@ -14,7 +14,7 @@
 | Supported MoleditPy | `>=5.0.0, <6.0.0` |
 | First-party plugin license | LGPL-3.0-or-later |
 | Menu location | `.out` file opener (drag-and-drop or `File ▸ Import`) + `Extensions ▸ ORCA Result Analyzer` |
-| Extra dependencies | RDKit, PySide6, matplotlib, Pillow, scipy |
+| Extra dependencies | RDKit, PySide6, matplotlib, Pillow |
 
 See [Official Plugins](./Official-Plugins) for the full catalogue.
 

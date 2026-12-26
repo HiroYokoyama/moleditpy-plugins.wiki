@@ -6,7 +6,7 @@
 
 | | |
 | :--- | :--- |
-| Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/Gaussian_MO_Analyzer/gaussian_fchk_mo_analyzer/`; install the ZIP from [Releases](https://github.com/HiroYokoyama/moleditpy-plugins/releases/latest)) |
+| Repository | Bundled in [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) (`plugins/_old/Gaussian_MO_Analyzer/gaussian_fchk_mo_analyzer/`; install the ZIP from [release v2026.11.05](https://github.com/HiroYokoyama/moleditpy-plugins/releases/download/v2026.11.05/gaussian_fchk_mo_analyzer.zip)) |
 | Author | HiroYokoyama |
 | Supported OS | Windows, macOS, Linux, WSL |
 | Supported Python | `>=3.9, <3.15` |

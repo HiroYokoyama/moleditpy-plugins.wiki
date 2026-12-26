@@ -42,7 +42,7 @@
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: Step Optimizer (日本語)](./Plugin-Step-Optimizer-JP) — インタラクティブなステップ実行力場最適化
 - [Plugin: Bond Editor (日本語)](./Plugin-Bond-Editor-JP) — 3Dでの直接結合操作
-- [Plugin: Group Template (日本語)](./Plugin-Group-Template-JP) — 3Dモデルへの定型官能基の直接導入
+- [Plugin: Group Template (日本語)](./Plugin-Group-Template-JP) — 2D エディタでの定型置換基の付加
 
 -----
 

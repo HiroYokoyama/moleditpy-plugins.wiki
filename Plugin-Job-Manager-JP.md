@@ -268,7 +268,7 @@ NVIDIA GPU があるホストには、GPU メーター（全 GPU の平均。ツ
 
 ### 入力ジェネレータから
 
-このプラグインがあると、[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP)、[Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP)、MOPAC・NWChem・Psi4・PySCF・CP2K・Quantum ESPRESSO・VASP の Input Generator の Save の隣に **Submit to Cluster...** が表示されます。入力を保存して、投入画面を開きます。**equal path**（手元のミラー）を設定したホストがあれば、そのホストが選ばれます。自分で選んだホストはそのまま使います。他のプラグインは `job_manager.submit_file(paths, name="")` を呼べます。
+このプラグインがあると、[ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro-JP)、[Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro-JP)、[GAMESS Input Generator Pro](./Plugin-GAMESS-Input-Generator-Pro-JP)、MOPAC・NWChem・Psi4・PySCF・CP2K・Quantum ESPRESSO・VASP・Molpro・CFOUR の Input Generator の Save の隣に **Submit to Cluster...** が表示されます。入力を保存して、投入画面を開きます。**equal path**（手元のミラー）を設定したホストがあれば、そのホストが選ばれます。自分で選んだホストはそのまま使います。他のプラグインは `job_manager.submit_file(paths, name="")` を呼べます。
 
 ### スクリプトから（ローカル API）
 

@@ -40,6 +40,7 @@ For every plugin, see [Official Plugins](./Official-Plugins).
      - **Comprehensive ORCA Output Analysis (Recommended)**: Load `.out` files into [**`orca_result_analyzer`**](./Plugin-ORCA-Result-Analyzer) for an all-in-one post-processing dashboard covering SCF convergence, orbital energy diagrams (HOMO/LUMO), vibrational IR spectra, TD-DFT UV-Vis absorption, and NMR chemical shielding.
      - **Comprehensive Gaussian Output Analysis**: Load `.log`/`.out` or `.fchk`/`.fch` files into [**`gaussian_result_analyzer`**](./Plugin-Gaussian-Result-Analyzer) for SCF traces, molecular orbitals in 3D, vibrational IR spectra with normal-mode animation and GIF export, thermochemistry, TD-DFT and NMR. ORCA normal modes and IR spectra are covered by `orca_result_analyzer` above.
      - **Aromaticity Maps**: Load ORCA outputs into [**`orca_nics_analyzer`**](./Plugin-ORCA-NICS-Analyzer) for 2D NICS contour maps and 3D ICSS isosurfaces.
+     - **Other outputs**: [**`gamess_result_analyzer`**](./Plugin-GAMESS-Result-Analyzer), [**`vasp_result_analyzer`**](./Plugin-VASP-Result-Analyzer), [**`quantum_espresso_result_analyzer`**](./Plugin-Quantum-ESPRESSO-Result-Analyzer) and [**`molden_analyzer`**](./Plugin-Molden-Analyzer).
 
 ---
 

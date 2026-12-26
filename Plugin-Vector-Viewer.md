@@ -45,7 +45,7 @@ The arrow belongs to the current molecule. Loading another molecule removes it a
 
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: High Resolution Imager](./Plugin-High-Resolution-Imager) — high-resolution viewport capture
-- [Plugin: Camera Position Setter](./Plugin-Camera-Position-Setter) — align camera angles with vector axes
+- [Plugin: Camera Position Setter](./Plugin-Camera-Position-Setter) — axis and isometric views, rotation, zoom and saved views
 
 -----
 

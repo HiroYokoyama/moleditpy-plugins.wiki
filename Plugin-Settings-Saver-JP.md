@@ -46,7 +46,7 @@
 - [Official Plugins (日本語)](./Official-Plugins-JP) — 公式プラグインカタログ
 - [Plugin: Metadata Saver (日本語)](./Plugin-Metadata-Saver-JP) — 保存時のメタデータ・追跡情報埋め込み
 - [Plugin: Advanced Rendering (日本語)](./Plugin-Advanced-Rendering-JP) — PBRライティングと影の設定
-- [Plugin: Atom Colorizer (日本語)](./Plugin-Atom-Colorizer-JP) — 元素カラーパレットのカスタマイズ
+- [Plugin: Atom Colorizer (日本語)](./Plugin-Atom-Colorizer-JP) — 選択した原子の色付け
 
 -----
 

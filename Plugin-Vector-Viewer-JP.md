@@ -45,7 +45,7 @@
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: High Resolution Imager](./Plugin-High-Resolution-Imager-JP) — 高解像度スクリーンショット出力
-- [プラグイン: Camera Position Setter](./Plugin-Camera-Position-Setter-JP) — ベクトル方向に合わせたカメラ視点設定
+- [プラグイン: Camera Position Setter](./Plugin-Camera-Position-Setter-JP) — 軸方向・等角投影ビュー、回転、ズーム、視点の保存
 
 -----
 

@@ -28,7 +28,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - **Atom, bond and group editing**: a table for the asymmetric unit (fractional or Cartesian, selecting a row highlights the atom and its symmetry equivalents in 3D), element replacement (**Replace Element**), a bond editor with distance-based detection, and translation or rotation of one connected molecule.
 - **Move atoms with the cell** is on by default in every space group but P 1: when a lattice constant changes, the fractional coordinates stay and the atoms keep their special positions.
 - **Build tab**: crystal prototypes (sc, fcc, bcc, hcp, diamond, rocksalt, zincblende, CsCl, fluorite, wurtzite, perovskite, rutile, graphene, h-BN), **Find Symmetry** (spglib), primitive/Niggli cells, integer supercell matrices, and `(hkl)` slabs with vacuum along any axis.
-- **Supercell display**: tile na × nb × nc for display, or **Apply Supercell as New Cell** to make the tiled structure the working cell in P 1 (up to 10,000 atoms). More than 10,000 displayed atoms are refused.
+- **Supercell display**: tile na × nb × nc for display, or **Apply as New Cell** to make the tiled structure the working cell in P 1 (up to 10,000 atoms). More than 10,000 displayed atoms are refused.
 - **Formats**: load CIF, POSCAR/CONTCAR and extended XYZ; export CIF (with space group and asymmetric-unit sites), POSCAR, Quantum ESPRESSO cards and extended XYZ.
 - **Project persistence**: saves and restores the cell, asymmetric unit, space group and bonds inside MoleditPy project files (`.pmeprj`).
 - **Undo/redo**: 50 steps in the panel; the host's Ctrl+Z still drives the host's history.

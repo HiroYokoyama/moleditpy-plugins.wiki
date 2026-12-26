@@ -42,7 +42,7 @@ See [Official Plugins](./Official-Plugins) for the full catalogue.
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Step Optimizer](./Plugin-Step-Optimizer) — interactive step-by-step force-field minimization
 - [Plugin: Bond Editor](./Plugin-Bond-Editor) — direct 3D bond manipulation
-- [Plugin: Group Template](./Plugin-Group-Template) — attach functional groups directly to 3D models
+- [Plugin: Group Template](./Plugin-Group-Template) — attach substituent groups in the 2D editor
 
 -----
 

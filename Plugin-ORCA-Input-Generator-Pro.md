@@ -108,7 +108,7 @@ Property and print toggles: NBO, NPA, ChElPG, Hirshfeld/CM5, UCO, UNO, FOD, Pola
 4. Click **Builder...**: pick a Job Type, a Method/Basis, and — if needed — a Solvation/Dispersion model, TD-DFT settings, or Advanced property toggles.
 5. Optionally switch to the **Constraints/Scan** tab, click atoms in the 3D viewer, **Add Constraint**, then check **Scan?** and fill in Start/End/Steps for a relaxed scan.
 6. Close the builder and check the resulting route line in the **Input Preview**.
-7. Insert any extra `%blocks` needed via the Advanced Blocks dropdown, splitting Pre-Coord vs. Post-Coord as required.
+7. Add any extra `%blocks` needed: type them in the **Pre-Coord** / **Post-Coord** tabs of Advanced Blocks, or insert a template from the Keyword Builder's **Blocks** tab.
 8. `Save ORCA Input File...` and hand the `.inp` to ORCA — or **Submit to Cluster...** to send it to a remote queue through Job Manager.
 
 -----

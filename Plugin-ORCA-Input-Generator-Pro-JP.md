@@ -108,7 +108,7 @@ RIJCOSX/RI、積分グリッド、**相対論**の選択（DKH2、ZORA、X2C、D
 4. **Builder...** をクリックし、Job Type、Method/Basis、必要に応じて Solvation/Dispersion モデル、TD-DFT 設定、Advanced のプロパティトグルを選択する。
 5. 必要なら **Constraints/Scan** タブに切り替え、3D ビューアで原子をクリックして **Add Constraint** し、**Scan?** をチェックして Start/End/Steps を入力し緩和スキャンを設定する。
 6. ビルダーを閉じ、**Input Preview** で生成されたルートラインを確認する。
-7. 必要な `%blocks` を Advanced Blocks のドロップダウンから挿入し、必要に応じて Pre-Coord/Post-Coord に振り分ける。
+7. 追加の `%blocks` は、Advanced Blocks の **Pre-Coord** / **Post-Coord** タブに直接入力するか、キーワードビルダーの **Blocks** タブからテンプレートを挿入する。
 8. `Save ORCA Input File...` で保存し、`.inp` を ORCA に渡す。リモートのキューに投げる場合は、Job Manager 経由の **Submit to Cluster...** を使う。
 
 -----

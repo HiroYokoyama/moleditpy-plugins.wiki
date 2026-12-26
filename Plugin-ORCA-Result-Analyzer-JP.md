@@ -14,7 +14,7 @@
 | 対応MoleditPy | `>=5.0.0, <6.0.0` |
 | プラグイン本体のライセンス | LGPL-3.0-or-later |
 | メニュー位置 | `.out` ファイルオープナー（ドラッグ&ドロップまたは `File ▸ Import`）+ `Extensions ▸ ORCA Result Analyzer` |
-| 追加の依存関係 | RDKit, PySide6, matplotlib, Pillow, scipy |
+| 追加の依存関係 | RDKit, PySide6, matplotlib, Pillow |
 
 プラグインの一覧は [Official Plugins](./Official-Plugins-JP) を参照してください。
 

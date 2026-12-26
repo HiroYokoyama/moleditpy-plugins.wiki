@@ -40,6 +40,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
      - **ORCA 出力の総合解析（推奨）**: ORCA の `.out` ファイルを [**`orca_result_analyzer`**](./Plugin-ORCA-Result-Analyzer-JP) で読み込むことで、SCF エネルギー収束、分子軌道エネルギー準位図 (HOMO/LUMO)、赤外 (IR) 振動スペクトル、TD-DFT UV-Vis 吸収スペクトル、NMR 遮蔽テンソルを 1 つの統合ダッシュボードで一括解析できます。
      - **Gaussian 出力の総合解析**: Gaussian の `.log`/`.out` や `.fchk`/`.fch` を [**`gaussian_result_analyzer`**](./Plugin-Gaussian-Result-Analyzer-JP) で読み込むと、SCF の推移、分子軌道の 3D 表示、基準振動アニメーションと GIF 出力付きの IR スペクトル、熱化学、TD-DFT、NMR を解析できます。ORCA の基準振動と IR スペクトルは上記の `orca_result_analyzer` で扱えます。
      - **NICS 芳香属性マップ**: [**`orca_nics_analyzer`**](./Plugin-ORCA-NICS-Analyzer-JP) で 2D 遮蔽等高線マップおよび 3D ICSS 等値面を表示。
+     - **その他の出力**: [**`gamess_result_analyzer`**](./Plugin-GAMESS-Result-Analyzer-JP)、[**`vasp_result_analyzer`**](./Plugin-VASP-Result-Analyzer-JP)、[**`quantum_espresso_result_analyzer`**](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP)、[**`molden_analyzer`**](./Plugin-Molden-Analyzer-JP)。
 
 ---
 

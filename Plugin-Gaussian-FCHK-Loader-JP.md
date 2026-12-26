@@ -6,7 +6,7 @@
 
 | | |
 | :--- | :--- |
-| リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/Gaussian_FCHK_Loader`) |
+| リポジトリ | [`moleditpy-plugins`](https://github.com/HiroYokoyama/moleditpy-plugins) 内に同梱 (`plugins/_old/Gaussian_FCHK_Loader`) |
 | 作者 | HiroYokoyama |
 | 対応OS | Windows, macOS, Linux, WSL |
 | 対応 Python | `>=3.9, <3.15` |

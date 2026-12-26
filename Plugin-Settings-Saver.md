@@ -46,7 +46,7 @@ Opening a project with embedded settings applies them. A new document restores y
 - [Official Plugins](./Official-Plugins) — the full plugin catalogue
 - [Plugin: Metadata Saver](./Plugin-Metadata-Saver) — track project provenance and notes
 - [Plugin: Advanced Rendering](./Plugin-Advanced-Rendering) — PBR lighting and shadow presets
-- [Plugin: Atom Colorizer](./Plugin-Atom-Colorizer) — custom elemental palette overrides
+- [Plugin: Atom Colorizer](./Plugin-Atom-Colorizer) — custom colors for selected atoms
 
 -----
 

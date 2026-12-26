@@ -272,7 +272,7 @@ A desktop notification (on by default) reports jobs that finish, fail or vanish.
 
 ### From an input generator
 
-With this plugin installed, [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro), [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro) and the MOPAC, NWChem, Psi4, PySCF, CP2K, Quantum ESPRESSO and VASP input generators show **Submit to Cluster...** beside Save. It saves the input and opens the submit window with it. The window starts on a host with an **equal path** (local mirror) if you have one. A host you pick yourself stays picked. Other plugins can call `job_manager.submit_file(paths, name="")`.
+With this plugin installed, [ORCA Input Generator Pro](./Plugin-ORCA-Input-Generator-Pro), [Gaussian Input Generator Pro](./Plugin-Gaussian-Input-Generator-Pro), [GAMESS Input Generator Pro](./Plugin-GAMESS-Input-Generator-Pro) and the MOPAC, NWChem, Psi4, PySCF, CP2K, Quantum ESPRESSO, VASP, Molpro and CFOUR input generators show **Submit to Cluster...** beside Save. It saves the input and opens the submit window with it. The window starts on a host with an **equal path** (local mirror) if you have one. A host you pick yourself stays picked. Other plugins can call `job_manager.submit_file(paths, name="")`.
 
 ### From a script (local API)
 

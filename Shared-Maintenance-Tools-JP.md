@@ -5,7 +5,7 @@
 | 対象 | 正本 | バージョン |
 | --- | --- | --- |
 | API チェッカーとレジストリ用ランナー | [moleditpy-plugins/api-checker](https://github.com/HiroYokoyama/moleditpy-plugins/tree/main/api-checker) | エンジン 1.1.3 |
-| Zenodo・通常プラグインの release・periodic materialize | [moleditpy-common-tools](https://github.com/HiroYokoyama/moleditpy-common-tools) | ツール一式 1.0.1 |
+| Zenodo・通常プラグインの release・periodic materialize | [moleditpy-common-tools](https://github.com/HiroYokoyama/moleditpy-common-tools) | ツール一式 1.1.0 |
 
 API チェッカーの正本は既存のプラグインレポに残します。Ruff の lint・format を通してから各レポへコピーします。レジストリ用 `check_api.py` は同じエンジンを呼び、解析ロジックを重複保持しません。エンジンは Python 3.9 に対応します。
 

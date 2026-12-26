@@ -40,7 +40,7 @@
 
 - [Official Plugins (JP)](./Official-Plugins-JP) — プラグイン全カタログ
 - [プラグイン: Molecule Comparator](./Plugin-Molecule-Comparator-JP) — 複数分子の 3D 重ね合わせと RMSD 評価
-- [プラグイン: Camera Position Setter](./Plugin-Camera-Position-Setter-JP) — 主軸や対称面に合わせた視点整列
+- [プラグイン: Camera Position Setter](./Plugin-Camera-Position-Setter-JP) — 軸方向・等角投影ビュー、回転、ズーム、視点の保存
 
 -----
 

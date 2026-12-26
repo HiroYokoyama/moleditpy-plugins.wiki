@@ -5,7 +5,7 @@ This page is for plugin maintainers. Installed plugins do not gain a new runtime
 | Tool | Canonical repository | Version |
 | --- | --- | --- |
 | API checker engine and registry runner | [moleditpy-plugins/api-checker](https://github.com/HiroYokoyama/moleditpy-plugins/tree/main/api-checker) | Engine 1.1.3 |
-| Zenodo, ordinary plugin release and periodic materialization helpers | [moleditpy-common-tools](https://github.com/HiroYokoyama/moleditpy-common-tools) | Bundle 1.0.1 |
+| Zenodo, ordinary plugin release and periodic materialization helpers | [moleditpy-common-tools](https://github.com/HiroYokoyama/moleditpy-common-tools) | Bundle 1.1.0 |
 
 The API checker remains in the plugin collection. Its engine is Ruff checked and formatted before copying. The registry-aware `check_api.py` runner imports that engine rather than carrying another implementation. The engine supports Python 3.9.
 

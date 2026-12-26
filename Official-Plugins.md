@@ -219,8 +219,8 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux and WS
 | [Job Manager](./Plugin-Job-Manager) | Utility | `Extensions ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH cluster submission + `.pmejbs` opener — **[full page](./Plugin-Job-Manager)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | reads NICS out of an ORCA `.out` |
 | [Strain Homodesmotic Reaction Generator](./Plugin-Strain-Homodesmotic-Reaction-Generator) | DFT | Analysis menu | **[full page](./Plugin-Strain-Homodesmotic-Reaction-Generator)** |
-| [Group Template](#group-template) | Editing | Plugin Toolbar (**Groups**) + `Plugin ▸ Group Template...` | 310-substituent palette |
-| [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) | Import | `Plugin ▸ OPSIN Name to Structure...` | offline IUPAC name → structure; requires a JRE — **[full page](./Plugin-OPSIN-Name-to-Structure)** |
+| [Group Template](#group-template) | Editing | Plugin Toolbar (**Groups**) + `Plugin ▸ Editing ▸ Group Template` | 310-substituent palette |
+| [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure) | Import | `Plugin ▸ Import ▸ OPSIN Name to Structure` | offline IUPAC name → structure; requires a JRE — **[full page](./Plugin-OPSIN-Name-to-Structure)** |
 | [ReShiki Importer](./Plugin-ReShiki-Importer) | Import | `.rsk` opener + `Edit ▸ Paste from ReShiki` | ReShiki is a separate app by Ameyanagi — **[full page](./Plugin-ReShiki-Importer)** |
 | [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | native PowerPoint 3D model; clipboard copy Windows-only — **[full page](./Plugin-Paste-3D-to-PowerPoint)** |
 | [glTF Exporter](./Plugin-glTF-Exporter) | File, Visualization | `Export ▸ Export 3D Scene as glTF...` | `.glb` or `.gltf` with the view's camera — **[full page](./Plugin-glTF-Exporter)** |
@@ -232,7 +232,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux and WS
 | [Large System Viewer](./Plugin-Large-System-Viewer) | Visualization, File, MD | **Large System (Fast)** 3D style + `.pdb`/`.gro`/`.xyz`/`.sdf` opener | ribbons, large MD boxes, trajectory playback — **[full page](./Plugin-Large-System-Viewer)** |
 | [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer) | MD, Visualization, File | `MD ▸ Open Trajectory...` + `.xtc`/`.trr`/`.dcd` opener | GROMACS XTC/TRR and DCD playback in the Large System Viewer — **[full page](./Plugin-MD-Trajectory-Viewer)** |
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF, MSD, RMSD/RMSF, Rg, density, energies — **[full page](./Plugin-Trajectory-Analysis)** |
-| [Molden Analyzer](./Plugin-Molden-Analyzer) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` opener + `Extensions ▸ Molden Analyzer` | orbitals, electron density and ESP, normal modes and optimization steps from any Molden writer — **[full page](./Plugin-Molden-Analyzer)** |
+| [Molden Analyzer](./Plugin-Molden-Analyzer) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold`/`.molf` opener + `Extensions ▸ Molden Analyzer` | orbitals, electron density and ESP, normal modes and optimization steps from any Molden writer — **[full page](./Plugin-Molden-Analyzer)** |
 | [Cell Editor](./Plugin-Cell-Editor) | Editing, Utility | `3D Edit ▸ Cell Editor...` | unit cell, space group and symmetry editing; spglib; GPL-3.0-or-later — **[full page](./Plugin-Cell-Editor)** |
 | [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | near-DFT machine-learning potential: energy, forces, optimisation, frequencies; Python 3.11+ |
 | [OrbMol Calculator](./Plugin-OrbMol-Calculator) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | near-DFT machine-learning potential for H to Bi, with any charge and spin; Python 3.12 only |
@@ -268,7 +268,7 @@ Parses ChemDraw's clipboard data format (MDLCT/MDLSK) so structures copied from 
 
 ### Cube File Viewer
 
-Visualizes Gaussian Cube files (orbitals, densities, and other volumetric data). Registers `.cube`/`.cub` as a file opener — no menu entry, just open or drag in a cube file. Dependencies: RDKit, PyVista, NumPy.
+Visualizes Gaussian Cube files (orbitals, densities, and other volumetric data). Registers `.cube`/`.cub` as a file opener — open or drag in a cube file, or choose `Plugin ▸ Cube File Viewer` to pick one. Dependencies: RDKit, PyVista, NumPy.
 
 ### Cube File Viewer Advanced
 
@@ -376,7 +376,7 @@ The bond equivalent of Atom Colorizer — select bonds by index or atom pair in 
 
 ### VDW Radii Overlay
 
-Visualizes Van der Waals radii as a single merged surface overlay using PyVista. Registered as a selectable **3D rendering style**, with no separate menu entry. Dependencies: PyVista, NumPy, PySide6.
+Visualizes Van der Waals radii as a single merged surface overlay using PyVista. Registered as a selectable **3D rendering style**; `Plugin ▸ VDW Radii Overlay` opens its settings. Dependencies: PyVista, NumPy, PySide6.
 
 ### Vector Viewer
 
@@ -443,7 +443,7 @@ Cuts a surface slab out of a bulk crystal and writes it back as a P1 CIF, which 
 
 ### Molden Analyzer
 
-Reads Molden files (`.molden`, `.molden.input`, `.mold`) from ORCA, Psi4, PySCF, Molpro, xtb, Turbomole and others: molecular orbitals as isosurfaces, electron density and electrostatic potential, vibrational modes with IR intensities and animation, and optimization steps with their energy profile. Orbitals are evaluated from the file's basis set and agree with ORCA's own cube files. A Molden file carries no charge or multiplicity, and none is guessed. Shares its orbital engine with the ORCA Result Analyzer. `.molden`/`.molden.input`/`.mold` opener + `Extensions ▸ Molden Analyzer`. **[Full page](./Plugin-Molden-Analyzer)**
+Reads Molden files (`.molden`, `.molden.input`, `.mold`, `.molf`) from ORCA, Psi4, PySCF, Molpro, xtb, Turbomole and others: molecular orbitals as isosurfaces, electron density and electrostatic potential, vibrational modes with IR intensities and animation, and optimization steps with their energy profile. Orbitals are evaluated from the file's basis set and agree with ORCA's own cube files. A Molden file carries no charge or multiplicity, and none is guessed. Shares its orbital engine with the ORCA Result Analyzer. `.molden`/`.molden.input`/`.mold`/`.molf` opener + `Extensions ▸ Molden Analyzer`. **[Full page](./Plugin-Molden-Analyzer)**
 
 ### Cell Editor
 
@@ -579,7 +579,7 @@ Resolves chemical names and identifiers to structures via the PubChem PUG REST A
 
 ### PubChem Structure Identifier
 
-Resolves a chemical name and fetches its molecular properties (Name, Formula, Weight) from PubChem. **Plugin** menu. Dependencies: RDKit, PySide6.
+Identifies the current molecule: its InChIKey is calculated locally and sent to PubChem, which returns the common name, IUPAC name, formula and molecular weight. **Plugin** menu. Dependencies: RDKit, PySide6.
 
 -----
 
@@ -593,7 +593,7 @@ Three variants of the same tool — chat with an LLM about the currently loaded 
 | :--- | :--- | :--- |
 | Chat with Molecule Neo (Gemini) | Google Gemini | `google-genai` |
 | Chat with Molecule Neo (ChatGPT) | OpenAI ChatGPT | `openai` |
-| Chat with Molecule Neo (Local) | Any local OpenAI-compatible server | `openai` (client library only — no cloud calls to OpenAI itself; note the InChIKey used for the PubChem lookup step is still sent to PubChem, not to your local model) |
+| Chat with Molecule Neo (Local) | Any local OpenAI-compatible server | `openai` (client library only — no cloud calls to OpenAI itself; the current InChIKey goes to PubChem only if **Enable PubChem InChIKey resolve** is checked, off by default; the `load_molecule_by_name` tool sends the name to PubChem either way) |
 
 ### MCP Server
 
@@ -665,11 +665,11 @@ Adds a dedicated 2D reaction-drawing toolset directly on the main canvas: reacti
 
 ### Group Template
 
-A searchable palette of 310 substituent abbreviations for the 2D editor — Me, Ph, Boc, Ts, TBS, Bpin, amino-acid side chains, nucleobases and more — placed through MoleditPy's own user-template mode, so you get the editor's live hover preview and its own undo. Unlike the built-in User Templates, which turn the clicked atom into the template's first atom, every entry here carries a `*` attachment point: click an existing atom and the group is **bonded** to it, keeping that atom's element, so clicking a nitrogen and picking `Ph` gives N–Ph. Click empty space instead and the group lands with its `*` still visible. Search folds case, hyphens and subscripts and takes several words, so `tert butyl` finds `tBu` and `cf3` finds `CF₃`; the abbreviation a query names outright comes first. Picking works from the keyboard (Enter arms the best match, arrows walk the grid), and a **Recently used** filter keeps the last 12 groups — kept between sessions only if you tick **Save history**, which is off by default. Thumbnails are drawn with the editor's own atom and bond items, so a tile looks like what lands on the canvas. Ships from its own repository ([`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)). **Groups** on the Plugin Toolbar, or `Plugin ▸ Group Template...`. Dependencies: PySide6, RDKit.
+A searchable palette of 310 substituent abbreviations for the 2D editor — Me, Ph, Boc, Ts, TBS, Bpin, amino-acid side chains, nucleobases and more — placed through MoleditPy's own user-template mode, so you get the editor's live hover preview and its own undo. Unlike the built-in User Templates, which turn the clicked atom into the template's first atom, every entry here carries a `*` attachment point: click an existing atom and the group is **bonded** to it, keeping that atom's element, so clicking a nitrogen and picking `Ph` gives N–Ph. Click empty space instead and the group lands with its `*` still visible. Search folds case, hyphens and subscripts and takes several words, so `tert butyl` finds `tBu` and `cf3` finds `CF₃`; the abbreviation a query names outright comes first. Picking works from the keyboard (Enter arms the best match, arrows walk the grid), and a **Recently used** filter keeps the last 12 groups — kept between sessions only if you tick **Save history**, which is off by default. Thumbnails are drawn with the editor's own atom and bond items, so a tile looks like what lands on the canvas. Ships from its own repository ([`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)). **Groups** on the Plugin Toolbar, or `Plugin ▸ Editing ▸ Group Template`. Dependencies: PySide6, RDKit.
 
 ### OPSIN Name to Structure
 
-Turns systematic IUPAC names into structures on your own computer with [OPSIN](https://github.com/dan2097/opsin), and loads them into the 2D editor — no network call and no database lookup, so it handles names no database has ever indexed. Paste a whole list, one name per line, and the batch is parsed in a single JVM start off the GUI thread. Every name gets a row, successes and failures alike, and a failed row carries **the reason OPSIN itself gave** — `pyridin-2-yl` reports that the name is just a substituent, `acetic` reports `"acid" not found after ic` — which usually names the option to tick. Results sort by any column (the first column is the input line, so there is always a way back to the order you typed), copy as SMILES/InChI/InChIKey across every selected row, and export to CSV. **OPSIN is a Java program: a Java runtime is required and cannot be installed with pip** — the plugin ships no jar of its own (it comes from `py2opsin`), and without Java the window opens with Convert disabled and an explanation rather than failing mid-batch. Ships from its own repository ([`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)). `Plugin ▸ OPSIN Name to Structure...`. Dependency: `py2opsin`, plus a JRE. **[full page](./Plugin-OPSIN-Name-to-Structure)**
+Turns systematic IUPAC names into structures on your own computer with [OPSIN](https://github.com/dan2097/opsin), and loads them into the 2D editor — no network call and no database lookup, so it handles names no database has ever indexed. Paste a whole list, one name per line, and the batch is parsed in a single JVM start off the GUI thread. Every name gets a row, successes and failures alike, and a failed row carries **the reason OPSIN itself gave** — `pyridin-2-yl` reports that the name is just a substituent, `acetic` reports `"acid" not found after ic` — which usually names the option to tick. Results sort by any column (the first column is the input line, so there is always a way back to the order you typed), copy as SMILES/InChI/InChIKey across every selected row, and export to CSV. **OPSIN is a Java program: a Java runtime is required and cannot be installed with pip** — the plugin ships no jar of its own (it comes from `py2opsin`), and without Java the window opens with Convert disabled and an explanation rather than failing mid-batch. Ships from its own repository ([`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)). `Plugin ▸ Import ▸ OPSIN Name to Structure`. Dependency: `py2opsin`, plus a JRE. **[full page](./Plugin-OPSIN-Name-to-Structure)**
 
 ### ReShiki Importer
 
@@ -705,7 +705,7 @@ Predicts HSQC, HMBC, COSY and NOESY correlation peaks from the 3D structure, or 
 
 ### Strain Homodesmotic Reaction Generator
 
-Builds draft homodesmotic or isodesmic reactions from the molecule's bonding environments, balanced by mixed-integer linear programming. Substitute reference molecules, add balance species, mark them required, or exclude them; the reaction type is re-derived from the resulting equation, and an unbalanced draft is reported rather than patched. **Test Equation** grades a typed or pasted reaction. Results export to CSV/HTML/TXT. `Analysis ▸ Strain Homodesmotic Reaction Generator`. Dependencies: NumPy, SciPy. See its [full page](./Plugin-Strain-Homodesmotic-Reaction-Generator) and [repository](https://github.com/HiroYokoyama/moleditpy_strain_homodesmotic_reaction_generator).
+Builds draft homodesmotic or isodesmic reactions from the molecule's bonding environments, balanced by mixed-integer linear programming. Substitute reference molecules, add balance species, mark them required, or exclude them; the reaction type is re-derived from the resulting equation, and an unbalanced draft is reported rather than patched. **Test Equation** grades a typed or pasted reaction. Results export to CSV/HTML/TXT. `Analysis ▸ Homodesmotic Reaction (Strain Homodesmotic Reaction Generator)`. Dependencies: NumPy, SciPy. See its [full page](./Plugin-Strain-Homodesmotic-Reaction-Generator) and [repository](https://github.com/HiroYokoyama/moleditpy_strain_homodesmotic_reaction_generator).
 
 ### Job Manager
 
@@ -731,7 +731,7 @@ An authenticated shared job queue and headless server that [Job Manager](./Plugi
 
 ## Retired plugins
 
-The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry entries with `"visible": false`, kept only so old download links don't break) and are not part of the active catalogue: Animated XYZ Player, Chat with Molecule (pre-Neo), Gaussian Input Generator, Gaussian Input Generator Neo, Hello World, Hello World Folder Plugin, MS Spectrum Simulation (pre-Neo), ORCA Input Generator, ORCA Input Generator Neo, and Version Checker.
+The following plugins are frozen in `moleditpy-plugins/plugins/_old/` (registry entries with `"visible": false`, kept only so old download links don't break) and are not part of the active catalogue: Animated XYZ Player, Chat with Molecule (pre-Neo), Gaussian Input Generator, Gaussian Input Generator Neo, Hello World, Hello World Folder Plugin, MS Spectrum Simulation (pre-Neo), ORCA Input Generator, ORCA Input Generator Neo, Version Checker, and the retired [GAMESS Input Generator](./Plugin-GAMESS-Input-Generator), [Gaussian FCHK Loader](./Plugin-Gaussian-FCHK-Loader), [Gaussian Freq Analyzer](./Plugin-Gaussian-Freq-Analyzer), [Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer) and [ORCA Freq Analyzer](./Plugin-ORCA-Freq-Analyzer).
 
 -----
 

@@ -68,6 +68,7 @@
 - [Mapped Cube Viewer (日本語)](./Plugin-Mapped-Cube-Viewer-JP) — [EN](./Plugin-Mapped-Cube-Viewer)
 - [Metadata Saver (日本語)](./Plugin-Metadata-Saver-JP) — [EN](./Plugin-Metadata-Saver)
 - [Molecule Comparator (日本語)](./Plugin-Molecule-Comparator-JP) — [EN](./Plugin-Molecule-Comparator)
+- [Molibrary Browser (日本語)](./Plugin-Molibrary-Browser-JP) — [EN](./Plugin-Molibrary-Browser)
 - [Molecule Styler (日本語)](./Plugin-Molecule-Styler-JP) — [EN](./Plugin-Molecule-Styler)
 - [NICS Placer (日本語)](./Plugin-NICS-Placer-JP) — [EN](./Plugin-NICS-Placer)
 - [NMR 2D Predictor (nmrshiftdb2) (日本語)](./Plugin-NMR-2D-Predictor-nmrshiftdb2-JP) — [EN](./Plugin-NMR-2D-Predictor-nmrshiftdb2)
@@ -218,8 +219,8 @@
 | [Job Manager](./Plugin-Job-Manager-JP) | Utility | `Extensions ▸ Job Manager ▸ Job Monitor` / `Submit Job...` | SSH でのクラスタ投入 + `.pmejbs` オープナー — **[詳細ページ](./Plugin-Job-Manager-JP)** |
 | [ORCA NICS Analyzer](#orca-nics-analyzer) | Analysis, Visualization | `Extensions ▸ ORCA NICS Analyzer...` | ORCA の `.out` から NICS を読み取り |
 | [Strain Homodesmotic Reaction Generator](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP) | DFT | Analysis メニュー | **[詳細ページ](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP)** |
-| [Group Template](#group-template) | Editing | プラグインツールバー（**Groups**）＋ `Plugin ▸ Group Template...` | 310種の置換基パレット |
-| [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP) | Import | `Plugin ▸ OPSIN Name to Structure...` | オフラインの IUPAC 名 → 構造変換。JRE が必要 — **[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)** |
+| [Group Template](#group-template) | Editing | プラグインツールバー（**Groups**）＋ `Plugin ▸ Editing ▸ Group Template` | 310種の置換基パレット |
+| [OPSIN Name to Structure](./Plugin-OPSIN-Name-to-Structure-JP) | Import | `Plugin ▸ Import ▸ OPSIN Name to Structure` | オフラインの IUPAC 名 → 構造変換。JRE が必要 — **[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)** |
 | [ReShiki Importer](./Plugin-ReShiki-Importer-JP) | Import | `.rsk` オープナー + `Edit ▸ Paste from ReShiki` | ReShiki は Ameyanagi 氏による別アプリ — **[専用ページ](./Plugin-ReShiki-Importer-JP)** |
 | [Paste 3D to PowerPoint](./Plugin-Paste-3D-to-PowerPoint-JP) | File, Visualization | `Export ▸ Copy 3D to PowerPoint` + `Settings ▸ Paste 3D to PowerPoint...` | PowerPoint の 3D モデルとして貼り付け。クリップボードへのコピーは Windows のみ — **[専用ページ](./Plugin-Paste-3D-to-PowerPoint-JP)** |
 | [glTF Exporter](./Plugin-glTF-Exporter-JP) | File, Visualization | `Export ▸ Export 3D Scene as glTF...` | 画面のカメラ付きで `.glb` または `.gltf` — **[専用ページ](./Plugin-glTF-Exporter-JP)** |
@@ -231,7 +232,7 @@
 | [Large System Viewer](./Plugin-Large-System-Viewer-JP) | Visualization, File, MD | **Large System (Fast)** 3D スタイル + `.pdb`/`.gro`/`.xyz`/`.sdf` オープナー | リボン表示、大きな MD の箱、軌跡の再生 — **[詳細ページ](./Plugin-Large-System-Viewer-JP)** |
 | [MD Trajectory Viewer](./Plugin-MD-Trajectory-Viewer-JP) | MD, Visualization, File | `MD ▸ Open Trajectory...` + `.xtc`/`.trr`/`.dcd` オープナー | GROMACS の XTC/TRR と DCD を Large System Viewer で再生 — **[詳細ページ](./Plugin-MD-Trajectory-Viewer-JP)** |
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis-JP) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF、MSD、RMSD/RMSF、回転半径、密度、エネルギー — **[詳細ページ](./Plugin-Trajectory-Analysis-JP)** |
-| [Molden Analyzer](./Plugin-Molden-Analyzer-JP) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold` オープナー + `Extensions ▸ Molden Analyzer` | どのプログラムの Molden ファイルでも軌道・電子密度と ESP・基準振動・最適化を表示 — **[詳細ページ](./Plugin-Molden-Analyzer-JP)** |
+| [Molden Analyzer](./Plugin-Molden-Analyzer-JP) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold`/`.molf` オープナー + `Extensions ▸ Molden Analyzer` | どのプログラムの Molden ファイルでも軌道・電子密度と ESP・基準振動・最適化を表示 — **[詳細ページ](./Plugin-Molden-Analyzer-JP)** |
 | [Cell Editor](./Plugin-Cell-Editor-JP) | Editing, Utility | `3D Edit ▸ Cell Editor...` | 単位胞・空間群・対称性の編集。spglib、GPL-3.0-or-later — **[詳細ページ](./Plugin-Cell-Editor-JP)** |
 | [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator-JP) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | 機械学習ポテンシャルによる DFT に近い精度のエネルギー・力・最適化・振動数。Python 3.11 以上 |
 | [OrbMol Calculator](./Plugin-OrbMol-Calculator-JP) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | H から Bi まで、任意の電荷・スピンに使える機械学習ポテンシャル。Python 3.12 のみ |
@@ -267,7 +268,7 @@ ChemDraw のクリップボードデータ形式（MDLCT/MDLSK）を解析し、
 
 ### Cube File Viewer
 
-Gaussian Cube ファイル（軌道、密度、その他の体積データ）を可視化します。`.cube`/`.cub` をファイルオープナーとして登録します — メニュー項目はなく、cube ファイルを開くかドラッグするだけです。依存関係：RDKit、PyVista、NumPy。
+Gaussian Cube ファイル（軌道、密度、その他の体積データ）を可視化します。`.cube`/`.cub` をファイルオープナーとして登録します — cube ファイルを開くかドラッグするか、`Plugin ▸ Cube File Viewer` でファイルを選びます。依存関係：RDKit、PyVista、NumPy。
 
 ### Cube File Viewer Advanced
 
@@ -375,7 +376,7 @@ Atom Colorizer の結合版です — 3Dビューアでインデックスや原�
 
 ### VDW Radii Overlay
 
-ファンデルワールス半径を、原子ごとの球ではなく PyVista を使って1つの結合されたサーフェスとして可視化します。選択可能な **3D レンダリングスタイル** として登録され、独自のメニュー項目はありません。依存関係：PyVista、NumPy、PySide6。
+ファンデルワールス半径を、原子ごとの球ではなく PyVista を使って1つの結合されたサーフェスとして可視化します。選択可能な **3D レンダリングスタイル** として登録されます。設定は `Plugin ▸ VDW Radii Overlay` で開きます。依存関係：PyVista、NumPy、PySide6。
 
 ### Vector Viewer
 
@@ -442,7 +443,7 @@ POSCAR/INCAR/KPOINTS を出力します。タスクプリセット（一点計�
 
 ### Molden Analyzer
 
-ORCA、Psi4、PySCF、Molpro、xtb、Turbomole などが書く Molden ファイル（`.molden`、`.molden.input`、`.mold`）を読みます。分子軌道の等値面、電子密度と静電ポテンシャル、IR 強度付きの基準振動とアニメーション、エネルギー変化付きの最適化ステップを表示します。軌道はファイルの基底関数から計算し、ORCA 自身のキューブファイルと一致します。Molden ファイルには電荷も多重度もなく、推測もしません。ORCA Result Analyzer と軌道計算エンジンを共有しています。メニュー：`.molden`/`.molden.input`/`.mold` オープナー + `Extensions ▸ Molden Analyzer`。**[詳細ページ](./Plugin-Molden-Analyzer-JP)**
+ORCA、Psi4、PySCF、Molpro、xtb、Turbomole などが書く Molden ファイル（`.molden`、`.molden.input`、`.mold`、`.molf`）を読みます。分子軌道の等値面、電子密度と静電ポテンシャル、IR 強度付きの基準振動とアニメーション、エネルギー変化付きの最適化ステップを表示します。軌道はファイルの基底関数から計算し、ORCA 自身のキューブファイルと一致します。Molden ファイルには電荷も多重度もなく、推測もしません。ORCA Result Analyzer と軌道計算エンジンを共有しています。メニュー：`.molden`/`.molden.input`/`.mold`/`.molf` オープナー + `Extensions ▸ Molden Analyzer`。**[詳細ページ](./Plugin-Molden-Analyzer-JP)**
 
 ### Cell Editor
 
@@ -578,7 +579,7 @@ PubChem PUG REST API 経由で、化学物質名や識別子を構造に解決�
 
 ### PubChem Structure Identifier
 
-化学物質名を解決し、PubChem から分子特性（名称、分子式、分子量）を取得します。**Plugin** メニュー。依存関係：RDKit、PySide6。
+現在の分子を同定します。InChIKey を手元で計算して PubChem に送り、一般名、IUPAC 名、分子式、分子量を取得します。**Plugin** メニュー。依存関係：RDKit、PySide6。
 
 -----
 
@@ -592,7 +593,7 @@ PubChem PUG REST API 経由で、化学物質名や識別子を構造に解決�
 | :--- | :--- | :--- |
 | Chat with Molecule Neo (Gemini) | Google Gemini | `google-genai` |
 | Chat with Molecule Neo (ChatGPT) | OpenAI ChatGPT | `openai` |
-| Chat with Molecule Neo (Local) | 任意のローカル OpenAI 互換サーバー | `openai`（クライアントライブラリのみ — OpenAI 自体へのクラウド呼び出しはありません。ただし PubChem 検索ステップで使う InChIKey は、ローカルモデルではなく PubChem へ送信される点に注意） |
+| Chat with Molecule Neo (Local) | 任意のローカル OpenAI 互換サーバー | `openai`（クライアントライブラリのみ — OpenAI 自体へのクラウド呼び出しはありません。現在の分子の InChIKey は、**Enable PubChem InChIKey resolve** にチェックした場合（既定はオフ）だけ PubChem に送られます。`load_molecule_by_name` ツールはどちらの場合も名前を PubChem に送ります） |
 
 ### MCP Server
 
@@ -664,11 +665,11 @@ Custom CPK の **Size %** は 10〜300% に設定できます。3D の空白を�
 
 ### Group Template
 
-2Dエディタ向けに、310種の置換基略号（Me、Ph、Boc、Ts、TBS、Bpin、アミノ酸側鎖、核酸塩基など）を検索可能なパレットとして提供します。配置は MoleditPy 自身のユーザーテンプレートモードを通して行われるため、ホバープレビューも Undo もエディタ本来のものがそのまま働きます。組み込みの User Templates が「クリックした原子をテンプレートの先頭原子で置き換える」のに対し、本プラグインの各エントリは `*` の結合点を持ち、既存の原子をクリックするとその原子の元素を保ったまま**結合**されます（窒素をクリックして `Ph` を選べば N–Ph になります）。空白をクリックした場合は `*` を残したまま配置されます。検索は大文字小文字・ハイフン・下付き文字を無視し、複数語も扱えるので `tert butyl` で `tBu`、`cf3` で `CF₃` が見つかり、クエリと完全一致する略号が先頭に来ます。キーボード操作にも対応し（Enter で最有力候補を選択、矢印キーでグリッドを移動）、**Recently used** フィルタが直近12件を保持します。この履歴をセッションをまたいで保存するのは **Save history** にチェックを入れたときだけで、既定ではオフです。サムネイルはエディタ自身の原子/結合アイテムで描画されるため、タイルの見た目がそのまま配置結果になります。独自リポジトリ（[`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)）から配布されます。プラグインツールバーの **Groups** ボタン、または `Plugin ▸ Group Template...`。依存関係：PySide6、RDKit。
+2Dエディタ向けに、310種の置換基略号（Me、Ph、Boc、Ts、TBS、Bpin、アミノ酸側鎖、核酸塩基など）を検索可能なパレットとして提供します。配置は MoleditPy 自身のユーザーテンプレートモードを通して行われるため、ホバープレビューも Undo もエディタ本来のものがそのまま働きます。組み込みの User Templates が「クリックした原子をテンプレートの先頭原子で置き換える」のに対し、本プラグインの各エントリは `*` の結合点を持ち、既存の原子をクリックするとその原子の元素を保ったまま**結合**されます（窒素をクリックして `Ph` を選べば N–Ph になります）。空白をクリックした場合は `*` を残したまま配置されます。検索は大文字小文字・ハイフン・下付き文字を無視し、複数語も扱えるので `tert butyl` で `tBu`、`cf3` で `CF₃` が見つかり、クエリと完全一致する略号が先頭に来ます。キーボード操作にも対応し（Enter で最有力候補を選択、矢印キーでグリッドを移動）、**Recently used** フィルタが直近12件を保持します。この履歴をセッションをまたいで保存するのは **Save history** にチェックを入れたときだけで、既定ではオフです。サムネイルはエディタ自身の原子/結合アイテムで描画されるため、タイルの見た目がそのまま配置結果になります。独自リポジトリ（[`moleditpy_group_template`](https://github.com/HiroYokoyama/moleditpy_group_template)）から配布されます。プラグインツールバーの **Groups** ボタン、または `Plugin ▸ Editing ▸ Group Template`。依存関係：PySide6、RDKit。
 
 ### OPSIN Name to Structure
 
-[OPSIN](https://github.com/dan2097/opsin) を用いて、IUPAC 系統名をお使いのコンピュータ上で構造に変換し、2Dエディタに読み込みます。ネットワーク通信もデータベース検索も行わないため、どのデータベースにも収録されていない名前でも扱えます。1行に1つずつ名前をペーストすれば、バッチ全体が JVM の1回の起動で、GUI スレッドの外で解析されます。成功・失敗を問わずすべての名前が1行として表示され、失敗した行には **OPSIN 自身が示した理由**が入ります（`pyridin-2-yl` なら「置換基のみの名前である」、`acetic` なら `"acid" not found after ic`）。多くの場合、有効にすべきオプションがそのまま分かります。結果は任意の列で並び替えでき（先頭列は入力行番号なので、いつでも入力順に戻せます）、選択したすべての行の SMILES / InChI / InChIKey をコピーでき、CSV にエクスポートできます。**OPSIN は Java プログラムであり、Java ランタイムが必須で、pip ではインストールできません** — プラグイン自体は jar を同梱せず（`py2opsin` から取得します）、Java が無い場合はバッチ途中で失敗する代わりに、Convert を無効化して説明を表示します。独自リポジトリ（[`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)）から配布されます。`Plugin ▸ OPSIN Name to Structure...`。依存関係：`py2opsin` と JRE。**[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)**
+[OPSIN](https://github.com/dan2097/opsin) を用いて、IUPAC 系統名をお使いのコンピュータ上で構造に変換し、2Dエディタに読み込みます。ネットワーク通信もデータベース検索も行わないため、どのデータベースにも収録されていない名前でも扱えます。1行に1つずつ名前をペーストすれば、バッチ全体が JVM の1回の起動で、GUI スレッドの外で解析されます。成功・失敗を問わずすべての名前が1行として表示され、失敗した行には **OPSIN 自身が示した理由**が入ります（`pyridin-2-yl` なら「置換基のみの名前である」、`acetic` なら `"acid" not found after ic`）。多くの場合、有効にすべきオプションがそのまま分かります。結果は任意の列で並び替えでき（先頭列は入力行番号なので、いつでも入力順に戻せます）、選択したすべての行の SMILES / InChI / InChIKey をコピーでき、CSV にエクスポートできます。**OPSIN は Java プログラムであり、Java ランタイムが必須で、pip ではインストールできません** — プラグイン自体は jar を同梱せず（`py2opsin` から取得します）、Java が無い場合はバッチ途中で失敗する代わりに、Convert を無効化して説明を表示します。独自リポジトリ（[`moleditpy_opsin_name_to_structure`](https://github.com/HiroYokoyama/moleditpy_opsin_name_to_structure)）から配布されます。`Plugin ▸ Import ▸ OPSIN Name to Structure`。依存関係：`py2opsin` と JRE。**[専用ページ](./Plugin-OPSIN-Name-to-Structure-JP)**
 
 ### ReShiki Importer
 
@@ -704,7 +705,7 @@ HSQC・HMBC・COSY・NOESY の相関ピークを 3D 構造または配座アン�
 
 ### Strain Homodesmotic Reaction Generator
 
-分子の結合環境から、ホモデスモティック／アイソデスミック反応の下書きを混合整数線形計画法で作ります。参照分子の置き換え、釣り合い用の化学種の追加・必須指定・除外ができ、反応の種類は結果の式から求め直し、釣り合わない下書きは取り繕わずに報告します。**Test Equation** で入力した反応式を判定できます。結果は CSV/HTML/TXT に出力できます。`Analysis ▸ Strain Homodesmotic Reaction Generator`。依存関係：NumPy、SciPy。**[詳細ページ](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP)**
+分子の結合環境から、ホモデスモティック／アイソデスミック反応の下書きを混合整数線形計画法で作ります。参照分子の置き換え、釣り合い用の化学種の追加・必須指定・除外ができ、反応の種類は結果の式から求め直し、釣り合わない下書きは取り繕わずに報告します。**Test Equation** で入力した反応式を判定できます。結果は CSV/HTML/TXT に出力できます。`Analysis ▸ Homodesmotic Reaction (Strain Homodesmotic Reaction Generator)`。依存関係：NumPy、SciPy。**[詳細ページ](./Plugin-Strain-Homodesmotic-Reaction-Generator-JP)**
 
 ### Job Manager
 
@@ -730,7 +731,7 @@ Markdown のノートをプロジェクトファイルの中に保存します�
 
 ## 廃止されたプラグイン
 
-以下のプラグインは `moleditpy-plugins/plugins/_old/` に凍結されており（レジストリエントリは `"visible": false` で、古いダウンロードリンクが壊れないようにするためだけに保持されています）、現行のカタログには含まれません：Animated XYZ Player、Chat with Molecule（Neo 以前）、Gaussian Input Generator、Gaussian Input Generator Neo、Hello World、Hello World Folder Plugin、MS Spectrum Simulation（Neo 以前）、ORCA Input Generator、ORCA Input Generator Neo、Version Checker。
+以下のプラグインは `moleditpy-plugins/plugins/_old/` に凍結されており（レジストリエントリは `"visible": false` で、古いダウンロードリンクが壊れないようにするためだけに保持されています）、現行のカタログには含まれません：Animated XYZ Player、Chat with Molecule（Neo 以前）、Gaussian Input Generator、Gaussian Input Generator Neo、Hello World、Hello World Folder Plugin、MS Spectrum Simulation（Neo 以前）、ORCA Input Generator、ORCA Input Generator Neo、Version Checker、および廃止済みの [GAMESS Input Generator](./Plugin-GAMESS-Input-Generator-JP)、[Gaussian FCHK Loader](./Plugin-Gaussian-FCHK-Loader-JP)、[Gaussian Freq Analyzer](./Plugin-Gaussian-Freq-Analyzer-JP)、[Gaussian MO Analyzer](./Plugin-Gaussian-MO-Analyzer-JP)、[ORCA Freq Analyzer](./Plugin-ORCA-Freq-Analyzer-JP)。
 
 -----
 
