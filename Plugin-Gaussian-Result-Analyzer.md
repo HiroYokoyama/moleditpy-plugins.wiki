@@ -59,7 +59,7 @@ Some buttons open a second window with Shift+click, and show its name while Shif
 
 **Vibronic Spectrum (FC / HT)** draws the spectrum of `Freq=FC`, `HT` or `FCHT`, with its parts by number of excited modes and the assigned bands.
 
-**NMR** draws simulated spectra from the shieldings and J couplings. **Simulate Coupling** draws the multiplets in first order; **Second Order** calculates them from the spin Hamiltonian, with the roof effect. Merge equivalent atoms first. Above 100 coupled pairs of peaks the second order waits for **Calculate**. Its latest spectrum is kept as `<name>-nmr_second_order.npz` beside the output and comes back when the window is opened again. Ghost centers (Bq, for example NICS points) are left out of the spectrum and the formula.
+**NMR** draws simulated spectra from the shieldings and J couplings. **Simulate Coupling** draws the multiplets in first order; **Second Order** calculates them from the spin Hamiltonian, with the roof effect. **Auto Merge** merges and saves all atoms that are equivalent by symmetry or fast rotation; diastereotopic hydrogens and the two methyl groups of an amide stay apart. One merged peak has one set of couplings: unmerge the hydrogens of a substituted benzene ring to see their own splitting. Above 100 coupled pairs of peaks the second order waits for **Calculate**. Its latest spectrum is kept as `<name>-nmr_second_order.npz` beside the output and comes back when the window is opened again. Ghost centers (Bq, for example NICS points) are left out of the spectrum and the formula.
 
 **EPR** lists the g tensor and the isotropic and anisotropic hyperfine couplings.
 
@@ -136,4 +136,4 @@ For a file with several Link1 steps, the values are read across the whole file. 
 
 -----
 
-*This page documents **Gaussian Result Analyzer v2.7.0**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **Gaussian Result Analyzer v2.8.0**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

@@ -57,7 +57,7 @@
 
 **TD-DFT** は、励起状態を多重度付きで一覧にし、吸収スペクトルを描きます。GAMESS の振動子強度は length gauge だけなので、velocity gauge と CD はありません。
 
-**NMR** は、GIAO 遮蔽定数からスティックスペクトルを描きます。ゴースト中心（NICS の計算点など）は、スペクトルと組成式から除きます。GAMESS は J 結合を出力しないため、ピークは多重線になりません。
+**NMR** は、GIAO 遮蔽定数からスティックスペクトルを描きます。ゴースト中心（NICS の計算点など）は、スペクトルと組成式から除きます。**Auto Merge** は、対称性や速い回転で等価になる原子をまとめて統合し、そのまま保存します。ジアステレオトピックな水素や、アミドの 2 つのメチル基は統合しません。GAMESS は J 結合を出力しないため、ピークは多重線になりません。
 
 **Spin-Orbit Coupling** は、CI 状態間の結合定数と、混合後の状態を一覧にします。
 
@@ -118,4 +118,4 @@ moleditpy -r gamess_result_analyzer xyz job.log --all -o path.xyz # 全ステッ
 
 -----
 
-*このページは **GAMESS Result Analyzer v2.6.1** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **GAMESS Result Analyzer v2.7.0** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

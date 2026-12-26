@@ -85,7 +85,7 @@ ORCA の `.out` ファイル、またはそれが入ったフォルダーを Mol
 **NMR** は、参照値（組み込みのもの、または自分で追加したもの）に対するスティックスペクトルを核種ごとに描きます。
 
 - ピークを選ぶと 3D の原子が、原子を選ぶとピークが強調されます。
-- 等価な原子は手動でマージでき、**Save Merges** で保存します。
+- **Auto Merge** は、対称性や速い回転で等価になる原子をまとめて統合し、そのまま保存します。ジアステレオトピックな水素や、アミドの 2 つのメチル基は統合しません。手動でも統合でき、その場合は **Save Merges** で保存します。統合したピークの結合定数は 1 組になります。置換ベンゼンの水素の分裂を見るときは、統合を解いてください。
 - **Simulate Coupling** は J カップリングの多重線を一次で描きます。既定ではオフです。
 - **Second Order** はスピンハミルトニアンから計算し、近いピークどうしのルーフ効果や余分な線も再現します。等価な原子は先に統合してください。結合したピークの組が 100 を超えると **Calculate** を押すまで計算しません。計算は途中でキャンセルできます。最新の結果は出力の隣に `<名前>-nmr_second_order.npz` として残り、次に開いたときに復元されます。
 - ゴースト原子（NICS の計算点）は水素として数えません。[ORCA NICS Analyzer](https://github.com/HiroYokoyama/moleditpy_orca_nics_analyzer) を入れていれば、`Analysis ▸ NICS Analysis...` で開いているファイルをそのまま渡せます。
@@ -148,4 +148,4 @@ moleditpy -r orca_result_analyzer xyz job.out --all -o traj.xyz # 全ステッ�
 
 -----
 
-*このページは **ORCA Result Analyzer v6.7.0** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **ORCA Result Analyzer v6.8.0** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*

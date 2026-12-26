@@ -57,7 +57,7 @@ Some buttons open a second window with Shift+click, and show its name while Shif
 
 **TD-DFT** lists the excited states with their multiplicity and draws the absorption spectrum. GAMESS reports length-gauge oscillator strengths only, so there is no velocity gauge and no CD.
 
-**NMR** draws a stick spectrum from the GIAO shieldings. Ghost centers (for example NICS points) are left out of the spectrum and the formula. GAMESS prints no J couplings, so the peaks have no multiplets.
+**NMR** draws a stick spectrum from the GIAO shieldings. Ghost centers (for example NICS points) are left out of the spectrum and the formula. **Auto Merge** merges and saves all atoms that are equivalent by symmetry or fast rotation; diastereotopic hydrogens and the two methyl groups of an amide stay apart. GAMESS prints no J couplings, so the peaks have no multiplets.
 
 **Spin-Orbit Coupling** lists the coupling constants between CI roots and the spin-mixed states.
 
@@ -118,4 +118,4 @@ No editor and no Qt window is opened (MoleditPy 5.3.0 or later; `python -m games
 
 -----
 
-*This page documents **GAMESS Result Analyzer v2.6.1**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*
+*This page documents **GAMESS Result Analyzer v2.7.0**, and was last updated on 2026-12-26. See [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) for the current version.*

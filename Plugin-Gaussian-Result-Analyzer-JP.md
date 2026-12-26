@@ -59,7 +59,7 @@ Gaussian は Gaussian, Inc. の登録商標です。このプラグインは独�
 
 **Vibronic Spectrum (FC / HT)** は、`Freq=FC`、`HT`、`FCHT` のスペクトルを、励起モード数ごとの成分と帰属したバンドとともに描きます。
 
-**NMR** は、遮蔽定数と J 結合から計算したスペクトルを描きます。**Simulate Coupling** は多重線を一次で描き、**Second Order** はスピンハミルトニアンから計算してルーフ効果も再現します。等価な原子は先に統合してください。結合したピークの組が 100 を超えると **Calculate** を押すまで計算しません。最新の結果は出力の隣に `<名前>-nmr_second_order.npz` として残り、次に開いたときに復元されます。ゴースト中心（Bq、NICS の計算点など）は、スペクトルと組成式から除きます。
+**NMR** は、遮蔽定数と J 結合から計算したスペクトルを描きます。**Simulate Coupling** は多重線を一次で描き、**Second Order** はスピンハミルトニアンから計算してルーフ効果も再現します。**Auto Merge** は、対称性や速い回転で等価になる原子をまとめて統合し、そのまま保存します。ジアステレオトピックな水素や、アミドの 2 つのメチル基は統合しません。統合したピークの結合定数は 1 組になります。置換ベンゼンの水素の分裂を見るときは、統合を解いてください。結合したピークの組が 100 を超えると **Calculate** を押すまで計算しません。最新の結果は出力の隣に `<名前>-nmr_second_order.npz` として残り、次に開いたときに復元されます。ゴースト中心（Bq、NICS の計算点など）は、スペクトルと組成式から除きます。
 
 **EPR** は、g テンソルと、等方的・異方的な超微細結合を一覧にします。
 
@@ -136,4 +136,4 @@ Link1 で複数のステップがあるファイルでは、値をファイル�
 
 -----
 
-*このページは **Gaussian Result Analyzer v2.7.0** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **Gaussian Result Analyzer v2.8.0** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
