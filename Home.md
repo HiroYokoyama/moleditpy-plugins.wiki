@@ -114,6 +114,7 @@ in the main application wiki. This wiki covers what the individual plugins do.
   * [PySCF Input Generator](./Plugin-PySCF-Input-Generator) — [JP](./Plugin-PySCF-Input-Generator-JP)
   * [Python Console](./Plugin-Python-Console) — [JP](./Plugin-Python-Console-JP)
   * [Q-Chem Input Generator](./Plugin-Q-Chem-Input-Generator) — [JP](./Plugin-Q-Chem-Input-Generator-JP)
+  * [QTAIM Analyzer](./Plugin-QTAIM-Analyzer) — [JP](./Plugin-QTAIM-Analyzer-JP)
   * [Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator) — [JP](./Plugin-Quantum-ESPRESSO-Input-Generator-JP)
   * [Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer) — [JP](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP)
   * [Reaction Energy Diagram](./Plugin-Reaction-Energy-Diagram) — [JP](./Plugin-Reaction-Energy-Diagram-JP)

@@ -101,6 +101,7 @@ Individual plugins have dedicated documentation pages, linked below and througho
 - [PySCF Input Generator](./Plugin-PySCF-Input-Generator) — [JP](./Plugin-PySCF-Input-Generator-JP)
 - [Python Console](./Plugin-Python-Console) — [JP](./Plugin-Python-Console-JP)
 - [Q-Chem Input Generator](./Plugin-Q-Chem-Input-Generator) — [JP](./Plugin-Q-Chem-Input-Generator-JP)
+- [QTAIM Analyzer](./Plugin-QTAIM-Analyzer) — [JP](./Plugin-QTAIM-Analyzer-JP)
 - [Quantum ESPRESSO Input Generator](./Plugin-Quantum-ESPRESSO-Input-Generator) — [JP](./Plugin-Quantum-ESPRESSO-Input-Generator-JP)
 - [Quantum ESPRESSO Result Analyzer](./Plugin-Quantum-ESPRESSO-Result-Analyzer) — [JP](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP)
 - [Reaction Energy Diagram](./Plugin-Reaction-Energy-Diagram) — [JP](./Plugin-Reaction-Energy-Diagram-JP)
@@ -127,7 +128,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux and WS
 
 -----
 
-## Summary table (120 plugins)
+## Summary table (121 plugins)
 
 | Plugin | Category | Menu location | Notes |
 | :--- | :--- | :--- | :--- |
@@ -235,6 +236,7 @@ Unless noted otherwise, every plugin below supports Windows, macOS, Linux and WS
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF, MSD, RMSD/RMSF, Rg, density, energies — **[full page](./Plugin-Trajectory-Analysis)** |
 | [Molden Analyzer](./Plugin-Molden-Analyzer) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold`/`.molf` opener + `Extensions ▸ Molden Analyzer` | orbitals, electron density and ESP, normal modes and optimization steps from any Molden writer — **[full page](./Plugin-Molden-Analyzer)** |
 | [Multiwfn Console](./Plugin-Multiwfn-Console) | Analysis | `Analysis ▸ Multiwfn Console...` | runs your installed Multiwfn: searchable menu tree, console, recipes, outputs opened in MoleditPy — **[full page](./Plugin-Multiwfn-Console)** |
+| [QTAIM Analyzer](./Plugin-QTAIM-Analyzer) | Analysis, DFT | `Extensions ▸ QTAIM Analyzer...` | critical points, bond paths, 2D maps and atomic charges from `.wfn`/`.wfx` — **[full page](./Plugin-QTAIM-Analyzer)** |
 | [Cell Editor](./Plugin-Cell-Editor) | Editing, Utility | `3D Edit ▸ Cell Editor...` | unit cell, space group and symmetry editing; spglib; GPL-3.0-or-later — **[full page](./Plugin-Cell-Editor)** |
 | [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | near-DFT machine-learning potential: energy, forces, optimisation, frequencies; Python 3.11+ |
 | [OrbMol Calculator](./Plugin-OrbMol-Calculator) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | near-DFT machine-learning potential for H to Bi, with any charge and spin; Python 3.12 only |
@@ -450,6 +452,10 @@ Reads Molden files (`.molden`, `.molden.input`, `.mold`, `.molf`) from ORCA, Psi
 ### Multiwfn Console
 
 Drives the Multiwfn installed on your computer (not included). Its menus are read from the program itself and shown as a searchable tree, so they follow the installed version. A console runs the chosen function, recipes repeat the steps on other files, and output files such as cubes open in MoleditPy. Each run keeps a log and lists the papers Multiwfn asks you to cite. A crash of Multiwfn does not affect MoleditPy. Python `>=3.10`. `Analysis ▸ Multiwfn Console...`. **[Full page](./Plugin-Multiwfn-Console)**
+
+### QTAIM Analyzer
+
+Topology of the electron density (QTAIM, atoms in molecules) from a `.wfn` or `.wfx` file of ORCA or Gaussian, with no external program. Finds the bond, ring and cage critical points, lists ρ, ∇²ρ, ellipticity and energy densities, and draws the points and bond paths in the main 3D view. 2D maps of ρ and ∇²ρ on any plane, and atomic charges, localization and delocalization indices from the atomic basins. Results are kept in the project file. Menu: `Extensions ▸ QTAIM Analyzer...`. **[Full page](./Plugin-QTAIM-Analyzer)**
 
 ### Cell Editor
 

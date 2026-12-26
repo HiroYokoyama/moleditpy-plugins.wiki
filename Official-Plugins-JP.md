@@ -101,6 +101,7 @@
 - [PySCF Input Generator (日本語)](./Plugin-PySCF-Input-Generator-JP) — [EN](./Plugin-PySCF-Input-Generator)
 - [Python Console (日本語)](./Plugin-Python-Console-JP) — [EN](./Plugin-Python-Console)
 - [Q-Chem Input Generator (日本語)](./Plugin-Q-Chem-Input-Generator-JP) — [EN](./Plugin-Q-Chem-Input-Generator)
+- [QTAIM Analyzer (日本語)](./Plugin-QTAIM-Analyzer-JP) — [EN](./Plugin-QTAIM-Analyzer)
 - [Quantum ESPRESSO Input Generator (日本語)](./Plugin-Quantum-ESPRESSO-Input-Generator-JP) — [EN](./Plugin-Quantum-ESPRESSO-Input-Generator)
 - [Quantum ESPRESSO Result Analyzer (日本語)](./Plugin-Quantum-ESPRESSO-Result-Analyzer-JP) — [EN](./Plugin-Quantum-ESPRESSO-Result-Analyzer)
 - [Reaction Energy Diagram (日本語)](./Plugin-Reaction-Energy-Diagram-JP) — [EN](./Plugin-Reaction-Energy-Diagram)
@@ -127,7 +128,7 @@
 
 -----
 
-## 一覧表（120件）
+## 一覧表（121件）
 
 | プラグイン | カテゴリ | メニューの場所 | 備考 |
 | :--- | :--- | :--- | :--- |
@@ -235,6 +236,7 @@
 | [Trajectory Analysis](./Plugin-Trajectory-Analysis-JP) | Analysis, MD | `Analysis ▸ Trajectory Analysis...` | RDF、MSD、RMSD/RMSF、回転半径、密度、エネルギー — **[詳細ページ](./Plugin-Trajectory-Analysis-JP)** |
 | [Molden Analyzer](./Plugin-Molden-Analyzer-JP) | Analysis, DFT, File | `.molden`/`.molden.input`/`.mold`/`.molf` オープナー + `Extensions ▸ Molden Analyzer` | どのプログラムの Molden ファイルでも軌道・電子密度と ESP・基準振動・最適化を表示 — **[詳細ページ](./Plugin-Molden-Analyzer-JP)** |
 | [Multiwfn Console](./Plugin-Multiwfn-Console-JP) | Analysis | `Analysis ▸ Multiwfn Console...` | インストール済みの Multiwfn を操作：検索できるメニューツリー、コンソール、レシピ、出力を MoleditPy で表示 — **[詳細ページ](./Plugin-Multiwfn-Console-JP)** |
+| [QTAIM Analyzer](./Plugin-QTAIM-Analyzer-JP) | Analysis, DFT | `Extensions ▸ QTAIM Analyzer...` | `.wfn`/`.wfx` から臨界点、ボンドパス、2D マップ、原子電荷 — **[詳細ページ](./Plugin-QTAIM-Analyzer-JP)** |
 | [Cell Editor](./Plugin-Cell-Editor-JP) | Editing, Utility | `3D Edit ▸ Cell Editor...` | 単位胞・空間群・対称性の編集。spglib、GPL-3.0-or-later — **[詳細ページ](./Plugin-Cell-Editor-JP)** |
 | [AIMNet2 Calculator](./Plugin-AIMNet2-Calculator-JP) | Analysis, Optimization | `Extensions ▸ AIMNet2 Calculator...` | 機械学習ポテンシャルによる DFT に近い精度のエネルギー・力・最適化・振動数。Python 3.11 以上 |
 | [OrbMol Calculator](./Plugin-OrbMol-Calculator-JP) | Analysis, Optimization | `Extensions ▸ OrbMol Calculator...` | H から Bi まで、任意の電荷・スピンに使える機械学習ポテンシャル。Python 3.12 のみ |
@@ -450,6 +452,10 @@ ORCA、Psi4、PySCF、Molpro、xtb、Turbomole などが書く Molden ファイ�
 ### Multiwfn Console
 
 お使いの PC に入っている Multiwfn を操作します（本体は含まれません）。メニューは Multiwfn 自身から読み取り、検索できるツリーで表示するので、インストールした版に合わせて変わります。選んだ機能をコンソールで実行し、手順はレシピとして別のファイルにも使えます。Cube などの出力ファイルは MoleditPy で開けます。実行ごとにログを残し、Multiwfn が引用を求める文献を一覧にします。Multiwfn がクラッシュしても MoleditPy には影響しません。Python `>=3.10`。メニュー：`Analysis ▸ Multiwfn Console...`。**[詳細ページ](./Plugin-Multiwfn-Console-JP)**
+
+### QTAIM Analyzer
+
+ORCA や Gaussian の `.wfn`・`.wfx` から、電子密度のトポロジー（QTAIM、AIM 解析）を調べます。外部プログラムは要りません。結合・環・かごの臨界点を探して ρ、∇²ρ、楕円率、エネルギー密度を一覧にし、臨界点とボンドパスをメインの 3D 表示に描きます。任意の平面での ρ と ∇²ρ の 2D マップと、原子ベイスンから求めた原子電荷、局在化・非局在化指標にも対応します。結果はプロジェクトに保存されます。メニュー：`Extensions ▸ QTAIM Analyzer...`。**[詳細ページ](./Plugin-QTAIM-Analyzer-JP)**
 
 ### Cell Editor
 
