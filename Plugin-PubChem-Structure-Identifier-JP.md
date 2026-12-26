@@ -37,4 +37,4 @@ InChIKey は 2D の構造式からお使いのコンピュータで計算しま�
 
 -----
 
-*このページは **PubChem Structure Identifier v2026.12.24** を対象に、2026-12-24 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
+*このページは **PubChem Structure Identifier v2026.12.27** を対象に、2026-12-26 に最終更新されました。最新のバージョンは [`REGISTRY/plugins.json`](https://github.com/HiroYokoyama/moleditpy-plugins/blob/main/REGISTRY/plugins.json) を参照してください。*
